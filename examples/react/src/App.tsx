@@ -51,7 +51,7 @@ export function App() {
         <Toolbar editor={editor} />
         <EditorContent
           editor={editor}
-          className="prose prose-zinc max-w-none px-6 py-5 prose-headings:tracking-tight prose-a:text-indigo-600 [&_.ProseMirror]:min-h-64 [&_.ProseMirror]:outline-none"
+          className="prose prose-zinc max-w-none px-6 py-5 prose-headings:tracking-tight prose-a:text-indigo-600 prose-code:rounded prose-code:bg-zinc-100 prose-code:px-1.5 prose-code:py-0.5 prose-code:font-normal prose-code:before:content-none prose-code:after:content-none [&_.ProseMirror]:min-h-64 [&_.ProseMirror]:outline-none"
         />
       </section>
 

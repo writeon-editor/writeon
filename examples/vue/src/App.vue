@@ -52,7 +52,7 @@ const json = computed(() => JSON.stringify(doc.value, null, 2))
       <Toolbar :editor="editor" />
       <EditorContent
         :editor="editor"
-        class="prose prose-zinc max-w-none px-6 py-5 prose-headings:tracking-tight prose-a:text-emerald-700 [&_.ProseMirror]:min-h-64 [&_.ProseMirror]:outline-none"
+        class="prose prose-zinc max-w-none px-6 py-5 prose-headings:tracking-tight prose-a:text-emerald-700 prose-code:rounded prose-code:bg-zinc-100 prose-code:px-1.5 prose-code:py-0.5 prose-code:font-normal prose-code:before:content-none prose-code:after:content-none [&_.ProseMirror]:min-h-64 [&_.ProseMirror]:outline-none"
       />
     </section>
 
