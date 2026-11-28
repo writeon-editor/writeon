@@ -37,5 +37,8 @@
   "peerDependencies": {
     "@mfsv-rte/core": "workspace:^",
     "react": ">=18"
+  },
+  "dependencies": {
+    "@mfsv-rte/ui": "workspace:^"
   }
 }

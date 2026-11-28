@@ -17,19 +17,33 @@
     "gzip": true
   },
   {
-    "name": "@mfsv-rte/react (adapter only)",
+    "name": "@mfsv-rte/react (adapter incl. UI hooks)",
     "path": "packages/react/dist/index.js",
-    "import": "{ useEditor, useEditorState, EditorContent }",
-    "ignore": ["react", "@mfsv-rte/core"],
+    "import": "{ useEditor, useEditorState, EditorContent, useToolbar, useLinkPopover }",
+    "ignore": ["react", "@mfsv-rte/core", "@mfsv-rte/ui"],
     "limit": "2 KB",
     "gzip": true
   },
   {
-    "name": "@mfsv-rte/vue (adapter only)",
+    "name": "@mfsv-rte/vue (adapter incl. UI hooks)",
     "path": "packages/vue/dist/index.js",
-    "import": "{ useEditor, useEditorState, EditorContent }",
-    "ignore": ["vue", "@mfsv-rte/core"],
+    "import": "{ useEditor, useEditorState, EditorContent, useToolbar, useLinkPopover }",
+    "ignore": ["vue", "@mfsv-rte/core", "@mfsv-rte/ui"],
     "limit": "2 KB",
+    "gzip": true
+  },
+  {
+    "name": "@mfsv-rte/ui (toolbar + basic items + link popover)",
+    "path": "packages/ui/dist/index.js",
+    "import": "{ createToolbar, basicToolbarItems, createLinkPopover }",
+    "ignore": ["@mfsv-rte/core"],
+    "limit": "4 KB",
+    "gzip": true
+  },
+  {
+    "name": "@mfsv-rte/ui/locales/uz",
+    "path": "packages/ui/dist/locales/uz.js",
+    "limit": "1 KB",
     "gzip": true
   }
 ]

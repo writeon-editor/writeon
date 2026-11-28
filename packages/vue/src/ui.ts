@@ -1,0 +1,122 @@
+import type { Editor } from '@mfsv-rte/core'
+import {
+  createLinkPopover,
+  createToolbar,
+  type ElementProps,
+  type LinkPopoverOptions,
+  type LinkPopoverState,
+  type ToolbarItem,
+  type ToolbarOptions,
+  type ToolbarState,
+} from '@mfsv-rte/ui'
+import { getCurrentScope, onScopeDispose, type ShallowRef, shallowRef } from 'vue'
+
+export type VueProps = Record<string, unknown>
+
+/** Convert framework-neutral props from `@mfsv-rte/ui` to Vue props (`onKeydown`, not `onKeyDown`). */
+export function toVueProps(props: ElementProps): VueProps {
+  const out: VueProps = {}
+  for (const [name, value] of Object.entries(props.attrs)) {
+    if (value === undefined) continue
+    out[name] = value
+  }
+  for (const [name, handler] of Object.entries(props.on)) {
+    if (handler) out[`on${name.charAt(0).toUpperCase()}${name.slice(1)}`] = handler
+  }
+  return out
+}
+
+/** Subscribe a controller to a shallow ref for the lifetime of the current scope (client only). */
+function track<T>(controller: {
+  getState(): T
+  subscribe(l: () => void): () => void
+}): ShallowRef<T> {
+  const state = shallowRef(controller.getState())
+  if (typeof window === 'undefined') return state
+  const off = controller.subscribe(() => {
+    state.value = controller.getState()
+  })
+  if (getCurrentScope()) onScopeDispose(off)
+  return state
+}
+
+export interface UseToolbarResult {
+  readonly items: readonly ToolbarItem[]
+  readonly state: Readonly<ShallowRef<ToolbarState>>
+  getRootProps(): VueProps
+  getItemProps(id: string): VueProps
+  /** Add your own element (e.g. the link trigger) to the toolbar's arrow-key navigation. */
+  getCustomItemProps(id: string, props: VueProps): VueProps
+}
+
+/**
+ * Accessible toolbar behaviour. Options are read once, like `useEditor()`.
+ *
+ * @example
+ * ```vue
+ * <div v-bind="toolbar.getRootProps()">
+ *   <button v-for="item in toolbar.items" :key="item.id" v-bind="toolbar.getItemProps(item.id)">…</button>
+ * </div>
+ * ```
+ */
+export function useToolbar(editor: Editor, options: ToolbarOptions): UseToolbarResult {
+  const toolbar = createToolbar(editor, options)
+  const state = track(toolbar)
+  return {
+    items: toolbar.items,
+    state,
+    // Reading state.value makes templates re-render when the toolbar changes.
+    getRootProps: () => (void state.value, toVueProps(toolbar.getRootProps())),
+    getItemProps: (id) => (void state.value, toVueProps(toolbar.getItemProps(id))),
+    getCustomItemProps: (id, props) => {
+      void state.value
+      const added = toVueProps(
+        toolbar.getCustomItemProps(id, { attrs: { disabled: props.disabled === true }, on: {} }),
+      )
+      const own = props.onFocus as ((event: unknown) => void) | undefined
+      const toolbarFocus = added.onFocus as (event: unknown) => void
+      return {
+        ...props,
+        ...added,
+        onFocus: (event: unknown) => {
+          own?.(event)
+          toolbarFocus(event)
+        },
+      }
+    },
+  }
+}
+
+export interface UseLinkPopoverResult {
+  readonly state: Readonly<ShallowRef<LinkPopoverState>>
+  openPopover(): void
+  close(): void
+  getTriggerProps(): VueProps
+  getFormProps(): VueProps
+  getInputProps(): VueProps
+  getRemoveProps(): VueProps
+  getErrorProps(): VueProps
+}
+
+/**
+ * Link add/edit form behaviour: validation, Escape, focus handling and the
+ * `Mod-k` shortcut (pass `shortcut: false` to turn it off). Options are read once.
+ */
+export function useLinkPopover(
+  editor: Editor,
+  options: LinkPopoverOptions = {},
+): UseLinkPopoverResult {
+  const link = createLinkPopover(editor, options)
+  const state = track(link)
+  const props = (get: () => ElementProps) => (): VueProps => (void state.value, toVueProps(get()))
+  return {
+    state,
+    openPopover: link.openPopover,
+    close: () => link.close(),
+    getTriggerProps: props(link.getTriggerProps),
+    getFormProps: props(link.getFormProps),
+    getInputProps: props(link.getInputProps),
+    getRemoveProps: props(link.getRemoveProps),
+    getErrorProps: props(link.getErrorProps),
+  }
+}

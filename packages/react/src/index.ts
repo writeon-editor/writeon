@@ -125,3 +125,12 @@ export function EditorContent({ editor, ...rest }: EditorContentProps): ReactEle
 
   return createElement('div', rest, createElement('div', { ref }))
 }
+
+export {
+  type ReactProps,
+  toReactProps,
+  type UseLinkPopoverResult,
+  type UseToolbarResult,
+  useLinkPopover,
+  useToolbar,
+} from './ui'

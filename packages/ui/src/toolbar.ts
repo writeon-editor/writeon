@@ -1,0 +1,217 @@
+import type { Command, Editor } from '@mfsv-rte/core'
+import { type Messages, resolveMessages } from './messages'
+import { ariaShortcut, displayShortcut } from './platform'
+import type { ElementProps, UIEvent } from './props'
+
+export interface ToolbarItem {
+  /** Unique within the toolbar. */
+  id: string
+  /** Accessible name, also used in the tooltip. */
+  label: string
+  /** Factory for the command the button runs. */
+  command: () => Command
+  /** Makes the button a toggle with `aria-pressed`. */
+  isActive?: (editor: Editor) => boolean
+  /** ProseMirror-style shortcut, e.g. `Mod-b`. Announced via `aria-keyshortcuts`. */
+  shortcut?: string
+  /** Items with the same group sit together; render a separator where it changes. */
+  group?: string
+}
+
+export interface ToolbarOptions {
+  items: readonly ToolbarItem[]
+  /** Accessible name of the toolbar. Default: `messages.toolbar` ("Formatting"). */
+  label?: string
+  orientation?: 'horizontal' | 'vertical'
+  messages?: Partial<Messages>
+}
+
+export interface ToolbarState {
+  readonly active: Readonly<Record<string, boolean>>
+  readonly enabled: Readonly<Record<string, boolean>>
+  /** The item that holds the toolbar's single Tab stop. */
+  readonly focusId: string | null
+}
+
+export interface Toolbar {
+  readonly items: readonly ToolbarItem[]
+  getState(): ToolbarState
+  /** Listen for state changes. The toolbar follows the editor only while someone listens. */
+  subscribe(listener: () => void): () => void
+  getRootProps(): ElementProps
+  getItemProps(id: string): ElementProps
+  /**
+   * Make an element that is not one of `items` (for example the link
+   * popover's trigger) part of the toolbar's keyboard navigation. Its own
+   * props are kept; the toolbar adds the roving tabindex and focus tracking.
+   */
+  getCustomItemProps(id: string, props: ElementProps): ElementProps
+}
+
+const ITEM_ATTR = 'data-rte-item'
+
+/**
+ * Behaviour and accessibility for a formatting toolbar (WAI-ARIA toolbar
+ * pattern): one Tab stop, arrow keys between buttons, `aria-pressed` toggles,
+ * `disabled` from `editor.can()`, platform-aware shortcut hints. Renders
+ * nothing — spread the props on your own elements.
+ */
+export function createToolbar(editor: Editor, options: ToolbarOptions): Toolbar {
+  const messages = resolveMessages(options.messages)
+  const items = options.items
+  const byId = new Map(items.map((item) => [item.id, item]))
+  const orientation = options.orientation ?? 'horizontal'
+  let preferredFocus: string | null = null
+  const customIds = new Set<string>()
+  let state = compute()
+  const listeners = new Set<() => void>()
+  let unsubscribeEditor: (() => void) | null = null
+
+  function compute(): ToolbarState {
+    const active: Record<string, boolean> = {}
+    const enabled: Record<string, boolean> = {}
+    for (const item of items) {
+      if (item.isActive) active[item.id] = item.isActive(editor)
+      enabled[item.id] = editor.can(item.command())
+    }
+    const focusable = (id: string | null): boolean =>
+      id !== null && (enabled[id] === true || customIds.has(id))
+    const focusId = focusable(preferredFocus)
+      ? preferredFocus
+      : (items.find((item) => enabled[item.id])?.id ?? null)
+    return { active, enabled, focusId }
+  }
+
+  function refresh(): void {
+    const next = compute()
+    if (sameState(state, next)) return
+    state = next
+    for (const listener of [...listeners]) listener()
+  }
+
+  function moveFocus(event: UIEvent): void {
+    const forward = orientation === 'horizontal' ? 'ArrowRight' : 'ArrowDown'
+    const backward = orientation === 'horizontal' ? 'ArrowLeft' : 'ArrowUp'
+    if (![forward, backward, 'Home', 'End'].includes(event.key ?? '')) return
+    const root = event.currentTarget as HTMLElement | null
+    if (!root) return
+    // Every item in DOM order, built-in or custom, skipping disabled ones.
+    const buttons = Array.from(root.querySelectorAll<HTMLElement>(`[${ITEM_ATTR}]`)).filter(
+      (el) => !(el as HTMLButtonElement).disabled,
+    )
+    if (buttons.length === 0) return
+    event.preventDefault()
+    const current = buttons.findIndex((el) => el === (event.target as HTMLElement))
+    let next = current
+    if (event.key === forward) next = (current + 1) % buttons.length
+    else if (event.key === backward) next = (current - 1 + buttons.length) % buttons.length
+    else if (event.key === 'Home') next = 0
+    else next = buttons.length - 1
+    buttons[next]?.focus()
+  }
+
+  const setPreferred = (id: string): void => {
+    if (preferredFocus === id) return
+    preferredFocus = id
+    refresh()
+  }
+
+  return {
+    items,
+    getState() {
+      // Without listeners nothing keeps the state fresh; recompute on read.
+      if (!unsubscribeEditor) {
+        const next = compute()
+        if (!sameState(state, next)) state = next
+      }
+      return state
+    },
+    subscribe(listener) {
+      listeners.add(listener)
+      if (!unsubscribeEditor) {
+        unsubscribeEditor = editor.subscribe(refresh)
+        refresh()
+      }
+      return () => {
+        listeners.delete(listener)
+        if (listeners.size === 0 && unsubscribeEditor) {
+          unsubscribeEditor()
+          unsubscribeEditor = null
+        }
+      }
+    },
+    getRootProps: () => ({
+      attrs: {
+        role: 'toolbar',
+        'aria-label': options.label ?? messages.toolbar,
+        'aria-orientation': orientation,
+      },
+      on: { keydown: moveFocus },
+    }),
+    getItemProps(id) {
+      const item = byId.get(id)
+      if (!item) throw new Error(`[mfsv-rte] Unknown toolbar item "${id}".`)
+      const isToggle = item.isActive !== undefined
+      const pressed = state.active[id] === true
+      const title = item.shortcut ? `${item.label} (${displayShortcut(item.shortcut)})` : item.label
+      return {
+        attrs: {
+          type: 'button',
+          [ITEM_ATTR]: id,
+          'aria-label': item.label,
+          title,
+          'aria-keyshortcuts': item.shortcut ? ariaShortcut(item.shortcut) : undefined,
+          'aria-pressed': isToggle ? String(pressed) : undefined,
+          'data-state': isToggle ? (pressed ? 'on' : 'off') : undefined,
+          disabled: !state.enabled[id],
+          tabindex: state.focusId === id ? 0 : -1,
+        },
+        on: {
+          // Keep the editor's selection: a mouse press must not move focus to the button.
+          mousedown: (event) => event.preventDefault(),
+          click: () => {
+            editor.run(item.command())
+          },
+          focus: () => setPreferred(id),
+        },
+      }
+    },
+    getCustomItemProps(id, props) {
+      customIds.add(id)
+      const ownFocus = props.on.focus
+      return {
+        attrs: {
+          ...props.attrs,
+          [ITEM_ATTR]: id,
+          tabindex: state.focusId === id ? 0 : -1,
+        },
+        on: {
+          ...props.on,
+          focus: (event) => {
+            ownFocus?.(event)
+            setPreferred(id)
+          },
+        },
+      }
+    },
+  }
+}
+
+function sameState(a: ToolbarState, b: ToolbarState): boolean {
+  return (
+    a.focusId === b.focusId && sameRecord(a.active, b.active) && sameRecord(a.enabled, b.enabled)
+  )
+}
+
+function sameRecord(
+  a: Readonly<Record<string, boolean>>,
+  b: Readonly<Record<string, boolean>>,
+): boolean {
+  const keys = Object.keys(a)
+  return keys.length === Object.keys(b).length && keys.every((k) => a[k] === b[k])
+}
+
+/** Fill `{name}` placeholders in a message. */
+export function format(message: string, values: Record<string, string | number>): string {
+  return message.replace(/\{(\w+)\}/g, (_, key: string) => String(values[key] ?? `{${key}}`))
+}
