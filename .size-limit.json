@@ -1,0 +1,8 @@
+[
+  {
+    "name": "@mfsv-rte/core",
+    "path": "packages/core/dist/index.js",
+    "limit": "75 KB",
+    "gzip": true
+  }
+]

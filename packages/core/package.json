@@ -1,0 +1,27 @@
+{
+  "name": "@mfsv-rte/core",
+  "version": "0.0.0",
+  "description": "Framework-agnostic, headless, accessible rich text editor core built on ProseMirror",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mfsv-rte/mfsv-rte.git",
+    "directory": "packages/core"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc -p tsconfig.json"
+  }
+}
