@@ -1,0 +1,16 @@
+{
+  "name": "example-shared",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./sample-doc": "./sample-doc.ts",
+    "./toolbar": "./toolbar.ts",
+    "./theme": "./theme.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@mfsv-rte/core": "workspace:*"
+  }
+}

@@ -1,0 +1,29 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+@source "../../shared/*.ts";
+
+/* Dark mode follows class="dark" on <html> (set from the theme switch). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+html.dark {
+  color-scheme: dark;
+}
+
+/* The one rule ProseMirror needs (the library ships no styles). */
+.ProseMirror {
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+/* Placeholder: the core marks the empty first block with data attributes. */
+.ProseMirror [data-empty]::before {
+  content: attr(data-placeholder);
+  color: var(--color-zinc-400);
+  float: left;
+  height: 0;
+  pointer-events: none;
+}
+
+.dark .ProseMirror [data-empty]::before {
+  color: var(--color-zinc-500);
+}
