@@ -240,6 +240,15 @@ importers:
         specifier: ^1.44.0
         version: 1.44.0
 
+  packages/server:
+    devDependencies:
+      '@mfsv-rte/core':
+        specifier: workspace:^
+        version: link:../core
+      prosemirror-model:
+        specifier: ^1.25.13
+        version: 1.25.13
+
 packages:
 
   '@biomejs/biome@2.6.9':

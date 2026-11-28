@@ -1,6 +1,7 @@
 export type { Debounced } from './debounce'
 export { debounce } from './debounce'
-export { createEditor, SCHEMA_VERSION } from './editor'
+export { createEditor } from './editor'
+export { migrateDoc, SCHEMA_VERSION } from './migrate'
 export type {
   Command,
   DocJSON,

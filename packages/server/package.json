@@ -1,0 +1,35 @@
+{
+  "name": "@mfsv-rte/server",
+  "version": "0.0.0",
+  "description": "Validate, sanitize and render mfsv-rte documents on the server (no DOM needed)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mfsv-rte/mfsv-rte.git",
+    "directory": "packages/server"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@mfsv-rte/core": "workspace:^",
+    "prosemirror-model": "^1.25.13"
+  },
+  "peerDependencies": {
+    "@mfsv-rte/core": "workspace:^",
+    "prosemirror-model": "^1.25.13"
+  }
+}

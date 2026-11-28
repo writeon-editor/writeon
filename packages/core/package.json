@@ -12,22 +12,27 @@
   "sideEffects": false,
   "exports": {
     ".": {
+      "@mfsv-rte/source": "./src/index.ts",
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
     "./extension": {
+      "@mfsv-rte/source": "./src/entries/extension.ts",
       "types": "./dist/extension.d.ts",
       "import": "./dist/extension.js"
     },
     "./extensions": {
+      "@mfsv-rte/source": "./src/extensions/index.ts",
       "types": "./dist/extensions.d.ts",
       "import": "./dist/extensions.js"
     },
     "./commands": {
+      "@mfsv-rte/source": "./src/commands/index.ts",
       "types": "./dist/commands.d.ts",
       "import": "./dist/commands.js"
     },
     "./presets": {
+      "@mfsv-rte/source": "./src/presets/index.ts",
       "types": "./dist/presets.d.ts",
       "import": "./dist/presets.js"
     },
