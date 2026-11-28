@@ -10,6 +10,15 @@ Framework-agnostic, headless, accessible rich text editor built on ProseMirror.
 - **Small** — tree-shakable functions; advanced features load lazily.
 - **Safe** — `@mfsv-rte/server` validates and sanitizes documents on the backend.
 
+## Examples
+
+Two playgrounds with Tailwind CSS: a toolbar with ARIA toolbar semantics, live `DocJSON`, and the HTML that `@mfsv-rte/server` would produce. Both use the library sources directly, so library edits show up instantly.
+
+```sh
+pnpm --filter example-react dev   # http://localhost:5181
+pnpm --filter example-vue dev     # http://localhost:5182
+```
+
 ## License
 
 [MIT](./LICENSE)

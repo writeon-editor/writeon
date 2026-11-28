@@ -1,0 +1,77 @@
+import { type DocJSON, debounce, type Editor } from '@mfsv-rte/core'
+import { basic } from '@mfsv-rte/core/presets'
+import { EditorContent, useEditor } from '@mfsv-rte/react'
+import { toSafeHTML, validate } from '@mfsv-rte/server'
+import { sampleDoc } from 'example-shared/sample-doc'
+import { useMemo, useState } from 'react'
+import { Toolbar } from './Toolbar'
+
+// Define extensions once, outside components (the server would import the same list).
+const extensions = basic()
+
+export function App() {
+  const [doc, setDoc] = useState<DocJSON>(sampleDoc)
+  const [readOnly, setReadOnly] = useState(false)
+  const syncDoc = useMemo(() => debounce((e: Editor) => setDoc(e.getJSON()), 250), [])
+
+  const editor = useEditor({
+    extensions,
+    content: sampleDoc,
+    label: 'Maqola matni',
+    placeholder: 'Yozishni boshlang…',
+    editable: !readOnly,
+    onChange: syncDoc,
+  })
+
+  // What the backend would do: validate, then render safe HTML.
+  const html = useMemo(() => {
+    const result = validate(doc, { extensions })
+    return result.ok ? toSafeHTML(result.doc, { extensions }) : `Xato: ${result.errors[0]?.message}`
+  }, [doc])
+
+  return (
+    <main className="mx-auto max-w-5xl px-4 py-10">
+      <header className="mb-6 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p className="text-sm font-medium text-indigo-600">React + Tailwind</p>
+          <h1 className="text-2xl font-semibold tracking-tight">mfsv-rte playground</h1>
+        </div>
+        <label className="flex items-center gap-2 text-sm text-zinc-600">
+          <input
+            type="checkbox"
+            className="size-4 accent-indigo-600"
+            checked={readOnly}
+            onChange={(e) => setReadOnly(e.target.checked)}
+          />
+          Faqat o‘qish
+        </label>
+      </header>
+
+      <section className="overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-sm focus-within:border-indigo-400 focus-within:ring-4 focus-within:ring-indigo-100">
+        <Toolbar editor={editor} />
+        <EditorContent
+          editor={editor}
+          className="prose prose-zinc max-w-none px-6 py-5 prose-headings:tracking-tight prose-a:text-indigo-600 [&_.ProseMirror]:min-h-64 [&_.ProseMirror]:outline-none"
+        />
+      </section>
+
+      <div className="mt-6 grid gap-4 md:grid-cols-2">
+        <Panel title="DocJSON — bazaga saqlanadi">{JSON.stringify(doc, null, 2)}</Panel>
+        <Panel title="toSafeHTML — serverda tozalangan">{html}</Panel>
+      </div>
+    </main>
+  )
+}
+
+function Panel({ title, children }: { title: string; children: string }) {
+  return (
+    <section className="rounded-xl border border-zinc-200 bg-white">
+      <h2 className="border-b border-zinc-200 px-4 py-2 text-xs font-semibold uppercase tracking-wide text-zinc-500">
+        {title}
+      </h2>
+      <pre className="max-h-80 overflow-auto whitespace-pre-wrap break-words p-4 text-xs leading-relaxed text-zinc-700">
+        {children}
+      </pre>
+    </section>
+  )
+}
