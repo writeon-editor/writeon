@@ -14,6 +14,7 @@
     "isolatedDeclarations": true,
     "declaration": true,
     "skipLibCheck": true,
-    "noEmit": true
+    "noEmit": true,
+    "customConditions": ["@mfsv-rte/source"]
   }
 }

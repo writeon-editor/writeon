@@ -46,12 +46,14 @@ export interface BasicOptions {
 export function basic(options: BasicOptions = {}): Extension[] {
   const out: Extension[] = []
   if (options.heading !== false) out.push(heading(options.heading ?? {}))
+  // Mark order is nesting order: link first, so a link that changes
+  // formatting midway stays one <a> instead of being split.
+  if (options.link !== false) out.push(link(options.link ?? {}))
   if (options.bold !== false) out.push(bold())
   if (options.italic !== false) out.push(italic())
   if (options.underline !== false) out.push(underline())
   if (options.strike !== false) out.push(strike())
   if (options.code !== false) out.push(code())
-  if (options.link !== false) out.push(link(options.link ?? {}))
   if (options.list !== false) out.push(list())
   if (options.blockquote !== false) out.push(blockquote())
   if (options.hardBreak !== false) out.push(hardBreak())

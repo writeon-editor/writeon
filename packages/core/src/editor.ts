@@ -3,6 +3,7 @@ import type { Node as PMNode, Schema } from 'prosemirror-model'
 import { EditorState, Plugin, Selection, type Transaction } from 'prosemirror-state'
 import { Decoration, DecorationSet, EditorView } from 'prosemirror-view'
 import { resolveExtensions } from './extension'
+import { migrateDoc, SCHEMA_VERSION } from './migrate'
 import type {
   Command,
   DocJSON,
@@ -12,9 +13,6 @@ import type {
   EditorSnapshot,
   TransactionScope,
 } from './types'
-
-/** Version written into every `DocJSON`. Bumped when the document format changes. */
-export const SCHEMA_VERSION = 1
 
 /**
  * Create an editor.
@@ -318,7 +316,8 @@ function parseContent(schema: Schema, content: DocJSON | null | undefined): PMNo
         'Convert HTML or Markdown first with fromHTML() / fromMarkdown().',
     )
   }
-  const doc = schema.nodeFromJSON({ type: 'doc', content: content.content })
+  const migrated = migrateDoc(content)
+  const doc = schema.nodeFromJSON({ type: 'doc', content: migrated.content })
   doc.check()
   return doc
 }

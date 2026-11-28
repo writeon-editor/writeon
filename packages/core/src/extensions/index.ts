@@ -149,7 +149,16 @@ export const link: (options?: LinkOptions) => Extension = defineExtension(
   (options: LinkOptions = {}) => {
     const protocols = options.protocols ?? DEFAULT_PROTOCOLS
     const spec: MarkSpec = {
-      attrs: { href: { validate: 'string' }, title: { default: null } },
+      attrs: {
+        href: {
+          validate: (value: unknown) => {
+            if (typeof value !== 'string' || !isAllowedUrl(value, protocols)) {
+              throw new RangeError('[mfsv-rte] link href must be a URL with an allowed protocol')
+            }
+          },
+        },
+        title: { default: null, validate: 'string|null' },
+      },
       inclusive: false,
       protocols,
       parseDOM: [
@@ -195,7 +204,18 @@ export const heading: (options?: HeadingOptions) => Extension = defineExtension(
       name: 'heading',
       nodes: {
         heading: {
-          attrs: { level: { default: first, validate: 'number' } },
+          attrs: {
+            level: {
+              default: first,
+              validate: (value: unknown) => {
+                if (!levels.includes(value as number)) {
+                  throw new RangeError(
+                    `[mfsv-rte] heading level must be one of ${levels.join(', ')}`,
+                  )
+                }
+              },
+            },
+          },
           content: 'inline*',
           group: 'block',
           defining: true,
@@ -238,7 +258,16 @@ export const list: () => Extension = defineExtension(() => ({
       toDOM: () => ['ul', 0],
     },
     orderedList: {
-      attrs: { order: { default: 1, validate: 'number' } },
+      attrs: {
+        order: {
+          default: 1,
+          validate: (value: unknown) => {
+            if (!Number.isInteger(value) || (value as number) < 0 || (value as number) > 1e9) {
+              throw new RangeError('[mfsv-rte] orderedList order must be a non-negative integer')
+            }
+          },
+        },
+      },
       content: 'listItem+',
       group: 'block',
       parseDOM: [

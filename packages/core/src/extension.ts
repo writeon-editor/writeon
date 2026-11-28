@@ -53,10 +53,40 @@ export interface ResolvedExtensions {
   plugins: Plugin[]
 }
 
+/**
+ * Build the ProseMirror schema for a list of extensions, exactly as
+ * `createEditor()` would. Use it on the server to validate or render documents
+ * with the same configuration as the client. Throws on duplicate names,
+ * missing requirements or conflicting node/mark names.
+ */
+export function createSchema(extensions: readonly Extension[]): Schema {
+  return buildSchema([coreExtension, ...extensions])
+}
+
 /** Validate extensions, build the schema and collect plugins. */
 export function resolveExtensions(extensions: readonly Extension[]): ResolvedExtensions {
   const all = [coreExtension, ...extensions]
+  const schema = buildSchema(all)
+  const ctx: ExtensionContext = { schema }
 
+  // Higher priority first; equal priority keeps the given order (sort is stable).
+  const ordered = [...all].sort(
+    (a, b) => (b.spec.priority ?? DEFAULT_PRIORITY) - (a.spec.priority ?? DEFAULT_PRIORITY),
+  )
+
+  const plugins: Plugin[] = []
+  const rules = ordered.flatMap((ext) => ext.spec.inputRules?.(ctx) ?? [])
+  if (rules.length > 0) plugins.push(inputRules({ rules }))
+  for (const ext of ordered) {
+    const bindings = ext.spec.keymap?.(ctx)
+    if (bindings) plugins.push(keymap(bindings))
+    plugins.push(...(ext.spec.plugins?.(ctx) ?? []))
+  }
+
+  return { schema, plugins }
+}
+
+function buildSchema(all: readonly Extension[]): Schema {
   const names = new Set<string>()
   for (const ext of all) {
     if (names.has(ext.name)) {
@@ -98,22 +128,5 @@ export function resolveExtensions(extensions: readonly Extension[]): ResolvedExt
       marks[key] = spec
     }
   }
-  const schema = new Schema({ nodes, marks })
-  const ctx: ExtensionContext = { schema }
-
-  // Higher priority first; equal priority keeps the given order (sort is stable).
-  const ordered = [...all].sort(
-    (a, b) => (b.spec.priority ?? DEFAULT_PRIORITY) - (a.spec.priority ?? DEFAULT_PRIORITY),
-  )
-
-  const plugins: Plugin[] = []
-  const rules = ordered.flatMap((ext) => ext.spec.inputRules?.(ctx) ?? [])
-  if (rules.length > 0) plugins.push(inputRules({ rules }))
-  for (const ext of ordered) {
-    const bindings = ext.spec.keymap?.(ctx)
-    if (bindings) plugins.push(keymap(bindings))
-    plugins.push(...(ext.spec.plugins?.(ctx) ?? []))
-  }
-
-  return { schema, plugins }
+  return new Schema({ nodes, marks })
 }

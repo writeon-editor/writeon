@@ -1,0 +1,249 @@
+// Plain Node: the server package must work without a DOM.
+import type { DocJSON, NodeJSON } from '@mfsv-rte/core'
+import { basic } from '@mfsv-rte/core/presets'
+import { describe, expect, it } from 'vitest'
+import { toSafeHTML, validate } from './index'
+
+const extensions = basic()
+const p = (...content: NodeJSON[]): NodeJSON => ({ type: 'paragraph', content })
+const t = (text: string, marks?: NodeJSON['marks']): NodeJSON => ({
+  type: 'text',
+  text,
+  ...(marks && { marks }),
+})
+const docOf = (...content: unknown[]): DocJSON =>
+  ({ type: 'doc', schemaVersion: 1, content }) as DocJSON
+
+function clean(input: unknown, opts: Partial<Parameters<typeof validate>[1]> = {}) {
+  const result = validate(input, { extensions, ...opts })
+  if (!result.ok) throw new Error(`expected ok, got ${JSON.stringify(result.errors)}`)
+  return result
+}
+const codes = (issues: { code: string }[]): string[] =>
+  [...new Set(issues.map((i) => i.code))].sort()
+
+describe('validate: valid documents', () => {
+  it('returns a valid document unchanged, with nothing removed', () => {
+    const input = docOf(
+      { type: 'heading', attrs: { level: 2 }, content: [t('Title')] },
+      p(t('Hello '), t('world', [{ type: 'bold' }])),
+      { type: 'bulletList', content: [{ type: 'listItem', content: [p(t('item'))] }] },
+      p(t('site', [{ type: 'link', attrs: { href: 'https://epa.uz', title: null } }])),
+    )
+    const result = clean(input)
+    expect(result.removed).toEqual([])
+    expect(result.doc).toEqual(input)
+  })
+
+  it('accepts a JSON string', () => {
+    expect(clean(JSON.stringify(docOf(p(t('x'))))).doc.content).toEqual([p(t('x'))])
+  })
+
+  it('fills an empty document', () => {
+    expect(clean(docOf()).doc.content).toEqual([{ type: 'paragraph' }])
+  })
+
+  it('strict mode accepts a valid document', () => {
+    expect(validate(docOf(p(t('ok'))), { extensions, mode: 'strict' }).ok).toBe(true)
+  })
+})
+
+describe('validate: rejected input', () => {
+  it.each([
+    ['not JSON', '{nope', 'invalid-json'],
+    ['a number', 42, 'invalid-shape'],
+    ['an array', [], 'invalid-shape'],
+    ['wrong root type', { type: 'paragraph', content: [] }, 'invalid-shape'],
+    ['missing content', { type: 'doc' }, 'invalid-shape'],
+    ['non-integer version', { type: 'doc', schemaVersion: '1', content: [] }, 'version'],
+    ['newer version', { type: 'doc', schemaVersion: 999, content: [] }, 'version'],
+  ])('%s', (_name, input, code) => {
+    const result = validate(input, { extensions })
+    expect(result.ok).toBe(false)
+    if (!result.ok) expect(result.errors[0]?.code).toBe(code)
+  })
+
+  it('enforces maxBytes', () => {
+    const big = docOf(p(t('x'.repeat(2000))))
+    const result = validate(big, { extensions, limits: { maxBytes: 1000 } })
+    expect(result.ok).toBe(false)
+    if (!result.ok) expect(result.errors[0]?.code).toBe('limit')
+  })
+
+  it('enforces maxDepth, even in strip mode', () => {
+    let node: NodeJSON = p(t('deep'))
+    for (let i = 0; i < 50; i++) node = { type: 'blockquote', content: [node] }
+    const result = validate(docOf(node), { extensions })
+    expect(result.ok).toBe(false)
+    if (!result.ok) expect(result.errors[0]?.code).toBe('limit')
+  })
+
+  it('enforces maxNodes', () => {
+    const many = docOf(...Array.from({ length: 200 }, () => p(t('x'))))
+    const result = validate(many, { extensions, limits: { maxNodes: 100 } })
+    expect(result.ok).toBe(false)
+  })
+
+  it('rejects cyclic input without crashing', () => {
+    const cyclic: Record<string, unknown> = { type: 'doc', content: [] }
+    ;(cyclic.content as unknown[]).push(cyclic)
+    expect(validate(cyclic, { extensions }).ok).toBe(false)
+  })
+})
+
+describe('validate: XSS and injection (strip mode)', () => {
+  it('unwraps unknown nodes such as <script>, keeping text as text', () => {
+    const result = clean(docOf({ type: 'script', content: [t('alert(1)')] }))
+    expect(result.doc.content).toEqual([p(t('alert(1)'))])
+    expect(codes(result.removed)).toEqual(['unknown-node'])
+  })
+
+  it('drops unknown attributes such as event handlers', () => {
+    const result = clean(
+      docOf({ type: 'paragraph', attrs: { onclick: 'alert(1)' }, content: [t('x')] }),
+    )
+    expect(result.doc.content).toEqual([p(t('x'))])
+    expect(codes(result.removed)).toEqual(['unknown-attr'])
+  })
+
+  it.each([
+    'javascript:alert(1)',
+    'JaVaScRiPt:alert(1)',
+    ' javascript:alert(1)',
+    'java\tscript:alert(1)',
+    'data:text/html;base64,PHNjcmlwdD5hbGVydCgxKTwvc2NyaXB0Pg==',
+    'vbscript:msgbox(1)',
+  ])('removes link mark with %j but keeps the text', (href) => {
+    const result = clean(docOf(p(t('click', [{ type: 'link', attrs: { href } }]))))
+    expect(result.doc.content).toEqual([p(t('click'))])
+    expect(codes(result.removed)).toEqual(['unsafe-url'])
+  })
+
+  it('applies the urls.protocols allow-list', () => {
+    const input = docOf(p(t('x', [{ type: 'link', attrs: { href: 'http://plain.uz' } }])))
+    expect(clean(input).removed).toEqual([])
+    expect(codes(clean(input, { urls: { protocols: ['https'] } }).removed)).toEqual(['unsafe-url'])
+  })
+
+  it('drops non-primitive attribute values', () => {
+    const result = clean(
+      docOf({ type: 'heading', attrs: { level: { toString: 'x' } }, content: [t('H')] }),
+    )
+    expect(result.doc.content[0]).toEqual({
+      type: 'heading',
+      attrs: { level: 1 },
+      content: [t('H')],
+    })
+    expect(codes(result.removed)).toEqual(['invalid-attr'])
+  })
+
+  it('resets attribute values that fail validation', () => {
+    const result = clean(
+      docOf({ type: 'heading', attrs: { level: '1 onload=alert(1)' }, content: [t('H')] }),
+    )
+    expect(result.doc.content[0]).toMatchObject({ type: 'heading', attrs: { level: 1 } })
+    const seven = clean(docOf({ type: 'heading', attrs: { level: 7 }, content: [t('H')] }))
+    expect(seven.doc.content[0]).toMatchObject({ attrs: { level: 1 } })
+  })
+
+  it('ignores __proto__ keys and never pollutes Object.prototype', () => {
+    const json =
+      '{"type":"doc","content":[{"type":"paragraph","__proto__":{"polluted":true},' +
+      '"attrs":{"__proto__":{"polluted":true}},"content":[{"type":"text","text":"x"}]}]}'
+    const result = clean(json)
+    expect(result.doc.content).toEqual([p(t('x'))])
+    expect(codes(result.removed)).toEqual(['forbidden-key'])
+    expect(({} as Record<string, unknown>).polluted).toBeUndefined()
+  })
+
+  it('removes unknown marks and junk entries', () => {
+    const result = clean(
+      docOf(null, 7, 'str', p(t('x', [{ type: 'blink' }])), p({ type: 'text', text: '' })),
+    )
+    expect(result.doc.content).toEqual([p(t('x')), { type: 'paragraph' }])
+    expect(codes(result.removed)).toEqual(['invalid-shape', 'unknown-mark'])
+  })
+
+  it('repairs structure: text at the root, list items without a paragraph', () => {
+    const result = clean(
+      docOf(t('loose'), {
+        type: 'bulletList',
+        content: [{ type: 'listItem', content: [t('bare')] }],
+      }),
+    )
+    expect(result.doc.content).toEqual([
+      p(t('loose')),
+      { type: 'bulletList', content: [{ type: 'listItem', content: [p(t('bare'))] }] },
+    ])
+  })
+
+  it('removes marks that are not allowed together (no bold inside code)', () => {
+    const result = clean(docOf(p(t('x', [{ type: 'code' }, { type: 'bold' }]))))
+    expect(result.doc.content).toEqual([p(t('x', [{ type: 'code' }]))])
+  })
+
+  it('strict mode rejects anything that strip mode would change', () => {
+    const result = validate(docOf({ type: 'script', content: [t('x')] }), {
+      extensions,
+      mode: 'strict',
+    })
+    expect(result.ok).toBe(false)
+    if (!result.ok)
+      expect(result.errors[0]).toMatchObject({ code: 'unknown-node', path: 'content[0]' })
+  })
+})
+
+describe('toSafeHTML', () => {
+  it('renders the schema output', () => {
+    const doc = docOf(
+      { type: 'heading', attrs: { level: 2 }, content: [t('Title')] },
+      p(t('a '), t('b', [{ type: 'bold' }]), { type: 'hardBreak' }, t('c')),
+      {
+        type: 'orderedList',
+        attrs: { order: 3 },
+        content: [{ type: 'listItem', content: [p(t('i'))] }],
+      },
+    )
+    expect(toSafeHTML(doc, { extensions })).toBe(
+      '<h2>Title</h2><p>a <strong>b</strong><br>c</p><ol start="3"><li><p>i</p></li></ol>',
+    )
+  })
+
+  it('escapes text and attributes', () => {
+    const doc = docOf(
+      p(
+        t('<script>alert(1)</script> & "q"'),
+        t('l', [
+          { type: 'link', attrs: { href: 'https://x.uz/?a=1&b="2"', title: '" onmouseover="x' } },
+        ]),
+      ),
+    )
+    expect(toSafeHTML(doc, { extensions })).toBe(
+      '<p>&lt;script&gt;alert(1)&lt;/script&gt; &amp; "q"' +
+        '<a href="https://x.uz/?a=1&amp;b=&quot;2&quot;" title="&quot; onmouseover=&quot;x" ' +
+        'rel="noopener noreferrer nofollow">l</a></p>',
+    )
+  })
+
+  it('keeps one <a> around text that changes formatting', () => {
+    const link = { type: 'link', attrs: { href: '/x', title: null } }
+    const doc = docOf(p(t('a', [link]), t('b', [{ type: 'bold' }, link])))
+    expect(toSafeHTML(doc, { extensions })).toBe(
+      '<p><a href="/x" rel="noopener noreferrer nofollow">a<strong>b</strong></a></p>',
+    )
+  })
+
+  it('refuses documents that do not fit the schema', () => {
+    expect(() => toSafeHTML(docOf({ type: 'script' }), { extensions })).toThrow()
+    expect(() =>
+      toSafeHTML(docOf(p(t('x', [{ type: 'link', attrs: { href: 'javascript:x' } }]))), {
+        extensions,
+      }),
+    ).toThrow()
+  })
+
+  it('renders what validate() returns', () => {
+    const { doc } = clean(docOf({ type: 'script', content: [t('<img src=x onerror=alert(1)>')] }))
+    expect(toSafeHTML(doc, { extensions })).toBe('<p>&lt;img src=x onerror=alert(1)&gt;</p>')
+  })
+})
