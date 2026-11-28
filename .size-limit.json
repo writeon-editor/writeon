@@ -15,5 +15,21 @@
     "import": "{ createEditor }",
     "limit": "70 KB",
     "gzip": true
+  },
+  {
+    "name": "@mfsv-rte/react (adapter only)",
+    "path": "packages/react/dist/index.js",
+    "import": "{ useEditor, useEditorState, EditorContent }",
+    "ignore": ["react", "@mfsv-rte/core"],
+    "limit": "2 KB",
+    "gzip": true
+  },
+  {
+    "name": "@mfsv-rte/vue (adapter only)",
+    "path": "packages/vue/dist/index.js",
+    "import": "{ useEditor, useEditorState, EditorContent }",
+    "ignore": ["vue", "@mfsv-rte/core"],
+    "limit": "2 KB",
+    "gzip": true
   }
 ]
