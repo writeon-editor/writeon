@@ -13,3 +13,4 @@ export type {
   NodeJSON,
   TransactionScope,
 } from './types'
+export { DEFAULT_PROTOCOLS, isAllowedUrl } from './url'

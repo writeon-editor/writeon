@@ -3,6 +3,7 @@ import { inputRules } from 'prosemirror-inputrules'
 import { keymap } from 'prosemirror-keymap'
 import { type MarkSpec, type NodeSpec, Schema } from 'prosemirror-model'
 import type { Plugin } from 'prosemirror-state'
+import { clearFormatting } from './commands'
 import type { Extension, ExtensionContext, ExtensionSpec } from './types'
 
 const DEFAULT_PRIORITY = 100
@@ -44,7 +45,7 @@ const coreExtension: Extension = defineExtension(() => ({
     },
     text: { group: 'inline' },
   },
-  keymap: () => baseKeymap,
+  keymap: () => ({ ...baseKeymap, 'Mod-\\': clearFormatting() }),
 }))()
 
 export interface ResolvedExtensions {

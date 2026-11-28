@@ -1,8 +1,19 @@
 [
   {
-    "name": "@mfsv-rte/core",
-    "path": "packages/core/dist/index.js",
+    "name": "createEditor + basic() — the default setup",
+    "path": ["packages/core/dist/index.js", "packages/core/dist/presets.js"],
+    "import": {
+      "packages/core/dist/index.js": "{ createEditor }",
+      "packages/core/dist/presets.js": "{ basic }"
+    },
     "limit": "75 KB",
+    "gzip": true
+  },
+  {
+    "name": "createEditor only",
+    "path": "packages/core/dist/index.js",
+    "import": "{ createEditor }",
+    "limit": "70 KB",
     "gzip": true
   }
 ]
