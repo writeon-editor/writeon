@@ -13,3 +13,21 @@ Framework-agnostic, headless, accessible rich text editor built on ProseMirror.
 ## License
 
 [MIT](./LICENSE)
+
+## Development
+
+Requires Node.js 20.19+ and pnpm (version pinned in `package.json`).
+
+```sh
+pnpm install
+pnpm check        # lint, typecheck, test, build, bundle size
+```
+
+| Command                     | What it does                            |
+| --------------------------- | --------------------------------------- |
+| `pnpm build`                | Build every package with tsdown         |
+| `pnpm test`                 | Run unit tests (Vitest)                 |
+| `pnpm typecheck`            | Type-check every package                |
+| `pnpm lint` / `pnpm format` | Check / fix lint and formatting (Biome) |
+| `pnpm size`                 | Check bundle size budgets (size-limit)  |
+| `pnpm changeset`            | Describe a change for the next release  |
