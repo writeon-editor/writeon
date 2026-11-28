@@ -130,7 +130,9 @@ export {
   type ReactProps,
   toReactProps,
   type UseLinkPopoverResult,
+  type UseMenuResult,
   type UseToolbarResult,
   useLinkPopover,
+  useMenu,
   useToolbar,
 } from './ui'

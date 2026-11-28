@@ -89,8 +89,10 @@ export const EditorContent: DefineSetupFnComponent<{ editor: Editor }> = defineC
 export {
   toVueProps,
   type UseLinkPopoverResult,
+  type UseMenuResult,
   type UseToolbarResult,
   useLinkPopover,
+  useMenu,
   useToolbar,
   type VueProps,
 } from './ui'

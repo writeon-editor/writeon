@@ -3,6 +3,8 @@ import type { Messages } from '../messages'
 /** O‘zbekcha (lotin). */
 const uz: Messages = {
   toolbar: 'Formatlash',
+  blockType: 'Matn turi',
+  paragraph: 'Oddiy matn',
   undo: 'Bekor qilish',
   redo: 'Qaytarish',
   heading: '{level}-darajali sarlavha',

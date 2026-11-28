@@ -1,10 +1,14 @@
 import type { Editor } from '@mfsv-rte/core'
 import {
   createLinkPopover,
+  createMenu,
   createToolbar,
   type ElementProps,
   type LinkPopoverOptions,
   type LinkPopoverState,
+  type MenuItem,
+  type MenuOptions,
+  type MenuState,
   type ToolbarItem,
   type ToolbarOptions,
   type ToolbarState,
@@ -118,5 +122,37 @@ export function useLinkPopover(
     getInputProps: props(link.getInputProps),
     getRemoveProps: props(link.getRemoveProps),
     getErrorProps: props(link.getErrorProps),
+  }
+}
+
+export interface UseMenuResult {
+  readonly items: readonly MenuItem[]
+  readonly state: Readonly<ShallowRef<MenuState>>
+  openMenu(): void
+  close(): void
+  getTriggerProps(): VueProps
+  getMenuProps(): VueProps
+  getItemProps(id: string): VueProps
+}
+
+/**
+ * Menu button with one checked choice (e.g. the block type picker). Options are read once.
+ *
+ * @example
+ * ```ts
+ * const blockType = useMenu(editor, { items: basicBlockTypeItems(), label: 'Text style' })
+ * ```
+ */
+export function useMenu(editor: Editor, options: MenuOptions): UseMenuResult {
+  const menu = createMenu(editor, options)
+  const state = track(menu)
+  return {
+    items: menu.items,
+    state,
+    openMenu: () => menu.openMenu(),
+    close: () => menu.close(),
+    getTriggerProps: () => (void state.value, toVueProps(menu.getTriggerProps())),
+    getMenuProps: () => (void state.value, toVueProps(menu.getMenuProps())),
+    getItemProps: (id) => (void state.value, toVueProps(menu.getItemProps(id))),
   }
 }

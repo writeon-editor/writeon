@@ -1,10 +1,14 @@
 import type { Editor } from '@mfsv-rte/core'
 import {
   createLinkPopover,
+  createMenu,
   createToolbar,
   type ElementProps,
   type LinkPopoverOptions,
   type LinkPopoverState,
+  type MenuItem,
+  type MenuOptions,
+  type MenuState,
   type ToolbarItem,
   type ToolbarOptions,
   type ToolbarState,
@@ -120,5 +124,36 @@ export function useLinkPopover(
     getInputProps: () => toReactProps(link.getInputProps()),
     getRemoveProps: () => toReactProps(link.getRemoveProps()),
     getErrorProps: () => toReactProps(link.getErrorProps()),
+  }
+}
+
+export interface UseMenuResult extends MenuState {
+  readonly items: readonly MenuItem[]
+  openMenu(): void
+  close(): void
+  getTriggerProps(): ReactProps
+  getMenuProps(): ReactProps
+  getItemProps(id: string): ReactProps
+}
+
+/**
+ * Menu button with one checked choice (e.g. the block type picker). Options are read once.
+ *
+ * @example
+ * ```tsx
+ * const blockType = useMenu(editor, { items: basicBlockTypeItems(), label: 'Text style' })
+ * ```
+ */
+export function useMenu(editor: Editor, options: MenuOptions): UseMenuResult {
+  const [menu] = useState(() => createMenu(editor, options))
+  const state = useSyncExternalStore(menu.subscribe, menu.getState, menu.getState)
+  return {
+    ...state,
+    items: menu.items,
+    openMenu: () => menu.openMenu(),
+    close: () => menu.close(),
+    getTriggerProps: () => toReactProps(menu.getTriggerProps()),
+    getMenuProps: () => toReactProps(menu.getMenuProps()),
+    getItemProps: (id) => toReactProps(menu.getItemProps(id)),
   }
 }
