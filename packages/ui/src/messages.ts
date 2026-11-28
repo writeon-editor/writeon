@@ -1,6 +1,9 @@
 /** Every text the UI shows or announces. English is built in; other languages are separate imports. */
 export interface Messages {
   toolbar: string
+  /** Name of the block type menu. */
+  blockType: string
+  paragraph: string
   undo: string
   redo: string
   /** `{level}` is replaced with the heading level. */
@@ -24,6 +27,8 @@ export interface Messages {
 
 export const en: Messages = {
   toolbar: 'Formatting',
+  blockType: 'Text style',
+  paragraph: 'Normal text',
   undo: 'Undo',
   redo: 'Redo',
   heading: 'Heading {level}',

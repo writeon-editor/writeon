@@ -10,6 +10,15 @@ export {
   type LinkPopoverOptions,
   type LinkPopoverState,
 } from './link-popover'
+export {
+  type BasicBlockTypeItemsOptions,
+  basicBlockTypeItems,
+  createMenu,
+  type Menu,
+  type MenuItem,
+  type MenuOptions,
+  type MenuState,
+} from './menu'
 export { en, type Messages, resolveMessages } from './messages'
 export { ariaShortcut, displayShortcut, isApplePlatform, matchesShortcut } from './platform'
 export type { ElementProps, UIEvent, UIEventName } from './props'

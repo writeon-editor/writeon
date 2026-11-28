@@ -19,7 +19,7 @@
   {
     "name": "@mfsv-rte/react (adapter incl. UI hooks)",
     "path": "packages/react/dist/index.js",
-    "import": "{ useEditor, useEditorState, EditorContent, useToolbar, useLinkPopover }",
+    "import": "{ useEditor, useEditorState, EditorContent, useToolbar, useLinkPopover, useMenu }",
     "ignore": ["react", "@mfsv-rte/core", "@mfsv-rte/ui"],
     "limit": "2 KB",
     "gzip": true
@@ -27,17 +27,17 @@
   {
     "name": "@mfsv-rte/vue (adapter incl. UI hooks)",
     "path": "packages/vue/dist/index.js",
-    "import": "{ useEditor, useEditorState, EditorContent, useToolbar, useLinkPopover }",
+    "import": "{ useEditor, useEditorState, EditorContent, useToolbar, useLinkPopover, useMenu }",
     "ignore": ["vue", "@mfsv-rte/core", "@mfsv-rte/ui"],
     "limit": "2 KB",
     "gzip": true
   },
   {
-    "name": "@mfsv-rte/ui (toolbar + basic items + link popover)",
+    "name": "@mfsv-rte/ui (toolbar + link popover + menu + basic items)",
     "path": "packages/ui/dist/index.js",
-    "import": "{ createToolbar, basicToolbarItems, createLinkPopover }",
+    "import": "{ createToolbar, basicToolbarItems, createLinkPopover, createMenu, basicBlockTypeItems }",
     "ignore": ["@mfsv-rte/core"],
-    "limit": "4 KB",
+    "limit": "5 KB",
     "gzip": true
   },
   {

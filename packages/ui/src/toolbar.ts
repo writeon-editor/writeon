@@ -95,6 +95,8 @@ export function createToolbar(editor: Editor, options: ToolbarOptions): Toolbar 
     if (![forward, backward, 'Home', 'End'].includes(event.key ?? '')) return
     const root = event.currentTarget as HTMLElement | null
     if (!root) return
+    // Keys pressed inside something else in the toolbar (an open menu) are not ours.
+    if (!(event.target as HTMLElement | null)?.hasAttribute?.(ITEM_ATTR)) return
     // Every item in DOM order, built-in or custom, skipping disabled ones.
     const buttons = Array.from(root.querySelectorAll<HTMLElement>(`[${ITEM_ATTR}]`)).filter(
       (el) => !(el as HTMLButtonElement).disabled,

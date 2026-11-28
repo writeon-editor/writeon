@@ -22,7 +22,10 @@ const doc = (text: string): DocJSON => ({
 const tick = (): Promise<void> => new Promise((r) => setTimeout(r, 20))
 
 const editors: Editor[] = []
+// Controllers listen on document while subscribed; unsubscribe after each test.
+const subscriptions: (() => void)[] = []
 afterEach(() => {
+  for (const off of subscriptions.splice(0)) off()
   for (const e of editors.splice(0)) e.destroy()
   document.body.innerHTML = ''
 })
@@ -61,6 +64,7 @@ function renderToolbar(toolbar: Toolbar) {
       applyProps(buttons.get(item.id) as HTMLElement, toolbar.getItemProps(item.id))
   }
   const off = toolbar.subscribe(render)
+  subscriptions.push(off)
   render()
   return { root, buttons, off }
 }
@@ -163,7 +167,7 @@ describe('toolbar', () => {
         custom,
         toolbar.getCustomItemProps('link', { attrs: { 'aria-label': 'Link' }, on: {} }),
       )
-    toolbar.subscribe(render)
+    subscriptions.push(toolbar.subscribe(render))
     render()
     expect(custom.tabIndex).toBe(-1)
     expect(custom.getAttribute('aria-label')).toBe('Link')
@@ -226,6 +230,7 @@ describe('link popover', () => {
       error.textContent = link.getState().error ?? ''
     }
     const off = link.subscribe(render)
+    subscriptions.push(off)
     render()
     return { link, trigger, form, input, remove, error, off }
   }

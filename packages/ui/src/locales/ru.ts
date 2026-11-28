@@ -3,6 +3,8 @@ import type { Messages } from '../messages'
 /** Русский. */
 const ru: Messages = {
   toolbar: 'Форматирование',
+  blockType: 'Стиль текста',
+  paragraph: 'Обычный текст',
   undo: 'Отменить',
   redo: 'Повторить',
   heading: 'Заголовок {level}',
