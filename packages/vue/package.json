@@ -1,0 +1,38 @@
+{
+  "name": "@mfsv-rte/vue",
+  "version": "0.0.0",
+  "description": "Vue bindings for the mfsv-rte editor",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mfsv-rte/mfsv-rte.git",
+    "directory": "packages/vue"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "@mfsv-rte/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@mfsv-rte/core": "workspace:^",
+    "@vue/test-utils": "2.6.0",
+    "prosemirror-state": "^1.4.4",
+    "vue": "3.5.46"
+  },
+  "peerDependencies": {
+    "@mfsv-rte/core": "workspace:^",
+    "vue": ">=3.3"
+  }
+}
