@@ -1,0 +1,85 @@
+// @vitest-environment jsdom
+import { basic } from '@mfsv-rte/core/presets'
+import { basicToolbarItems } from '@mfsv-rte/ui'
+import { act, cleanup, fireEvent, render } from '@testing-library/react'
+import { createElement } from 'react'
+import { afterEach, describe, expect, it } from 'vitest'
+import { EditorContent, toReactProps, useEditor, useLinkPopover, useToolbar } from './index'
+
+;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
+const extensions = basic()
+const items = basicToolbarItems({ exclude: ['undo', 'redo'] })
+afterEach(cleanup)
+
+function App() {
+  const editor = useEditor({
+    extensions,
+    label: 'Text',
+    content: {
+      type: 'doc',
+      schemaVersion: 1,
+      content: [{ type: 'paragraph', content: [{ type: 'text', text: 'hello' }] }],
+    },
+  })
+  const toolbar = useToolbar(editor, { items })
+  const link = useLinkPopover(editor, { shortcut: false })
+  return createElement(
+    'div',
+    null,
+    createElement(
+      'div',
+      { ...toolbar.getRootProps(), 'data-testid': 'toolbar' },
+      ...toolbar.items.map((item) =>
+        createElement('button', { key: item.id, ...toolbar.getItemProps(item.id) }, item.id),
+      ),
+      createElement(
+        'button',
+        { ...toolbar.getCustomItemProps('link', link.getTriggerProps()), 'data-testid': 'link' },
+        'link',
+      ),
+    ),
+    link.open &&
+      createElement(
+        'form',
+        link.getFormProps(),
+        createElement('input', { ...link.getInputProps(), 'data-testid': 'href' }),
+      ),
+    createElement(EditorContent, { editor }),
+  )
+}
+
+describe('React UI hooks', () => {
+  it('converts neutral props to React props', () => {
+    const props = toReactProps({
+      attrs: { tabindex: 0, inputmode: 'url', 'aria-label': 'x', hidden: undefined },
+      on: { keydown: () => {}, input: () => {} },
+    })
+    expect(Object.keys(props).sort()).toEqual([
+      'aria-label',
+      'inputMode',
+      'onChange',
+      'onKeyDown',
+      'tabIndex',
+    ])
+  })
+
+  it('renders an accessible toolbar and a working link form', async () => {
+    const { getByTestId, getByText } = render(createElement(App))
+    expect(getByTestId('toolbar').getAttribute('role')).toBe('toolbar')
+    const tabStops = [...getByTestId('toolbar').querySelectorAll('button')].filter(
+      (b) => b.tabIndex === 0,
+    )
+    expect(tabStops).toHaveLength(1)
+    expect(getByText('bold').getAttribute('aria-pressed')).toBe('false')
+
+    await act(async () => {
+      fireEvent.click(getByTestId('link'))
+    })
+    const input = getByTestId('href') as HTMLInputElement
+    expect(input.value).toBe('https://')
+    await act(async () => {
+      fireEvent.change(input, { target: { value: 'https://epa.uz' } })
+    })
+    expect((getByTestId('href') as HTMLInputElement).value).toBe('https://epa.uz')
+  })
+})

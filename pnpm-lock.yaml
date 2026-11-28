@@ -221,6 +221,9 @@ importers:
       '@mfsv-rte/server':
         specifier: workspace:*
         version: link:../../packages/server
+      '@mfsv-rte/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
       example-shared:
         specifier: workspace:*
         version: link:../shared
@@ -261,6 +264,9 @@ importers:
       '@mfsv-rte/core':
         specifier: workspace:*
         version: link:../../packages/core
+      '@mfsv-rte/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
 
   examples/vue:
     dependencies:
@@ -270,6 +276,9 @@ importers:
       '@mfsv-rte/server':
         specifier: workspace:*
         version: link:../../packages/server
+      '@mfsv-rte/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
       '@mfsv-rte/vue':
         specifier: workspace:*
         version: link:../../packages/vue
@@ -333,6 +342,10 @@ importers:
         version: 1.44.0
 
   packages/react:
+    dependencies:
+      '@mfsv-rte/ui':
+        specifier: workspace:^
+        version: link:../ui
     devDependencies:
       '@mfsv-rte/core':
         specifier: workspace:^
@@ -365,7 +378,26 @@ importers:
         specifier: ^1.25.13
         version: 1.25.13
 
+  packages/ui:
+    devDependencies:
+      '@mfsv-rte/core':
+        specifier: workspace:^
+        version: link:../core
+      prosemirror-model:
+        specifier: ^1.25.13
+        version: 1.25.13
+      prosemirror-state:
+        specifier: ^1.4.4
+        version: 1.4.4
+      prosemirror-view:
+        specifier: ^1.44.0
+        version: 1.44.0
+
   packages/vue:
+    dependencies:
+      '@mfsv-rte/ui':
+        specifier: workspace:^
+        version: link:../ui
     devDependencies:
       '@mfsv-rte/core':
         specifier: workspace:^
