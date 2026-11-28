@@ -1,12 +1,22 @@
 <script setup lang="ts">
 import type { Editor } from '@mfsv-rte/core'
+import { displayShortcut } from '@mfsv-rte/ui'
 import uz from '@mfsv-rte/ui/locales/uz'
-import { useLinkPopover, useMenu, useToolbar } from '@mfsv-rte/vue'
-import { blockTypeItems, blockTypePreview, icons, toolbarItems } from 'example-shared/toolbar'
+import { useLinkPopover, useMenu, useToolbar, useTooltip } from '@mfsv-rte/vue'
+import {
+  blockTypeItems,
+  blockTypePreview,
+  icons,
+  toolbarItems,
+  tooltipClass,
+} from 'example-shared/toolbar'
+import { mergeProps } from 'vue'
 
 const props = defineProps<{ editor: Editor }>()
-const toolbar = useToolbar(props.editor, { items: toolbarItems, messages: uz })
-const link = useLinkPopover(props.editor, { messages: uz })
+// title: false — our tooltip replaces the browser's, so only one shows.
+const toolbar = useToolbar(props.editor, { items: toolbarItems, messages: uz, title: false })
+const link = useLinkPopover(props.editor, { messages: uz, title: false })
+const tooltip = useTooltip()
 const blockType = useMenu(props.editor, { items: blockTypeItems, label: uz.blockType })
 
 const button =
@@ -24,12 +34,19 @@ const separator = 'mx-1 h-5 w-px bg-zinc-200 dark:bg-zinc-700'
         <template v-if="item.id === 'bold'">
           <div class="relative">
             <button
-              v-bind="toolbar.getCustomItemProps('blockType', blockType.getTriggerProps())"
+              v-bind="mergeProps(toolbar.getCustomItemProps('blockType', blockType.getTriggerProps()), tooltip.getTriggerProps('blockType'))"
               :class="[button, 'w-44 justify-between gap-2']"
             >
               <span class="truncate">{{ blockType.state.value.selected?.label ?? uz.blockType }}</span>
               <span aria-hidden="true">▾</span>
             </button>
+            <span
+              v-if="!blockType.state.value.open && tooltip.state.value.activeId === 'blockType'"
+              v-bind="tooltip.getTooltipProps('blockType')"
+              :class="tooltipClass"
+            >
+              {{ uz.blockType }}
+            </span>
             <div
               v-if="blockType.state.value.open"
               v-bind="blockType.getMenuProps()"
@@ -53,10 +70,32 @@ const separator = 'mx-1 h-5 w-px bg-zinc-200 dark:bg-zinc-700'
           </div>
           <span aria-hidden="true" :class="separator" />
         </template>
-        <button v-bind="toolbar.getItemProps(item.id)" :class="button">{{ icons[item.id] }}</button>
+        <span class="relative inline-flex">
+          <button v-bind="mergeProps(toolbar.getItemProps(item.id), tooltip.getTriggerProps(item.id))" :class="button">
+            {{ icons[item.id] }}
+          </button>
+          <span v-if="tooltip.state.value.activeId === item.id" v-bind="tooltip.getTooltipProps(item.id)" :class="tooltipClass">
+            {{ item.label }}
+            <kbd v-if="item.shortcut" class="ml-1.5 font-sans opacity-60">{{ displayShortcut(item.shortcut) }}</kbd>
+          </span>
+        </span>
       </template>
       <span aria-hidden="true" :class="separator" />
-      <button v-bind="toolbar.getCustomItemProps('link', link.getTriggerProps())" :class="button">🔗</button>
+      <span class="relative inline-flex">
+        <button
+          v-bind="mergeProps(toolbar.getCustomItemProps('link', link.getTriggerProps()), tooltip.getTriggerProps('link'))"
+          :class="button"
+        >
+          🔗
+        </button>
+        <span
+          v-if="!link.state.value.open && tooltip.state.value.activeId === 'link'"
+          v-bind="tooltip.getTooltipProps('link')"
+          :class="tooltipClass"
+        >
+          {{ uz.link }} <kbd class="ml-1 font-sans opacity-60">{{ displayShortcut('Mod-k') }}</kbd>
+        </span>
+      </span>
     </div>
 
     <form

@@ -83,3 +83,18 @@ describe('React UI hooks', () => {
     expect((getByTestId('href') as HTMLInputElement).value).toBe('https://epa.uz')
   })
 })
+
+describe('mergeProps', () => {
+  it('chains handlers and lets later props win', async () => {
+    const { mergeProps } = await import('./index')
+    const calls: string[] = []
+    const merged = mergeProps(
+      { title: 'a', onFocus: () => calls.push('one') },
+      { title: 'b', onFocus: () => calls.push('two'), onBlur: () => calls.push('blur') },
+    )
+    expect(merged.title).toBe('b')
+    ;(merged.onFocus as () => void)()
+    ;(merged.onBlur as () => void)()
+    expect(calls).toEqual(['one', 'two', 'blur'])
+  })
+})

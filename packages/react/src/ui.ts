@@ -3,6 +3,7 @@ import {
   createLinkPopover,
   createMenu,
   createToolbar,
+  createTooltip,
   type ElementProps,
   type LinkPopoverOptions,
   type LinkPopoverState,
@@ -12,6 +13,8 @@ import {
   type ToolbarItem,
   type ToolbarOptions,
   type ToolbarState,
+  type TooltipOptions,
+  type TooltipTriggerOptions,
 } from '@mfsv-rte/ui'
 import { useState, useSyncExternalStore } from 'react'
 
@@ -32,6 +35,9 @@ const EVENT_NAMES: Record<string, string> = {
   focus: 'onFocus',
   submit: 'onSubmit',
   input: 'onChange',
+  blur: 'onBlur',
+  pointerenter: 'onPointerEnter',
+  pointerleave: 'onPointerLeave',
 }
 
 export type ReactProps = Record<string, unknown>
@@ -45,6 +51,36 @@ export function toReactProps(props: ElementProps): ReactProps {
   }
   for (const [name, handler] of Object.entries(props.on)) {
     if (handler) out[EVENT_NAMES[name] ?? name] = handler
+  }
+  return out
+}
+
+/**
+ * Combine React props from several hooks for one element, e.g. a toolbar
+ * button with a tooltip. Later props win, except event handlers (`onX`):
+ * handlers for the same event all run, in order.
+ *
+ * @example
+ * ```tsx
+ * <button {...mergeProps(toolbar.getItemProps('bold'), tooltip.getTriggerProps('bold'))} />
+ * ```
+ */
+export function mergeProps(...all: ReactProps[]): ReactProps {
+  const out: ReactProps = {}
+  for (const props of all) {
+    for (const [key, value] of Object.entries(props)) {
+      const previous = out[key]
+      if (/^on[A-Z]/.test(key) && typeof value === 'function' && typeof previous === 'function') {
+        const first = previous as (...args: unknown[]) => void
+        const second = value as (...args: unknown[]) => void
+        out[key] = (...args: unknown[]) => {
+          first(...args)
+          second(...args)
+        }
+      } else {
+        out[key] = value
+      }
+    }
   }
   return out
 }
@@ -155,5 +191,31 @@ export function useMenu(editor: Editor, options: MenuOptions): UseMenuResult {
     getTriggerProps: () => toReactProps(menu.getTriggerProps()),
     getMenuProps: () => toReactProps(menu.getMenuProps()),
     getItemProps: (id) => toReactProps(menu.getItemProps(id)),
+  }
+}
+
+export interface UseTooltipResult {
+  /** Id of the trigger whose tooltip is visible, or null. */
+  readonly activeId: string | null
+  show(id: string): void
+  hide(): void
+  getTriggerProps(id: string, options?: TooltipTriggerOptions): ReactProps
+  getTooltipProps(id: string): ReactProps
+}
+
+/**
+ * Accessible tooltips (WCAG 1.4.13) for many triggers; one is visible at a
+ * time. Combine trigger props with others using `mergeProps()`.
+ */
+export function useTooltip(options: TooltipOptions = {}): UseTooltipResult {
+  const [tooltip] = useState(() => createTooltip(options))
+  const state = useSyncExternalStore(tooltip.subscribe, tooltip.getState, tooltip.getState)
+  return {
+    activeId: state.activeId,
+    show: tooltip.show,
+    hide: tooltip.hide,
+    getTriggerProps: (id, triggerOptions) =>
+      toReactProps(tooltip.getTriggerProps(id, triggerOptions)),
+    getTooltipProps: (id) => toReactProps(tooltip.getTooltipProps(id)),
   }
 }

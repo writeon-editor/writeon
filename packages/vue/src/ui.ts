@@ -3,6 +3,7 @@ import {
   createLinkPopover,
   createMenu,
   createToolbar,
+  createTooltip,
   type ElementProps,
   type LinkPopoverOptions,
   type LinkPopoverState,
@@ -12,6 +13,9 @@ import {
   type ToolbarItem,
   type ToolbarOptions,
   type ToolbarState,
+  type TooltipOptions,
+  type TooltipState,
+  type TooltipTriggerOptions,
 } from '@mfsv-rte/ui'
 import { getCurrentScope, onScopeDispose, type ShallowRef, shallowRef } from 'vue'
 
@@ -154,5 +158,31 @@ export function useMenu(editor: Editor, options: MenuOptions): UseMenuResult {
     getTriggerProps: () => (void state.value, toVueProps(menu.getTriggerProps())),
     getMenuProps: () => (void state.value, toVueProps(menu.getMenuProps())),
     getItemProps: (id) => (void state.value, toVueProps(menu.getItemProps(id))),
+  }
+}
+
+export interface UseTooltipResult {
+  readonly state: Readonly<ShallowRef<TooltipState>>
+  show(id: string): void
+  hide(): void
+  getTriggerProps(id: string, options?: TooltipTriggerOptions): VueProps
+  getTooltipProps(id: string): VueProps
+}
+
+/**
+ * Accessible tooltips (WCAG 1.4.13) for many triggers; one is visible at a
+ * time. Combine trigger props with others using Vue's `mergeProps()`.
+ */
+export function useTooltip(options: TooltipOptions = {}): UseTooltipResult {
+  const tooltip = createTooltip(options)
+  const state = track(tooltip)
+  return {
+    state,
+    show: tooltip.show,
+    hide: tooltip.hide,
+    getTriggerProps: (id, triggerOptions) => (
+      void state.value, toVueProps(tooltip.getTriggerProps(id, triggerOptions))
+    ),
+    getTooltipProps: (id) => (void state.value, toVueProps(tooltip.getTooltipProps(id))),
   }
 }

@@ -10,6 +10,8 @@ export interface LinkPopoverOptions {
   messages?: Partial<Messages>
   /** Prefix for element ids, needed when several editors share a page. Default: generated. */
   idPrefix?: string
+  /** Set the native `title` tooltip on the trigger. Turn off when you use `createTooltip()`. Default true. */
+  title?: boolean
 }
 
 export interface LinkPopoverState {
@@ -171,7 +173,12 @@ export function createLinkPopover(editor: Editor, options: LinkPopoverOptions = 
       attrs: {
         type: 'button',
         'aria-label': messages.link,
-        title: shortcut ? `${messages.link} (${displayShortcut(shortcut)})` : messages.link,
+        title:
+          options.title === false
+            ? undefined
+            : shortcut
+              ? `${messages.link} (${displayShortcut(shortcut)})`
+              : messages.link,
         'aria-keyshortcuts': shortcut ? ariaShortcut(shortcut) : undefined,
         'aria-pressed': String(state.isEditing),
         'aria-expanded': String(state.open),

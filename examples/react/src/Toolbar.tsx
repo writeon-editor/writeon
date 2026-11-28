@@ -1,8 +1,15 @@
 import type { Editor } from '@mfsv-rte/core'
-import { useLinkPopover, useMenu, useToolbar } from '@mfsv-rte/react'
+import { mergeProps, useLinkPopover, useMenu, useToolbar, useTooltip } from '@mfsv-rte/react'
+import { displayShortcut } from '@mfsv-rte/ui'
 import uz from '@mfsv-rte/ui/locales/uz'
-import { blockTypeItems, blockTypePreview, icons, toolbarItems } from 'example-shared/toolbar'
-import { Fragment } from 'react'
+import {
+  blockTypeItems,
+  blockTypePreview,
+  icons,
+  toolbarItems,
+  tooltipClass,
+} from 'example-shared/toolbar'
+import { Fragment, type ReactNode } from 'react'
 
 const button =
   'inline-flex h-8 min-w-8 items-center justify-center rounded-md px-2 text-sm font-medium text-zinc-700 dark:text-zinc-300 ' +
@@ -11,8 +18,17 @@ const button =
 const separator = 'mx-1 h-5 w-px bg-zinc-200 dark:bg-zinc-700'
 
 export function Toolbar({ editor }: { editor: Editor }) {
-  const toolbar = useToolbar(editor, { items: toolbarItems, messages: uz })
-  const link = useLinkPopover(editor, { messages: uz })
+  // title: false — our tooltip replaces the browser's, so only one shows.
+  const toolbar = useToolbar(editor, { items: toolbarItems, messages: uz, title: false })
+  const link = useLinkPopover(editor, { messages: uz, title: false })
+  const tooltip = useTooltip()
+  const tip = (id: string, label: string, shortcut?: string): ReactNode =>
+    tooltip.activeId === id && (
+      <span {...tooltip.getTooltipProps(id)} className={tooltipClass}>
+        {label}
+        {shortcut && <kbd className="ml-1.5 font-sans opacity-60">{displayShortcut(shortcut)}</kbd>}
+      </span>
+    )
   const blockType = useMenu(editor, { items: blockTypeItems, label: uz.blockType })
 
   return (
@@ -27,12 +43,16 @@ export function Toolbar({ editor }: { editor: Editor }) {
               <>
                 <div className="relative">
                   <button
-                    {...toolbar.getCustomItemProps('blockType', blockType.getTriggerProps())}
+                    {...mergeProps(
+                      toolbar.getCustomItemProps('blockType', blockType.getTriggerProps()),
+                      tooltip.getTriggerProps('blockType'),
+                    )}
                     className={`${button} w-44 justify-between gap-2`}
                   >
                     <span className="truncate">{blockType.selected?.label ?? uz.blockType}</span>
                     <span aria-hidden>▾</span>
                   </button>
+                  {!blockType.open && tip('blockType', uz.blockType)}
                   {blockType.open && (
                     <div
                       {...blockType.getMenuProps()}
@@ -56,15 +76,30 @@ export function Toolbar({ editor }: { editor: Editor }) {
                 <span aria-hidden className={separator} />
               </>
             )}
-            <button {...toolbar.getItemProps(item.id)} className={button}>
-              {icons[item.id]}
-            </button>
+            <span className="relative inline-flex">
+              <button
+                {...mergeProps(toolbar.getItemProps(item.id), tooltip.getTriggerProps(item.id))}
+                className={button}
+              >
+                {icons[item.id]}
+              </button>
+              {tip(item.id, item.label, item.shortcut)}
+            </span>
           </Fragment>
         ))}
         <span aria-hidden className={separator} />
-        <button {...toolbar.getCustomItemProps('link', link.getTriggerProps())} className={button}>
-          🔗
-        </button>
+        <span className="relative inline-flex">
+          <button
+            {...mergeProps(
+              toolbar.getCustomItemProps('link', link.getTriggerProps()),
+              tooltip.getTriggerProps('link'),
+            )}
+            className={button}
+          >
+            🔗
+          </button>
+          {!link.open && tip('link', uz.link, 'Mod-k')}
+        </span>
       </div>
 
       {link.open && (
