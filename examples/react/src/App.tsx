@@ -4,6 +4,7 @@ import { EditorContent, useEditor } from '@mfsv-rte/react'
 import { toSafeHTML, validate } from '@mfsv-rte/server'
 import { sampleDoc } from 'example-shared/sample-doc'
 import { useMemo, useState } from 'react'
+import { ThemeSwitch } from './ThemeSwitch'
 import { Toolbar } from './Toolbar'
 
 // Define extensions once, outside components (the server would import the same list).
@@ -33,25 +34,30 @@ export function App() {
     <main className="mx-auto max-w-5xl px-4 py-10">
       <header className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-sm font-medium text-indigo-600">React + Tailwind</p>
+          <p className="text-sm font-medium text-indigo-600 dark:text-indigo-400">
+            React + Tailwind
+          </p>
           <h1 className="text-2xl font-semibold tracking-tight">mfsv-rte playground</h1>
         </div>
-        <label className="flex items-center gap-2 text-sm text-zinc-600">
-          <input
-            type="checkbox"
-            className="size-4 accent-indigo-600"
-            checked={readOnly}
-            onChange={(e) => setReadOnly(e.target.checked)}
-          />
-          Faqat o‘qish
-        </label>
+        <div className="flex flex-wrap items-center gap-4">
+          <ThemeSwitch />
+          <label className="flex items-center gap-2 text-sm text-zinc-600 dark:text-zinc-400">
+            <input
+              type="checkbox"
+              className="size-4 accent-indigo-600"
+              checked={readOnly}
+              onChange={(e) => setReadOnly(e.target.checked)}
+            />
+            Faqat o‘qish
+          </label>
+        </div>
       </header>
 
-      <section className="overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-sm focus-within:border-indigo-400 focus-within:ring-4 focus-within:ring-indigo-100">
+      <section className="overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-sm focus-within:border-indigo-400 dark:focus-within:border-indigo-500 focus-within:ring-4 focus-within:ring-indigo-100 dark:focus-within:ring-indigo-500/20">
         <Toolbar editor={editor} />
         <EditorContent
           editor={editor}
-          className="prose prose-zinc max-w-none px-6 py-5 prose-headings:tracking-tight prose-a:text-indigo-600 prose-code:rounded prose-code:bg-zinc-100 prose-code:px-1.5 prose-code:py-0.5 prose-code:font-normal prose-code:before:content-none prose-code:after:content-none [&_.ProseMirror]:min-h-64 [&_.ProseMirror]:outline-none"
+          className="prose prose-zinc dark:prose-invert max-w-none px-6 py-5 prose-headings:tracking-tight prose-a:text-indigo-600 dark:prose-a:text-indigo-400 prose-code:rounded prose-code:bg-zinc-100 dark:prose-code:bg-zinc-800 prose-code:px-1.5 prose-code:py-0.5 prose-code:font-normal prose-code:before:content-none prose-code:after:content-none [&_.ProseMirror]:min-h-64 [&_.ProseMirror]:outline-none"
         />
       </section>
 
@@ -65,11 +71,11 @@ export function App() {
 
 function Panel({ title, children }: { title: string; children: string }) {
   return (
-    <section className="rounded-xl border border-zinc-200 bg-white">
-      <h2 className="border-b border-zinc-200 px-4 py-2 text-xs font-semibold uppercase tracking-wide text-zinc-500">
+    <section className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900">
+      <h2 className="border-b border-zinc-200 dark:border-zinc-800 px-4 py-2 text-xs font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
         {title}
       </h2>
-      <pre className="max-h-80 overflow-auto whitespace-pre-wrap break-words p-4 text-xs leading-relaxed text-zinc-700">
+      <pre className="max-h-80 overflow-auto whitespace-pre-wrap break-words p-4 text-xs leading-relaxed text-zinc-700 dark:text-zinc-300">
         {children}
       </pre>
     </section>

@@ -43,13 +43,13 @@ function closeLink() {
 }
 
 const button =
-  'inline-flex h-8 min-w-8 items-center justify-center rounded-md px-2 text-sm font-medium text-zinc-700 ' +
-  'hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-emerald-500 ' +
-  'aria-pressed:bg-emerald-50 aria-pressed:text-emerald-700 disabled:opacity-40 disabled:hover:bg-transparent'
+  'inline-flex h-8 min-w-8 items-center justify-center rounded-md px-2 text-sm font-medium text-zinc-700 dark:text-zinc-300 ' +
+  'hover:bg-zinc-100 dark:hover:bg-zinc-800 focus-visible:outline-2 focus-visible:outline-emerald-500 ' +
+  'aria-pressed:bg-emerald-50 dark:aria-pressed:bg-emerald-500/20 aria-pressed:text-emerald-700 dark:aria-pressed:text-emerald-300 disabled:opacity-40 disabled:hover:bg-transparent'
 </script>
 
 <template>
-  <div class="border-b border-zinc-200 bg-zinc-50/60">
+  <div class="border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50/60 dark:bg-zinc-950/40">
     <div
       role="toolbar"
       aria-label="Formatlash"
@@ -57,7 +57,7 @@ const button =
       @keydown="handleToolbarKeys"
     >
       <template v-for="(group, g) in toolbarGroups" :key="group[0]?.id">
-        <span v-if="g > 0" aria-hidden="true" class="mx-1 h-5 w-px bg-zinc-200" />
+        <span v-if="g > 0" aria-hidden="true" class="mx-1 h-5 w-px bg-zinc-200 dark:bg-zinc-700" />
         <button
           v-for="item in group"
           :key="item.id"
@@ -75,7 +75,7 @@ const button =
           {{ item.text }}
         </button>
       </template>
-      <span aria-hidden="true" class="mx-1 h-5 w-px bg-zinc-200" />
+      <span aria-hidden="true" class="mx-1 h-5 w-px bg-zinc-200 dark:bg-zinc-700" />
       <button
         type="button"
         :class="button"
@@ -93,17 +93,17 @@ const button =
 
     <form
       v-if="linkOpen"
-      class="flex flex-wrap items-center gap-2 border-t border-zinc-200 px-3 py-2"
+      class="flex flex-wrap items-center gap-2 border-t border-zinc-200 dark:border-zinc-800 px-3 py-2"
       @submit.prevent="applyLink"
     >
-      <label for="link-href" class="text-sm text-zinc-600">Havola</label>
+      <label for="link-href" class="text-sm text-zinc-600 dark:text-zinc-400">Havola</label>
       <input
         id="link-href"
         v-model="href"
         autofocus
         :aria-invalid="error ? true : undefined"
         :aria-describedby="error ? 'link-error' : undefined"
-        class="h-8 min-w-64 flex-1 rounded-md border border-zinc-300 px-2 text-sm focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-100"
+        class="h-8 min-w-64 flex-1 rounded-md border border-zinc-300 dark:border-zinc-700 dark:bg-zinc-950 px-2 text-sm focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-100 dark:focus:ring-emerald-500/30"
         @keydown.esc="closeLink"
       />
       <button type="submit" class="h-8 rounded-md bg-emerald-600 px-3 text-sm font-medium text-white hover:bg-emerald-500">
@@ -112,12 +112,12 @@ const button =
       <button
         v-if="state.link !== null"
         type="button"
-        class="h-8 rounded-md px-3 text-sm text-zinc-600 hover:bg-zinc-100"
+        class="h-8 rounded-md px-3 text-sm text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800"
         @click="removeLink"
       >
         Olib tashlash
       </button>
-      <p v-if="error" id="link-error" role="alert" class="w-full text-sm text-red-600">{{ error }}</p>
+      <p v-if="error" id="link-error" role="alert" class="w-full text-sm text-red-600 dark:text-red-400">{{ error }}</p>
     </form>
   </div>
 </template>

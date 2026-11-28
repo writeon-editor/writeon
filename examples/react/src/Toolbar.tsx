@@ -10,9 +10,9 @@ import {
 import { type FormEvent, Fragment, useState } from 'react'
 
 const button =
-  'inline-flex h-8 min-w-8 items-center justify-center rounded-md px-2 text-sm font-medium text-zinc-700 ' +
-  'hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-indigo-500 ' +
-  'aria-pressed:bg-indigo-50 aria-pressed:text-indigo-700 disabled:opacity-40 disabled:hover:bg-transparent'
+  'inline-flex h-8 min-w-8 items-center justify-center rounded-md px-2 text-sm font-medium text-zinc-700 dark:text-zinc-300 ' +
+  'hover:bg-zinc-100 dark:hover:bg-zinc-800 focus-visible:outline-2 focus-visible:outline-indigo-500 ' +
+  'aria-pressed:bg-indigo-50 dark:aria-pressed:bg-indigo-500/20 aria-pressed:text-indigo-700 dark:aria-pressed:text-indigo-300 disabled:opacity-40 disabled:hover:bg-transparent'
 
 export function Toolbar({ editor }: { editor: Editor }) {
   const state = useEditorState(editor, () => readToolbarState(editor), sameToolbarState)
@@ -37,7 +37,7 @@ export function Toolbar({ editor }: { editor: Editor }) {
 
   let first = true
   return (
-    <div className="border-b border-zinc-200 bg-zinc-50/60">
+    <div className="border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50/60 dark:bg-zinc-950/40">
       <div
         role="toolbar"
         aria-label="Formatlash"
@@ -46,7 +46,7 @@ export function Toolbar({ editor }: { editor: Editor }) {
       >
         {toolbarGroups.map((group, g) => (
           <Fragment key={group[0]?.id}>
-            {g > 0 && <span aria-hidden className="mx-1 h-5 w-px bg-zinc-200" />}
+            {g > 0 && <span aria-hidden className="mx-1 h-5 w-px bg-zinc-200 dark:bg-zinc-700" />}
             {group.map((item) => {
               const tabIndex = first ? 0 : -1
               first = false
@@ -71,7 +71,7 @@ export function Toolbar({ editor }: { editor: Editor }) {
             })}
           </Fragment>
         ))}
-        <span aria-hidden className="mx-1 h-5 w-px bg-zinc-200" />
+        <span aria-hidden className="mx-1 h-5 w-px bg-zinc-200 dark:bg-zinc-700" />
         <button
           type="button"
           className={button}
@@ -90,9 +90,9 @@ export function Toolbar({ editor }: { editor: Editor }) {
       {linkOpen && (
         <form
           onSubmit={applyLink}
-          className="flex flex-wrap items-center gap-2 border-t border-zinc-200 px-3 py-2"
+          className="flex flex-wrap items-center gap-2 border-t border-zinc-200 dark:border-zinc-800 px-3 py-2"
         >
-          <label htmlFor="link-href" className="text-sm text-zinc-600">
+          <label htmlFor="link-href" className="text-sm text-zinc-600 dark:text-zinc-400">
             Havola
           </label>
           <input
@@ -103,7 +103,7 @@ export function Toolbar({ editor }: { editor: Editor }) {
             onKeyDown={(e) => e.key === 'Escape' && (setLinkOpen(false), editor.focus())}
             aria-invalid={error ? true : undefined}
             aria-describedby={error ? 'link-error' : undefined}
-            className="h-8 min-w-64 flex-1 rounded-md border border-zinc-300 px-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-100"
+            className="h-8 min-w-64 flex-1 rounded-md border border-zinc-300 dark:border-zinc-700 dark:bg-zinc-950 px-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-100 dark:focus:ring-indigo-500/30"
           />
           <button
             type="submit"
@@ -114,7 +114,7 @@ export function Toolbar({ editor }: { editor: Editor }) {
           {state.link !== null && (
             <button
               type="button"
-              className="h-8 rounded-md px-3 text-sm text-zinc-600 hover:bg-zinc-100"
+              className="h-8 rounded-md px-3 text-sm text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800"
               onClick={() => {
                 editor.run(unsetLink())
                 setLinkOpen(false)
@@ -125,7 +125,11 @@ export function Toolbar({ editor }: { editor: Editor }) {
             </button>
           )}
           {error && (
-            <p id="link-error" role="alert" className="w-full text-sm text-red-600">
+            <p
+              id="link-error"
+              role="alert"
+              className="w-full text-sm text-red-600 dark:text-red-400"
+            >
               {error}
             </p>
           )}

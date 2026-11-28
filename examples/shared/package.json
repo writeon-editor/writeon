@@ -4,7 +4,8 @@
   "type": "module",
   "exports": {
     "./sample-doc": "./sample-doc.ts",
-    "./toolbar": "./toolbar.ts"
+    "./toolbar": "./toolbar.ts",
+    "./theme": "./theme.ts"
   },
   "scripts": {
     "typecheck": "tsc -p tsconfig.json"
