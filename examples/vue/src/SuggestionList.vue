@@ -22,7 +22,7 @@ onBeforeUnmount(() => cleanup?.())
       v-for="item in menu.state.value.items"
       :key="item.id"
       v-bind="menu.getOptionProps(item.id)"
-      :class="suggestionClass.option.replaceAll('indigo', 'emerald')"
+      :class="suggestionClass.optionEmerald"
     >
       <span>{{ item.label }}</span>
       <span v-if="item.description" :class="suggestionClass.description">{{ item.description }}</span>

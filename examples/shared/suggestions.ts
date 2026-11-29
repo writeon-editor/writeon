@@ -90,7 +90,13 @@ export async function mentionItems(query: string): Promise<SuggestionItem[]> {
 
 export const suggestionClass = {
   list: 'fixed left-0 top-0 z-30 w-64 rounded-lg border border-zinc-200 bg-white p-1 shadow-lg dark:border-zinc-700 dark:bg-zinc-900',
+  // Written out per theme: Tailwind only generates classes it finds in the source.
   option:
-    'flex cursor-pointer flex-col rounded-md px-2 py-1.5 text-sm data-[active]:bg-indigo-50 data-[active]:text-indigo-800 dark:data-[active]:bg-indigo-500/20 dark:data-[active]:text-indigo-200',
-  description: 'text-xs text-zinc-500 dark:text-zinc-400',
+    'flex cursor-pointer flex-col rounded-md px-2 py-1.5 text-sm hover:bg-zinc-100 dark:hover:bg-zinc-800 ' +
+    'data-[active]:bg-indigo-600 data-[active]:text-white dark:data-[active]:bg-indigo-500',
+  optionEmerald:
+    'flex cursor-pointer flex-col rounded-md px-2 py-1.5 text-sm hover:bg-zinc-100 dark:hover:bg-zinc-800 ' +
+    'data-[active]:bg-emerald-700 data-[active]:text-white dark:data-[active]:bg-emerald-600',
+  // Inherits the option's colour so it stays readable on the active background.
+  description: 'text-xs opacity-75',
 }
