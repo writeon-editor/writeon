@@ -15,7 +15,7 @@ import { officePaste } from '@mfsv-rte/html'
 import '@mfsv-rte/kit/style.css'
 import { mountToolbar } from '@mfsv-rte/kit'
 import { mountAdvanced } from '@mfsv-rte/kit/advanced'
-import { markdownPaste } from '@mfsv-rte/markdown/paste'
+import { markdownPaste, whenLoaded } from '@mfsv-rte/markdown/paste'
 
 const params = new URLSearchParams(location.search)
 const content = params.get('doc')
@@ -76,6 +76,8 @@ declare global {
         setTextColor: typeof setTextColor
         setTextAlign: typeof setTextAlign
       }
+      /** Resolves once the Markdown paste parser (loaded on first focus) is in. */
+      markdownReady: () => Promise<unknown>
     }
   }
 }
@@ -84,4 +86,5 @@ window.rte = {
   uploads,
   ready: advanced.ready,
   commands: { setFontFamily, setTextColor, setTextAlign },
+  markdownReady: whenLoaded,
 }
