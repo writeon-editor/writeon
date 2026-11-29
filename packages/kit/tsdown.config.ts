@@ -13,5 +13,5 @@ export default defineConfig({
   dts: true,
   clean: true,
   // Wrappers import their framework; never bundle it.
-  external: ['react', 'vue', /^@mfsv-rte\//, /^@floating-ui\//],
+  external: ['react', 'vue', /^@writeon\//, /^@floating-ui\//],
 })

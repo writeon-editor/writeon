@@ -24,4 +24,4 @@ Remember:
 
 - **Add it on the server too**, or `validate()` removes the new mark as unknown.
 - Commands are factories returning a command, like the built-in ones, so `editor.run(toggleHighlight())` and `editor.can(toggleHighlight())` read the same.
-- An extension with nodes or marks must be passed to `createEditor()`. `editor.enable()` only adds behaviour; for that, split the extension into a schema part and a behaviour part, like `@mfsv-rte/advanced` does.
+- An extension with nodes or marks must be passed to `createEditor()`. `editor.enable()` only adds behaviour; for that, split the extension into a schema part and a behaviour part, like `@writeon/advanced` does.

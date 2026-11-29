@@ -1,7 +1,7 @@
-import type { DocJSON } from '@mfsv-rte/core'
-import { type ToHTMLOptions, toHTML } from '@mfsv-rte/html'
+import type { DocJSON } from '@writeon/core'
+import { type ToHTMLOptions, toHTML } from '@writeon/html'
 
-/** Options for `toSafeHTML()`; the same as `toHTML()` from `@mfsv-rte/html`. */
+/** Options for `toSafeHTML()`; the same as `toHTML()` from `@writeon/html`. */
 export type ToSafeHTMLOptions = ToHTMLOptions
 
 /**
@@ -9,7 +9,7 @@ export type ToSafeHTMLOptions = ToHTMLOptions
  * only tags produced by the schema are emitted, all text and attribute values
  * are escaped, event-handler attributes are never written and URLs are checked
  * again. Pass a document that went through `validate()`; a document that does
- * not fit the schema throws. The same renderer as `toHTML()` in `@mfsv-rte/html`.
+ * not fit the schema throws. The same renderer as `toHTML()` in `@writeon/html`.
  *
  * @example
  * ```ts

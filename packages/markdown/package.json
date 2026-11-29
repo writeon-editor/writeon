@@ -1,24 +1,24 @@
 {
-  "name": "@mfsv-rte/markdown",
+  "name": "@writeon/markdown",
   "version": "0.0.0",
-  "description": "Convert mfsv-rte documents to and from Markdown, without a DOM",
+  "description": "Convert Writeon documents to and from Markdown, without a DOM",
   "license": "MIT",
   "author": "Ma'ruf Sheraliyev (https://github.com/mfs1011)",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/mfsv-rte/mfsv-rte.git",
+    "url": "git+https://github.com/writeon-editor/writeon.git",
     "directory": "packages/markdown"
   },
   "type": "module",
   "sideEffects": false,
   "exports": {
     ".": {
-      "@mfsv-rte/source": "./src/index.ts",
+      "@writeon/source": "./src/index.ts",
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
     "./paste": {
-      "@mfsv-rte/source": "./src/paste.ts",
+      "@writeon/source": "./src/paste.ts",
       "types": "./dist/paste.d.ts",
       "import": "./dist/paste.js"
     },
@@ -35,12 +35,12 @@
     "marked": "^18.3.0"
   },
   "devDependencies": {
-    "@mfsv-rte/core": "workspace:^",
+    "@writeon/core": "workspace:^",
     "prosemirror-model": "^1.25.13",
     "prosemirror-state": "^1.4.4"
   },
   "peerDependencies": {
-    "@mfsv-rte/core": "workspace:^",
+    "@writeon/core": "workspace:^",
     "prosemirror-model": "^1.25.13",
     "prosemirror-state": "^1.4.4"
   }

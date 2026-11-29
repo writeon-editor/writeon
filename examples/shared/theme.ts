@@ -1,6 +1,6 @@
 export type Theme = 'light' | 'dark' | 'system'
 
-const KEY = 'mfsv-rte-theme'
+const KEY = 'writeon-theme'
 
 export const themeOptions: { value: Theme; label: string }[] = [
   { value: 'light', label: 'Yorug‘' },

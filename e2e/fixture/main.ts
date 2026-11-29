@@ -7,15 +7,15 @@ import {
   setTextColor,
   textAlign,
   textColor,
-} from '@mfsv-rte/advanced/formatting'
-import { advancedSchema } from '@mfsv-rte/advanced/schema'
-import { createEditor, type DocJSON, type Editor } from '@mfsv-rte/core'
-import { basic } from '@mfsv-rte/core/presets'
-import { officePaste } from '@mfsv-rte/html'
-import '@mfsv-rte/kit/style.css'
-import { mountToolbar } from '@mfsv-rte/kit'
-import { mountAdvanced } from '@mfsv-rte/kit/advanced'
-import { markdownPaste, whenLoaded } from '@mfsv-rte/markdown/paste'
+} from '@writeon/advanced/formatting'
+import { advancedSchema } from '@writeon/advanced/schema'
+import { createEditor, type DocJSON, type Editor } from '@writeon/core'
+import { basic } from '@writeon/core/presets'
+import { officePaste } from '@writeon/html'
+import '@writeon/kit/style.css'
+import { mountToolbar } from '@writeon/kit'
+import { mountAdvanced } from '@writeon/kit/advanced'
+import { markdownPaste, whenLoaded } from '@writeon/markdown/paste'
 
 const params = new URLSearchParams(location.search)
 const content = params.get('doc')

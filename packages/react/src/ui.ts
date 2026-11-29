@@ -1,4 +1,4 @@
-import type { Editor } from '@mfsv-rte/core'
+import type { Editor } from '@writeon/core'
 import {
   type BubbleMenuOptions,
   createBubbleMenu,
@@ -24,7 +24,7 @@ import {
   type TooltipOptions,
   type TooltipTriggerOptions,
   type VirtualReference,
-} from '@mfsv-rte/ui'
+} from '@writeon/ui'
 import { useState, useSyncExternalStore } from 'react'
 
 /** React spelling of DOM attribute names that differ from HTML. */
@@ -56,7 +56,7 @@ const EVENT_NAMES: Record<string, string> = {
 /** Props to spread on a React element, with React names (`tabIndex`, `onKeyDown`). */
 export type ReactProps = Record<string, unknown>
 
-/** Convert framework-neutral props from `@mfsv-rte/ui` to React props. */
+/** Convert framework-neutral props from `@writeon/ui` to React props. */
 export function toReactProps(props: ElementProps): ReactProps {
   const out: ReactProps = {}
   for (const [name, value] of Object.entries(props.attrs)) {

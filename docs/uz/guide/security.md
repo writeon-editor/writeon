@@ -1,5 +1,5 @@
 ---
-source: 07aeb3c9
+source: e9c2278e
 ---
 
 # Xavfsizlik
@@ -8,7 +8,7 @@ source: 07aeb3c9
 
 ## validate() va toSafeHTML()
 
-`@mfsv-rte/server`'da ikkalasi ham bor. Unga muharrirdagi extension'larning (kengaytmalarning) aynan o'zini bering:
+`@writeon/server`'da ikkalasi ham bor. Unga muharrirdagi extension'larning (kengaytmalarning) aynan o'zini bering:
 
 <<< @/snippets/l10n/uz/server.ts
 

@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
-import { basic } from '@mfsv-rte/core/presets'
-import { basicBlockTypeItems, basicToolbarItems } from '@mfsv-rte/ui'
+
 import { act, cleanup, fireEvent, render } from '@testing-library/react'
+import { basic } from '@writeon/core/presets'
+import { basicBlockTypeItems, basicToolbarItems } from '@writeon/ui'
 import { createElement } from 'react'
 import { afterEach, describe, expect, it } from 'vitest'
 import {

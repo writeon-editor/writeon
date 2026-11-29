@@ -1,9 +1,9 @@
-import type { Editor } from '@mfsv-rte/core'
+import type { Editor } from '@writeon/core'
 import {
   applyProps,
   basicToolbarItems,
   createToolbar,
-} from '@mfsv-rte/ui'
+} from '@writeon/ui'
 
 // Your markup, our behaviour: roving tabindex, arrow keys,
 // aria-pressed, disabled state from editor.can(), shortcut hints.

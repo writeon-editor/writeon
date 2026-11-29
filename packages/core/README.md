@@ -1,25 +1,25 @@
-# @mfsv-rte/core
+# @writeon/core
 
-The editor of [mfsv-rte](../../README.md): a framework-agnostic, headless, accessible rich text
+The editor of [writeon](../../README.md): a framework-agnostic, headless, accessible rich text
 editor built on ProseMirror. Plain TypeScript, no DOM needed until you mount it (SSR-safe).
 
 ```sh
-npm install @mfsv-rte/core   # or pnpm add / bun add
+npm install @writeon/core   # or pnpm add / bun add
 ```
 
 The ProseMirror packages are peer dependencies (one copy in your app); npm 7+, pnpm and bun
 install them for you. With Yarn, add them yourself:
 
 ```sh
-yarn add @mfsv-rte/core prosemirror-commands prosemirror-history prosemirror-inputrules \
+yarn add @writeon/core prosemirror-commands prosemirror-history prosemirror-inputrules \
   prosemirror-keymap prosemirror-model prosemirror-schema-list prosemirror-state \
   prosemirror-transform prosemirror-view
 ```
 
 ```ts
-import { createEditor, debounce } from '@mfsv-rte/core'
-import { toggleBold } from '@mfsv-rte/core/commands'
-import { basic } from '@mfsv-rte/core/presets'
+import { createEditor, debounce } from '@writeon/core'
+import { toggleBold } from '@writeon/core/commands'
+import { basic } from '@writeon/core/presets'
 
 const editor = createEditor({
   element: document.querySelector('#editor'),
@@ -32,19 +32,19 @@ const editor = createEditor({
 editor.run(toggleBold()) // commands are factories: call them, then run
 ```
 
-| Entry                       | What it has                                                                  |
-| --------------------------- | ---------------------------------------------------------------------------- |
-| `@mfsv-rte/core`            | `createEditor`, `DocJSON` and its types, `migrateDoc`, `debounce`, URL rules |
-| `@mfsv-rte/core/presets`    | `basic()`: paragraphs, headings, lists, quotes, marks, links, history        |
-| `@mfsv-rte/core/commands`   | Command factories for `editor.run()` / `editor.can()`                        |
-| `@mfsv-rte/core/extension`  | `defineExtension`, `createSchema`, `docFromJSON`, `markInputRule`            |
-| `@mfsv-rte/core/extensions` | The single extensions behind `basic()`                                       |
+| Entry                      | What it has                                                                  |
+| -------------------------- | ---------------------------------------------------------------------------- |
+| `@writeon/core`            | `createEditor`, `DocJSON` and its types, `migrateDoc`, `debounce`, URL rules |
+| `@writeon/core/presets`    | `basic()`: paragraphs, headings, lists, quotes, marks, links, history        |
+| `@writeon/core/commands`   | Command factories for `editor.run()` / `editor.can()`                        |
+| `@writeon/core/extension`  | `defineExtension`, `createSchema`, `docFromJSON`, `markInputRule`            |
+| `@writeon/core/extensions` | The single extensions behind `basic()`                                       |
 
-Store `editor.getJSON()`, not HTML. On the server, check it with `@mfsv-rte/server` before saving.
+Store `editor.getJSON()`, not HTML. On the server, check it with `@writeon/server` before saving.
 
 ## Documentation
 
-- Guide, recipes and API reference: the mfsv-rte documentation site.
+- Guide, recipes and API reference: the Writeon documentation site.
 - **For AI coding assistants:** the whole documentation for this version is installed with the
-  package, in `node_modules/@mfsv-rte/core/llms-full.txt` (index: `llms.txt` next to it). Read it
+  package, in `node_modules/@writeon/core/llms-full.txt` (index: `llms.txt` next to it). Read it
   before writing editor code instead of guessing the API.

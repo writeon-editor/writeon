@@ -1,11 +1,11 @@
-# @mfsv-rte/react
+# @writeon/react
 
-React bindings for [mfsv-rte](../../README.md). React 18+.
+React bindings for [writeon](../../README.md). React 18+.
 
 ```tsx
-import { EditorContent, useEditor, useEditorState } from '@mfsv-rte/react'
-import { toggleBold } from '@mfsv-rte/core/commands'
-import { basic } from '@mfsv-rte/core/presets'
+import { EditorContent, useEditor, useEditorState } from '@writeon/react'
+import { toggleBold } from '@writeon/core/commands'
+import { basic } from '@writeon/core/presets'
 
 const extensions = basic() // define once, outside components
 
@@ -46,7 +46,7 @@ The library ships no styles, but ProseMirror needs this rule to keep spaces and 
 
 ## Documentation
 
-- Guide, recipes and API reference: the mfsv-rte documentation site.
+- Guide, recipes and API reference: the Writeon documentation site.
 - **For AI coding assistants:** the whole documentation for this version is installed with the
-  package, in `node_modules/@mfsv-rte/core/llms-full.txt` (index: `llms.txt` next to it). Read it
+  package, in `node_modules/@writeon/core/llms-full.txt` (index: `llms.txt` next to it). Read it
   before writing editor code instead of guessing the API.

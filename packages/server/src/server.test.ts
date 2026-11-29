@@ -1,6 +1,6 @@
 // Plain Node: the server package must work without a DOM.
-import type { DocJSON, NodeJSON } from '@mfsv-rte/core'
-import { basic } from '@mfsv-rte/core/presets'
+import type { DocJSON, NodeJSON } from '@writeon/core'
+import { basic } from '@writeon/core/presets'
 import { describe, expect, it } from 'vitest'
 import { toSafeHTML, validate } from './index'
 

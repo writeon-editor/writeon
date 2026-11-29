@@ -6,11 +6,11 @@
  * `advancedSchema()`.
  *
  * @packageDocumentation
- * @module @mfsv-rte/advanced/formatting
+ * @module @writeon/advanced/formatting
  */
 
-import type { Command } from '@mfsv-rte/core'
-import { defineExtension, type Extension } from '@mfsv-rte/core/extension'
+import type { Command } from '@writeon/core'
+import { defineExtension, type Extension } from '@writeon/core/extension'
 import type { Attrs, MarkType, Node as PMNode } from 'prosemirror-model'
 import type { EditorState } from 'prosemirror-state'
 
@@ -62,7 +62,7 @@ export const fontFamily: (options: FontFamilyOptions) => Extension =
     for (const font of options.fonts) {
       if (!ID.test(font.id) || !FONT_CSS.test(font.css)) {
         throw new TypeError(
-          `[mfsv-rte] fontFamily(): font "${font.id}" needs an id of letters, digits, - or _ and a plain CSS font-family list.`,
+          `[writeon] fontFamily(): font "${font.id}" needs an id of letters, digits, - or _ and a plain CSS font-family list.`,
         )
       }
     }
@@ -76,7 +76,7 @@ export const fontFamily: (options: FontFamilyOptions) => Extension =
             font: {
               validate: (value: unknown) => {
                 if (typeof value !== 'string' || !byId.has(value)) {
-                  throw new RangeError(`[mfsv-rte] Unknown font: ${JSON.stringify(value)}`)
+                  throw new RangeError(`[writeon] Unknown font: ${JSON.stringify(value)}`)
                 }
               },
             },
@@ -162,13 +162,13 @@ export const textColor: (options: TextColorOptions) => Extension = /* @__PURE__ 
     for (const color of options.colors) {
       if (!ID.test(color.id) || !COLOR.test(color.value)) {
         throw new TypeError(
-          `[mfsv-rte] textColor(): colour "${color.id}" needs an id of letters, digits, - or _ and a #hex or var(--name) value.`,
+          `[writeon] textColor(): colour "${color.id}" needs an id of letters, digits, - or _ and a #hex or var(--name) value.`,
         )
       }
       const ratio = contrast(color.value, background)
       if (ratio !== null && ratio < 4.5) {
         console.warn(
-          `[mfsv-rte] textColor(): "${color.id}" (${color.value}) has a contrast of ${ratio.toFixed(2)}:1 on ${background}; WCAG AA needs 4.5:1 for text.`,
+          `[writeon] textColor(): "${color.id}" (${color.value}) has a contrast of ${ratio.toFixed(2)}:1 on ${background}; WCAG AA needs 4.5:1 for text.`,
         )
       }
     }
@@ -182,7 +182,7 @@ export const textColor: (options: TextColorOptions) => Extension = /* @__PURE__ 
             color: {
               validate: (value: unknown) => {
                 if (typeof value !== 'string' || !byId.has(value)) {
-                  throw new RangeError(`[mfsv-rte] Unknown colour: ${JSON.stringify(value)}`)
+                  throw new RangeError(`[writeon] Unknown colour: ${JSON.stringify(value)}`)
                 }
               },
             },

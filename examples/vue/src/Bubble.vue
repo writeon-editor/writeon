@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import type { Editor } from '@mfsv-rte/core'
-import uz from '@mfsv-rte/ui/locales/uz'
-import { useBubbleMenu, useToolbar } from '@mfsv-rte/vue'
+import type { Editor } from '@writeon/core'
+import uz from '@writeon/ui/locales/uz'
+import { useBubbleMenu, useToolbar } from '@writeon/vue'
 import { bubbleClass, bubbleItems, placeBubble } from 'example-shared/bubble'
 import { icons } from 'example-shared/toolbar'
 import { onBeforeUnmount, ref, watch } from 'vue'

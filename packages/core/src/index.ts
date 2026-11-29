@@ -3,7 +3,7 @@
  * migrations, URL rules and helpers.
  *
  * @packageDocumentation
- * @module @mfsv-rte/core
+ * @module @writeon/core
  */
 
 export type { Debounced } from './debounce'

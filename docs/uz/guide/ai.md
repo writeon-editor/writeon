@@ -1,5 +1,5 @@
 ---
-source: 8d4173d6
+source: 60bcb97b
 ---
 
 # AI yordamchilari bilan ishlash
@@ -12,7 +12,7 @@ Editor ichida AI yo'q. Bu hujjatlar kod yozadigan AI yordamchilari (Claude Code,
 | --- | --- |
 | <a href="/llms.txt" target="_self"><code>/llms.txt</code></a> | Har bir sahifa ro'yxati, har biriga bir qatorlik izoh bilan ([llmstxt.org](https://llmstxt.org) formati) |
 | <a href="/llms-full.txt" target="_self"><code>/llms-full.txt</code></a> | Butun qo'llanma, retseptlar va to'liq API ma'lumotnomasi bitta faylda, barcha kod misollari ichida |
-| `node_modules/@mfsv-rte/core/llms-full.txt` | Xuddi shu fayl, paket bilan birga o'rnatiladi: har doim siz ishlatayotgan versiyaning hujjati, sayt kerak emas |
+| `node_modules/@writeon/core/llms-full.txt` | Xuddi shu fayl, paket bilan birga o'rnatiladi: har doim siz ishlatayotgan versiyaning hujjati, sayt kerak emas |
 | `/<sahifa>.md` | Istalgan sahifaning toza Markdown nusxasi: manziliga `.md` qo'shing, masalan <a href="/guide/kit.md" target="_self"><code>/guide/kit.md</code></a> |
 
 Ular har build'da (`pnpm docs:build`; `docs:dev`'da emas) shu sayt bilan bir xil manbadan yasaladi, shuning uchun hech qachon eskirmaydi. Faqat ingliz tilida.

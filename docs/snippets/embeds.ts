@@ -2,9 +2,9 @@ import {
   embed,
   insertEmbed,
   updateEmbed,
-} from '@mfsv-rte/advanced/embed'
-import { createEditor } from '@mfsv-rte/core'
-import { basic } from '@mfsv-rte/core/presets'
+} from '@writeon/advanced/embed'
+import { createEditor } from '@writeon/core'
+import { basic } from '@writeon/core/presets'
 
 // The blocks your front end knows how to render.
 export const extensions = [

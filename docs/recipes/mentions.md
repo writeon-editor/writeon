@@ -15,7 +15,7 @@ With the default kit, pass a search function as `mentions`:
 Mentions are plain data in the document. To notify people, read the mention nodes from the validated document on the server:
 
 ```ts
-import type { NodeJSON } from '@mfsv-rte/core'
+import type { NodeJSON } from '@writeon/core'
 
 function mentionedIds(node: NodeJSON, out = new Set<string>()): Set<string> {
   if (node.type === 'mention' && typeof node.attrs?.id === 'string') out.add(node.attrs.id)
@@ -24,4 +24,4 @@ function mentionedIds(node: NodeJSON, out = new Set<string>()): Set<string> {
 }
 ```
 
-Without the kit, use `createSuggestionMenu(editor, { char: '@', items, label })` from `@mfsv-rte/ui` with `insertMention()` from `@mfsv-rte/advanced`.
+Without the kit, use `createSuggestionMenu(editor, { char: '@', items, label })` from `@writeon/ui` with `insertMention()` from `@writeon/advanced`.

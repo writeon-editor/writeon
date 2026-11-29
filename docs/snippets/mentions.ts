@@ -1,5 +1,5 @@
-import type { Editor } from '@mfsv-rte/core'
-import type { KitMention } from '@mfsv-rte/kit'
+import type { Editor } from '@writeon/core'
+import type { KitMention } from '@writeon/kit'
 
 interface Person {
   id: string
@@ -29,6 +29,6 @@ export async function mountWithMentions(
   root: HTMLElement,
   editor: Editor,
 ) {
-  const { mountAdvanced } = await import('@mfsv-rte/kit/advanced')
+  const { mountAdvanced } = await import('@writeon/kit/advanced')
   return mountAdvanced(root, editor, { mentions: searchPeople })
 }

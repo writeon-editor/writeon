@@ -2,7 +2,7 @@
 layout: home
 
 hero:
-  name: mfsv-rte
+  name: Writeon
   text: An accessible rich text editor you can shape
   tagline: Headless and framework-agnostic, built on ProseMirror. Use our default kit or bring your own UI.
   actions:

@@ -1,11 +1,11 @@
 ---
-source: 4f2c9ed3
+source: 2972dc4c
 ---
 
 # Начало работы
 
 ::: warning Ранняя стадия разработки
-mfsv-rte пока не опубликован в npm. До версии 1.0 API может меняться.
+Writeon пока не опубликован в npm. До версии 1.0 API может меняться.
 :::
 
 ## Установка
@@ -13,34 +13,34 @@ mfsv-rte пока не опубликован в npm. До версии 1.0 API 
 ::: code-group
 
 ```sh [npm]
-npm install @mfsv-rte/core
+npm install @writeon/core
 # и адаптер для вашего фреймворка, если он нужен
-npm install @mfsv-rte/react   # React 18+
-npm install @mfsv-rte/vue     # Vue 3.3+
+npm install @writeon/react   # React 18+
+npm install @writeon/vue     # Vue 3.3+
 ```
 
 ```sh [pnpm]
-pnpm add @mfsv-rte/core
+pnpm add @writeon/core
 # и адаптер для вашего фреймворка, если он нужен
-pnpm add @mfsv-rte/react   # React 18+
-pnpm add @mfsv-rte/vue     # Vue 3.3+
+pnpm add @writeon/react   # React 18+
+pnpm add @writeon/vue     # Vue 3.3+
 ```
 
 ```sh [yarn]
 # Yarn не устанавливает peer dependencies: перечислите их
-yarn add @mfsv-rte/core prosemirror-commands prosemirror-history prosemirror-inputrules \
+yarn add @writeon/core prosemirror-commands prosemirror-history prosemirror-inputrules \
   prosemirror-keymap prosemirror-model prosemirror-schema-list \
   prosemirror-state prosemirror-transform prosemirror-view
 # и адаптер для вашего фреймворка, если он нужен
-yarn add @mfsv-rte/react   # React 18+
-yarn add @mfsv-rte/vue     # Vue 3.3+
+yarn add @writeon/react   # React 18+
+yarn add @writeon/vue     # Vue 3.3+
 ```
 
 ```sh [bun]
-bun add @mfsv-rte/core
+bun add @writeon/core
 # и адаптер для вашего фреймворка, если он нужен
-bun add @mfsv-rte/react   # React 18+
-bun add @mfsv-rte/vue     # Vue 3.3+
+bun add @writeon/react   # React 18+
+bun add @writeon/vue     # Vue 3.3+
 ```
 
 :::

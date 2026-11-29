@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
-import { createEditor } from '@mfsv-rte/core'
-import { basic } from '@mfsv-rte/core/presets'
+import { createEditor } from '@writeon/core'
+import { basic } from '@writeon/core/presets'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import {
   basicToolbarItems,

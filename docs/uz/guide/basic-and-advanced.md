@@ -1,17 +1,17 @@
 ---
-source: 6bb2bdbf
+source: 74ad1f38
 ---
 
 # Oddiy va kengaytirilgan
 
-Ko'pchilik muharrirlarga faqat asosiy imkoniyatlar kerak. Vazifalar ro'yxati, kod bloklari, rasmlar, jadvallar va mention'lar (eslatmalar) **kengaytirilgan** imkoniyatlar bo'lib, `@mfsv-rte/advanced`'da joylashgan.
+Ko'pchilik muharrirlarga faqat asosiy imkoniyatlar kerak. Vazifalar ro'yxati, kod bloklari, rasmlar, jadvallar va mention'lar (eslatmalar) **kengaytirilgan** imkoniyatlar bo'lib, `@writeon/advanced`'da joylashgan.
 
 Kengaytirilgan qism ikkiga bo'lingan, shuning uchun undan foydalanilmaguncha hech narsa talab qilmaydi:
 
 | Qism                                                    | Paket                       | Yuklanishi                  |
 | ------------------------------------------------------- | --------------------------- | --------------------------- |
-| Node turlari (schema)                                   | `@mfsv-rte/advanced/schema` | Oldindan, taxminan 2 KB     |
-| Xatti-harakat (qisqartmalar, jadval tahrirlash, yuklashlar) | `@mfsv-rte/advanced`        | Kerak bo'lganda             |
+| Node turlari (schema)                                   | `@writeon/advanced/schema` | Oldindan, taxminan 2 KB     |
+| Xatti-harakat (qisqartmalar, jadval tahrirlash, yuklashlar) | `@writeon/advanced`        | Kerak bo'lganda             |
 
 Schema doim mavjud bo'lgani uchun har bir hujjat, hatto jadvalli hujjat ham, xatti-harakat yuklanmasidan oldin to'g'ri ochiladi va ko'rinadi.
 
@@ -22,7 +22,7 @@ Schema doim mavjud bo'lgani uchun har bir hujjat, hatto jadvalli hujjat ham, xat
 Kechiktirib yuklash (lazy loading) kerak bo'lmasa, hammasini oldindan bering:
 
 ```ts
-import { advanced, advancedSchema } from '@mfsv-rte/advanced'
+import { advanced, advancedSchema } from '@writeon/advanced'
 
 createEditor({ extensions: [...basic(), advancedSchema(), ...advanced()], label: 'Notes' })
 ```
@@ -39,7 +39,7 @@ createEditor({ extensions: [...basic(), advancedSchema(), ...advanced()], label:
 
 ## Shrift, rang va tekislash
 
-`@mfsv-rte/advanced/formatting` (taxminan 2 KB, schema kabi oldindan yuklanadi) dizayningiz ruxsat bergan qiymatlar bilan sozlanadigan uchta extension qo'shadi:
+`@writeon/advanced/formatting` (taxminan 2 KB, schema kabi oldindan yuklanadi) dizayningiz ruxsat bergan qiymatlar bilan sozlanadigan uchta extension qo'shadi:
 
 | Extension | Nima saqlanadi | HTML'da |
 | --- | --- | --- |

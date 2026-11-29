@@ -1,13 +1,13 @@
-import { advancedSchema } from '@mfsv-rte/advanced/schema'
+import { advancedSchema } from '@writeon/advanced/schema'
 import {
   createEditor,
   type DocJSON,
   debounce,
   type Editor,
-} from '@mfsv-rte/core'
-import { basic } from '@mfsv-rte/core/presets'
-import { fromHTML, toHTML } from '@mfsv-rte/html'
-import { fromMarkdown, toMarkdown } from '@mfsv-rte/markdown'
+} from '@writeon/core'
+import { basic } from '@writeon/core/presets'
+import { fromHTML, toHTML } from '@writeon/html'
+import { fromMarkdown, toMarkdown } from '@writeon/markdown'
 
 const extensions = [...basic(), advancedSchema()]
 

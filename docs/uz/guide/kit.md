@@ -1,10 +1,10 @@
 ---
-source: 06be299c
+source: 020a2d38
 ---
 
 # Standart kit
 
-`@mfsv-rte/kit` headless controller'lar ustiga qurilgan tayyor UI (kit — tayyor to'plam): bitta CSS fayl, toolbar (asboblar paneli) va kengaytirilgan UI.
+`@writeon/kit` headless controller'lar ustiga qurilgan tayyor UI (kit — tayyor to'plam): bitta CSS fayl, toolbar (asboblar paneli) va kengaytirilgan UI.
 
 <LiveEditor />
 

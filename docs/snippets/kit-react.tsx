@@ -1,9 +1,9 @@
-import { fetchUploader } from '@mfsv-rte/advanced'
-import { advancedSchema } from '@mfsv-rte/advanced/schema'
-import { basic } from '@mfsv-rte/core/presets'
-import '@mfsv-rte/kit/style.css'
-import { Advanced, Toolbar } from '@mfsv-rte/kit/react'
-import { EditorContent, useEditor } from '@mfsv-rte/react'
+import { fetchUploader } from '@writeon/advanced'
+import { advancedSchema } from '@writeon/advanced/schema'
+import { basic } from '@writeon/core/presets'
+import '@writeon/kit/style.css'
+import { Advanced, Toolbar } from '@writeon/kit/react'
+import { EditorContent, useEditor } from '@writeon/react'
 
 const extensions = [...basic(), advancedSchema()]
 

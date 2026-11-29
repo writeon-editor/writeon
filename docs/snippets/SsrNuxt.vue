@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import type { DocJSON } from '@mfsv-rte/core'
-import { basic } from '@mfsv-rte/core/presets'
-import { toHTML } from '@mfsv-rte/html'
-import { EditorContent, useEditor } from '@mfsv-rte/vue'
+import type { DocJSON } from '@writeon/core'
+import { basic } from '@writeon/core/presets'
+import { toHTML } from '@writeon/html'
+import { EditorContent, useEditor } from '@writeon/vue'
 
 const props = defineProps<{ doc: DocJSON }>()
 const extensions = basic()

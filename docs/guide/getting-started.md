@@ -5,7 +5,7 @@ description: "Install the packages and create your first editor in plain JavaScr
 # Getting started
 
 ::: warning Early development
-mfsv-rte is not published to npm yet. The API may still change before 1.0.
+Writeon is not published to npm yet. The API may still change before 1.0.
 :::
 
 ## Install
@@ -13,34 +13,34 @@ mfsv-rte is not published to npm yet. The API may still change before 1.0.
 ::: code-group
 
 ```sh [npm]
-npm install @mfsv-rte/core
+npm install @writeon/core
 # and the adapter for your framework, if you use one
-npm install @mfsv-rte/react   # React 18+
-npm install @mfsv-rte/vue     # Vue 3.3+
+npm install @writeon/react   # React 18+
+npm install @writeon/vue     # Vue 3.3+
 ```
 
 ```sh [pnpm]
-pnpm add @mfsv-rte/core
+pnpm add @writeon/core
 # and the adapter for your framework, if you use one
-pnpm add @mfsv-rte/react   # React 18+
-pnpm add @mfsv-rte/vue     # Vue 3.3+
+pnpm add @writeon/react   # React 18+
+pnpm add @writeon/vue     # Vue 3.3+
 ```
 
 ```sh [yarn]
 # Yarn does not install peer dependencies: list them
-yarn add @mfsv-rte/core prosemirror-commands prosemirror-history prosemirror-inputrules \
+yarn add @writeon/core prosemirror-commands prosemirror-history prosemirror-inputrules \
   prosemirror-keymap prosemirror-model prosemirror-schema-list \
   prosemirror-state prosemirror-transform prosemirror-view
 # and the adapter for your framework, if you use one
-yarn add @mfsv-rte/react   # React 18+
-yarn add @mfsv-rte/vue     # Vue 3.3+
+yarn add @writeon/react   # React 18+
+yarn add @writeon/vue     # Vue 3.3+
 ```
 
 ```sh [bun]
-bun add @mfsv-rte/core
+bun add @writeon/core
 # and the adapter for your framework, if you use one
-bun add @mfsv-rte/react   # React 18+
-bun add @mfsv-rte/vue     # Vue 3.3+
+bun add @writeon/react   # React 18+
+bun add @writeon/vue     # Vue 3.3+
 ```
 
 :::

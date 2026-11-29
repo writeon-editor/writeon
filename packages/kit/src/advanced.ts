@@ -4,7 +4,7 @@
  * Loaded on demand.
  *
  * @packageDocumentation
- * @module @mfsv-rte/kit/advanced
+ * @module @writeon/kit/advanced
  */
 
 import { autoUpdate, computePosition, flip, offset, type Placement, shift } from '@floating-ui/dom'
@@ -28,14 +28,14 @@ import {
   toggleTaskList,
   type UploadFn,
   uploadImages,
-} from '@mfsv-rte/advanced'
-import type { Command, Editor } from '@mfsv-rte/core'
+} from '@writeon/advanced'
+import type { Command, Editor } from '@writeon/core'
 import {
   setHeading,
   toggleBlockquote,
   toggleBulletList,
   toggleOrderedList,
-} from '@mfsv-rte/core/commands'
+} from '@writeon/core/commands'
 import {
   applyProps,
   ariaShortcut,
@@ -56,7 +56,7 @@ import {
   type SuggestionItem,
   type SuggestionMenu,
   type VirtualReference,
-} from '@mfsv-rte/ui'
+} from '@writeon/ui'
 import { el, hasIcon, icon, menuView } from './dom'
 import type { IconName } from './icons'
 import { extendToolbars, type ToolbarSlot } from './registry'
@@ -73,11 +73,11 @@ export interface KitMention {
 
 /** Options for `mountAdvanced()`. */
 export interface KitAdvancedOptions {
-  /** UI texts, e.g. `uz` from `@mfsv-rte/ui/locales/uz`. Default English. */
+  /** UI texts, e.g. `uz` from `@writeon/ui/locales/uz`. Default English. */
   messages?: Partial<Messages>
   /**
    * Your image upload (see `fetchUploader()` / `presignedUploader()` in
-   * `@mfsv-rte/advanced`). Turns on drop, paste and "Upload from device".
+   * `@writeon/advanced`). Turns on drop, paste and "Upload from device".
    * Without it, images are added by address only.
    */
   upload?: UploadFn
@@ -164,7 +164,7 @@ function follow(
  *
  * @example
  * ```ts
- * const { mountAdvanced } = await import('@mfsv-rte/kit/advanced')
+ * const { mountAdvanced } = await import('@writeon/kit/advanced')
  * mountAdvanced(document.querySelector('.rte-root'), editor, {
  *   messages: uz,
  *   upload: fetchUploader({ url: '/api/upload' }),
@@ -179,8 +179,8 @@ export function mountAdvanced(
 ): KitAdvanced {
   if (!editor.pm.schema.nodes.taskItem) {
     throw new Error(
-      '[mfsv-rte] mountAdvanced() / <Advanced> needs advancedSchema() in the editor: ' +
-        "import { advancedSchema } from '@mfsv-rte/advanced/schema' and use " +
+      '[writeon] mountAdvanced() / <Advanced> needs advancedSchema() in the editor: ' +
+        "import { advancedSchema } from '@writeon/advanced/schema' and use " +
         'createEditor({ extensions: [...basic(), advancedSchema()] }) (or useEditor()).',
     )
   }

@@ -1,8 +1,8 @@
 'use client'
-import type { DocJSON } from '@mfsv-rte/core'
-import { basic } from '@mfsv-rte/core/presets'
-import { toHTML } from '@mfsv-rte/html'
-import { EditorContent, useEditor } from '@mfsv-rte/react'
+import type { DocJSON } from '@writeon/core'
+import { basic } from '@writeon/core/presets'
+import { toHTML } from '@writeon/html'
+import { EditorContent, useEditor } from '@writeon/react'
 
 const extensions = basic()
 

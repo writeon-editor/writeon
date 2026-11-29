@@ -1,10 +1,10 @@
 ---
-source: f3bd4ded
+source: 28152143
 ---
 
 # Headless UI
 
-`@mfsv-rte/ui`'da muharrir UI'sining xatti-harakati va qulaylik (accessibility) qismi bor, lekin hech qanday markup yoki still yo'q (headless — ko'rinishsiz). Har bir controller:
+`@writeon/ui`'da muharrir UI'sining xatti-harakati va qulaylik (accessibility) qismi bor, lekin hech qanday markup yoki still yo'q (headless — ko'rinishsiz). Har bir controller:
 
 - o'z holatini saqlaydi va u o'zgarganda sizga xabar beradi (`getState()`, `subscribe()`);
 - elementlaringizga qo'yiladigan atributlar va hodisa ishlovchilarini qaytaradigan **prop getter**'larni (`getRootProps()`, `getItemProps(id)`…) beradi;

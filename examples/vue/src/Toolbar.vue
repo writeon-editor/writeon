@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import type { Editor } from '@mfsv-rte/core'
-import { displayShortcut } from '@mfsv-rte/ui'
-import uz from '@mfsv-rte/ui/locales/uz'
-import { useImageDialog, useLinkPopover, useMenu, useToolbar, useTooltip } from '@mfsv-rte/vue'
+import type { Editor } from '@writeon/core'
+import { displayShortcut } from '@writeon/ui'
+import uz from '@writeon/ui/locales/uz'
+import { useImageDialog, useLinkPopover, useMenu, useToolbar, useTooltip } from '@writeon/vue'
 import { pickImageFile, tableMenuItems } from 'example-shared/advanced'
 import {
   blockTypeItems,

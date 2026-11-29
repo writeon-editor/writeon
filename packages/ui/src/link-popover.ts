@@ -1,5 +1,5 @@
-import type { Editor } from '@mfsv-rte/core'
-import { setLink, unsetLink } from '@mfsv-rte/core/commands'
+import type { Editor } from '@writeon/core'
+import { setLink, unsetLink } from '@writeon/core/commands'
 import { type Messages, resolveMessages } from './messages'
 import { ariaShortcut, displayShortcut, matchesShortcut } from './platform'
 import type { ElementProps, UIEvent } from './props'

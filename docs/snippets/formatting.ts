@@ -5,9 +5,9 @@ import {
   setTextColor,
   textAlign,
   textColor,
-} from '@mfsv-rte/advanced/formatting'
-import { createEditor } from '@mfsv-rte/core'
-import { basic } from '@mfsv-rte/core/presets'
+} from '@writeon/advanced/formatting'
+import { createEditor } from '@writeon/core'
+import { basic } from '@writeon/core/presets'
 
 // The values your design allows. Documents store only the ids.
 export const extensions = [

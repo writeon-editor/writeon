@@ -1,5 +1,5 @@
 ---
-source: 662b1d80
+source: aab534fe
 ---
 
 # Backend'ingizdan mention'lar
@@ -15,7 +15,7 @@ Mention (eslatma) uchun standart kit'ga `mentions` sifatida qidiruv funksiyasini
 Mention'lar hujjatda oddiy ma'lumot. Odamlarga xabar yuborish uchun serverda tekshirilgan hujjatdan mention node'larini o'qing:
 
 ```ts
-import type { NodeJSON } from '@mfsv-rte/core'
+import type { NodeJSON } from '@writeon/core'
 
 function mentionedIds(node: NodeJSON, out = new Set<string>()): Set<string> {
   if (node.type === 'mention' && typeof node.attrs?.id === 'string') out.add(node.attrs.id)
@@ -24,4 +24,4 @@ function mentionedIds(node: NodeJSON, out = new Set<string>()): Set<string> {
 }
 ```
 
-Kit'siz `@mfsv-rte/ui`'dagi `createSuggestionMenu(editor, { char: '@', items, label })`'ni `@mfsv-rte/advanced`'dagi `insertMention()` bilan birga ishlating.
+Kit'siz `@writeon/ui`'dagi `createSuggestionMenu(editor, { char: '@', items, label })`'ni `@writeon/advanced`'dagi `insertMention()` bilan birga ishlating.

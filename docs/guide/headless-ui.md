@@ -4,7 +4,7 @@ description: "Behaviour and accessibility without markup: controllers with state
 
 # Headless UI
 
-`@mfsv-rte/ui` has the behaviour and accessibility of an editor UI, without any markup or styles. Each controller:
+`@writeon/ui` has the behaviour and accessibility of an editor UI, without any markup or styles. Each controller:
 
 - keeps its state and tells you when it changes (`getState()`, `subscribe()`);
 - gives **prop getters** (`getRootProps()`, `getItemProps(id)`…) with the attributes and event handlers to put on your elements;

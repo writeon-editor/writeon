@@ -1,19 +1,19 @@
 {
-  "name": "@mfsv-rte/server",
+  "name": "@writeon/server",
   "version": "0.0.0",
-  "description": "Validate, sanitize and render mfsv-rte documents on the server (no DOM needed)",
+  "description": "Validate, sanitize and render Writeon documents on the server (no DOM needed)",
   "license": "MIT",
   "author": "Ma'ruf Sheraliyev (https://github.com/mfs1011)",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/mfsv-rte/mfsv-rte.git",
+    "url": "git+https://github.com/writeon-editor/writeon.git",
     "directory": "packages/server"
   },
   "type": "module",
   "sideEffects": false,
   "exports": {
     ".": {
-      "@mfsv-rte/source": "./src/index.ts",
+      "@writeon/source": "./src/index.ts",
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
@@ -27,14 +27,14 @@
     "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {
-    "@mfsv-rte/html": "workspace:^"
+    "@writeon/html": "workspace:^"
   },
   "devDependencies": {
-    "@mfsv-rte/core": "workspace:^",
+    "@writeon/core": "workspace:^",
     "prosemirror-model": "^1.25.13"
   },
   "peerDependencies": {
-    "@mfsv-rte/core": "workspace:^",
+    "@writeon/core": "workspace:^",
     "prosemirror-model": "^1.25.13"
   }
 }

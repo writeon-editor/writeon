@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import { advancedSchema } from '@mfsv-rte/advanced/schema'
-import { type DocJSON, debounce, type Editor } from '@mfsv-rte/core'
-import { basic } from '@mfsv-rte/core/presets'
-import { fromHTML, officePaste } from '@mfsv-rte/html'
-import { markdownPaste } from '@mfsv-rte/markdown/paste'
-import { toSafeHTML, validate } from '@mfsv-rte/server'
-import { EditorContent, useEditor } from '@mfsv-rte/vue'
+import { advancedSchema } from '@writeon/advanced/schema'
+import { type DocJSON, debounce, type Editor } from '@writeon/core'
+import { basic } from '@writeon/core/presets'
+import { fromHTML, officePaste } from '@writeon/html'
+import { markdownPaste } from '@writeon/markdown/paste'
+import { toSafeHTML, validate } from '@writeon/server'
+import { EditorContent, useEditor } from '@writeon/vue'
 import { advancedContentClass, enableAdvanced } from 'example-shared/advanced'
 import { sampleDoc, sampleImportHTML } from 'example-shared/sample-doc'
 import { computed, onMounted, ref, shallowRef } from 'vue'
@@ -51,9 +51,9 @@ const html = computed(() => {
   return result.ok ? toSafeHTML(result.doc, { extensions }) : `Xato: ${result.errors[0]?.message}`
 })
 // Markdown is a separate package, loaded only when needed.
-const toMarkdown = shallowRef<typeof import('@mfsv-rte/markdown').toMarkdown>()
+const toMarkdown = shallowRef<typeof import('@writeon/markdown').toMarkdown>()
 onMounted(async () => {
-  toMarkdown.value = (await import('@mfsv-rte/markdown')).toMarkdown
+  toMarkdown.value = (await import('@writeon/markdown')).toMarkdown
 })
 const markdown = computed(() =>
   toMarkdown.value ? toMarkdown.value(doc.value, { extensions }) : 'Yuklanmoqda…',
@@ -66,7 +66,7 @@ const json = computed(() => JSON.stringify(doc.value, null, 2))
     <header class="mb-6 flex flex-wrap items-end justify-between gap-4">
       <div>
         <p class="text-sm font-medium text-emerald-600 dark:text-emerald-400">Vue + Tailwind</p>
-        <h1 class="text-2xl font-semibold tracking-tight">mfsv-rte playground</h1>
+        <h1 class="text-2xl font-semibold tracking-tight">Writeon playground</h1>
       </div>
       <div class="flex flex-wrap items-center gap-4">
         <ThemeSwitch />

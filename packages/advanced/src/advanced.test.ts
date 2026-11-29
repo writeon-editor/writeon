@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
-import { createEditor, type DocJSON, type Editor, type NodeJSON } from '@mfsv-rte/core'
-import { toggleBold, toggleBulletList, undo } from '@mfsv-rte/core/commands'
-import { defineExtension } from '@mfsv-rte/core/extension'
-import { basic } from '@mfsv-rte/core/presets'
+import { createEditor, type DocJSON, type Editor, type NodeJSON } from '@writeon/core'
+import { toggleBold, toggleBulletList, undo } from '@writeon/core/commands'
+import { defineExtension } from '@writeon/core/extension'
+import { basic } from '@writeon/core/presets'
 import { TextSelection } from 'prosemirror-state'
 import { afterEach, describe, expect, it } from 'vitest'
 import advancedDefault, {

@@ -1,5 +1,5 @@
 ---
-source: 662b1d80
+source: aab534fe
 ---
 
 # Mention'ы с вашего бэкенда
@@ -15,7 +15,7 @@ source: 662b1d80
 Mention'ы — это обычные данные в документе. Чтобы уведомить людей, прочитайте node'ы mention из проверенного документа на сервере:
 
 ```ts
-import type { NodeJSON } from '@mfsv-rte/core'
+import type { NodeJSON } from '@writeon/core'
 
 function mentionedIds(node: NodeJSON, out = new Set<string>()): Set<string> {
   if (node.type === 'mention' && typeof node.attrs?.id === 'string') out.add(node.attrs.id)
@@ -24,4 +24,4 @@ function mentionedIds(node: NodeJSON, out = new Set<string>()): Set<string> {
 }
 ```
 
-Без kit используйте `createSuggestionMenu(editor, { char: '@', items, label })` из `@mfsv-rte/ui` вместе с `insertMention()` из `@mfsv-rte/advanced`.
+Без kit используйте `createSuggestionMenu(editor, { char: '@', items, label })` из `@writeon/ui` вместе с `insertMention()` из `@writeon/advanced`.

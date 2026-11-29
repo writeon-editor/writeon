@@ -1,5 +1,5 @@
-import type { Command } from '@mfsv-rte/core'
-import { defineExtension, type Extension } from '@mfsv-rte/core/extension'
+import type { Command } from '@writeon/core'
+import { defineExtension, type Extension } from '@writeon/core/extension'
 import { Fragment, type Node as PMNode } from 'prosemirror-model'
 import { TextSelection } from 'prosemirror-state'
 import {

@@ -1,5 +1,5 @@
-import type { Command, Editor } from '@mfsv-rte/core'
-import { defineExtension, type Extension } from '@mfsv-rte/core/extension'
+import type { Command, Editor } from '@writeon/core'
+import { defineExtension, type Extension } from '@writeon/core/extension'
 import { type EditorState, NodeSelection, Plugin, PluginKey } from 'prosemirror-state'
 import { Decoration, DecorationSet, type EditorView } from 'prosemirror-view'
 
@@ -196,12 +196,12 @@ function startUploads(
     if (!options.accept.includes(file.type)) {
       fail(
         'type',
-        `[mfsv-rte] "${file.name}" is not an accepted image type (${file.type || 'unknown'}).`,
+        `[writeon] "${file.name}" is not an accepted image type (${file.type || 'unknown'}).`,
       )
       continue
     }
     if (file.size > options.maxSize) {
-      fail('size', `[mfsv-rte] "${file.name}" is larger than ${options.maxSize} bytes.`)
+      fail('size', `[writeon] "${file.name}" is larger than ${options.maxSize} bytes.`)
       continue
     }
 
@@ -248,17 +248,13 @@ function startUploads(
           node.check()
           view.dispatch(view.state.tr.insert(at, node))
         } catch (cause) {
-          fail(
-            'src',
-            `[mfsv-rte] The upload returned a src the schema refuses: ${value.src}`,
-            cause,
-          )
+          fail('src', `[writeon] The upload returned a src the schema refuses: ${value.src}`, cause)
         }
       })
       .catch((cause: unknown) => {
         const aborted = controller.signal.aborted
         remove()
-        if (!aborted) fail('upload', `[mfsv-rte] Uploading "${file.name}" failed.`, cause)
+        if (!aborted) fail('upload', `[writeon] Uploading "${file.name}" failed.`, cause)
       })
   }
 }

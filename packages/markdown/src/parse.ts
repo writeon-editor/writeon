@@ -4,8 +4,8 @@ import {
   isAllowedUrl,
   type NodeJSON,
   SCHEMA_VERSION,
-} from '@mfsv-rte/core'
-import type { Extension } from '@mfsv-rte/core/extension'
+} from '@writeon/core'
+import type { Extension } from '@writeon/core/extension'
 import { Lexer, type Token, type Tokens } from 'marked'
 import type { Mark, NodeType, Node as PMNode, Schema } from 'prosemirror-model'
 import { decodeEntities } from './entities'
@@ -50,7 +50,7 @@ export interface FromMarkdownOptions {
  *
  * @example
  * ```ts
- * const { fromMarkdown } = await import('@mfsv-rte/markdown')
+ * const { fromMarkdown } = await import('@writeon/markdown')
  * editor.setContent(fromMarkdown('# Title\n\nHello **world**', { extensions }))
  * ```
  */
@@ -68,7 +68,7 @@ export function markdownToNode(
 ): PMNode {
   const maxLength = options.maxLength ?? 1_000_000
   if (markdown.length > maxLength) {
-    throw new RangeError(`[mfsv-rte] Markdown is longer than maxLength (${maxLength}).`)
+    throw new RangeError(`[writeon] Markdown is longer than maxLength (${maxLength}).`)
   }
   const rules = options.rules ?? {}
   const { nodes, marks } = schema
@@ -324,7 +324,7 @@ export function markdownToNode(
 
   const content = context.blocks(new Lexer({ gfm: true }).lex(markdown))
   const doc = schema.topNodeType.createAndFill(null, content)
-  if (!doc) throw new TypeError('[mfsv-rte] Could not build a document from the Markdown.')
+  if (!doc) throw new TypeError('[writeon] Could not build a document from the Markdown.')
   doc.check()
   return doc
 }

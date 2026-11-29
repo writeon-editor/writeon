@@ -1,4 +1,4 @@
-import type { Editor } from '@mfsv-rte/core'
+import type { Editor } from '@writeon/core'
 import type { Node as PMNode } from 'prosemirror-model'
 import { type Messages, resolveMessages } from './messages'
 import type { ElementProps, UIEvent } from './props'

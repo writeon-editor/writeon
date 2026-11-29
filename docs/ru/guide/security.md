@@ -1,5 +1,5 @@
 ---
-source: 07aeb3c9
+source: e9c2278e
 ---
 
 # Безопасность
@@ -8,7 +8,7 @@ source: 07aeb3c9
 
 ## validate() и toSafeHTML()
 
-Обе функции есть в `@mfsv-rte/server`. Передайте ему те же extension'ы (расширения), что и редактору:
+Обе функции есть в `@writeon/server`. Передайте ему те же extension'ы (расширения), что и редактору:
 
 <<< @/snippets/l10n/ru/server.ts
 

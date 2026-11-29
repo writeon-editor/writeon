@@ -1,5 +1,5 @@
 ---
-source: 72f00448
+source: e1361f59
 ---
 
 # O'z extension'ingiz
@@ -24,4 +24,4 @@ Esda tuting:
 
 - **Uni serverga ham qo'shing**, aks holda `validate()` yangi mark'ni noma'lum deb olib tashlaydi.
 - Command'lar xuddi ichki o'rnatilganlari kabi command qaytaradigan fabrikalardir, shuning uchun `editor.run(toggleHighlight())` va `editor.can(toggleHighlight())` bir xil o'qiladi.
-- Node yoki mark'i bor extension `createEditor()`'ga berilishi shart. `editor.enable()` faqat xatti-harakat qo'shadi; buning uchun extension'ni `@mfsv-rte/advanced` qilganidek schema qismi va xatti-harakat qismiga ajrating.
+- Node yoki mark'i bor extension `createEditor()`'ga berilishi shart. `editor.enable()` faqat xatti-harakat qo'shadi; buning uchun extension'ni `@writeon/advanced` qilganidek schema qismi va xatti-harakat qismiga ajrating.

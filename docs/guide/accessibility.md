@@ -14,7 +14,7 @@ WCAG 2.2 AA is a design goal. What that means in practice:
 
 ## The UI controllers
 
-Everything in `@mfsv-rte/ui`, and the kit built on it, follows the WAI-ARIA Authoring Practices:
+Everything in `@writeon/ui`, and the kit built on it, follows the WAI-ARIA Authoring Practices:
 
 | Controller             | Pattern                       | Keyboard                                             |
 | ---------------------- | ----------------------------- | ---------------------------------------------------- |
@@ -34,10 +34,10 @@ Alt text is required unless the image is marked decorative (`alt=""`). Images wi
 
 ## Translations
 
-UI texts are English by default. `@mfsv-rte/ui/locales/uz` and `@mfsv-rte/ui/locales/ru` are included; pass them as `messages`, or override single texts:
+UI texts are English by default. `@writeon/ui/locales/uz` and `@writeon/ui/locales/ru` are included; pass them as `messages`, or override single texts:
 
 ```ts
-import uz from '@mfsv-rte/ui/locales/uz'
+import uz from '@writeon/ui/locales/uz'
 
 createToolbar(editor, { items, messages: uz })
 createToolbar(editor, { items, messages: { bold: 'Strong' } })

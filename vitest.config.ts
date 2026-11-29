@@ -3,7 +3,7 @@ import { join, resolve } from 'node:path'
 import { defineConfig } from 'vitest/config'
 
 // Point every workspace package import at its TypeScript source, using the
-// "@mfsv-rte/source" entries in each package.json "exports". Tests then never
+// "@writeon/source" entries in each package.json "exports". Tests then never
 // depend on a previous build, and the map cannot drift from the real exports.
 function sourceAliases(): { find: string; replacement: string }[] {
   const aliases: { find: string; replacement: string }[] = []
@@ -14,7 +14,7 @@ function sourceAliases(): { find: string; replacement: string }[] {
       exports?: Record<string, string | Record<string, string>>
     }
     for (const [subpath, target] of Object.entries(pkg.exports ?? {})) {
-      const source = typeof target === 'object' ? target['@mfsv-rte/source'] : undefined
+      const source = typeof target === 'object' ? target['@writeon/source'] : undefined
       if (!source) continue
       aliases.push({
         find: subpath === '.' ? pkg.name : `${pkg.name}${subpath.slice(1)}`,
@@ -22,7 +22,7 @@ function sourceAliases(): { find: string; replacement: string }[] {
       })
     }
   }
-  // Longest first, so "@mfsv-rte/core/presets" wins over "@mfsv-rte/core".
+  // Longest first, so "@writeon/core/presets" wins over "@writeon/core".
   return aliases.sort((a, b) => b.find.length - a.find.length)
 }
 

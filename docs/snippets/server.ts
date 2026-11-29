@@ -1,6 +1,6 @@
-import { advancedSchema } from '@mfsv-rte/advanced/schema'
-import { basic } from '@mfsv-rte/core/presets'
-import { toSafeHTML, validate } from '@mfsv-rte/server'
+import { advancedSchema } from '@writeon/advanced/schema'
+import { basic } from '@writeon/core/presets'
+import { toSafeHTML, validate } from '@writeon/server'
 
 // The same extensions as the editor, in one shared array.
 // The schema built from it is cached.

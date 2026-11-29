@@ -1,10 +1,10 @@
-import type { Editor } from '@mfsv-rte/core'
+import type { Editor } from '@writeon/core'
 import {
   setHeading,
   setLink,
   toggleBold,
   toggleBulletList,
-} from '@mfsv-rte/core/commands'
+} from '@writeon/core/commands'
 
 export function examples(editor: Editor) {
   // Commands are factories: call them, then run the result.

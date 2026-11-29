@@ -1,5 +1,5 @@
 ---
-source: 4e3edc11
+source: b3ddeae9
 ---
 
 # Qulaylik (accessibility)
@@ -14,7 +14,7 @@ WCAG 2.2 AA loyiha maqsadi. Amalda bu quyidagini anglatadi:
 
 ## UI controller'lari
 
-`@mfsv-rte/ui`'dagi hamma narsa va uning ustiga qurilgan kit (tayyor to'plam) WAI-ARIA Authoring Practices'ga amal qiladi:
+`@writeon/ui`'dagi hamma narsa va uning ustiga qurilgan kit (tayyor to'plam) WAI-ARIA Authoring Practices'ga amal qiladi:
 
 | Controller             | Andoza                             | Klaviatura                                                    |
 | ---------------------- | ---------------------------------- | ------------------------------------------------------------- |
@@ -34,10 +34,10 @@ Rasm bezak sifatida belgilanmagan bo'lsa (`alt=""`), alt matn majburiy. Tavsifi 
 
 ## Tarjimalar
 
-UI matnlari sukut bo'yicha inglizcha. `@mfsv-rte/ui/locales/uz` va `@mfsv-rte/ui/locales/ru` birga keladi; ularni `messages` sifatida bering yoki alohida matnlarni almashtiring:
+UI matnlari sukut bo'yicha inglizcha. `@writeon/ui/locales/uz` va `@writeon/ui/locales/ru` birga keladi; ularni `messages` sifatida bering yoki alohida matnlarni almashtiring:
 
 ```ts
-import uz from '@mfsv-rte/ui/locales/uz'
+import uz from '@writeon/ui/locales/uz'
 
 createToolbar(editor, { items, messages: uz })
 createToolbar(editor, { items, messages: { bold: 'Strong' } })

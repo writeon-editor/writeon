@@ -114,7 +114,7 @@ function buildSchema(all: readonly Extension[]): Schema {
   for (const ext of all) {
     if (names.has(ext.name)) {
       throw new Error(
-        `[mfsv-rte] Duplicate extension "${ext.name}". Each extension can be added once. ` +
+        `[writeon] Duplicate extension "${ext.name}". Each extension can be added once. ` +
           'Presets already include their extensions: configure it through the preset ' +
           `(e.g. basic({ ${ext.name}: { … } }) or basic({ ${ext.name}: false })) instead of adding it again.`,
       )
@@ -125,7 +125,7 @@ function buildSchema(all: readonly Extension[]): Schema {
     const missing = (ext.spec.requires ?? []).filter((name) => !names.has(name))
     if (missing.length > 0) {
       throw new Error(
-        `[mfsv-rte] Extension "${ext.name}" requires ${missing.map((n) => `"${n}"`).join(', ')}, which is not added. ` +
+        `[writeon] Extension "${ext.name}" requires ${missing.map((n) => `"${n}"`).join(', ')}, which is not added. ` +
           'Add it to the same extensions array.',
       )
     }
@@ -140,7 +140,7 @@ function buildSchema(all: readonly Extension[]): Schema {
     const id = `${kind}:${key}`
     const prev = owner.get(id)
     if (prev !== undefined) {
-      throw new Error(`[mfsv-rte] ${kind} "${key}" is defined by both "${prev}" and "${ext}".`)
+      throw new Error(`[writeon] ${kind} "${key}" is defined by both "${prev}" and "${ext}".`)
     }
     owner.set(id, ext)
   }
@@ -162,7 +162,7 @@ function buildSchema(all: readonly Extension[]): Schema {
         claim('Attribute', `${type}.${attribute.name}`, ext.name)
         if (spec.attrs?.[attribute.name]) {
           throw new Error(
-            `[mfsv-rte] Extension "${ext.name}" adds attribute "${attribute.name}" to "${type}", which already has it.`,
+            `[writeon] Extension "${ext.name}" adds attribute "${attribute.name}" to "${type}", which already has it.`,
           )
         }
         nodes[type] = withAttribute(spec, attribute)
@@ -188,7 +188,7 @@ function withAttribute(spec: NodeSpec, attribute: NodeAttribute): NodeSpec {
         ...(validate && {
           validate: (value: unknown) => {
             if (value !== attribute.default && !validate(value)) {
-              throw new RangeError(`[mfsv-rte] Invalid value for ${name}: ${JSON.stringify(value)}`)
+              throw new RangeError(`[writeon] Invalid value for ${name}: ${JSON.stringify(value)}`)
             }
           },
         }),

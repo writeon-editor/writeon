@@ -1,39 +1,39 @@
 {
-  "name": "@mfsv-rte/core",
+  "name": "@writeon/core",
   "version": "0.0.0",
   "description": "Framework-agnostic, headless, accessible rich text editor core built on ProseMirror",
   "license": "MIT",
   "author": "Ma'ruf Sheraliyev (https://github.com/mfs1011)",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/mfsv-rte/mfsv-rte.git",
+    "url": "git+https://github.com/writeon-editor/writeon.git",
     "directory": "packages/core"
   },
   "type": "module",
   "sideEffects": false,
   "exports": {
     ".": {
-      "@mfsv-rte/source": "./src/index.ts",
+      "@writeon/source": "./src/index.ts",
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
     "./extension": {
-      "@mfsv-rte/source": "./src/entries/extension.ts",
+      "@writeon/source": "./src/entries/extension.ts",
       "types": "./dist/extension.d.ts",
       "import": "./dist/extension.js"
     },
     "./extensions": {
-      "@mfsv-rte/source": "./src/extensions/index.ts",
+      "@writeon/source": "./src/extensions/index.ts",
       "types": "./dist/extensions.d.ts",
       "import": "./dist/extensions.js"
     },
     "./commands": {
-      "@mfsv-rte/source": "./src/commands/index.ts",
+      "@writeon/source": "./src/commands/index.ts",
       "types": "./dist/commands.d.ts",
       "import": "./dist/commands.js"
     },
     "./presets": {
-      "@mfsv-rte/source": "./src/presets/index.ts",
+      "@writeon/source": "./src/presets/index.ts",
       "types": "./dist/presets.d.ts",
       "import": "./dist/presets.js"
     },

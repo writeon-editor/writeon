@@ -16,7 +16,7 @@ describe('loading documents', () => {
     const load = () => createEditor({ extensions, label: 'x', content: doc({ type: 'table' }) })
     expect(load).toThrow(/"table" node, but none of the extensions defines it/)
     expect(load).toThrow(/advancedSchema\(\)/)
-    expect(load).toThrow(/validate\(\) from @mfsv-rte\/server/)
+    expect(load).toThrow(/validate\(\) from @writeon\/server/)
   })
 
   it('names the missing mark', () => {
@@ -32,7 +32,7 @@ describe('loading documents', () => {
   it('explains content that does not fit the schema', () => {
     const content = doc({ type: 'bulletList', content: [{ type: 'paragraph' }] })
     expect(() => createEditor({ extensions, label: 'x', content })).toThrow(
-      /\[mfsv-rte\] The document does not fit the schema: .*bulletList/,
+      /\[writeon\] The document does not fit the schema: .*bulletList/,
     )
   })
 

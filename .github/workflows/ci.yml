@@ -31,6 +31,9 @@ jobs:
       - name: Lint
         run: pnpm lint
 
+      - name: Brand (no previous name left)
+        run: node scripts/rebrand.mjs --check
+
       - name: Docs translations
         run: pnpm docs:i18n
 

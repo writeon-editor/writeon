@@ -4,14 +4,14 @@ description: "What the basic preset covers, and how to add task lists, code bloc
 
 # Basic and advanced
 
-Most editors need only the basics. Task lists, code blocks, images, tables and mentions are **advanced** and live in `@mfsv-rte/advanced`.
+Most editors need only the basics. Task lists, code blocks, images, tables and mentions are **advanced** and live in `@writeon/advanced`.
 
 Advanced is split in two so it costs nothing until it is used:
 
 | Part                                          | Package                     | Loaded               |
 | --------------------------------------------- | --------------------------- | -------------------- |
-| Node types (schema)                           | `@mfsv-rte/advanced/schema` | Up front, about 2 KB |
-| Behaviour (shortcuts, table editing, uploads) | `@mfsv-rte/advanced`        | On demand            |
+| Node types (schema)                           | `@writeon/advanced/schema` | Up front, about 2 KB |
+| Behaviour (shortcuts, table editing, uploads) | `@writeon/advanced`        | On demand            |
 
 Because the schema is always there, every document opens and displays correctly, even one with tables, before the behaviour is loaded.
 
@@ -22,7 +22,7 @@ Because the schema is always there, every document opens and displays correctly,
 If you do not need lazy loading, pass everything up front:
 
 ```ts
-import { advanced, advancedSchema } from '@mfsv-rte/advanced'
+import { advanced, advancedSchema } from '@writeon/advanced'
 
 createEditor({ extensions: [...basic(), advancedSchema(), ...advanced()], label: 'Notes' })
 ```
@@ -39,7 +39,7 @@ createEditor({ extensions: [...basic(), advancedSchema(), ...advanced()], label:
 
 ## Fonts, colours and alignment
 
-`@mfsv-rte/advanced/formatting` (about 2 KB, loaded up front like the schema) adds three extensions configured with what your design allows:
+`@writeon/advanced/formatting` (about 2 KB, loaded up front like the schema) adds three extensions configured with what your design allows:
 
 | Extension | Stores | Renders |
 | --- | --- | --- |

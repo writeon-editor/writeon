@@ -3,10 +3,10 @@
  * for every headless UI controller.
  *
  * @packageDocumentation
- * @module @mfsv-rte/react
+ * @module @writeon/react
  */
 
-import { createEditor, type Editor, type EditorOptions, type EditorSnapshot } from '@mfsv-rte/core'
+import { createEditor, type Editor, type EditorOptions, type EditorSnapshot } from '@writeon/core'
 import {
   createElement,
   type HTMLAttributes,
@@ -118,7 +118,7 @@ export interface EditorContentProps extends HTMLAttributes<HTMLDivElement> {
   /**
    * HTML shown until the editor mounts, so server-rendered pages (Next.js,
    * Remix) show the content at once instead of an empty box. Make it with
-   * `toHTML()` from `@mfsv-rte/html`, from the same document you pass as
+   * `toHTML()` from `@writeon/html`, from the same document you pass as
    * `content`. Only the first value is used; the editor owns the DOM after mount.
    *
    * @example

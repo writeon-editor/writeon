@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
-import { basic } from '@mfsv-rte/core/presets'
-import { toHTML } from '@mfsv-rte/html'
+import { basic } from '@writeon/core/presets'
+import { toHTML } from '@writeon/html'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { createSSRApp, defineComponent, h, nextTick, ref } from 'vue'
 import { renderToString } from 'vue/server-renderer'
@@ -17,7 +17,7 @@ afterEach(() => {
   document.body.innerHTML = ''
 })
 
-describe('@mfsv-rte/vue hydration', () => {
+describe('@writeon/vue hydration', () => {
   it('hydrates server HTML without mismatch and hands the element to the editor', async () => {
     const html = ref(toHTML(doc, { extensions }))
     const App = defineComponent(() => {

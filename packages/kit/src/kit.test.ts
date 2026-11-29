@@ -1,8 +1,9 @@
 // @vitest-environment jsdom
-import { createEditor, type DocJSON, type Editor } from '@mfsv-rte/core'
-import { basic } from '@mfsv-rte/core/presets'
-import uz from '@mfsv-rte/ui/locales/uz'
+
 import { act, render } from '@testing-library/react'
+import { createEditor, type DocJSON, type Editor } from '@writeon/core'
+import { basic } from '@writeon/core/presets'
+import uz from '@writeon/ui/locales/uz'
 import { TextSelection } from 'prosemirror-state'
 import { createElement } from 'react'
 import { afterEach, describe, expect, it, vi } from 'vitest'

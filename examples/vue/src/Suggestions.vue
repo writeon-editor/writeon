@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import type { Editor } from '@mfsv-rte/core'
-import uz from '@mfsv-rte/ui/locales/uz'
-import { useSuggestionMenu } from '@mfsv-rte/vue'
+import type { Editor } from '@writeon/core'
+import uz from '@writeon/ui/locales/uz'
+import { useSuggestionMenu } from '@writeon/vue'
 import { mentionItems, slashItems } from 'example-shared/suggestions'
 import SuggestionList from './SuggestionList.vue'
 

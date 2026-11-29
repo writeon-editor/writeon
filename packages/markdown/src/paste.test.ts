@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
-import { createEditor, type Editor } from '@mfsv-rte/core'
-import { basic } from '@mfsv-rte/core/presets'
+import { createEditor, type Editor } from '@writeon/core'
+import { basic } from '@writeon/core/presets'
 import { afterEach, describe, expect, it } from 'vitest'
 import { looksLikeMarkdown, markdownPaste, whenLoaded } from './paste'
 

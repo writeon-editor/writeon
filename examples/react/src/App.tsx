@@ -1,10 +1,10 @@
-import { advancedSchema } from '@mfsv-rte/advanced/schema'
-import { type DocJSON, debounce, type Editor } from '@mfsv-rte/core'
-import { basic } from '@mfsv-rte/core/presets'
-import { fromHTML, officePaste } from '@mfsv-rte/html'
-import { markdownPaste } from '@mfsv-rte/markdown/paste'
-import { EditorContent, useEditor } from '@mfsv-rte/react'
-import { toSafeHTML, validate } from '@mfsv-rte/server'
+import { advancedSchema } from '@writeon/advanced/schema'
+import { type DocJSON, debounce, type Editor } from '@writeon/core'
+import { basic } from '@writeon/core/presets'
+import { fromHTML, officePaste } from '@writeon/html'
+import { markdownPaste } from '@writeon/markdown/paste'
+import { EditorContent, useEditor } from '@writeon/react'
+import { toSafeHTML, validate } from '@writeon/server'
 import { advancedContentClass, enableAdvanced } from 'example-shared/advanced'
 import { sampleDoc, sampleImportHTML } from 'example-shared/sample-doc'
 import { useEffect, useMemo, useState } from 'react'
@@ -36,9 +36,9 @@ export function App() {
   })
 
   // Markdown is a separate package, loaded only when needed.
-  const [toMarkdown, setToMarkdown] = useState<typeof import('@mfsv-rte/markdown').toMarkdown>()
+  const [toMarkdown, setToMarkdown] = useState<typeof import('@writeon/markdown').toMarkdown>()
   useEffect(() => {
-    import('@mfsv-rte/markdown').then((m) => setToMarkdown(() => m.toMarkdown))
+    import('@writeon/markdown').then((m) => setToMarkdown(() => m.toMarkdown))
   }, [])
   const markdown = toMarkdown ? toMarkdown(doc, { extensions }) : 'Yuklanmoqda…'
 
@@ -55,7 +55,7 @@ export function App() {
           <p className="text-sm font-medium text-indigo-600 dark:text-indigo-400">
             React + Tailwind
           </p>
-          <h1 className="text-2xl font-semibold tracking-tight">mfsv-rte playground</h1>
+          <h1 className="text-2xl font-semibold tracking-tight">Writeon playground</h1>
         </div>
         <div className="flex flex-wrap items-center gap-4">
           <ThemeSwitch />

@@ -4,7 +4,7 @@ description: "The ready-made UI: one CSS file, a toolbar and the advanced UI, wi
 
 # Default kit
 
-`@mfsv-rte/kit` is a ready-made UI on top of the headless controllers: one CSS file, a toolbar, and the advanced UI.
+`@writeon/kit` is a ready-made UI on top of the headless controllers: one CSS file, a toolbar, and the advanced UI.
 
 <LiveEditor />
 

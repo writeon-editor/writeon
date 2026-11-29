@@ -1,5 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { type DefaultTheme, defineConfig, postcssIsolateStyles } from 'vitepress'
+import brand from '../../brand.json'
 import pages from './pages.json'
 
 /**
@@ -175,7 +176,8 @@ const uiText: Record<Exclude<Lang, 'en'>, DefaultTheme.Config> = {
 }
 
 export default defineConfig({
-  title: 'mfsv-rte',
+  // The project's name: brand.json (see scripts/rebrand.mjs).
+  title: brand.name,
   cleanUrls: true,
   lastUpdated: false,
   locales: {
@@ -253,8 +255,8 @@ export default defineConfig({
   },
   vite: {
     // Use the workspace packages' TypeScript sources, like the examples do.
-    resolve: { conditions: ['@mfsv-rte/source'] },
-    ssr: { noExternal: [/^@mfsv-rte\//] },
+    resolve: { conditions: ['@writeon/source'] },
+    ssr: { noExternal: [/^@writeon\//] },
     // Keep VitePress's article styles (.vp-doc) out of the live editor (.vp-raw),
     // so the demo looks exactly like the kit does in an app. Applies to builds
     // (and `vitepress preview`); `vitepress dev` still shows the leak.

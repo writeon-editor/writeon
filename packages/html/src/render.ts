@@ -1,5 +1,5 @@
-import { DEFAULT_PROTOCOLS, type DocJSON, isAllowedUrl } from '@mfsv-rte/core'
-import { docFromJSON, type Extension } from '@mfsv-rte/core/extension'
+import { DEFAULT_PROTOCOLS, type DocJSON, isAllowedUrl } from '@writeon/core'
+import { docFromJSON, type Extension } from '@writeon/core/extension'
 import type { DOMOutputSpec, Fragment, Mark, Node as PMNode } from 'prosemirror-model'
 import { schemaFor } from './schema'
 
@@ -50,7 +50,7 @@ function safeStyle(style: string): string {
  * never written, `style` keeps only alignment, font family and colour
  * declarations with strict values, and URLs are checked again. A
  * document that does not fit the schema throws; on a server, run untrusted
- * input through `validate()` from `@mfsv-rte/server` first.
+ * input through `validate()` from `@writeon/server` first.
  *
  * @example
  * ```ts
@@ -65,11 +65,11 @@ export function toHTML(doc: DocJSON, options: ToHTMLOptions): string {
   const renderSpec = (spec: DOMOutputSpec): [string] | [string, string] => {
     if (typeof spec === 'string') return [escapeText(spec)]
     if (!Array.isArray(spec)) {
-      throw new TypeError('[mfsv-rte] toHTML only supports array output specs (no DOM nodes).')
+      throw new TypeError('[writeon] toHTML only supports array output specs (no DOM nodes).')
     }
     const [tag, ...rest] = spec as readonly unknown[]
     if (typeof tag !== 'string' || !TAG_NAME.test(tag)) {
-      throw new TypeError(`[mfsv-rte] Refusing to render tag ${JSON.stringify(tag)}.`)
+      throw new TypeError(`[writeon] Refusing to render tag ${JSON.stringify(tag)}.`)
     }
     let attrs = ''
     const first = rest[0]
@@ -82,8 +82,7 @@ export function toHTML(doc: DocJSON, options: ToHTMLOptions): string {
     let after: string | null = null
     for (const child of rest) {
       if (child === 0) {
-        if (after !== null || isVoid)
-          throw new TypeError('[mfsv-rte] Invalid content hole in spec.')
+        if (after !== null || isVoid) throw new TypeError('[writeon] Invalid content hole in spec.')
         after = ''
         continue
       }
@@ -92,8 +91,7 @@ export function toHTML(doc: DocJSON, options: ToHTMLOptions): string {
         before += part[0]
         if (part.length === 2) after = part[1]
       } else {
-        if (part.length === 2)
-          throw new TypeError('[mfsv-rte] Spec has more than one content hole.')
+        if (part.length === 2) throw new TypeError('[writeon] Spec has more than one content hole.')
         after += part[0]
       }
     }
@@ -104,17 +102,17 @@ export function toHTML(doc: DocJSON, options: ToHTMLOptions): string {
   const renderNode = (n: PMNode): string => {
     if (n.isText) return escapeText(n.text ?? '')
     const toDOM = n.type.spec.toDOM
-    if (!toDOM) throw new TypeError(`[mfsv-rte] Node "${n.type.name}" has no toDOM.`)
+    if (!toDOM) throw new TypeError(`[writeon] Node "${n.type.name}" has no toDOM.`)
     const parts = renderSpec(toDOM(n))
     return parts.length === 2 ? parts[0] + renderFragment(n.content) + parts[1] : parts[0]
   }
 
   const renderMark = (mark: Mark, inline: boolean): [string, string] => {
     const toDOM = mark.type.spec.toDOM
-    if (!toDOM) throw new TypeError(`[mfsv-rte] Mark "${mark.type.name}" has no toDOM.`)
+    if (!toDOM) throw new TypeError(`[writeon] Mark "${mark.type.name}" has no toDOM.`)
     const parts = renderSpec(toDOM(mark, inline))
     if (parts.length !== 2)
-      throw new TypeError(`[mfsv-rte] Mark "${mark.type.name}" needs a content hole.`)
+      throw new TypeError(`[writeon] Mark "${mark.type.name}" needs a content hole.`)
     return parts
   }
 

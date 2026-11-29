@@ -212,31 +212,31 @@ importers:
 
   docs:
     dependencies:
-      '@mfsv-rte/advanced':
+      '@writeon/advanced':
         specifier: workspace:*
         version: link:../packages/advanced
-      '@mfsv-rte/core':
+      '@writeon/core':
         specifier: workspace:*
         version: link:../packages/core
-      '@mfsv-rte/html':
+      '@writeon/html':
         specifier: workspace:*
         version: link:../packages/html
-      '@mfsv-rte/kit':
+      '@writeon/kit':
         specifier: workspace:*
         version: link:../packages/kit
-      '@mfsv-rte/markdown':
+      '@writeon/markdown':
         specifier: workspace:*
         version: link:../packages/markdown
-      '@mfsv-rte/react':
+      '@writeon/react':
         specifier: workspace:*
         version: link:../packages/react
-      '@mfsv-rte/server':
+      '@writeon/server':
         specifier: workspace:*
         version: link:../packages/server
-      '@mfsv-rte/ui':
+      '@writeon/ui':
         specifier: workspace:*
         version: link:../packages/ui
-      '@mfsv-rte/vue':
+      '@writeon/vue':
         specifier: workspace:*
         version: link:../packages/vue
       prosemirror-commands:
@@ -276,22 +276,22 @@ importers:
 
   e2e:
     dependencies:
-      '@mfsv-rte/advanced':
+      '@writeon/advanced':
         specifier: workspace:*
         version: link:../packages/advanced
-      '@mfsv-rte/core':
+      '@writeon/core':
         specifier: workspace:*
         version: link:../packages/core
-      '@mfsv-rte/html':
+      '@writeon/html':
         specifier: workspace:*
         version: link:../packages/html
-      '@mfsv-rte/kit':
+      '@writeon/kit':
         specifier: workspace:*
         version: link:../packages/kit
-      '@mfsv-rte/markdown':
+      '@writeon/markdown':
         specifier: workspace:*
         version: link:../packages/markdown
-      '@mfsv-rte/ui':
+      '@writeon/ui':
         specifier: workspace:*
         version: link:../packages/ui
     devDependencies:
@@ -313,28 +313,28 @@ importers:
 
   examples/react:
     dependencies:
-      '@mfsv-rte/advanced':
+      '@writeon/advanced':
         specifier: workspace:*
         version: link:../../packages/advanced
-      '@mfsv-rte/core':
+      '@writeon/core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@mfsv-rte/html':
+      '@writeon/html':
         specifier: workspace:*
         version: link:../../packages/html
-      '@mfsv-rte/kit':
+      '@writeon/kit':
         specifier: workspace:*
         version: link:../../packages/kit
-      '@mfsv-rte/markdown':
+      '@writeon/markdown':
         specifier: workspace:*
         version: link:../../packages/markdown
-      '@mfsv-rte/react':
+      '@writeon/react':
         specifier: workspace:*
         version: link:../../packages/react
-      '@mfsv-rte/server':
+      '@writeon/server':
         specifier: workspace:*
         version: link:../../packages/server
-      '@mfsv-rte/ui':
+      '@writeon/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       example-shared:
@@ -377,40 +377,40 @@ importers:
       '@floating-ui/dom':
         specifier: 1.7.4
         version: 1.7.4
-      '@mfsv-rte/advanced':
+      '@writeon/advanced':
         specifier: workspace:*
         version: link:../../packages/advanced
-      '@mfsv-rte/core':
+      '@writeon/core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@mfsv-rte/ui':
+      '@writeon/ui':
         specifier: workspace:*
         version: link:../../packages/ui
 
   examples/vue:
     dependencies:
-      '@mfsv-rte/advanced':
+      '@writeon/advanced':
         specifier: workspace:*
         version: link:../../packages/advanced
-      '@mfsv-rte/core':
+      '@writeon/core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@mfsv-rte/html':
+      '@writeon/html':
         specifier: workspace:*
         version: link:../../packages/html
-      '@mfsv-rte/kit':
+      '@writeon/kit':
         specifier: workspace:*
         version: link:../../packages/kit
-      '@mfsv-rte/markdown':
+      '@writeon/markdown':
         specifier: workspace:*
         version: link:../../packages/markdown
-      '@mfsv-rte/server':
+      '@writeon/server':
         specifier: workspace:*
         version: link:../../packages/server
-      '@mfsv-rte/ui':
+      '@writeon/ui':
         specifier: workspace:*
         version: link:../../packages/ui
-      '@mfsv-rte/vue':
+      '@writeon/vue':
         specifier: workspace:*
         version: link:../../packages/vue
       example-shared:
@@ -448,16 +448,16 @@ importers:
         specifier: ^1.8.5
         version: 1.8.5
     devDependencies:
-      '@mfsv-rte/core':
+      '@writeon/core':
         specifier: workspace:^
         version: link:../core
-      '@mfsv-rte/html':
+      '@writeon/html':
         specifier: workspace:^
         version: link:../html
-      '@mfsv-rte/markdown':
+      '@writeon/markdown':
         specifier: workspace:^
         version: link:../markdown
-      '@mfsv-rte/server':
+      '@writeon/server':
         specifier: workspace:^
         version: link:../server
       prosemirror-commands:
@@ -517,7 +517,7 @@ importers:
 
   packages/html:
     devDependencies:
-      '@mfsv-rte/core':
+      '@writeon/core':
         specifier: workspace:^
         version: link:../core
       prosemirror-model:
@@ -532,16 +532,10 @@ importers:
       '@floating-ui/dom':
         specifier: ^1.7.4
         version: 1.7.4
-      '@mfsv-rte/ui':
+      '@writeon/ui':
         specifier: workspace:^
         version: link:../ui
     devDependencies:
-      '@mfsv-rte/advanced':
-        specifier: workspace:^
-        version: link:../advanced
-      '@mfsv-rte/core':
-        specifier: workspace:^
-        version: link:../core
       '@testing-library/react':
         specifier: 16.3.3
         version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -551,6 +545,12 @@ importers:
       '@types/react-dom':
         specifier: 19.3.0
         version: 19.3.0(@types/react@19.3.3)
+      '@writeon/advanced':
+        specifier: workspace:^
+        version: link:../advanced
+      '@writeon/core':
+        specifier: workspace:^
+        version: link:../core
       prosemirror-state:
         specifier: ^1.4.4
         version: 1.4.4
@@ -570,7 +570,7 @@ importers:
         specifier: ^18.3.0
         version: 18.3.0
     devDependencies:
-      '@mfsv-rte/core':
+      '@writeon/core':
         specifier: workspace:^
         version: link:../core
       prosemirror-model:
@@ -582,16 +582,10 @@ importers:
 
   packages/react:
     dependencies:
-      '@mfsv-rte/ui':
+      '@writeon/ui':
         specifier: workspace:^
         version: link:../ui
     devDependencies:
-      '@mfsv-rte/core':
-        specifier: workspace:^
-        version: link:../core
-      '@mfsv-rte/html':
-        specifier: workspace:^
-        version: link:../html
       '@testing-library/react':
         specifier: 16.3.3
         version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -601,6 +595,12 @@ importers:
       '@types/react-dom':
         specifier: 19.3.0
         version: 19.3.0(@types/react@19.3.3)
+      '@writeon/core':
+        specifier: workspace:^
+        version: link:../core
+      '@writeon/html':
+        specifier: workspace:^
+        version: link:../html
       prosemirror-state:
         specifier: ^1.4.4
         version: 1.4.4
@@ -613,11 +613,11 @@ importers:
 
   packages/server:
     dependencies:
-      '@mfsv-rte/html':
+      '@writeon/html':
         specifier: workspace:^
         version: link:../html
     devDependencies:
-      '@mfsv-rte/core':
+      '@writeon/core':
         specifier: workspace:^
         version: link:../core
       prosemirror-model:
@@ -626,10 +626,10 @@ importers:
 
   packages/ui:
     devDependencies:
-      '@mfsv-rte/advanced':
+      '@writeon/advanced':
         specifier: workspace:^
         version: link:../advanced
-      '@mfsv-rte/core':
+      '@writeon/core':
         specifier: workspace:^
         version: link:../core
       prosemirror-model:
@@ -644,19 +644,19 @@ importers:
 
   packages/vue:
     dependencies:
-      '@mfsv-rte/ui':
+      '@writeon/ui':
         specifier: workspace:^
         version: link:../ui
     devDependencies:
-      '@mfsv-rte/core':
-        specifier: workspace:^
-        version: link:../core
-      '@mfsv-rte/html':
-        specifier: workspace:^
-        version: link:../html
       '@vue/test-utils':
         specifier: 2.6.0
         version: 2.6.0(@vue/compiler-dom@3.5.46)(@vue/server-renderer@3.5.46)(vue@3.5.46(typescript@7.0.2))
+      '@writeon/core':
+        specifier: workspace:^
+        version: link:../core
+      '@writeon/html':
+        specifier: workspace:^
+        version: link:../html
       prosemirror-state:
         specifier: ^1.4.4
         version: 1.4.4

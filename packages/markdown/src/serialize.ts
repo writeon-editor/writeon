@@ -1,5 +1,5 @@
-import { DEFAULT_PROTOCOLS, type DocJSON, isAllowedUrl } from '@mfsv-rte/core'
-import { docFromJSON, type Extension } from '@mfsv-rte/core/extension'
+import { DEFAULT_PROTOCOLS, type DocJSON, isAllowedUrl } from '@writeon/core'
+import { docFromJSON, type Extension } from '@writeon/core/extension'
 import type { Mark, Node as PMNode } from 'prosemirror-model'
 import { schemaFor } from './schema'
 
@@ -46,7 +46,7 @@ const BUILT_IN_MARKS: Readonly<Record<string, MarkdownMarkSerializer>> = {
  *
  * @example
  * ```ts
- * const { toMarkdown } = await import('@mfsv-rte/markdown')
+ * const { toMarkdown } = await import('@writeon/markdown')
  * const markdown = toMarkdown(editor.getJSON(), { extensions })
  * ```
  */

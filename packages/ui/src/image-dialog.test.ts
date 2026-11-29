@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
-import { advancedSchema } from '@mfsv-rte/advanced/schema'
-import { createEditor, type DocJSON, type Editor, type NodeJSON } from '@mfsv-rte/core'
-import { basic } from '@mfsv-rte/core/presets'
+import { advancedSchema } from '@writeon/advanced/schema'
+import { createEditor, type DocJSON, type Editor, type NodeJSON } from '@writeon/core'
+import { basic } from '@writeon/core/presets'
 import { NodeSelection } from 'prosemirror-state'
 import { afterEach, describe, expect, it } from 'vitest'
 import { applyProps } from './dom'

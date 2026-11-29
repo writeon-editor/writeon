@@ -2,10 +2,10 @@
  * React components for the default kit: `<Toolbar>` and `<Advanced>`.
  *
  * @packageDocumentation
- * @module @mfsv-rte/kit/react
+ * @module @writeon/kit/react
  */
 
-import type { Editor } from '@mfsv-rte/core'
+import type { Editor } from '@writeon/core'
 import { createElement, type ReactElement, useEffect, useRef } from 'react'
 import type { KitAdvanced, KitAdvancedOptions } from './advanced'
 import { type KitToolbarOptions, mountToolbar } from './toolbar'
@@ -21,8 +21,8 @@ export interface ToolbarProps extends KitToolbarOptions {
  *
  * @example
  * ```tsx
- * import '@mfsv-rte/kit/style.css'
- * import { Toolbar } from '@mfsv-rte/kit/react'
+ * import '@writeon/kit/style.css'
+ * import { Toolbar } from '@writeon/kit/react'
  *
  * <div className="rte-root">
  *   <Toolbar editor={editor} messages={uz} />

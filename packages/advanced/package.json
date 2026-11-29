@@ -1,34 +1,34 @@
 {
-  "name": "@mfsv-rte/advanced",
+  "name": "@writeon/advanced",
   "version": "0.0.0",
-  "description": "Advanced mode for mfsv-rte: task lists, code blocks and more, loaded on demand",
+  "description": "Advanced mode for Writeon: task lists, code blocks and more, loaded on demand",
   "license": "MIT",
   "author": "Ma'ruf Sheraliyev (https://github.com/mfs1011)",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/mfsv-rte/mfsv-rte.git",
+    "url": "git+https://github.com/writeon-editor/writeon.git",
     "directory": "packages/advanced"
   },
   "type": "module",
   "sideEffects": false,
   "exports": {
     ".": {
-      "@mfsv-rte/source": "./src/index.ts",
+      "@writeon/source": "./src/index.ts",
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
     "./schema": {
-      "@mfsv-rte/source": "./src/schema.ts",
+      "@writeon/source": "./src/schema.ts",
       "types": "./dist/schema.d.ts",
       "import": "./dist/schema.js"
     },
     "./formatting": {
-      "@mfsv-rte/source": "./src/formatting.ts",
+      "@writeon/source": "./src/formatting.ts",
       "types": "./dist/formatting.d.ts",
       "import": "./dist/formatting.js"
     },
     "./embed": {
-      "@mfsv-rte/source": "./src/embed.ts",
+      "@writeon/source": "./src/embed.ts",
       "types": "./dist/embed.d.ts",
       "import": "./dist/embed.js"
     },
@@ -45,10 +45,10 @@
     "prosemirror-tables": "^1.8.5"
   },
   "devDependencies": {
-    "@mfsv-rte/core": "workspace:^",
-    "@mfsv-rte/html": "workspace:^",
-    "@mfsv-rte/markdown": "workspace:^",
-    "@mfsv-rte/server": "workspace:^",
+    "@writeon/core": "workspace:^",
+    "@writeon/html": "workspace:^",
+    "@writeon/markdown": "workspace:^",
+    "@writeon/server": "workspace:^",
     "prosemirror-commands": "^1.7.2",
     "prosemirror-inputrules": "^1.7.0",
     "prosemirror-keymap": "^1.2.3",
@@ -59,7 +59,7 @@
     "prosemirror-view": "^1.44.0"
   },
   "peerDependencies": {
-    "@mfsv-rte/core": "workspace:^",
+    "@writeon/core": "workspace:^",
     "prosemirror-commands": "^1.7.2",
     "prosemirror-inputrules": "^1.7.0",
     "prosemirror-keymap": "^1.2.3",

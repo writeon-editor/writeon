@@ -1,5 +1,5 @@
-import type { Command } from '@mfsv-rte/core'
-import { defineExtension, type Extension } from '@mfsv-rte/core/extension'
+import type { Command } from '@writeon/core'
+import { defineExtension, type Extension } from '@writeon/core/extension'
 import { exitCode, newlineInCode, setBlockType } from 'prosemirror-commands'
 import { textblockTypeInputRule } from 'prosemirror-inputrules'
 import { TextSelection } from 'prosemirror-state'

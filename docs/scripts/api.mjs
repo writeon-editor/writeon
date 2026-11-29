@@ -23,7 +23,7 @@ for (const name of readdirSync(packages).sort()) {
   const pkg = JSON.parse(readFileSync(file, 'utf8'))
   names.push(pkg.name)
   for (const target of Object.values(pkg.exports ?? {})) {
-    const source = typeof target === 'object' ? target['@mfsv-rte/source'] : undefined
+    const source = typeof target === 'object' ? target['@writeon/source'] : undefined
     if (source?.endsWith('.ts')) entryPoints.push(join(dirname(file), source))
   }
 }

@@ -1,5 +1,5 @@
 ---
-'@mfsv-rte/ui': patch
+'@writeon/ui': patch
 ---
 
 A menu closed right after opening no longer moves focus to an item a frame later.

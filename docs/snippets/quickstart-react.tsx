@@ -1,11 +1,11 @@
-import type { DocJSON } from '@mfsv-rte/core'
-import { toggleBold } from '@mfsv-rte/core/commands'
-import { basic } from '@mfsv-rte/core/presets'
+import type { DocJSON } from '@writeon/core'
+import { toggleBold } from '@writeon/core/commands'
+import { basic } from '@writeon/core/presets'
 import {
   EditorContent,
   useEditor,
   useEditorState,
-} from '@mfsv-rte/react'
+} from '@writeon/react'
 
 // Create the extensions once, outside components.
 const extensions = basic()

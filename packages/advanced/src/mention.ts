@@ -1,4 +1,4 @@
-import type { Command } from '@mfsv-rte/core'
+import type { Command } from '@writeon/core'
 
 /** Attributes of a mention node. */
 export interface MentionAttrs {

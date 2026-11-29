@@ -4,7 +4,7 @@ description: "Build your own toolbar on the headless controllers, keeping keyboa
 
 # Your own toolbar
 
-The kit is optional. With `@mfsv-rte/ui` you keep the keyboard support and ARIA and write your own markup, for example with Tailwind:
+The kit is optional. With `@writeon/ui` you keep the keyboard support and ARIA and write your own markup, for example with Tailwind:
 
 <<< @/snippets/headless-react.tsx
 

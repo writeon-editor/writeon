@@ -1,4 +1,4 @@
-import { defineExtension, type Extension } from '@mfsv-rte/core/extension'
+import { defineExtension, type Extension } from '@writeon/core/extension'
 import { Plugin } from 'prosemirror-state'
 
 const WORD = /urn:schemas-microsoft-com:office|class="?Mso|mso-list/i
@@ -120,7 +120,7 @@ function removeComments(root: Node): void {
  *
  * @example
  * ```ts
- * import { officePaste } from '@mfsv-rte/html'
+ * import { officePaste } from '@writeon/html'
  * createEditor({ extensions: [...basic(), officePaste()], label: 'Text' })
  * ```
  */
