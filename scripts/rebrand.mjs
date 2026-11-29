@@ -37,9 +37,12 @@ function rules(old) {
   ]
 }
 
+// Changelogs describe history ("were @old/*"): neither rewritten nor checked.
+const HISTORY = /(^|\/)(CHANGELOG\.md$|\.changeset\/)/
+
 const files = execFileSync('git', ['ls-files'], { cwd: root, encoding: 'utf8' })
   .split('\n')
-  .filter((file) => file && TEXT.test(file) && !SKIP.has(file))
+  .filter((file) => file && TEXT.test(file) && !SKIP.has(file) && !HISTORY.test(file))
 
 let changed = 0
 const left = []
