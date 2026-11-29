@@ -50,7 +50,12 @@
     "name": "@mfsv-rte/html toHTML (SSR / server render)",
     "path": "packages/html/dist/index.js",
     "import": "{ toHTML }",
-    "ignore": ["@mfsv-rte/core", "prosemirror-model"],
+    "ignore": [
+      "@mfsv-rte/core",
+      "@mfsv-rte/core/extension",
+      "prosemirror-model",
+      "prosemirror-state"
+    ],
     "limit": "1.5 KB",
     "gzip": true
   },
@@ -58,7 +63,12 @@
     "name": "@mfsv-rte/html fromHTML + toHTML",
     "path": "packages/html/dist/index.js",
     "import": "{ fromHTML, toHTML }",
-    "ignore": ["@mfsv-rte/core", "prosemirror-model"],
+    "ignore": [
+      "@mfsv-rte/core",
+      "@mfsv-rte/core/extension",
+      "prosemirror-model",
+      "prosemirror-state"
+    ],
     "limit": "2 KB",
     "gzip": true
   },
@@ -66,8 +76,40 @@
     "name": "@mfsv-rte/markdown (fromMarkdown + toMarkdown, incl. marked)",
     "path": "packages/markdown/dist/index.js",
     "import": "{ fromMarkdown, toMarkdown }",
-    "ignore": ["@mfsv-rte/core", "prosemirror-model"],
+    "ignore": [
+      "@mfsv-rte/core",
+      "@mfsv-rte/core/extension",
+      "prosemirror-model",
+      "prosemirror-state"
+    ],
     "limit": "21 KB",
+    "gzip": true
+  },
+  {
+    "name": "@mfsv-rte/html officePaste",
+    "path": "packages/html/dist/index.js",
+    "import": "{ officePaste }",
+    "ignore": [
+      "@mfsv-rte/core",
+      "@mfsv-rte/core/extension",
+      "prosemirror-model",
+      "prosemirror-state"
+    ],
+    "limit": "1.5 KB",
+    "gzip": true
+  },
+  {
+    "name": "@mfsv-rte/markdown/paste (incl. its lazy parser chunk, excl. marked)",
+    "path": "packages/markdown/dist/paste.js",
+    "import": "{ markdownPaste }",
+    "ignore": [
+      "@mfsv-rte/core",
+      "@mfsv-rte/core/extension",
+      "prosemirror-model",
+      "prosemirror-state",
+      "marked"
+    ],
+    "limit": "3 KB",
     "gzip": true
   }
 ]

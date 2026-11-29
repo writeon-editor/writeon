@@ -27,10 +27,12 @@
   },
   "devDependencies": {
     "@mfsv-rte/core": "workspace:^",
-    "prosemirror-model": "^1.25.13"
+    "prosemirror-model": "^1.25.13",
+    "prosemirror-state": "^1.4.4"
   },
   "peerDependencies": {
     "@mfsv-rte/core": "workspace:^",
-    "prosemirror-model": "^1.25.13"
+    "prosemirror-model": "^1.25.13",
+    "prosemirror-state": "^1.4.4"
   }
 }

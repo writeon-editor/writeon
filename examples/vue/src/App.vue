@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { type DocJSON, debounce, type Editor } from '@mfsv-rte/core'
 import { basic } from '@mfsv-rte/core/presets'
-import { fromHTML } from '@mfsv-rte/html'
+import { fromHTML, officePaste } from '@mfsv-rte/html'
+import { markdownPaste } from '@mfsv-rte/markdown/paste'
 import { toSafeHTML, validate } from '@mfsv-rte/server'
 import { EditorContent, useEditor } from '@mfsv-rte/vue'
 import { sampleDoc, sampleImportHTML } from 'example-shared/sample-doc'
@@ -11,7 +12,7 @@ import ThemeSwitch from './ThemeSwitch.vue'
 import Toolbar from './Toolbar.vue'
 
 // Define extensions once (the server would import the same list).
-const extensions = basic()
+const extensions = [...basic(), officePaste(), markdownPaste()]
 
 const doc = shallowRef<DocJSON>(sampleDoc)
 const readOnly = ref(false)

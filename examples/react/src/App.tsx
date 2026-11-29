@@ -1,6 +1,7 @@
 import { type DocJSON, debounce, type Editor } from '@mfsv-rte/core'
 import { basic } from '@mfsv-rte/core/presets'
-import { fromHTML } from '@mfsv-rte/html'
+import { fromHTML, officePaste } from '@mfsv-rte/html'
+import { markdownPaste } from '@mfsv-rte/markdown/paste'
 import { EditorContent, useEditor } from '@mfsv-rte/react'
 import { toSafeHTML, validate } from '@mfsv-rte/server'
 import { sampleDoc, sampleImportHTML } from 'example-shared/sample-doc'
@@ -9,7 +10,7 @@ import { ThemeSwitch } from './ThemeSwitch'
 import { Toolbar } from './Toolbar'
 
 // Define extensions once, outside components (the server would import the same list).
-const extensions = basic()
+const extensions = [...basic(), officePaste(), markdownPaste()]
 
 export function App() {
   const [doc, setDoc] = useState<DocJSON>(sampleDoc)
