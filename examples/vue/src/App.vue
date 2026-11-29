@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import { type DocJSON, debounce, type Editor } from '@mfsv-rte/core'
 import { basic } from '@mfsv-rte/core/presets'
+import { fromHTML } from '@mfsv-rte/html'
 import { toSafeHTML, validate } from '@mfsv-rte/server'
 import { EditorContent, useEditor } from '@mfsv-rte/vue'
-import { sampleDoc } from 'example-shared/sample-doc'
+import { sampleDoc, sampleImportHTML } from 'example-shared/sample-doc'
 import { computed, ref, shallowRef } from 'vue'
 import Panel from './Panel.vue'
 import ThemeSwitch from './ThemeSwitch.vue'
@@ -14,6 +15,8 @@ const extensions = basic()
 
 const doc = shallowRef<DocJSON>(sampleDoc)
 const readOnly = ref(false)
+const importHTML = ref(sampleImportHTML)
+const loadHTML = (): void => editor.setContent(fromHTML(importHTML.value, { extensions }))
 
 const editor = useEditor({
   extensions,
@@ -58,6 +61,28 @@ const json = computed(() => JSON.stringify(doc.value, null, 2))
         :editor="editor"
         class="prose prose-zinc dark:prose-invert max-w-none px-6 py-5 prose-headings:tracking-tight prose-a:text-emerald-700 dark:prose-a:text-emerald-400 prose-code:rounded prose-code:bg-zinc-100 dark:prose-code:bg-zinc-800 prose-code:px-1.5 prose-code:py-0.5 prose-code:font-normal prose-code:before:content-none prose-code:after:content-none [&_.ProseMirror]:min-h-64 [&_.ProseMirror]:outline-none"
       />
+    </section>
+
+    <section class="mt-6 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900">
+      <h2 class="border-b border-zinc-200 dark:border-zinc-800 px-4 py-2 text-xs font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
+        <label for="import-html">fromHTML — HTML import (xavfli qismlar tashlanadi)</label>
+      </h2>
+      <div class="flex flex-col gap-3 p-4">
+        <textarea
+          id="import-html"
+          v-model="importHTML"
+          rows="6"
+          spellcheck="false"
+          class="w-full rounded-md border border-zinc-300 dark:border-zinc-700 bg-transparent p-2 font-mono text-xs focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-100 dark:focus:ring-emerald-500/30"
+        />
+        <button
+          type="button"
+          class="self-start h-8 rounded-md bg-emerald-700 px-3 text-sm font-medium text-white hover:bg-emerald-600"
+          @click="loadHTML"
+        >
+          Editorga yuklash
+        </button>
+      </div>
     </section>
 
     <div class="mt-6 grid gap-4 md:grid-cols-2">

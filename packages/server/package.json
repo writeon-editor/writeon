@@ -25,6 +25,9 @@
     "build": "tsdown",
     "typecheck": "tsc -p tsconfig.json"
   },
+  "dependencies": {
+    "@mfsv-rte/html": "workspace:^"
+  },
   "devDependencies": {
     "@mfsv-rte/core": "workspace:^",
     "prosemirror-model": "^1.25.13"

@@ -68,22 +68,43 @@ export function useEditorState<T>(
   return state
 }
 
+export interface EditorContentProps {
+  editor: Editor
+  /**
+   * HTML shown until the editor mounts, so server-rendered pages (Nuxt) show
+   * the content at once instead of an empty box. Make it with `toHTML()` from
+   * `@mfsv-rte/html`, from the same document you pass as `content`. Only the
+   * first value is used; the editor owns the DOM after mount.
+   */
+  html?: string | undefined
+}
+
 /**
  * The editable area. Renders a wrapper `<div>` that receives fallthrough
  * attributes (`class`, `id`, `data-*`) and an inner `<div>` that the editor
  * owns, so Vue and ProseMirror never patch the same element's attributes.
  */
-export const EditorContent: DefineSetupFnComponent<{ editor: Editor }> = defineComponent(
-  (props: { editor: Editor }) => {
+export const EditorContent: DefineSetupFnComponent<EditorContentProps> = defineComponent(
+  (props: EditorContentProps) => {
     // A plain ref (not useTemplateRef) keeps Vue 3.3 support.
     const root = ref<HTMLElement | null>(null)
+    // Frozen: a new string later must never make Vue overwrite the editor's DOM.
+    const initial = props.html
     onMounted(() => {
       if (root.value) props.editor.mount(root.value)
     })
     onBeforeUnmount(() => props.editor.unmount())
-    return () => h('div', [h('div', { ref: root })])
+    return () =>
+      h('div', [
+        h(
+          'div',
+          initial === undefined
+            ? { ref: root }
+            : { ref: root, class: 'ProseMirror', innerHTML: initial },
+        ),
+      ])
   },
-  { name: 'EditorContent', props: ['editor'] },
+  { name: 'EditorContent', props: ['editor', 'html'] },
 )
 
 export {

@@ -27,6 +27,7 @@
   },
   "devDependencies": {
     "@mfsv-rte/core": "workspace:^",
+    "@mfsv-rte/html": "workspace:^",
     "@testing-library/react": "16.3.3",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",

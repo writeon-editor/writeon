@@ -105,6 +105,18 @@ export function useEditorState<T>(
 
 export interface EditorContentProps extends HTMLAttributes<HTMLDivElement> {
   editor: Editor
+  /**
+   * HTML shown until the editor mounts, so server-rendered pages (Next.js,
+   * Remix) show the content at once instead of an empty box. Make it with
+   * `toHTML()` from `@mfsv-rte/html`, from the same document you pass as
+   * `content`. Only the first value is used; the editor owns the DOM after mount.
+   *
+   * @example
+   * ```tsx
+   * <EditorContent editor={editor} html={toHTML(doc, { extensions })} />
+   * ```
+   */
+  html?: string | undefined
 }
 
 /**
@@ -113,8 +125,10 @@ export interface EditorContentProps extends HTMLAttributes<HTMLDivElement> {
  * Keeping them separate stops React and ProseMirror from fighting over the
  * same element's attributes (ProseMirror adds `class="ProseMirror"`, `role`, ARIA).
  */
-export function EditorContent({ editor, ...rest }: EditorContentProps): ReactElement {
+export function EditorContent({ editor, html, ...rest }: EditorContentProps): ReactElement {
   const ref = useRef<HTMLDivElement>(null)
+  // Frozen: a new string later must never make React overwrite the editor's DOM.
+  const [initial] = useState(() => (html === undefined ? undefined : { __html: html }))
 
   useIsomorphicLayoutEffect(() => {
     const element = ref.current
@@ -123,7 +137,14 @@ export function EditorContent({ editor, ...rest }: EditorContentProps): ReactEle
     return () => editor.unmount()
   }, [editor])
 
-  return createElement('div', rest, createElement('div', { ref }))
+  return createElement(
+    'div',
+    rest,
+    createElement(
+      'div',
+      initial ? { ref, className: 'ProseMirror', dangerouslySetInnerHTML: initial } : { ref },
+    ),
+  )
 }
 
 export {

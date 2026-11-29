@@ -1,0 +1,36 @@
+{
+  "name": "@mfsv-rte/html",
+  "version": "0.0.0",
+  "description": "Convert mfsv-rte documents to and from HTML; safe server-side rendering without a DOM",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mfsv-rte/mfsv-rte.git",
+    "directory": "packages/html"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "@mfsv-rte/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@mfsv-rte/core": "workspace:^",
+    "prosemirror-model": "^1.25.13"
+  },
+  "peerDependencies": {
+    "@mfsv-rte/core": "workspace:^",
+    "prosemirror-model": "^1.25.13"
+  }
+}

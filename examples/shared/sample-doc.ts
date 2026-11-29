@@ -53,3 +53,11 @@ export const sampleDoc: DocJSON = {
 function li(text: string) {
   return { type: 'listItem', content: [{ type: 'paragraph', content: [{ type: 'text', text }] }] }
 }
+
+/** HTML for the import demo: some real markup plus things the schema must drop. */
+export const sampleImportHTML = `<h2>Word yoki saytdan olingan matn</h2>
+<p style="color:red" onclick="alert(1)">Oddiy <b>qalin</b>, <i>kursiv</i> va <a href="https://epa.uz">havola</a>.</p>
+<p><a href="javascript:alert(1)">Xavfli havola</a> matn bo'lib qoladi.</p>
+<img src="x" onerror="alert('xss')">
+<script>alert('xss')</script>
+<ul><li>birinchi</li><li>ikkinchi</li></ul>`
