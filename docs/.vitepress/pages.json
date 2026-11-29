@@ -11,5 +11,5 @@
     "headless-ui",
     "ai"
   ],
-  "recipes": ["upload-s3", "mentions", "custom-extension", "custom-toolbar"]
+  "recipes": ["upload-s3", "mentions", "custom-blocks", "custom-extension", "custom-toolbar"]
 }

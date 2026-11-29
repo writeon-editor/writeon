@@ -37,5 +37,8 @@
   "The values your design allows. Documents store only the ids.": "Dizayningiz ruxsat bergan qiymatlar. Hujjatlarda faqat id'lar saqlanadi.",
   "On the selection, or on what is typed next.": "Belgilangan matnga yoki keyin yoziladigan matnga.",
   "On the selected paragraphs and headings.": "Belgilangan paragraf va sarlavhalarga.",
-  "null removes the font or the colour.": "null shrift yoki rangni olib tashlaydi."
+  "null removes the font or the colour.": "null shrift yoki rangni olib tashlaydi.",
+  "The blocks your front end knows how to render.": "Front'ingiz chiza oladigan bloklar.",
+  "Fails (returns false) while a required field is missing.": "Majburiy maydon to'ldirilmaguncha ishlamaydi (false qaytaradi).",
+  "With the block selected: change its settings.": "Blok tanlangan holda: sozlamalarini o'zgartirish."
 }
