@@ -24,6 +24,8 @@ export interface ToolbarOptions {
   label?: string
   orientation?: 'horizontal' | 'vertical'
   messages?: Partial<Messages>
+  /** Set the native `title` tooltip on items. Turn off when you use `createTooltip()`. Default true. */
+  title?: boolean
 }
 
 export interface ToolbarState {
@@ -155,7 +157,12 @@ export function createToolbar(editor: Editor, options: ToolbarOptions): Toolbar 
       if (!item) throw new Error(`[mfsv-rte] Unknown toolbar item "${id}".`)
       const isToggle = item.isActive !== undefined
       const pressed = state.active[id] === true
-      const title = item.shortcut ? `${item.label} (${displayShortcut(item.shortcut)})` : item.label
+      const title =
+        options.title === false
+          ? undefined
+          : item.shortcut
+            ? `${item.label} (${displayShortcut(item.shortcut)})`
+            : item.label
       return {
         attrs: {
           type: 'button',

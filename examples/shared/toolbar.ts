@@ -32,3 +32,7 @@ export const blockTypePreview: Record<string, string> = {
   heading2: 'text-base font-bold',
   heading3: 'text-sm font-bold',
 }
+
+/** Tooltip look, shared by both examples (dark tooltip on light theme and the reverse). */
+export const tooltipClass =
+  'pointer-events-auto absolute left-1/2 top-full z-20 mt-2 -translate-x-1/2 whitespace-nowrap rounded-md bg-zinc-900 px-2 py-1 text-xs font-medium text-white shadow-lg dark:bg-zinc-100 dark:text-zinc-900'

@@ -21,7 +21,7 @@ export {
 } from './menu'
 export { en, type Messages, resolveMessages } from './messages'
 export { ariaShortcut, displayShortcut, isApplePlatform, matchesShortcut } from './platform'
-export type { ElementProps, UIEvent, UIEventName } from './props'
+export { type ElementProps, mergeElementProps, type UIEvent, type UIEventName } from './props'
 export {
   createToolbar,
   format,
@@ -30,3 +30,10 @@ export {
   type ToolbarOptions,
   type ToolbarState,
 } from './toolbar'
+export {
+  createTooltip,
+  type Tooltip,
+  type TooltipOptions,
+  type TooltipState,
+  type TooltipTriggerOptions,
+} from './tooltip'

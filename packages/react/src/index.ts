@@ -127,12 +127,15 @@ export function EditorContent({ editor, ...rest }: EditorContentProps): ReactEle
 }
 
 export {
+  mergeProps,
   type ReactProps,
   toReactProps,
   type UseLinkPopoverResult,
   type UseMenuResult,
   type UseToolbarResult,
+  type UseTooltipResult,
   useLinkPopover,
   useMenu,
   useToolbar,
+  useTooltip,
 } from './ui'
