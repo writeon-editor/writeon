@@ -28,6 +28,10 @@ pnpm --filter example-react dev   # http://localhost:5181
 pnpm --filter example-vue dev     # http://localhost:5182
 ```
 
+## Author
+
+[Ma'ruf Sheraliyev](https://github.com/mfs1011)
+
 ## License
 
 [MIT](./LICENSE)

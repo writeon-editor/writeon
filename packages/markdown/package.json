@@ -3,6 +3,7 @@
   "version": "0.0.0",
   "description": "Convert mfsv-rte documents to and from Markdown, without a DOM",
   "license": "MIT",
+  "author": "Ma'ruf Sheraliyev (https://github.com/mfs1011)",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/mfsv-rte/mfsv-rte.git",
