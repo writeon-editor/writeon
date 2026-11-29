@@ -1,0 +1,32 @@
+import type { Editor } from '@mfsv-rte/core'
+import { createElement, type ReactElement, useEffect, useRef } from 'react'
+import { type KitToolbarOptions, mountToolbar } from './toolbar'
+
+export interface ToolbarProps extends KitToolbarOptions {
+  editor: Editor
+}
+
+/**
+ * The default kit toolbar for React. Options are read once, on mount.
+ *
+ * @example
+ * ```tsx
+ * import '@mfsv-rte/kit/style.css'
+ * import { Toolbar } from '@mfsv-rte/kit/react'
+ *
+ * <div className="rte-root">
+ *   <Toolbar editor={editor} messages={uz} />
+ *   <EditorContent editor={editor} className="rte-content" />
+ * </div>
+ * ```
+ */
+export function Toolbar({ editor, ...options }: ToolbarProps): ReactElement {
+  const ref = useRef<HTMLDivElement>(null)
+  // Options are read once, on mount (documented), so only the editor is a dependency.
+  useEffect(() => {
+    if (!ref.current) return
+    const toolbar = mountToolbar(ref.current, editor, options)
+    return () => toolbar.destroy()
+  }, [editor])
+  return createElement('div', { ref, className: 'rte-kit-host' })
+}

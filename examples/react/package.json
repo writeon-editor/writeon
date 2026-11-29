@@ -12,6 +12,7 @@
     "@mfsv-rte/advanced": "workspace:*",
     "@mfsv-rte/core": "workspace:*",
     "@mfsv-rte/html": "workspace:*",
+    "@mfsv-rte/kit": "workspace:*",
     "@mfsv-rte/markdown": "workspace:*",
     "@mfsv-rte/react": "workspace:*",
     "@mfsv-rte/server": "workspace:*",

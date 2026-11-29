@@ -33,6 +33,8 @@ export function applyTheme(theme: Theme): () => void {
   const update = (): void => {
     const dark = theme === 'dark' || (theme === 'system' && media.matches)
     document.documentElement.classList.toggle('dark', dark)
+    // The default kit reads data-theme.
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light'
   }
   update()
   if (theme !== 'system') return () => {}
