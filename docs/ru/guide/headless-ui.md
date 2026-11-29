@@ -14,13 +14,13 @@ source: f3bd4ded
 
 `applyProps(element, props)` применяет результат prop getter'а к DOM-элементу; вызывайте его снова после каждого изменения.
 
-<<< @/snippets/headless-vanilla.ts
+<<< @/snippets/l10n/ru/headless-vanilla.ts
 
 ## React и Vue
 
 Адаптеры оборачивают каждый контроллер в хук, который возвращает props для фреймворка (`useToolbar`, `useMenu`, `useLinkPopover`, `useTooltip`, `useImageDialog`, `useBubbleMenu`, `useSuggestionMenu`).
 
-<<< @/snippets/headless-react.tsx
+<<< @/snippets/l10n/ru/headless-react.tsx
 
 ## Позиционирование
 

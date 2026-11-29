@@ -6,7 +6,7 @@ source: 662b1d80
 
 Mention (eslatma) uchun standart kit'ga `mentions` sifatida qidiruv funksiyasini bering:
 
-<<< @/snippets/mentions.ts
+<<< @/snippets/l10n/uz/mentions.ts
 
 - Menyu so'z boshidagi `@`'dan keyin ochiladi va bo'shliq, Escape bosilganda yoki hech narsa mos kelmaganda yopiladi.
 - Kishini tanlash `id` va `label`'li mention node'ini qo'shadi; `id` siz saqlab, keyinroq aniqlaydigan qiymatdir. Ikkalasini ham schema tekshiradi.

@@ -6,7 +6,7 @@ source: 5ff4452c
 
 Kit (tayyor to'plam) majburiy emas. `@mfsv-rte/ui` bilan klaviatura qo'llab-quvvatlashi va ARIA saqlanib qoladi, markup'ni esa o'zingiz yozasiz, masalan Tailwind bilan:
 
-<<< @/snippets/headless-react.tsx
+<<< @/snippets/l10n/uz/headless-react.tsx
 
 `getItemProps()`'dan nimalar olasiz: `type="button"`, `aria-label`, yoqib-o'chiriladigan tugmalar uchun `aria-pressed`, `aria-keyshortcuts`, command bu yerda ishlay olmasa `disabled`, harakatlanuvchi (roving) `tabindex` va tugma bosilganda muharrirdagi belgilangan joyni saqlab qoladigan ishlovchilar.
 

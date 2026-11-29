@@ -9,6 +9,8 @@ docs/.vitepress/cache/
 # generated API reference (docs/scripts/api.mjs); index.md is hand-written
 docs/api/*
 !docs/api/index.md
+# snippet copies with translated comments (docs/scripts/snippets.mjs)
+docs/snippets/l10n/
 
 # test artifacts
 playwright-report/

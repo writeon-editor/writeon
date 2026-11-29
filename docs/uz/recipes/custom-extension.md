@@ -6,7 +6,7 @@ source: 72f00448
 
 Extension (kengaytma) `defineExtension()` bilan yasalgan fabrika funksiyadir. Quyidagisi command, tezkor tugma va Markdown uslubidagi input rule bilan birga highlight (ajratib ko'rsatish) mark'ini qo'shadi:
 
-<<< @/snippets/custom-extension.ts
+<<< @/snippets/l10n/uz/custom-extension.ts
 
 Extension qismlari:
 
