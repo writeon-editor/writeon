@@ -34,6 +34,7 @@ const uz: Messages = {
   imageInsert: 'Qo‘shish',
   imageSave: 'Saqlash',
   cancel: 'Bekor qilish',
+  suggestionCount: '{count} ta taklif',
 }
 
 export default uz

@@ -36,6 +36,14 @@ export { en, type Messages, resolveMessages } from './messages'
 export { ariaShortcut, displayShortcut, isApplePlatform, matchesShortcut } from './platform'
 export { type ElementProps, mergeElementProps, type UIEvent, type UIEventName } from './props'
 export {
+  createSuggestionMenu,
+  filterSuggestions,
+  type SuggestionItem,
+  type SuggestionMenu,
+  type SuggestionMenuOptions,
+  type SuggestionMenuState,
+} from './suggestion'
+export {
   createToolbar,
   format,
   type Toolbar,

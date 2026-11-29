@@ -5,6 +5,7 @@ import {
   createImageDialog,
   createLinkPopover,
   createMenu,
+  createSuggestionMenu,
   createToolbar,
   createTooltip,
   type ElementProps,
@@ -15,6 +16,8 @@ import {
   type MenuItem,
   type MenuOptions,
   type MenuState,
+  type SuggestionMenuOptions,
+  type SuggestionMenuState,
   type ToolbarItem,
   type ToolbarOptions,
   type ToolbarState,
@@ -98,6 +101,39 @@ export function useToolbar(editor: Editor, options: ToolbarOptions): UseToolbarR
         },
       }
     },
+  }
+}
+
+export interface UseSuggestionMenuResult {
+  readonly state: Readonly<ShallowRef<SuggestionMenuState>>
+  /** Where the trigger character is; give it to your positioning code. */
+  readonly reference: VirtualReference
+  select(id: string): void
+  dismiss(): void
+  getListboxProps(): VueProps
+  getOptionProps(id: string): VueProps
+  getStatusProps(): VueProps
+}
+
+/**
+ * An inline list opened by a typed character: slash commands (`/`) or
+ * mentions (`@`). Focus stays in the editor; arrows, Enter/Tab and Escape
+ * drive the list. Options are read once.
+ */
+export function useSuggestionMenu(
+  editor: Editor,
+  options: SuggestionMenuOptions,
+): UseSuggestionMenuResult {
+  const menu = createSuggestionMenu(editor, options)
+  const state = track(menu)
+  return {
+    state,
+    reference: menu.reference,
+    select: (id) => menu.select(id),
+    dismiss: () => menu.dismiss(),
+    getListboxProps: () => (void state.value, toVueProps(menu.getListboxProps())),
+    getOptionProps: (id) => (void state.value, toVueProps(menu.getOptionProps(id))),
+    getStatusProps: () => (void state.value, toVueProps(menu.getStatusProps())),
   }
 }
 

@@ -26,12 +26,6 @@ const upload = (): void => {
   image.close()
   pickImageFile(props.editor)
 }
-// Emerald theme for the Vue example's dialog; one shade darker keeps white text at 4.5:1.
-const accent = (classes: string): string =>
-  classes
-    .replaceAll('indigo-600', 'emerald-700')
-    .replaceAll('indigo-500', 'emerald-600')
-    .replaceAll('indigo', 'emerald')
 
 const button =
   'inline-flex h-8 min-w-8 items-center justify-center rounded-md px-2 text-sm font-medium text-zinc-700 dark:text-zinc-300 ' +
@@ -165,11 +159,11 @@ const separator = 'mx-1 h-5 w-px bg-zinc-200 dark:bg-zinc-700'
         <form v-bind="image.getFormProps()" :class="dialogClass.form">
           <label :class="dialogClass.label">
             {{ uz.imageUrl }}
-            <input v-bind="image.getSrcInputProps()" :class="accent(dialogClass.input)" />
+            <input v-bind="image.getSrcInputProps()" :class="dialogClass.inputEmerald" />
           </label>
           <label :class="dialogClass.label">
             {{ uz.imageAlt }}
-            <input v-bind="image.getAltInputProps()" :class="accent(dialogClass.input)" />
+            <input v-bind="image.getAltInputProps()" :class="dialogClass.inputEmerald" />
             <span v-bind="image.getAltHintProps()" :class="dialogClass.hint">{{ uz.imageAltHint }}</span>
           </label>
           <label :class="dialogClass.check">
@@ -187,7 +181,7 @@ const separator = 'mx-1 h-5 w-px bg-zinc-200 dark:bg-zinc-700'
               Kompyuterdan yuklash
             </button>
             <button v-bind="image.getCancelProps()" :class="dialogClass.secondary">{{ uz.cancel }}</button>
-            <button type="submit" :class="accent(dialogClass.primary)">
+            <button type="submit" :class="dialogClass.primaryEmerald">
               {{ image.state.value.mode === 'edit' ? uz.imageSave : uz.imageInsert }}
             </button>
           </div>

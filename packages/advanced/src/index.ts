@@ -13,6 +13,7 @@ export type {
   UploadResult,
 } from './image'
 export { ImageUploadError, imageUpload, insertImage, updateImage, uploadImages } from './image'
+export { insertMention, type MentionAttrs } from './mention'
 export type { AdvancedSchemaOptions, ImageSourceOptions } from './schema'
 export { advancedSchema, isAllowedImageSrc } from './schema'
 export {

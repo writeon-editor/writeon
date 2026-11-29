@@ -31,6 +31,9 @@ export async function enableAdvanced(
   ])
 }
 
+/** The loaded advanced module, or undefined before advanced mode is on. */
+export const loadedAdvanced = (): AdvancedModule | undefined => advanced
+
 /** Open a file picker and upload the chosen images. Needs advanced mode (imageUpload). */
 export function pickImageFile(editor: Editor): void {
   if (!advanced) return
@@ -116,4 +119,6 @@ export const advancedContentClass =
   // Tables: borders, compact cells, and the cell selection prosemirror-tables marks with .selectedCell.
   '[&_table]:w-full [&_table]:border-collapse [&_td]:border [&_th]:border [&_td]:border-zinc-300 [&_th]:border-zinc-300 dark:[&_td]:border-zinc-700 dark:[&_th]:border-zinc-700 ' +
   '[&_td]:px-2 [&_th]:px-2 [&_td]:align-top [&_th]:bg-zinc-50 dark:[&_th]:bg-zinc-800/60 [&_td>p]:my-1 [&_th>p]:my-1 ' +
-  '[&_.selectedCell]:bg-indigo-100 dark:[&_.selectedCell]:bg-indigo-500/25'
+  '[&_.selectedCell]:bg-indigo-100 dark:[&_.selectedCell]:bg-indigo-500/25 ' +
+  // Mentions.
+  '[&_[data-type=mention]]:rounded [&_[data-type=mention]]:bg-indigo-50 [&_[data-type=mention]]:px-1 [&_[data-type=mention]]:font-medium [&_[data-type=mention]]:text-indigo-700 dark:[&_[data-type=mention]]:bg-indigo-500/20 dark:[&_[data-type=mention]]:text-indigo-300'

@@ -124,13 +124,24 @@ const CELL_ATTRS = {
   colwidth: { default: null, validate: validateColwidth },
 }
 
+const isMentionPart = (value: unknown): value is string =>
+  typeof value === 'string' && value.trim() !== '' && value.length <= 200
+
+function validateMentionPart(value: unknown): void {
+  if (!isMentionPart(value)) {
+    throw new RangeError(
+      '[mfsv-rte] mention id and label must be non-empty strings of up to 200 characters',
+    )
+  }
+}
+
 export interface AdvancedSchemaOptions {
   image?: ImageSourceOptions
 }
 
 /**
  * The node types of advanced mode, without their behaviour: task lists,
- * code blocks, images and tables. Add it to `createEditor()` so documents that use these nodes
+ * code blocks, images, tables and mentions. Add it to `createEditor()` so documents that use these nodes
  * load and display everywhere (in basic mode the content stays visible and
  * its text editable), then turn on the behaviour with
  * `editor.enable(() => import('@mfsv-rte/advanced'))`. Small, always loaded.
@@ -143,6 +154,34 @@ export const advancedSchema: (options?: AdvancedSchemaOptions) => Extension =
     return {
       name: 'advancedSchema',
       nodes: {
+        mention: {
+          group: 'inline',
+          inline: true,
+          atom: true,
+          attrs: {
+            id: { validate: validateMentionPart },
+            label: { validate: validateMentionPart },
+          },
+          // What getText(), Markdown and copy as plain text see.
+          leafText: (node: PMNode) => `@${node.attrs.label}`,
+          parseDOM: [
+            {
+              tag: 'span[data-type="mention"][data-id]',
+              getAttrs: (node) => {
+                const element = node as HTMLElement
+                const id = element.getAttribute('data-id') ?? ''
+                const label =
+                  element.getAttribute('data-label') ?? element.textContent?.replace(/^@/, '') ?? ''
+                return isMentionPart(id) && isMentionPart(label) ? { id, label } : false
+              },
+            },
+          ],
+          toDOM: (node: PMNode): DOMOutputSpec => [
+            'span',
+            { 'data-type': 'mention', 'data-id': node.attrs.id, 'data-label': node.attrs.label },
+            `@${node.attrs.label}`,
+          ],
+        },
         table: {
           content: 'tableRow+',
           group: 'block',

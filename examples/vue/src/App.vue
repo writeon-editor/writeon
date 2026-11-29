@@ -11,6 +11,7 @@ import { sampleDoc, sampleImportHTML } from 'example-shared/sample-doc'
 import { computed, onMounted, ref, shallowRef } from 'vue'
 import Bubble from './Bubble.vue'
 import Panel from './Panel.vue'
+import Suggestions from './Suggestions.vue'
 import ThemeSwitch from './ThemeSwitch.vue'
 import Toolbar from './Toolbar.vue'
 
@@ -89,6 +90,7 @@ const json = computed(() => JSON.stringify(doc.value, null, 2))
     >
       <Toolbar :editor="editor" :can-upload="advancedMode === 'on'" />
       <Bubble :editor="editor" />
+      <Suggestions :editor="editor" />
       <EditorContent
         :editor="editor"
         :class="advancedContentClass"

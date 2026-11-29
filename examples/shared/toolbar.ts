@@ -58,4 +58,9 @@ export const dialogClass = {
   secondary:
     'h-9 rounded-md px-3 text-sm text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800',
   primary: 'h-9 rounded-md bg-indigo-600 px-4 text-sm font-medium text-white hover:bg-indigo-500',
+  // Vue example's emerald theme, written out (Tailwind only generates classes it finds in the source).
+  inputEmerald:
+    'h-9 rounded-md border border-zinc-300 bg-transparent px-2 text-sm font-normal focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-100 disabled:opacity-50 aria-invalid:border-red-500 dark:border-zinc-700 dark:focus:ring-emerald-500/30',
+  primaryEmerald:
+    'h-9 rounded-md bg-emerald-700 px-4 text-sm font-medium text-white hover:bg-emerald-600',
 }

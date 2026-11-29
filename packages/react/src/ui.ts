@@ -5,6 +5,7 @@ import {
   createImageDialog,
   createLinkPopover,
   createMenu,
+  createSuggestionMenu,
   createToolbar,
   createTooltip,
   type ElementProps,
@@ -15,6 +16,8 @@ import {
   type MenuItem,
   type MenuOptions,
   type MenuState,
+  type SuggestionMenuOptions,
+  type SuggestionMenuState,
   type ToolbarItem,
   type ToolbarOptions,
   type ToolbarState,
@@ -138,6 +141,38 @@ export function useToolbar(editor: Editor, options: ToolbarOptions): UseToolbarR
         },
       }
     },
+  }
+}
+
+export interface UseSuggestionMenuResult extends SuggestionMenuState {
+  /** Where the trigger character is; give it to your positioning code. */
+  readonly reference: VirtualReference
+  select(id: string): void
+  dismiss(): void
+  getListboxProps(): ReactProps
+  getOptionProps(id: string): ReactProps
+  getStatusProps(): ReactProps
+}
+
+/**
+ * An inline list opened by a typed character: slash commands (`/`) or
+ * mentions (`@`). Focus stays in the editor; arrows, Enter/Tab and Escape
+ * drive the list. Options are read once.
+ */
+export function useSuggestionMenu(
+  editor: Editor,
+  options: SuggestionMenuOptions,
+): UseSuggestionMenuResult {
+  const [menu] = useState(() => createSuggestionMenu(editor, options))
+  const state = useSyncExternalStore(menu.subscribe, menu.getState, menu.getState)
+  return {
+    ...state,
+    reference: menu.reference,
+    select: (id) => menu.select(id),
+    dismiss: () => menu.dismiss(),
+    getListboxProps: () => toReactProps(menu.getListboxProps()),
+    getOptionProps: (id) => toReactProps(menu.getOptionProps(id)),
+    getStatusProps: () => toReactProps(menu.getStatusProps()),
   }
 }
 
