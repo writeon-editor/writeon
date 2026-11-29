@@ -1,45 +1,215 @@
-import { defineConfig, postcssIsolateStyles } from 'vitepress'
+import { type DefaultTheme, defineConfig, postcssIsolateStyles } from 'vitepress'
 
-export default defineConfig({
-  title: 'mfsv-rte',
-  description: 'A framework-agnostic, headless, accessible rich text editor built on ProseMirror.',
-  lang: 'en',
-  cleanUrls: true,
-  lastUpdated: false,
-  themeConfig: {
+type Lang = 'en' | 'uz' | 'ru'
+
+/** Text of the navigation and of VitePress's own UI, per language. */
+const text = {
+  en: {
+    guide: 'Guide',
+    recipes: 'Recipes',
+    api: 'API',
+    packages: 'Packages',
+    pages: {
+      'getting-started': 'Getting started',
+      concepts: 'Core concepts',
+      'basic-and-advanced': 'Basic and advanced',
+      saving: 'Saving and loading',
+      ssr: 'Server-side rendering',
+      security: 'Security',
+      accessibility: 'Accessibility',
+      kit: 'Default kit',
+      'headless-ui': 'Headless UI',
+      'upload-s3': 'Image uploads to S3',
+      mentions: 'Mentions from your backend',
+      'custom-extension': 'Your own extension',
+      'custom-toolbar': 'Your own toolbar',
+    },
+  },
+  uz: {
+    guide: "Qo'llanma",
+    recipes: 'Retseptlar',
+    api: 'API',
+    packages: 'Paketlar',
+    pages: {
+      'getting-started': 'Boshlash',
+      concepts: 'Asosiy tushunchalar',
+      'basic-and-advanced': 'Oddiy va kengaytirilgan',
+      saving: 'Saqlash va yuklash',
+      ssr: 'Serverda render qilish',
+      security: 'Xavfsizlik',
+      accessibility: 'Qulaylik (accessibility)',
+      kit: 'Standart kit',
+      'headless-ui': 'Headless UI',
+      'upload-s3': "Rasmlarni S3'ga yuklash",
+      mentions: "Backend'ingizdan mention'lar",
+      'custom-extension': "O'z extension'ingiz",
+      'custom-toolbar': "O'z toolbar'ingiz",
+    },
+  },
+  ru: {
+    guide: 'Руководство',
+    recipes: 'Рецепты',
+    api: 'API',
+    packages: 'Пакеты',
+    pages: {
+      'getting-started': 'Начало работы',
+      concepts: 'Основные понятия',
+      'basic-and-advanced': 'Базовые и расширенные возможности',
+      saving: 'Сохранение и загрузка',
+      ssr: 'Рендеринг на сервере',
+      security: 'Безопасность',
+      accessibility: 'Доступность',
+      kit: 'Kit по умолчанию',
+      'headless-ui': 'Headless UI',
+      'upload-s3': 'Загрузка изображений в S3',
+      mentions: "Mention'ы с вашего бэкенда",
+      'custom-extension': 'Собственный extension',
+      'custom-toolbar': 'Собственный toolbar',
+    },
+  },
+} satisfies Record<Lang, unknown>
+
+const guidePages = [
+  'getting-started',
+  'concepts',
+  'basic-and-advanced',
+  'saving',
+  'ssr',
+  'security',
+  'accessibility',
+  'kit',
+  'headless-ui',
+] as const
+const recipePages = ['upload-s3', 'mentions', 'custom-extension', 'custom-toolbar'] as const
+
+function themeFor(lang: Lang): DefaultTheme.Config {
+  const t = text[lang]
+  const base = lang === 'en' ? '' : `/${lang}`
+  return {
     nav: [
-      { text: 'Guide', link: '/guide/getting-started' },
-      { text: 'Recipes', link: '/recipes/upload-s3' },
-      { text: 'API', link: '/api/' },
+      { text: t.guide, link: `${base}/guide/getting-started` },
+      { text: t.recipes, link: `${base}/recipes/upload-s3` },
+      { text: t.api, link: `${base}/api/` },
     ],
     sidebar: [
       {
-        text: 'Guide',
-        items: [
-          { text: 'Getting started', link: '/guide/getting-started' },
-          { text: 'Core concepts', link: '/guide/concepts' },
-          { text: 'Basic and advanced', link: '/guide/basic-and-advanced' },
-          { text: 'Saving and loading', link: '/guide/saving' },
-          { text: 'Server-side rendering', link: '/guide/ssr' },
-          { text: 'Security', link: '/guide/security' },
-          { text: 'Accessibility', link: '/guide/accessibility' },
-          { text: 'Default kit', link: '/guide/kit' },
-          { text: 'Headless UI', link: '/guide/headless-ui' },
-        ],
+        text: t.guide,
+        items: guidePages.map((page) => ({ text: t.pages[page], link: `${base}/guide/${page}` })),
       },
       {
-        text: 'Recipes',
-        items: [
-          { text: 'Image uploads to S3', link: '/recipes/upload-s3' },
-          { text: 'Mentions from your backend', link: '/recipes/mentions' },
-          { text: 'Your own extension', link: '/recipes/custom-extension' },
-          { text: 'Your own toolbar', link: '/recipes/custom-toolbar' },
-        ],
+        text: t.recipes,
+        items: recipePages.map((page) => ({
+          text: t.pages[page],
+          link: `${base}/recipes/${page}`,
+        })),
       },
-      { text: 'API', items: [{ text: 'Packages', link: '/api/' }] },
+      { text: t.api, items: [{ text: t.packages, link: `${base}/api/` }] },
     ],
-    search: { provider: 'local' },
+  }
+}
+
+/** VitePress's built-in labels; English is its default. */
+const uiText: Record<Exclude<Lang, 'en'>, DefaultTheme.Config> = {
+  uz: {
+    outline: { level: [2, 3], label: 'Shu sahifada' },
+    docFooter: { prev: 'Oldingi sahifa', next: 'Keyingi sahifa' },
+    darkModeSwitchLabel: "Ko'rinish",
+    lightModeSwitchTitle: "Yorug' rejimga o'tish",
+    darkModeSwitchTitle: "Qorong'i rejimga o'tish",
+    sidebarMenuLabel: 'Menyu',
+    returnToTopLabel: 'Yuqoriga',
+    langMenuLabel: "Tilni o'zgartirish",
+    notFound: {
+      title: 'SAHIFA TOPILMADI',
+      quote: "Bu manzilda sahifa yo'q.",
+      linkText: 'Bosh sahifaga',
+    },
+  },
+  ru: {
+    outline: { level: [2, 3], label: 'На этой странице' },
+    docFooter: { prev: 'Предыдущая страница', next: 'Следующая страница' },
+    darkModeSwitchLabel: 'Оформление',
+    lightModeSwitchTitle: 'Светлая тема',
+    darkModeSwitchTitle: 'Тёмная тема',
+    sidebarMenuLabel: 'Меню',
+    returnToTopLabel: 'Наверх',
+    langMenuLabel: 'Сменить язык',
+    notFound: {
+      title: 'СТРАНИЦА НЕ НАЙДЕНА',
+      quote: 'По этому адресу ничего нет.',
+      linkText: 'На главную',
+    },
+  },
+}
+
+export default defineConfig({
+  title: 'mfsv-rte',
+  cleanUrls: true,
+  lastUpdated: false,
+  locales: {
+    root: {
+      label: 'English',
+      lang: 'en',
+      description:
+        'A framework-agnostic, headless, accessible rich text editor built on ProseMirror.',
+      themeConfig: themeFor('en'),
+    },
+    uz: {
+      label: "O'zbekcha",
+      lang: 'uz',
+      description:
+        "ProseMirror asosidagi, framework'ga bog'liq bo'lmagan, headless va accessible rich text editor.",
+      themeConfig: { ...themeFor('uz'), ...uiText.uz },
+    },
+    ru: {
+      label: 'Русский',
+      lang: 'ru',
+      description:
+        'Доступный headless-редактор форматированного текста на ProseMirror, не привязанный к фреймворку.',
+      themeConfig: { ...themeFor('ru'), ...uiText.ru },
+    },
+  },
+  themeConfig: {
     outline: [2, 3],
+    search: {
+      provider: 'local',
+      options: {
+        locales: {
+          uz: {
+            translations: {
+              button: { buttonText: 'Qidirish', buttonAriaLabel: 'Qidirish' },
+              modal: {
+                displayDetails: "Batafsil ro'yxat",
+                resetButtonTitle: 'Tozalash',
+                backButtonTitle: 'Yopish',
+                noResultsText: 'Hech narsa topilmadi',
+                footer: {
+                  selectText: 'tanlash',
+                  navigateText: "o'tish",
+                  closeText: 'yopish',
+                },
+              },
+            },
+          },
+          ru: {
+            translations: {
+              button: { buttonText: 'Поиск', buttonAriaLabel: 'Поиск' },
+              modal: {
+                displayDetails: 'Подробный список',
+                resetButtonTitle: 'Сбросить',
+                backButtonTitle: 'Закрыть',
+                noResultsText: 'Ничего не найдено',
+                footer: {
+                  selectText: 'выбрать',
+                  navigateText: 'перейти',
+                  closeText: 'закрыть',
+                },
+              },
+            },
+          },
+        },
+      },
+    },
   },
   vite: {
     // Use the workspace packages' TypeScript sources, like the examples do.

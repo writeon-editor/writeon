@@ -1,0 +1,33 @@
+---
+source: 6833e793
+---
+
+# Xavfsizlik
+
+**Backend muharrir natijasiga hech qachon ishonmaydi.** Brauzer yuborgan har qanday narsani soxtalashtirish mumkin; u umuman muharrirdan kelmagan bo'lishi ham mumkin. Hujjatni saqlashdan oldin tekshiring, saqlangan hujjatlarni esa faqat schema (sxema) ruxsat bergan narsani chiqaradigan funksiya bilan ko'rsating.
+
+## validate() va toSafeHTML()
+
+`@mfsv-rte/server`'da ikkalasi ham bor. Unga muharrirdagi extension'larning (kengaytmalarning) aynan o'zini bering:
+
+<<< @/snippets/server.ts
+
+`validate()`:
+
+- JSON tuzilishini tekshiradi va `__proto__`, `constructor` hamda `prototype` kalitlarini rad etadi;
+- cheklovlarni qo'llaydi: sukut bo'yicha hajm (1 MB), chuqurlik (32) va node'lar soni (50 000);
+- noma'lum node, mark va atributlarni, noto'g'ri atribut qiymatlarini va schema ruxsat bermagan kontentni olib tashlaydi;
+- manzili ruxsat etilmagan havola va rasmlarni (`javascript:`, `data:` va hokazo) olib tashlaydi;
+- `'strip'` rejimida (sukut bo'yicha) tozalangan hujjatni va nima olib tashlanganini qaytaradi; `'strict'` rejimida esa buning o'rniga butun hujjatni rad etadi.
+
+`toSafeHTML()` faqat schema biladigan narsani chiqaradi, barcha matnni escape qiladi va har bir URL'ni qaytadan tekshiradi.
+
+## Brauzerda
+
+- Havola va rasm manzillarini schema tekshiradi, shuning uchun joylashtirilgan yoki yozilgan `javascript:` havolalar hujjatga hech qachon kirmaydi.
+- `fromHTML()` va paste HTML'ni inert `<template>` ichida parse qiladi: hech qanday skript ishlamaydi va hech qanday rasm yuklanmaydi.
+- Rasm yuklash sukut bo'yicha SVG'ni rad etadi.
+
+## Saqlangan hujjatlarni ko'rsatish
+
+Serverda `toSafeHTML()`'ni afzal ko'ring. Agar klientda `toHTML()` bilan ko'rsatsangiz, saqlash paytida tekshirilgan hujjatlarni ko'rsating.
