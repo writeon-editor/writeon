@@ -5,6 +5,7 @@ node_modules/
 dist/
 *.tsbuildinfo
 coverage/
+docs/.vitepress/cache/
 
 # test artifacts
 playwright-report/

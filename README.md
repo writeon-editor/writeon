@@ -10,6 +10,14 @@ Framework-agnostic, headless, accessible rich text editor built on ProseMirror.
 - **Small** — tree-shakable functions; advanced features load lazily.
 - **Safe** — `@mfsv-rte/server` validates and sanitizes documents on the backend.
 
+## Documentation
+
+The guide, recipes and a live demo are in [`docs/`](./docs) (VitePress). Every code sample there is type-checked.
+
+```sh
+pnpm docs:dev     # http://localhost:5183
+```
+
 ## Examples
 
 Two playgrounds with Tailwind CSS: a toolbar with ARIA toolbar semantics, live `DocJSON`, and the HTML that `@mfsv-rte/server` would produce. Both use the library sources directly, so library edits show up instantly.
@@ -39,4 +47,5 @@ pnpm check        # lint, typecheck, test, build, bundle size
 | `pnpm typecheck`            | Type-check every package                |
 | `pnpm lint` / `pnpm format` | Check / fix lint and formatting (Biome) |
 | `pnpm size`                 | Check bundle size budgets (size-limit)  |
+| `pnpm docs:dev`             | Run the documentation site              |
 | `pnpm changeset`            | Describe a change for the next release  |
