@@ -3,6 +3,7 @@
   "version": "0.0.0",
   "description": "Default ready-made UI for mfsv-rte: themeable toolbar, advanced UI and content styles, with React and Vue wrappers",
   "license": "MIT",
+  "author": "Ma'ruf Sheraliyev (https://github.com/mfs1011)",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/mfsv-rte/mfsv-rte.git",

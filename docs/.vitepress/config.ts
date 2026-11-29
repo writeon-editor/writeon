@@ -105,6 +105,7 @@ function themeFor(lang: Lang): DefaultTheme.Config {
   const t = text[lang]
   const base = lang === 'en' ? '' : `/${lang}`
   return {
+    footer: footer[lang],
     nav: [
       { text: t.guide, link: `${base}/guide/getting-started` },
       { text: t.recipes, link: `${base}/recipes/upload-s3` },
@@ -125,6 +126,15 @@ function themeFor(lang: Lang): DefaultTheme.Config {
       { text: t.api, items: [{ text: t.packages, link: `${base}/api/` }] },
     ]),
   }
+}
+
+const author = '<a href="https://github.com/mfs1011">Ma\'ruf Sheraliyev</a>'
+
+/** Footer: who made it, and the licence. */
+const footer: Record<Lang, DefaultTheme.Footer> = {
+  en: { message: `Created by ${author}`, copyright: 'Released under the MIT License.' },
+  uz: { message: `Muallif: ${author}`, copyright: 'MIT litsenziyasi ostida tarqatiladi.' },
+  ru: { message: `Автор: ${author}`, copyright: 'Распространяется по лицензии MIT.' },
 }
 
 /** VitePress's built-in labels; English is its default. */
@@ -190,6 +200,14 @@ export default defineConfig({
   },
   themeConfig: {
     outline: [2, 3],
+    // The author's profile (the repository is not public yet).
+    socialLinks: [
+      {
+        icon: 'github',
+        link: 'https://github.com/mfs1011',
+        ariaLabel: "Ma'ruf Sheraliyev on GitHub",
+      },
+    ],
     search: {
       provider: 'local',
       options: {
