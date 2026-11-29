@@ -10,9 +10,9 @@ Xuddi shu hujjatdan `toHTML()` bilan yasalgan `html`'ni bering. Sahifa kontentni
 
 ::: code-group
 
-<<< @/snippets/ssr-next.tsx [Next.js]
+<<< @/snippets/l10n/uz/ssr-next.tsx [Next.js]
 
-<<< @/snippets/SsrNuxt.vue [Nuxt]
+<<< @/snippets/l10n/uz/SsrNuxt.vue [Nuxt]
 
 :::
 

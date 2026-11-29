@@ -1,22 +1,38 @@
 import type { DocJSON } from '@mfsv-rte/core'
 import { toggleBold } from '@mfsv-rte/core/commands'
 import { basic } from '@mfsv-rte/core/presets'
-import { EditorContent, useEditor, useEditorState } from '@mfsv-rte/react'
+import {
+  EditorContent,
+  useEditor,
+  useEditorState,
+} from '@mfsv-rte/react'
 
-const extensions = basic() // create once, outside components
+// Create the extensions once, outside components.
+const extensions = basic()
 
-export function ArticleEditor(props: { initial: DocJSON; onSave: (doc: DocJSON) => void }) {
+interface Props {
+  initial: DocJSON
+  onSave: (doc: DocJSON) => void
+}
+
+export function ArticleEditor({ initial, onSave }: Props) {
   const editor = useEditor({
     extensions,
-    content: props.initial,
+    content: initial,
     label: 'Article text',
-    onChange: (editor) => props.onSave(editor.getJSON()),
+    onChange: (editor) => onSave(editor.getJSON()),
   })
+
+  // Re-renders only when this value changes.
   const isBold = useEditorState(editor, (s) => s.marks.has('bold'))
 
   return (
     <>
-      <button type="button" aria-pressed={isBold} onClick={() => editor.run(toggleBold())}>
+      <button
+        type="button"
+        aria-pressed={isBold}
+        onClick={() => editor.run(toggleBold())}
+      >
         Bold
       </button>
       <EditorContent editor={editor} className="article-editor" />

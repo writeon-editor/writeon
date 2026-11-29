@@ -27,11 +27,11 @@ npm install @mfsv-rte/vue     # Vue 3.3+
 
 ::: code-group
 
-<<< @/snippets/quickstart-vanilla.ts [Vanilla]
+<<< @/snippets/l10n/ru/quickstart-vanilla.ts [Vanilla]
 
-<<< @/snippets/quickstart-react.tsx [React]
+<<< @/snippets/l10n/ru/quickstart-react.tsx [React]
 
-<<< @/snippets/QuickstartVue.vue [Vue]
+<<< @/snippets/l10n/ru/QuickstartVue.vue [Vue]
 
 :::
 

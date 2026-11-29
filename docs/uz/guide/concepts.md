@@ -45,7 +45,7 @@ O'zingiznikini yozish uchun [O'z extension'ingiz](../recipes/custom-extension) s
 
 Command'lar (buyruqlar) **fabrika** funksiyalardir: `toggleBold()` command qaytaradi, uni `editor.run()`'ga berasiz. Command'lar `@mfsv-rte/core/commands`'da va yangi imkoniyat qo'shadigan paketlarda joylashgan.
 
-<<< @/snippets/commands.ts
+<<< @/snippets/l10n/uz/commands.ts
 
 ## UI uchun holat
 

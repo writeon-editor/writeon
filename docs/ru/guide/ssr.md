@@ -10,9 +10,9 @@ source: 865d1ce8
 
 ::: code-group
 
-<<< @/snippets/ssr-next.tsx [Next.js]
+<<< @/snippets/l10n/ru/ssr-next.tsx [Next.js]
 
-<<< @/snippets/SsrNuxt.vue [Nuxt]
+<<< @/snippets/l10n/ru/SsrNuxt.vue [Nuxt]
 
 :::
 

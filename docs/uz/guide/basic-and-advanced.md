@@ -15,7 +15,7 @@ Kengaytirilgan qism ikkiga bo'lingan, shuning uchun undan foydalanilmaguncha hec
 
 Schema doim mavjud bo'lgani uchun har bir hujjat, hatto jadvalli hujjat ham, xatti-harakat yuklanmasidan oldin to'g'ri ochiladi va ko'rinadi.
 
-<<< @/snippets/advanced.ts
+<<< @/snippets/l10n/uz/advanced.ts
 
 `editor.enable()` ishlab turgan muharrirga xatti-harakat qo'shadi va hujjat, undo tarixi hamda belgilangan joyni saqlab qoladi. Allaqachon qo'shilgan extension'lar (kengaytmalar) o'tkazib yuboriladi, shuning uchun uni ikki marta chaqirish zarar qilmaydi.
 

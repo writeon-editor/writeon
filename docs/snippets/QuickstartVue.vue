@@ -13,10 +13,18 @@ const editor = useEditor({
   label: 'Article text',
   onChange: (editor) => emit('save', editor.getJSON()),
 })
+
+// Updates only when this value changes.
 const isBold = useEditorState(editor, (s) => s.marks.has('bold'))
 </script>
 
 <template>
-  <button type="button" :aria-pressed="isBold" @click="editor.run(toggleBold())">Bold</button>
+  <button
+    type="button"
+    :aria-pressed="isBold"
+    @click="editor.run(toggleBold())"
+  >
+    Bold
+  </button>
   <EditorContent :editor="editor" class="article-editor" />
 </template>

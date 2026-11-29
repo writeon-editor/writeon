@@ -4,7 +4,7 @@ source: e6cbfb66
 
 # Сохранение и загрузка
 
-<<< @/snippets/saving.ts
+<<< @/snippets/l10n/ru/saving.ts
 
 ## onChange
 

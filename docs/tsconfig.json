@@ -7,5 +7,6 @@
     "jsx": "react-jsx",
     "types": ["vitepress/client", "node"]
   },
-  "include": ["snippets/**/*", ".vitepress/**/*.ts", ".vitepress/**/*.vue"]
+  "include": ["snippets/**/*", ".vitepress/**/*.ts", ".vitepress/**/*.vue"],
+  "exclude": ["snippets/l10n"]
 }

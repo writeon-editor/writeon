@@ -27,11 +27,11 @@ Har bir muharrirga **label** (yorliq) kerak: bu ekran o'quvchi dasturlar tahrirl
 
 ::: code-group
 
-<<< @/snippets/quickstart-vanilla.ts [Vanilla]
+<<< @/snippets/l10n/uz/quickstart-vanilla.ts [Vanilla]
 
-<<< @/snippets/quickstart-react.tsx [React]
+<<< @/snippets/l10n/uz/quickstart-react.tsx [React]
 
-<<< @/snippets/QuickstartVue.vue [Vue]
+<<< @/snippets/l10n/uz/QuickstartVue.vue [Vue]
 
 :::
 
