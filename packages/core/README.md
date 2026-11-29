@@ -4,7 +4,14 @@ The editor of [mfsv-rte](../../README.md): a framework-agnostic, headless, acces
 editor built on ProseMirror. Plain TypeScript, no DOM needed until you mount it (SSR-safe).
 
 ```sh
-npm i @mfsv-rte/core prosemirror-commands prosemirror-history prosemirror-inputrules \
+npm install @mfsv-rte/core   # or pnpm add / bun add
+```
+
+The ProseMirror packages are peer dependencies (one copy in your app); npm 7+, pnpm and bun
+install them for you. With Yarn, add them yourself:
+
+```sh
+yarn add @mfsv-rte/core prosemirror-commands prosemirror-history prosemirror-inputrules \
   prosemirror-keymap prosemirror-model prosemirror-schema-list prosemirror-state \
   prosemirror-transform prosemirror-view
 ```
