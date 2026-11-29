@@ -23,6 +23,17 @@ const ru: Messages = {
   linkApply: 'Применить',
   linkRemove: 'Удалить ссылку',
   linkInvalid: 'Эта ссылка не разрешена. Укажите адрес http, https, mailto или tel.',
+  image: 'Изображение',
+  imageEdit: 'Изменить изображение',
+  imageUrl: 'Адрес изображения',
+  imageAlt: 'Альтернативный текст',
+  imageAltHint: 'Опишите, что изображено, для тех, кто не может это увидеть.',
+  imageDecorative: 'Декоративное изображение (экранные дикторы его пропускают)',
+  imageAltRequired: 'Опишите изображение или отметьте его как декоративное.',
+  imageInvalid: 'Этот адрес изображения не разрешён. Укажите адрес http или https.',
+  imageInsert: 'Вставить',
+  imageSave: 'Сохранить',
+  cancel: 'Отмена',
 }
 
 export default ru

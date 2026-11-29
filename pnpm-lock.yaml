@@ -469,6 +469,9 @@ importers:
 
   packages/ui:
     devDependencies:
+      '@mfsv-rte/advanced':
+        specifier: workspace:^
+        version: link:../advanced
       '@mfsv-rte/core':
         specifier: workspace:^
         version: link:../core

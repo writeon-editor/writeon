@@ -7,15 +7,12 @@ type AdvancedModule = typeof import('@mfsv-rte/advanced')
 let advanced: AdvancedModule | undefined
 const unavailable: Command = () => false
 
-let current: Editor | undefined
-
 /** Load @mfsv-rte/advanced and turn its behaviour on, keeping the document and undo history. */
 export async function enableAdvanced(
   editor: Editor,
   onUploadError: (message: string) => void = () => {},
 ): Promise<void> {
   advanced ??= await import('@mfsv-rte/advanced')
-  current = editor
   await editor.enable([
     ...advanced.advanced(),
     advanced.imageUpload({
@@ -34,20 +31,16 @@ export async function enableAdvanced(
   ])
 }
 
-// A toolbar button cannot hold a file input; open a picker on demand.
-const pickImage: Command = (_state, dispatch) => {
-  if (!advanced || !current) return false
-  if (dispatch) {
-    const editor = current
-    const upload = advanced.uploadImages
-    const input = document.createElement('input')
-    input.type = 'file'
-    input.accept = 'image/png,image/jpeg,image/gif,image/webp'
-    input.multiple = true
-    input.addEventListener('change', () => upload(editor, input.files))
-    input.click()
-  }
-  return true
+/** Open a file picker and upload the chosen images. Needs advanced mode (imageUpload). */
+export function pickImageFile(editor: Editor): void {
+  if (!advanced) return
+  const upload = advanced.uploadImages
+  const input = document.createElement('input')
+  input.type = 'file'
+  input.accept = 'image/png,image/jpeg,image/gif,image/webp'
+  input.multiple = true
+  input.addEventListener('change', () => upload(editor, input.files))
+  input.click()
 }
 
 /** Toolbar buttons for advanced commands. They stay disabled until advanced mode is on. */
@@ -67,12 +60,6 @@ export const advancedItems: ToolbarItem[] = [
     shortcut: 'Mod-Alt-c',
     command: () => advanced?.toggleCodeBlock() ?? unavailable,
     isActive: (editor) => editor.isActive('codeBlock'),
-  },
-  {
-    id: 'image',
-    label: 'Rasm qo‘shish',
-    group: 'advanced',
-    command: () => pickImage,
   },
 ]
 

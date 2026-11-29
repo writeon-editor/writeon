@@ -1,10 +1,13 @@
 import type { Editor } from '@mfsv-rte/core'
 import {
+  createImageDialog,
   createLinkPopover,
   createMenu,
   createToolbar,
   createTooltip,
   type ElementProps,
+  type ImageDialogOptions,
+  type ImageDialogState,
   type LinkPopoverOptions,
   type LinkPopoverState,
   type MenuItem,
@@ -35,6 +38,7 @@ const EVENT_NAMES: Record<string, string> = {
   focus: 'onFocus',
   submit: 'onSubmit',
   input: 'onChange',
+  change: 'onChange',
   blur: 'onBlur',
   pointerenter: 'onPointerEnter',
   pointerleave: 'onPointerLeave',
@@ -128,6 +132,51 @@ export function useToolbar(editor: Editor, options: ToolbarOptions): UseToolbarR
         },
       }
     },
+  }
+}
+
+export interface UseImageDialogResult extends ImageDialogState {
+  openDialog(): void
+  close(): void
+  getTriggerProps(): ReactProps
+  getDialogProps(): ReactProps
+  getBackdropProps(): ReactProps
+  getTitleProps(): ReactProps
+  getFormProps(): ReactProps
+  getSrcInputProps(): ReactProps
+  getAltInputProps(): ReactProps
+  getAltHintProps(): ReactProps
+  getDecorativeProps(): ReactProps
+  getErrorProps(): ReactProps
+  getCancelProps(): ReactProps
+}
+
+/**
+ * Add an image by address or edit the selected image's alt text, in an
+ * accessible modal dialog (focus trap, Escape, alt required unless marked
+ * decorative). Needs `advancedSchema()` in the editor. Options are read once.
+ */
+export function useImageDialog(
+  editor: Editor,
+  options: ImageDialogOptions = {},
+): UseImageDialogResult {
+  const [dialog] = useState(() => createImageDialog(editor, options))
+  const state = useSyncExternalStore(dialog.subscribe, dialog.getState, dialog.getState)
+  return {
+    ...state,
+    openDialog: dialog.openDialog,
+    close: () => dialog.close(),
+    getTriggerProps: () => toReactProps(dialog.getTriggerProps()),
+    getDialogProps: () => toReactProps(dialog.getDialogProps()),
+    getBackdropProps: () => toReactProps(dialog.getBackdropProps()),
+    getTitleProps: () => toReactProps(dialog.getTitleProps()),
+    getFormProps: () => toReactProps(dialog.getFormProps()),
+    getSrcInputProps: () => toReactProps(dialog.getSrcInputProps()),
+    getAltInputProps: () => toReactProps(dialog.getAltInputProps()),
+    getAltHintProps: () => toReactProps(dialog.getAltHintProps()),
+    getDecorativeProps: () => toReactProps(dialog.getDecorativeProps()),
+    getErrorProps: () => toReactProps(dialog.getErrorProps()),
+    getCancelProps: () => toReactProps(dialog.getCancelProps()),
   }
 }
 

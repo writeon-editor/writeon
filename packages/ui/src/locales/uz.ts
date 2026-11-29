@@ -23,6 +23,17 @@ const uz: Messages = {
   linkApply: 'Qo‘llash',
   linkRemove: 'Havolani olib tashlash',
   linkInvalid: 'Bu havolaga ruxsat yo‘q. http, https, mailto yoki tel manzilini kiriting.',
+  image: 'Rasm',
+  imageEdit: 'Rasmni tahrirlash',
+  imageUrl: 'Rasm manzili',
+  imageAlt: 'Muqobil matn',
+  imageAltHint: 'Rasmni ko‘ra olmaydiganlar uchun unda nima tasvirlanganini yozing.',
+  imageDecorative: 'Bezak rasm (screen reader o‘tkazib yuboradi)',
+  imageAltRequired: 'Rasmni tasvirlang yoki bezak rasm deb belgilang.',
+  imageInvalid: 'Bu rasm manziliga ruxsat yo‘q. http yoki https manzilini kiriting.',
+  imageInsert: 'Qo‘shish',
+  imageSave: 'Saqlash',
+  cancel: 'Bekor qilish',
 }
 
 export default uz

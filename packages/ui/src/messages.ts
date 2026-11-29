@@ -23,6 +23,19 @@ export interface Messages {
   linkApply: string
   linkRemove: string
   linkInvalid: string
+  /** Trigger and dialog title when adding an image. */
+  image: string
+  /** Trigger and dialog title when an image is selected. */
+  imageEdit: string
+  imageUrl: string
+  imageAlt: string
+  imageAltHint: string
+  imageDecorative: string
+  imageAltRequired: string
+  imageInvalid: string
+  imageInsert: string
+  imageSave: string
+  cancel: string
 }
 
 export const en: Messages = {
@@ -47,6 +60,17 @@ export const en: Messages = {
   linkApply: 'Apply',
   linkRemove: 'Remove link',
   linkInvalid: 'This link is not allowed. Use an http, https, mailto or tel address.',
+  image: 'Image',
+  imageEdit: 'Edit image',
+  imageUrl: 'Image address',
+  imageAlt: 'Alternative text',
+  imageAltHint: 'Describe what the image shows, for people who cannot see it.',
+  imageDecorative: 'Decorative image (screen readers skip it)',
+  imageAltRequired: 'Describe the image, or mark it as decorative.',
+  imageInvalid: 'This image address is not allowed. Use an http or https address.',
+  imageInsert: 'Insert',
+  imageSave: 'Save',
+  cancel: 'Cancel',
 }
 
 /** English with any given overrides. */

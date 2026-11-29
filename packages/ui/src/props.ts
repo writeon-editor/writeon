@@ -23,6 +23,7 @@ export type UIEventName =
   | 'blur'
   | 'submit'
   | 'input'
+  | 'change'
   | 'pointerenter'
   | 'pointerleave'
 
