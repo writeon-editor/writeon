@@ -29,3 +29,6 @@ test-results/
 .vscode/*
 !.vscode/extensions.json
 *.log
+# docs for AI assistants, copied into the package by docs/scripts/llms.mjs
+packages/core/llms.txt
+packages/core/llms-full.txt
