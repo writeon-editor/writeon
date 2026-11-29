@@ -155,5 +155,13 @@
     "ignore": ["@mfsv-rte/core", "@mfsv-rte/ui"],
     "limit": "8 KB",
     "gzip": true
+  },
+  {
+    "name": "@mfsv-rte/kit/advanced (loaded on demand, incl. floating-ui)",
+    "path": "packages/kit/dist/advanced.js",
+    "import": "{ mountAdvanced }",
+    "ignore": ["@mfsv-rte/core", "@mfsv-rte/core/commands", "@mfsv-rte/ui", "@mfsv-rte/advanced"],
+    "limit": "12 KB",
+    "gzip": true
   }
 ]

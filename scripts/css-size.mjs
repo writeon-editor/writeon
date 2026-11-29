@@ -2,7 +2,8 @@
 import { readFileSync } from 'node:fs'
 import { gzipSync } from 'node:zlib'
 
-const budgets = [{ file: 'packages/kit/dist/style.css', limit: 4 * 1024 }]
+// Kit stylesheet: part A (toolbar, content) ≤ 4 KB plus advanced UI ≤ 1.5 KB.
+const budgets = [{ file: 'packages/kit/dist/style.css', limit: 5.5 * 1024 }]
 
 let failed = false
 for (const { file, limit } of budgets) {

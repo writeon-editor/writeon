@@ -428,10 +428,16 @@ importers:
 
   packages/kit:
     dependencies:
+      '@floating-ui/dom':
+        specifier: ^1.7.4
+        version: 1.7.4
       '@mfsv-rte/ui':
         specifier: workspace:^
         version: link:../ui
     devDependencies:
+      '@mfsv-rte/advanced':
+        specifier: workspace:^
+        version: link:../advanced
       '@mfsv-rte/core':
         specifier: workspace:^
         version: link:../core

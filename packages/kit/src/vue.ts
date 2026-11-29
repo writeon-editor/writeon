@@ -7,6 +7,7 @@ import {
   onMounted,
   ref,
 } from 'vue'
+import type { KitAdvanced, KitAdvancedOptions } from './advanced'
 import { type KitToolbar, type KitToolbarOptions, mountToolbar } from './toolbar'
 
 export interface ToolbarProps extends KitToolbarOptions {
@@ -38,6 +39,70 @@ export const Toolbar: DefineSetupFnComponent<ToolbarProps> = defineComponent(
   },
   {
     name: 'RteToolbar',
-    props: ['editor', 'messages', 'blockTypes', 'headingLevels', 'link', 'exclude', 'idPrefix'],
+    props: [
+      'editor',
+      'messages',
+      'blockTypes',
+      'headingLevels',
+      'link',
+      'exclude',
+      'idPrefix',
+      'mobile',
+    ],
+  },
+)
+
+export interface AdvancedProps extends KitAdvancedOptions {
+  editor: Editor
+}
+
+/**
+ * The default kit's advanced UI for Vue: image dialog and uploads, table
+ * actions, the `/` menu, `@` mentions and the selection bubble. Its code is
+ * loaded on demand, after mount. Put it inside `.rte-root`, next to
+ * `<Toolbar />`. Options are read once, on mount.
+ *
+ * @example
+ * ```vue
+ * <div class="rte-root">
+ *   <Toolbar :editor="editor" :messages="uz" />
+ *   <EditorContent :editor="editor" class="rte-content" />
+ *   <Advanced :editor="editor" :messages="uz" :upload="upload" />
+ * </div>
+ * ```
+ */
+export const Advanced: DefineSetupFnComponent<AdvancedProps> = defineComponent(
+  (props: AdvancedProps) => {
+    const host = ref<HTMLElement | null>(null)
+    let mounted: KitAdvanced | undefined
+    let cancelled = false
+    onMounted(() => {
+      import('./advanced').then(({ mountAdvanced }) => {
+        if (cancelled || !host.value) return
+        const { editor, ...options } = props
+        mounted = mountAdvanced(host.value, editor, options)
+      })
+    })
+    onBeforeUnmount(() => {
+      cancelled = true
+      mounted?.destroy()
+    })
+    return () => h('div', { ref: host, class: 'rte-kit-advanced' })
+  },
+  {
+    name: 'RteAdvanced',
+    props: [
+      'editor',
+      'messages',
+      'upload',
+      'accept',
+      'maxSize',
+      'onUploadError',
+      'slash',
+      'mentions',
+      'bubble',
+      'toolbar',
+      'idPrefix',
+    ],
   },
 )

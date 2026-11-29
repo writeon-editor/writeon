@@ -88,6 +88,22 @@ export async function mentionItems(query: string): Promise<SuggestionItem[]> {
   )
 }
 
+/** People search for the default kit's `mentions` option (async, like a backend). */
+export async function searchPeople(
+  query: string,
+): Promise<{ id: string; label: string; description: string }[]> {
+  await new Promise((resolve) => setTimeout(resolve, 120))
+  const q = query.toLowerCase()
+  return people
+    .filter((person) =>
+      person.name
+        .toLowerCase()
+        .split(' ')
+        .some((word) => word.startsWith(q)),
+    )
+    .map((person) => ({ id: person.id, label: person.name, description: person.role }))
+}
+
 export const suggestionClass = {
   list: 'fixed left-0 top-0 z-30 w-64 rounded-lg border border-zinc-200 bg-white p-1 shadow-lg dark:border-zinc-700 dark:bg-zinc-900',
   // Written out per theme: Tailwind only generates classes it finds in the source.

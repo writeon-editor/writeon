@@ -13,7 +13,8 @@ import {
   mergeElementProps,
   resolveMessages,
 } from '@mfsv-rte/ui'
-import { el, hasIcon, icon } from './dom'
+import { el, hasIcon, icon, menuView } from './dom'
+import { registerHost, type ToolbarHost } from './registry'
 
 export interface KitToolbarOptions {
   /** UI texts, e.g. `uz` from `@mfsv-rte/ui/locales/uz`. Default English. */
@@ -28,6 +29,11 @@ export interface KitToolbarOptions {
   exclude?: readonly string[]
   /** Prefix for element ids, needed when several editors share a page. Default: generated. */
   idPrefix?: string
+  /**
+   * On touch screens (`pointer: coarse`), dock the toolbar above the on-screen
+   * keyboard while the editor has focus, scrolling sideways. Default true.
+   */
+  mobile?: boolean
 }
 
 export interface KitToolbar {
@@ -114,34 +120,19 @@ export function mountToolbar(
   const placeBlockMenu = (): void => {
     if (!blockMenu || blockMenuPlaced) return
     blockMenuPlaced = true
-    const trigger = el(doc, 'button', 'rte-button rte-select')
     const text = el(doc, 'span', 'rte-select-label')
-    trigger.append(text, icon(doc, 'chevronDown'))
-    const menu = el(doc, 'div', 'rte-menu')
-    const options = blockMenu.items.map((item) => {
-      const check = el(doc, 'span', 'rte-menu-check', [icon(doc, 'check')])
-      const option = el(doc, 'div', 'rte-menu-item', [check, el(doc, 'span', '', [item.label])])
-      option.setAttribute('data-item', item.id)
-      menu.append(option)
-      return { item, option }
-    })
-    const wrap = el(doc, 'span', 'rte-item rte-menu-wrap', [trigger, menu])
-    wraps.set('blockType', wrap)
+    const view = menuView(doc, blockMenu, 'rte-select', [text, icon(doc, 'chevronDown')])
+    wraps.set('blockType', view.wrap)
     tipText.set('blockType', messages.blockType)
-    bar.append(wrap)
+    bar.append(view.wrap)
     renders.push(() => {
-      const state = blockMenu.getState()
-      text.textContent = state.selected?.label ?? messages.blockType
-      applyProps(
-        trigger,
+      text.textContent = blockMenu.getState().selected?.label ?? messages.blockType
+      view.render(
         mergeElementProps(
           toolbar.getCustomItemProps('blockType', blockMenu.getTriggerProps()),
           tooltip.getTriggerProps('blockType'),
         ),
       )
-      menu.hidden = !state.open
-      applyProps(menu, blockMenu.getMenuProps())
-      for (const { item, option } of options) applyProps(option, blockMenu.getItemProps(item.id))
     })
   }
 
@@ -186,12 +177,11 @@ export function mountToolbar(
     })
   }
 
-  renders.push(() => {
+  // Last, so it runs after the items added by extensions.
+  const tooltipRender = (): void => {
     const active = tooltip.getState().activeId
-    // No tooltip over an open menu or form.
-    const covered =
-      (active === 'blockType' && blockMenu?.getState().open) ||
-      (active === 'link' && link?.getState().open)
+    // No tooltip over an open menu, form or dialog.
+    const covered = wraps.get(active ?? '')?.querySelector('[aria-expanded="true"]')
     if (!active || covered) {
       tip.remove()
       return
@@ -199,7 +189,7 @@ export function mountToolbar(
     applyProps(tip, tooltip.getTooltipProps(active))
     tip.textContent = tipText.get(active) ?? ''
     wraps.get(active)?.append(tip)
-  })
+  }
 
   applyProps(bar, toolbar.getRootProps())
   root.append(bar)
@@ -208,16 +198,93 @@ export function mountToolbar(
 
   const render = (): void => {
     for (const fn of renders) fn()
+    tooltipRender()
   }
+
+  const host: ToolbarHost = {
+    editor,
+    doc,
+    toolbar,
+    tooltip,
+    prefix,
+    render,
+    addGroup(slots, groupRender) {
+      const added: HTMLElement[] = bar.childNodes.length > 0 ? [separator()] : []
+      for (const slot of slots) {
+        wraps.set(slot.id, slot.wrap)
+        tipText.set(slot.id, slot.tip)
+        added.push(slot.wrap)
+      }
+      bar.append(...added)
+      renders.push(groupRender)
+      render()
+      return () => {
+        for (const element of added) element.remove()
+        for (const slot of slots) {
+          wraps.delete(slot.id)
+          tipText.delete(slot.id)
+        }
+        renders.splice(renders.indexOf(groupRender), 1)
+      }
+    },
+  }
+
   const offs = [toolbar, tooltip, ...(blockMenu ? [blockMenu] : []), ...(link ? [link] : [])].map(
     (c) => c.subscribe(render),
   )
+  if (options.mobile !== false) offs.push(dockOnTouch(root, editor))
   render()
+  offs.push(registerHost(host))
 
   return {
     destroy() {
       for (const off of offs) off()
       root.remove()
     },
+  }
+}
+
+/**
+ * On touch screens, keep the toolbar above the on-screen keyboard while the
+ * editor (or the toolbar itself) has focus: `data-docked` plus
+ * `--rte-keyboard`, the keyboard's height read from `visualViewport`.
+ */
+function dockOnTouch(root: HTMLElement, editor: Editor): () => void {
+  const win = root.ownerDocument.defaultView
+  const coarse = win?.matchMedia?.('(pointer: coarse)')
+  if (!win || !coarse) return () => {}
+  const viewport = win.visualViewport
+  let docked = false
+  const place = (): void => {
+    const keyboard = viewport
+      ? Math.max(0, win.innerHeight - viewport.height - viewport.offsetTop)
+      : 0
+    root.style.setProperty('--rte-keyboard', `${keyboard}px`)
+  }
+  const update = (): void => {
+    const want =
+      coarse.matches &&
+      (editor.getSnapshot().focused || root.contains(root.ownerDocument.activeElement))
+    if (want !== docked) {
+      docked = want
+      if (want) root.setAttribute('data-docked', '')
+      else root.removeAttribute('data-docked')
+    }
+    if (want) place()
+  }
+  // Focus moving from the editor into the toolbar passes through "nothing focused".
+  const later = (): void => {
+    setTimeout(update, 0)
+  }
+  const off = editor.subscribe(update)
+  root.addEventListener('focusout', later)
+  viewport?.addEventListener('resize', place)
+  viewport?.addEventListener('scroll', place)
+  update()
+  return () => {
+    off()
+    root.removeEventListener('focusout', later)
+    viewport?.removeEventListener('resize', place)
+    viewport?.removeEventListener('scroll', place)
   }
 }
