@@ -1,5 +1,5 @@
-import { DEFAULT_PROTOCOLS, type DocJSON, isAllowedUrl, migrateDoc } from '@mfsv-rte/core'
-import type { Extension } from '@mfsv-rte/core/extension'
+import { DEFAULT_PROTOCOLS, type DocJSON, isAllowedUrl } from '@mfsv-rte/core'
+import { docFromJSON, type Extension } from '@mfsv-rte/core/extension'
 import type { DOMOutputSpec, Fragment, Mark, Node as PMNode } from 'prosemirror-model'
 import { schemaFor } from './schema'
 
@@ -36,8 +36,7 @@ const BLOCKED_ATTRS = new Set(['style', 'srcdoc', 'srcset'])
 export function toHTML(doc: DocJSON, options: ToHTMLOptions): string {
   const schema = schemaFor(options.extensions)
   const protocols = options.urls?.protocols ?? DEFAULT_PROTOCOLS
-  const node = schema.nodeFromJSON({ type: 'doc', content: migrateDoc(doc).content })
-  node.check()
+  const node = docFromJSON(schema, doc)
 
   const renderSpec = (spec: DOMOutputSpec): [string] | [string, string] => {
     if (typeof spec === 'string') return [escapeText(spec)]

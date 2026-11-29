@@ -107,7 +107,9 @@ function buildSchema(all: readonly Extension[]): Schema {
   for (const ext of all) {
     if (names.has(ext.name)) {
       throw new Error(
-        `[mfsv-rte] Duplicate extension "${ext.name}". Each extension can be added once.`,
+        `[mfsv-rte] Duplicate extension "${ext.name}". Each extension can be added once. ` +
+          'Presets already include their extensions: configure it through the preset ' +
+          `(e.g. basic({ ${ext.name}: { … } }) or basic({ ${ext.name}: false })) instead of adding it again.`,
       )
     }
     names.add(ext.name)
@@ -116,7 +118,8 @@ function buildSchema(all: readonly Extension[]): Schema {
     const missing = (ext.spec.requires ?? []).filter((name) => !names.has(name))
     if (missing.length > 0) {
       throw new Error(
-        `[mfsv-rte] Extension "${ext.name}" requires ${missing.map((n) => `"${n}"`).join(', ')}, which is not added.`,
+        `[mfsv-rte] Extension "${ext.name}" requires ${missing.map((n) => `"${n}"`).join(', ')}, which is not added. ` +
+          'Add it to the same extensions array.',
       )
     }
   }

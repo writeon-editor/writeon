@@ -41,3 +41,10 @@ The library ships no styles, but ProseMirror needs this rule to keep spaces and 
   word-wrap: break-word;
 }
 ```
+
+## Documentation
+
+- Guide, recipes and API reference: the mfsv-rte documentation site.
+- **For AI coding assistants:** the whole documentation for this version is installed with the
+  package, in `node_modules/@mfsv-rte/core/llms-full.txt` (index: `llms.txt` next to it). Read it
+  before writing editor code instead of guessing the API.

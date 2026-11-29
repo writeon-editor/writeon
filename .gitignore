@@ -11,6 +11,9 @@ docs/api/*
 !docs/api/index.md
 # snippet copies with translated comments (docs/scripts/snippets.mjs)
 docs/snippets/l10n/
+# docs for AI assistants, copied into the package by docs/scripts/llms.mjs
+packages/core/llms.txt
+packages/core/llms-full.txt
 
 # test artifacts
 playwright-report/
@@ -29,6 +32,3 @@ test-results/
 .vscode/*
 !.vscode/extensions.json
 *.log
-# docs for AI assistants, copied into the package by docs/scripts/llms.mjs
-packages/core/llms.txt
-packages/core/llms-full.txt

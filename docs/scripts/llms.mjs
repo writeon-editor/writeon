@@ -5,6 +5,9 @@
 //   /llms-full.txt    guide + recipes + full API reference in one file
 //   /<page>.md        each page as clean Markdown
 //
+// llms.txt and llms-full.txt are also copied into packages/core, which ships
+// them on npm (node_modules/@mfsv-rte/core/llms-full.txt).
+//
 // Clean means: snippet includes (`<<< @/snippets/…`) replaced by the code,
 // VitePress containers and Vue components removed, links pointing at the .md
 // versions. The build fails if anything VitePress-specific is left over.
@@ -191,6 +194,13 @@ if (found.length > 0) {
   console.error(`llms-full.txt still contains VitePress syntax: ${found.join(', ')}`)
   process.exit(1)
 }
+// Ship both with @mfsv-rte/core (a peer of every package), so assistants find
+// the docs of the installed version in node_modules, with no site or setup.
+const core = resolve(docs, '..', 'packages', 'core')
+for (const file of ['llms.txt', 'llms-full.txt']) {
+  writeFileSync(join(core, file), readFileSync(join(dist, file)))
+}
+
 const size = (Buffer.byteLength(output) / 1024).toFixed(0)
 console.log(
   `llms.txt, llms-full.txt (${size} KB) and ${written.size + apiPages.length + 1} .md pages`,

@@ -1,5 +1,5 @@
 ---
-source: bd6d38a6
+source: 4f2c9ed3
 ---
 
 # Начало работы
@@ -10,14 +10,42 @@ mfsv-rte пока не опубликован в npm. До версии 1.0 API 
 
 ## Установка
 
-```sh
+::: code-group
+
+```sh [npm]
 npm install @mfsv-rte/core
-# and the adapter for your framework, if you use one
+# и адаптер для вашего фреймворка, если он нужен
 npm install @mfsv-rte/react   # React 18+
 npm install @mfsv-rte/vue     # Vue 3.3+
 ```
 
-Пакеты ProseMirror указаны как peer-зависимости, поэтому в приложении будет по одной копии каждого.
+```sh [pnpm]
+pnpm add @mfsv-rte/core
+# и адаптер для вашего фреймворка, если он нужен
+pnpm add @mfsv-rte/react   # React 18+
+pnpm add @mfsv-rte/vue     # Vue 3.3+
+```
+
+```sh [yarn]
+# Yarn не устанавливает peer dependencies: перечислите их
+yarn add @mfsv-rte/core prosemirror-commands prosemirror-history prosemirror-inputrules \
+  prosemirror-keymap prosemirror-model prosemirror-schema-list \
+  prosemirror-state prosemirror-transform prosemirror-view
+# и адаптер для вашего фреймворка, если он нужен
+yarn add @mfsv-rte/react   # React 18+
+yarn add @mfsv-rte/vue     # Vue 3.3+
+```
+
+```sh [bun]
+bun add @mfsv-rte/core
+# и адаптер для вашего фреймворка, если он нужен
+bun add @mfsv-rte/react   # React 18+
+bun add @mfsv-rte/vue     # Vue 3.3+
+```
+
+:::
+
+Пакеты ProseMirror указаны как peer-зависимости, поэтому в приложении будет по одной копии каждого. npm (7+), pnpm и bun устанавливают их сами; с Yarn добавьте их вручную, как показано выше.
 
 ## Первый редактор
 

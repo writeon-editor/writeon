@@ -34,7 +34,7 @@ pnpm --filter example-vue dev     # http://localhost:5182
 
 ## Development
 
-Requires Node.js 20.19+ and pnpm (version pinned in `package.json`).
+Working on mfsv-rte itself requires Node.js 20.19+ and pnpm (version pinned in `package.json`). Apps that use the packages can install them with any package manager (npm, pnpm, yarn, bun).
 
 ```sh
 pnpm install

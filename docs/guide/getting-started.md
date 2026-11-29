@@ -10,14 +10,42 @@ mfsv-rte is not published to npm yet. The API may still change before 1.0.
 
 ## Install
 
-```sh
+::: code-group
+
+```sh [npm]
 npm install @mfsv-rte/core
 # and the adapter for your framework, if you use one
 npm install @mfsv-rte/react   # React 18+
 npm install @mfsv-rte/vue     # Vue 3.3+
 ```
 
-ProseMirror packages are peer dependencies, so your app has one copy of each.
+```sh [pnpm]
+pnpm add @mfsv-rte/core
+# and the adapter for your framework, if you use one
+pnpm add @mfsv-rte/react   # React 18+
+pnpm add @mfsv-rte/vue     # Vue 3.3+
+```
+
+```sh [yarn]
+# Yarn does not install peer dependencies: list them
+yarn add @mfsv-rte/core prosemirror-commands prosemirror-history prosemirror-inputrules \
+  prosemirror-keymap prosemirror-model prosemirror-schema-list \
+  prosemirror-state prosemirror-transform prosemirror-view
+# and the adapter for your framework, if you use one
+yarn add @mfsv-rte/react   # React 18+
+yarn add @mfsv-rte/vue     # Vue 3.3+
+```
+
+```sh [bun]
+bun add @mfsv-rte/core
+# and the adapter for your framework, if you use one
+bun add @mfsv-rte/react   # React 18+
+bun add @mfsv-rte/vue     # Vue 3.3+
+```
+
+:::
+
+ProseMirror packages are peer dependencies, so your app has one copy of each. npm (7+), pnpm and bun install them for you; with Yarn, add them yourself as shown.
 
 ## Your first editor
 

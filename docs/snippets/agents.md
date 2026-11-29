@@ -1,8 +1,9 @@
 ## Rich text editor: mfsv-rte
 
 This project uses mfsv-rte (`@mfsv-rte/*`), a headless rich text editor on ProseMirror.
-Full documentation for AI assistants: `llms-full.txt` on the mfsv-rte docs site
-(index: `llms.txt`). Read it before writing editor code; do not guess the API.
+Full documentation for the installed version: `node_modules/@mfsv-rte/core/llms-full.txt`
+(index: `llms.txt` next to it; also on the docs site). Read it before writing editor code;
+do not guess the API. Error messages say how to fix the mistake: follow them.
 
 Packages: `@mfsv-rte/core` (editor, `/presets`, `/commands`, `/extension`),
 `@mfsv-rte/react`, `@mfsv-rte/vue`, `@mfsv-rte/ui` (headless controllers),

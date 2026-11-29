@@ -2,8 +2,9 @@ import { redoDepth, undoDepth } from 'prosemirror-history'
 import type { Node as PMNode, Schema } from 'prosemirror-model'
 import { EditorState, Plugin, Selection, type Transaction } from 'prosemirror-state'
 import { Decoration, DecorationSet, EditorView } from 'prosemirror-view'
+import { docFromJSON } from './doc'
 import { collectPlugins, resolveExtensions } from './extension'
-import { migrateDoc, SCHEMA_VERSION } from './migrate'
+import { SCHEMA_VERSION } from './migrate'
 import type {
   Command,
   DocJSON,
@@ -137,12 +138,12 @@ export function createEditor(options: EditorOptions): Editor {
 
   const run = (command: Command): boolean => {
     assertAlive()
-    return command(state, dispatch, view ?? undefined)
+    return checkResult('editor.run()', command(state, dispatch, view ?? undefined))
   }
 
   const can = (command: Command): boolean => {
     assertAlive()
-    return command(state, undefined, view ?? undefined)
+    return checkResult('editor.can()', command(state, undefined, view ?? undefined))
   }
 
   const transaction = (fn: (tx: TransactionScope) => void): boolean => {
@@ -153,10 +154,13 @@ export function createEditor(options: EditorOptions): Editor {
     fn({
       run(command) {
         if (failed) return false
-        const ok = command(draft, (tr) => {
-          steps.push(tr)
-          draft = draft.apply(tr)
-        })
+        const ok = checkResult(
+          'tx.run()',
+          command(draft, (tr) => {
+            steps.push(tr)
+            draft = draft.apply(tr)
+          }),
+        )
         if (!ok) failed = true
         return ok
       },
@@ -300,7 +304,8 @@ export function createEditor(options: EditorOptions): Editor {
         )
         if (missing.length > 0) {
           throw new Error(
-            `[mfsv-rte] Extension "${ext.name}" requires ${missing.map((n) => `"${n}"`).join(', ')}, which is not added.`,
+            `[mfsv-rte] Extension "${ext.name}" requires ${missing.map((n) => `"${n}"`).join(', ')}, which is not added. ` +
+              'Add it to createEditor({ extensions }) (an editor cannot gain nodes or marks later), e.g. advancedSchema() from @mfsv-rte/advanced/schema for advanced().',
           )
         }
       }
@@ -355,10 +360,21 @@ function parseContent(schema: Schema, content: DocJSON | null | undefined): PMNo
         'Convert HTML or Markdown first with fromHTML() / fromMarkdown().',
     )
   }
-  const migrated = migrateDoc(content)
-  const doc = schema.nodeFromJSON({ type: 'doc', content: migrated.content })
-  doc.check()
-  return doc
+  return docFromJSON(schema, content)
+}
+
+/**
+ * Commands are factories (`toggleBold()`); passing the factory itself is the
+ * most common mistake, and would otherwise do nothing without a word.
+ */
+function checkResult(method: string, result: unknown): boolean {
+  if (typeof result === 'function') {
+    throw new TypeError(
+      `[mfsv-rte] ${method} got a command factory instead of a command. Commands are factories: ` +
+        'call them first, as in editor.run(toggleBold()) or editor.run(setHeading(2)), not editor.run(toggleBold).',
+    )
+  }
+  return result as boolean
 }
 
 function isDocEmpty(doc: PMNode): boolean {
