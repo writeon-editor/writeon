@@ -9,7 +9,7 @@ import {
 } from '@mfsv-rte/react'
 import { displayShortcut } from '@mfsv-rte/ui'
 import uz from '@mfsv-rte/ui/locales/uz'
-import { pickImageFile } from 'example-shared/advanced'
+import { pickImageFile, tableMenuItems } from 'example-shared/advanced'
 import {
   blockTypeItems,
   blockTypePreview,
@@ -40,6 +40,7 @@ export function Toolbar({ editor, canUpload }: { editor: Editor; canUpload: bool
     )
   const blockType = useMenu(editor, { items: blockTypeItems, label: uz.blockType })
   const image = useImageDialog(editor, { messages: uz })
+  const tableMenu = useMenu(editor, { items: tableMenuItems, label: 'Jadval' })
 
   return (
     <div className="border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50/60 dark:bg-zinc-950/40">
@@ -122,6 +123,34 @@ export function Toolbar({ editor, canUpload }: { editor: Editor; canUpload: bool
           </button>
           {!image.open && tip('image', image.imageSelected ? uz.imageEdit : uz.image)}
         </span>
+        <div className="relative">
+          <button
+            {...mergeProps(
+              toolbar.getCustomItemProps('table', tableMenu.getTriggerProps()),
+              tooltip.getTriggerProps('table'),
+            )}
+            className={button}
+          >
+            ▦
+          </button>
+          {!tableMenu.open && tip('table', 'Jadval')}
+          {tableMenu.open && (
+            <div
+              {...tableMenu.getMenuProps()}
+              className="absolute right-0 top-full z-10 mt-1 w-60 rounded-lg border border-zinc-200 bg-white p-1 shadow-lg outline-none dark:border-zinc-700 dark:bg-zinc-900"
+            >
+              {tableMenu.items.map((option) => (
+                <div
+                  key={option.id}
+                  {...tableMenu.getItemProps(option.id)}
+                  className="cursor-pointer rounded-md px-2 py-1.5 text-sm outline-none hover:bg-zinc-100 focus:bg-indigo-50 focus:text-indigo-700 aria-disabled:cursor-default aria-disabled:opacity-40 dark:hover:bg-zinc-800 dark:focus:bg-indigo-500/20 dark:focus:text-indigo-300"
+                >
+                  {option.label}
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
       </div>
 
       {image.open && (

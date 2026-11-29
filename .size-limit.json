@@ -126,7 +126,7 @@
       "prosemirror-inputrules",
       "prosemirror-schema-list"
     ],
-    "limit": "1.5 KB",
+    "limit": "2 KB",
     "gzip": true
   },
   {
@@ -141,9 +141,11 @@
       "prosemirror-view",
       "prosemirror-commands",
       "prosemirror-inputrules",
-      "prosemirror-schema-list"
+      "prosemirror-schema-list",
+      "prosemirror-transform",
+      "prosemirror-keymap"
     ],
-    "limit": "6 KB",
+    "limit": "20 KB",
     "gzip": true
   }
 ]

@@ -67,13 +67,70 @@ function dimension(element: HTMLElement, name: 'width' | 'height'): number | nul
   return Number.isInteger(value) && value >= 1 && value <= 20000 ? value : null
 }
 
+function validateSpan(value: unknown): void {
+  if (!Number.isInteger(value) || (value as number) < 1 || (value as number) > 1000) {
+    throw new RangeError(
+      '[mfsv-rte] table cell colspan/rowspan must be a whole number from 1 to 1000',
+    )
+  }
+}
+
+function validateColwidth(value: unknown): void {
+  const ok =
+    value === null ||
+    (Array.isArray(value) &&
+      value.every((w) => w === 0 || (Number.isInteger(w) && w > 0 && w <= 10000)))
+  if (!ok)
+    throw new RangeError('[mfsv-rte] table cell colwidth must be null or a list of pixel widths')
+}
+
+// Attribute names and roles follow prosemirror-tables, which the behaviour uses.
+function cellAttrs(element: HTMLElement): Record<string, unknown> {
+  const span = (name: string): number => {
+    const value = Number.parseInt(element.getAttribute(name) ?? '1', 10)
+    return Number.isInteger(value) && value >= 1 && value <= 1000 ? value : 1
+  }
+  const colspan = span('colspan')
+  const widths = (element.getAttribute('data-colwidth') ?? '')
+    .split(',')
+    .map((w) => Number.parseInt(w, 10))
+  const colwidth =
+    widths.length === colspan && widths.every((w) => Number.isInteger(w) && w > 0 && w <= 10000)
+      ? widths
+      : null
+  return { colspan, rowspan: span('rowspan'), colwidth }
+}
+
+function cellDOM(tag: 'td' | 'th', node: PMNode): DOMOutputSpec {
+  const { colspan, rowspan, colwidth } = node.attrs as {
+    colspan: number
+    rowspan: number
+    colwidth: number[] | null
+  }
+  return [
+    tag,
+    {
+      colspan: colspan === 1 ? null : colspan,
+      rowspan: rowspan === 1 ? null : rowspan,
+      'data-colwidth': colwidth ? colwidth.join(',') : null,
+    },
+    0,
+  ]
+}
+
+const CELL_ATTRS = {
+  colspan: { default: 1, validate: validateSpan },
+  rowspan: { default: 1, validate: validateSpan },
+  colwidth: { default: null, validate: validateColwidth },
+}
+
 export interface AdvancedSchemaOptions {
   image?: ImageSourceOptions
 }
 
 /**
  * The node types of advanced mode, without their behaviour: task lists,
- * code blocks and images. Add it to `createEditor()` so documents that use these nodes
+ * code blocks, images and tables. Add it to `createEditor()` so documents that use these nodes
  * load and display everywhere (in basic mode the content stays visible and
  * its text editable), then turn on the behaviour with
  * `editor.enable(() => import('@mfsv-rte/advanced'))`. Small, always loaded.
@@ -86,6 +143,36 @@ export const advancedSchema: (options?: AdvancedSchemaOptions) => Extension =
     return {
       name: 'advancedSchema',
       nodes: {
+        table: {
+          content: 'tableRow+',
+          group: 'block',
+          isolating: true,
+          tableRole: 'table',
+          parseDOM: [{ tag: 'table' }],
+          toDOM: (): DOMOutputSpec => ['table', ['tbody', 0]],
+        },
+        tableRow: {
+          content: '(tableCell | tableHeader)*',
+          tableRole: 'row',
+          parseDOM: [{ tag: 'tr' }],
+          toDOM: (): DOMOutputSpec => ['tr', 0],
+        },
+        tableCell: {
+          content: 'block+',
+          attrs: CELL_ATTRS,
+          isolating: true,
+          tableRole: 'cell',
+          parseDOM: [{ tag: 'td', getAttrs: (node) => cellAttrs(node as HTMLElement) }],
+          toDOM: (node: PMNode): DOMOutputSpec => cellDOM('td', node),
+        },
+        tableHeader: {
+          content: 'block+',
+          attrs: CELL_ATTRS,
+          isolating: true,
+          tableRole: 'header_cell',
+          parseDOM: [{ tag: 'th', getAttrs: (node) => cellAttrs(node as HTMLElement) }],
+          toDOM: (node: PMNode): DOMOutputSpec => cellDOM('th', node),
+        },
         image: {
           group: 'block',
           atom: true,

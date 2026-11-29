@@ -1,5 +1,6 @@
 import type { Extension } from '@mfsv-rte/core'
 import { codeBlock } from './code-block'
+import { table } from './table'
 import { taskList } from './task-list'
 
 export { codeBlock, setCodeBlockLanguage, toggleCodeBlock } from './code-block'
@@ -14,6 +15,21 @@ export type {
 export { ImageUploadError, imageUpload, insertImage, updateImage, uploadImages } from './image'
 export type { AdvancedSchemaOptions, ImageSourceOptions } from './schema'
 export { advancedSchema, isAllowedImageSrc } from './schema'
+export {
+  addColumnAfter,
+  addColumnBefore,
+  addRowAfter,
+  addRowBefore,
+  deleteColumn,
+  deleteRow,
+  deleteTable,
+  type InsertTableOptions,
+  insertTable,
+  mergeCells,
+  splitCell,
+  table,
+  toggleHeaderRow,
+} from './table'
 export { taskList, toggleTaskChecked, toggleTaskList } from './task-list'
 export type {
   FetchUploaderOptions,
@@ -35,7 +51,7 @@ export { fetchUploader, presignedUploader } from './uploaders'
  * ```
  */
 export function advanced(): Extension[] {
-  return [taskList(), codeBlock()]
+  return [taskList(), codeBlock(), table()]
 }
 
 /** The default export, so `editor.enable(() => import('@mfsv-rte/advanced'))` works. */

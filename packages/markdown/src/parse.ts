@@ -200,8 +200,10 @@ export function markdownToNode(
         // Never markup: raw HTML stays visible as the text it is.
         return paragraph(lines(token.text.replace(/\n+$/, ''), []))
       case 'table': {
-        // Without a table node, keep the content: one paragraph per row.
         const table = token as Tokens.Table
+        const built = buildTable(table)
+        if (built) return [built]
+        // Without a table node, keep the content: one paragraph per row.
         const row = (cells: Tokens.TableCell[]): PMNode[] =>
           paragraph(
             cells.flatMap((cell, i) => [
@@ -217,6 +219,26 @@ export function markdownToNode(
         return typeof generic.text === 'string' ? paragraph(lines(generic.text, [])) : []
       }
     }
+  }
+
+  function buildTable(token: Tokens.Table): PMNode | null {
+    const { table, tableRow, tableCell, tableHeader } = nodes
+    if (!table || !tableRow || !tableCell || !tableHeader) return null
+    const row = (cells: Tokens.TableCell[], type: NodeType): PMNode | null =>
+      create(
+        tableRow,
+        null,
+        cells.flatMap((cell) => {
+          const node = create(type, null, paragraph(context.inline(cell.tokens)))
+          return node ? [node] : []
+        }),
+      )
+    const rows = [
+      row(token.header, tableHeader),
+      ...token.rows.map((cells) => row(cells, tableCell)),
+    ]
+    if (rows.some((r) => r === null)) return null
+    return create(table, null, rows as PMNode[])
   }
 
   // A paragraph holding only images (a common Markdown idiom) becomes image

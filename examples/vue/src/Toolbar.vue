@@ -3,7 +3,7 @@ import type { Editor } from '@mfsv-rte/core'
 import { displayShortcut } from '@mfsv-rte/ui'
 import uz from '@mfsv-rte/ui/locales/uz'
 import { useImageDialog, useLinkPopover, useMenu, useToolbar, useTooltip } from '@mfsv-rte/vue'
-import { pickImageFile } from 'example-shared/advanced'
+import { pickImageFile, tableMenuItems } from 'example-shared/advanced'
 import {
   blockTypeItems,
   blockTypePreview,
@@ -21,6 +21,7 @@ const link = useLinkPopover(props.editor, { messages: uz, title: false })
 const tooltip = useTooltip()
 const blockType = useMenu(props.editor, { items: blockTypeItems, label: uz.blockType })
 const image = useImageDialog(props.editor, { messages: uz })
+const tableMenu = useMenu(props.editor, { items: tableMenuItems, label: 'Jadval' })
 const upload = (): void => {
   image.close()
   pickImageFile(props.editor)
@@ -124,6 +125,35 @@ const separator = 'mx-1 h-5 w-px bg-zinc-200 dark:bg-zinc-700'
           {{ image.state.value.imageSelected ? uz.imageEdit : uz.image }}
         </span>
       </span>
+      <div class="relative">
+        <button
+          v-bind="mergeProps(toolbar.getCustomItemProps('table', tableMenu.getTriggerProps()), tooltip.getTriggerProps('table'))"
+          :class="button"
+        >
+          ▦
+        </button>
+        <span
+          v-if="!tableMenu.state.value.open && tooltip.state.value.activeId === 'table'"
+          v-bind="tooltip.getTooltipProps('table')"
+          :class="tooltipClass"
+        >
+          Jadval
+        </span>
+        <div
+          v-if="tableMenu.state.value.open"
+          v-bind="tableMenu.getMenuProps()"
+          class="absolute right-0 top-full z-10 mt-1 w-60 rounded-lg border border-zinc-200 bg-white p-1 shadow-lg outline-none dark:border-zinc-700 dark:bg-zinc-900"
+        >
+          <div
+            v-for="option in tableMenu.items"
+            :key="option.id"
+            v-bind="tableMenu.getItemProps(option.id)"
+            class="cursor-pointer rounded-md px-2 py-1.5 text-sm outline-none hover:bg-zinc-100 focus:bg-emerald-50 focus:text-emerald-800 aria-disabled:cursor-default aria-disabled:opacity-40 dark:hover:bg-zinc-800 dark:focus:bg-emerald-500/20 dark:focus:text-emerald-300"
+          >
+            {{ option.label }}
+          </div>
+        </div>
+      </div>
     </div>
 
     <div v-if="image.state.value.open" :class="dialogClass.layer">

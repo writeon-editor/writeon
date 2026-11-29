@@ -30,6 +30,9 @@
     "build": "tsdown",
     "typecheck": "tsc -p tsconfig.json"
   },
+  "dependencies": {
+    "prosemirror-tables": "^1.8.5"
+  },
   "devDependencies": {
     "@mfsv-rte/core": "workspace:^",
     "@mfsv-rte/html": "workspace:^",
@@ -37,18 +40,22 @@
     "@mfsv-rte/server": "workspace:^",
     "prosemirror-commands": "^1.7.2",
     "prosemirror-inputrules": "^1.7.0",
+    "prosemirror-keymap": "^1.2.3",
     "prosemirror-model": "^1.25.13",
     "prosemirror-schema-list": "^1.6.1",
     "prosemirror-state": "^1.4.4",
+    "prosemirror-transform": "^1.12.7",
     "prosemirror-view": "^1.44.0"
   },
   "peerDependencies": {
     "@mfsv-rte/core": "workspace:^",
     "prosemirror-commands": "^1.7.2",
     "prosemirror-inputrules": "^1.7.0",
+    "prosemirror-keymap": "^1.2.3",
     "prosemirror-model": "^1.25.13",
     "prosemirror-schema-list": "^1.6.1",
     "prosemirror-state": "^1.4.4",
+    "prosemirror-transform": "^1.12.7",
     "prosemirror-view": "^1.44.0"
   }
 }
