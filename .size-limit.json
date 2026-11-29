@@ -1,7 +1,10 @@
 [
   {
     "name": "createEditor + basic() — the default setup",
-    "path": ["packages/core/dist/index.js", "packages/core/dist/presets.js"],
+    "path": [
+      "packages/core/dist/index.js",
+      "packages/core/dist/presets.js"
+    ],
     "import": {
       "packages/core/dist/index.js": "{ createEditor }",
       "packages/core/dist/presets.js": "{ basic }"
@@ -19,25 +22,35 @@
   {
     "name": "@mfsv-rte/react (adapter incl. UI hooks)",
     "path": "packages/react/dist/index.js",
-    "import": "{ useEditor, useEditorState, EditorContent, useToolbar, useLinkPopover, useMenu, useTooltip, useImageDialog, mergeProps }",
-    "ignore": ["react", "@mfsv-rte/core", "@mfsv-rte/ui"],
+    "import": "{ useEditor, useEditorState, EditorContent, useToolbar, useLinkPopover, useMenu, useTooltip, useImageDialog, useBubbleMenu, mergeProps }",
+    "ignore": [
+      "react",
+      "@mfsv-rte/core",
+      "@mfsv-rte/ui"
+    ],
     "limit": "2 KB",
     "gzip": true
   },
   {
     "name": "@mfsv-rte/vue (adapter incl. UI hooks)",
     "path": "packages/vue/dist/index.js",
-    "import": "{ useEditor, useEditorState, EditorContent, useToolbar, useLinkPopover, useMenu, useTooltip, useImageDialog }",
-    "ignore": ["vue", "@mfsv-rte/core", "@mfsv-rte/ui"],
+    "import": "{ useEditor, useEditorState, EditorContent, useToolbar, useLinkPopover, useMenu, useTooltip, useImageDialog, useBubbleMenu }",
+    "ignore": [
+      "vue",
+      "@mfsv-rte/core",
+      "@mfsv-rte/ui"
+    ],
     "limit": "2 KB",
     "gzip": true
   },
   {
     "name": "@mfsv-rte/ui (all controllers + basic items)",
     "path": "packages/ui/dist/index.js",
-    "import": "{ createToolbar, basicToolbarItems, createLinkPopover, createMenu, basicBlockTypeItems, createTooltip, createImageDialog, mergeElementProps }",
-    "ignore": ["@mfsv-rte/core"],
-    "limit": "7 KB",
+    "import": "{ createToolbar, basicToolbarItems, createLinkPopover, createMenu, basicBlockTypeItems, createTooltip, createImageDialog, createBubbleMenu, mergeElementProps }",
+    "ignore": [
+      "@mfsv-rte/core"
+    ],
+    "limit": "8 KB",
     "gzip": true
   },
   {

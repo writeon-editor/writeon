@@ -3,6 +3,13 @@ export {
   type BasicToolbarItemsOptions,
   basicToolbarItems,
 } from './basic-items'
+export {
+  type BubbleMenu,
+  type BubbleMenuOptions,
+  type BubbleMenuState,
+  createBubbleMenu,
+  type VirtualReference,
+} from './bubble-menu'
 export { applyProps } from './dom'
 export {
   createImageDialog,

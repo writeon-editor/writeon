@@ -6,12 +6,14 @@
     "./sample-doc": "./sample-doc.ts",
     "./toolbar": "./toolbar.ts",
     "./theme": "./theme.ts",
-    "./advanced": "./advanced.ts"
+    "./advanced": "./advanced.ts",
+    "./bubble": "./bubble.ts"
   },
   "scripts": {
     "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {
+    "@floating-ui/dom": "1.7.4",
     "@mfsv-rte/advanced": "workspace:*",
     "@mfsv-rte/core": "workspace:*",
     "@mfsv-rte/ui": "workspace:*"
