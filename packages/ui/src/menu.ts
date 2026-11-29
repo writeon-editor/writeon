@@ -8,8 +8,12 @@ export interface MenuItem {
   id: string
   label: string
   command: () => Command
-  /** The checked item is the first one whose `isActive` returns true. */
-  isActive: (editor: Editor) => boolean
+  /**
+   * Makes the item a choice (`menuitemradio`); the checked item is the first
+   * whose `isActive` returns true. Leave it out for actions (`menuitem`),
+   * such as "Add row".
+   */
+  isActive?: (editor: Editor) => boolean
 }
 
 export interface MenuOptions {
@@ -42,9 +46,11 @@ export interface Menu {
 let counter = 0
 
 /**
- * Behaviour and accessibility for a menu button with one checked choice
- * (WAI-ARIA menu button pattern with `menuitemradio`), such as the block
- * type picker. Renders nothing — spread the props on your own elements.
+ * Behaviour and accessibility for a menu button (WAI-ARIA menu button
+ * pattern): either one checked choice (`menuitemradio`, items with
+ * `isActive`), such as the block type picker, or a list of actions
+ * (`menuitem`), such as table commands. Renders nothing — spread the props
+ * on your own elements.
  */
 export function createMenu(editor: Editor, options: MenuOptions): Menu {
   const items = options.items
@@ -62,8 +68,13 @@ export function createMenu(editor: Editor, options: MenuOptions): Menu {
 
   function compute(): MenuState {
     const enabled: Record<string, boolean> = {}
-    for (const item of items) enabled[item.id] = item.isActive(editor) || editor.can(item.command())
-    return { open, selected: items.find((item) => item.isActive(editor)) ?? null, enabled }
+    for (const item of items)
+      enabled[item.id] = item.isActive?.(editor) === true || editor.can(item.command())
+    return {
+      open,
+      selected: items.find((item) => item.isActive?.(editor) === true) ?? null,
+      enabled,
+    }
   }
 
   function same(a: MenuState, b: MenuState): boolean {
@@ -237,13 +248,14 @@ export function createMenu(editor: Editor, options: MenuOptions): Menu {
       const item = byId.get(id)
       if (!item) throw new Error(`[mfsv-rte] Unknown menu item "${id}".`)
       const enabled = state.enabled[id] === true
+      const choice = item.isActive !== undefined
       return {
         attrs: {
           id: itemId(id),
-          role: 'menuitemradio',
-          'aria-checked': String(state.selected === item),
+          role: choice ? 'menuitemradio' : 'menuitem',
+          'aria-checked': choice ? String(state.selected === item) : undefined,
           'aria-disabled': enabled ? undefined : 'true',
-          'data-state': state.selected === item ? 'checked' : 'unchecked',
+          'data-state': choice ? (state.selected === item ? 'checked' : 'unchecked') : undefined,
           tabindex: -1,
         },
         on: {

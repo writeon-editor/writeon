@@ -135,3 +135,43 @@ describe('block type menu', () => {
     expect(labels).toEqual(['Oddiy matn', '2-darajali sarlavha', '3-darajali sarlavha'])
   })
 })
+
+describe('createMenu with actions', () => {
+  it('uses menuitem without aria-checked for items without isActive, and runs them', () => {
+    const el = document.createElement('div')
+    document.body.append(el)
+    const editor = createEditor({
+      element: el,
+      extensions: basic(),
+      label: 'Text',
+      content: doc('hello'),
+    })
+    editors.push(editor)
+    let ran = 0
+    const menu = createMenu(editor, {
+      label: 'Table',
+      items: [
+        {
+          id: 'act',
+          label: 'Do it',
+          command: () => (_state, dispatch) => {
+            if (dispatch) ran++
+            return true
+          },
+        },
+        { id: 'never', label: 'Unavailable', command: () => () => false },
+      ],
+    })
+    subscriptions.push(menu.subscribe(() => {}))
+    const item = menu.getItemProps('act')
+    expect(item.attrs.role).toBe('menuitem')
+    expect(item.attrs['aria-checked']).toBeUndefined()
+    expect(menu.getItemProps('never').attrs['aria-disabled']).toBe('true')
+    expect(menu.getState().selected).toBeNull()
+    expect(menu.getTriggerProps().attrs['aria-label']).toBe('Table')
+    menu.openMenu()
+    menu.select('act')
+    expect(ran).toBe(1)
+    expect(menu.getState().open).toBe(false)
+  })
+})

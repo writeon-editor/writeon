@@ -100,6 +100,8 @@ export function toMarkdown(doc: DocJSON, options: ToMarkdownOptions): string {
       }
       case 'horizontalRule':
         return '---'
+      case 'table':
+        return tableMarkdown(node)
       case 'image': {
         const src = String(node.attrs.src ?? '')
         const alt = escapeText(String(node.attrs.alt ?? ''), false)
@@ -111,6 +113,30 @@ export function toMarkdown(doc: DocJSON, options: ToMarkdownOptions): string {
       default:
         return node.isTextblock ? inline(node) : blocks(node)
     }
+  }
+
+  // GitHub table. Markdown cannot express merged cells or several blocks in a
+  // cell: a merged cell is written once followed by empty cells, and blocks
+  // in a cell are joined with spaces. The first row is always the header row.
+  function tableMarkdown(table: PMNode): string {
+    const rows: string[][] = []
+    table.forEach((row) => {
+      const cells: string[] = []
+      row.forEach((cell) => {
+        const parts: string[] = []
+        cell.forEach((child) => {
+          parts.push(child.isTextblock ? inline(child, { singleLine: true }) : child.textContent)
+        })
+        cells.push(parts.join(' ').trim())
+        for (let i = 1; i < Number(cell.attrs.colspan ?? 1); i++) cells.push('')
+      })
+      rows.push(cells)
+    })
+    const width = Math.max(1, ...rows.map((cells) => cells.length))
+    const line = (cells: string[]): string =>
+      `| ${Array.from({ length: width }, (_, i) => cells[i] ?? '').join(' | ')} |`
+    const [head = [], ...body] = rows
+    return [line(head), line(Array(width).fill('---')), ...body.map(line)].join('\n')
   }
 
   function listItems(list: PMNode, marker: (index: number) => string): string {

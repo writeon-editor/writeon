@@ -130,3 +130,46 @@ describe('images across formats', () => {
     expect(fromMarkdown('![x](javascript:alert(1))', { extensions }).content).toEqual([p('x')])
   })
 })
+
+describe('tables across formats', () => {
+  const c = (type: 'tableCell' | 'tableHeader', text: string, attrs = {}): NodeJSON => ({
+    type,
+    attrs: { colspan: 1, rowspan: 1, colwidth: null, ...attrs },
+    content: [p(text)],
+  })
+  const row = (...cells: NodeJSON[]): NodeJSON => ({ type: 'tableRow', content: cells })
+  const table = (...rows: NodeJSON[]): NodeJSON => ({ type: 'table', content: rows })
+  const simple = docOf(
+    table(
+      row(c('tableHeader', 'Name'), c('tableHeader', 'Role')),
+      row(c('tableCell', 'Ali'), c('tableCell', 'Dev | Ops')),
+    ),
+  )
+
+  it('renders and parses HTML, keeping spans and widths', () => {
+    const doc = docOf(
+      table(
+        row(c('tableHeader', 'A', { colspan: 2, colwidth: [100, 50] })),
+        row(c('tableCell', 'x'), c('tableCell', 'y')),
+      ),
+    )
+    const html = toHTML(doc, { extensions })
+    expect(html).toBe(
+      '<table><tbody><tr><th colspan="2" data-colwidth="100,50"><p>A</p></th></tr>' +
+        '<tr><td><p>x</p></td><td><p>y</p></td></tr></tbody></table>',
+    )
+    expect(fromHTML(html, { extensions })).toEqual(doc)
+  })
+
+  it('server validate() strips an invalid span', () => {
+    const bad = docOf(table(row(c('tableCell', 'x', { colspan: 0 }))))
+    const result = validate(bad, { extensions })
+    expect(result.ok && result.doc).not.toEqual(bad)
+  })
+
+  it('writes and reads GitHub tables', () => {
+    const md = toMarkdown(simple, { extensions })
+    expect(md).toBe('| Name | Role |\n| --- | --- |\n| Ali | Dev \\| Ops |')
+    expect(fromMarkdown(md, { extensions })).toEqual(simple)
+  })
+})
