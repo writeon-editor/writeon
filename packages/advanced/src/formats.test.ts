@@ -88,3 +88,45 @@ describe('Markdown', () => {
     expect(fromMarkdown(md, { extensions })).toEqual(doc)
   })
 })
+
+describe('images across formats', () => {
+  const image = (attrs: Record<string, unknown>): NodeJSON => ({
+    type: 'image',
+    attrs: { alt: null, title: null, width: null, height: null, ...attrs },
+  })
+
+  it('renders HTML, keeping alt semantics', () => {
+    const doc = docOf(
+      image({ src: 'https://cdn.uz/a.png', alt: 'Logo', width: 120, height: 40 }),
+      image({ src: '/b.png', alt: '' }),
+    )
+    expect(toHTML(doc, { extensions })).toBe(
+      '<img src="https://cdn.uz/a.png" alt="Logo" width="120" height="40"><img src="/b.png" alt="">',
+    )
+    expect(fromHTML(toHTML(doc, { extensions }), { extensions })).toEqual(doc)
+  })
+
+  it('drops unsafe images from pasted HTML', () => {
+    const html =
+      '<p>a</p><img src="javascript:alert(1)"><img src="data:image/svg+xml;base64,PHN2Zz4="><img src="https://ok.uz/i.png" alt="ok">'
+    expect(fromHTML(html, { extensions }).content).toEqual([
+      p('a'),
+      image({ src: 'https://ok.uz/i.png', alt: 'ok' }),
+    ])
+  })
+
+  it('server validate() drops images with unsafe sources', () => {
+    const bad = docOf(p('x'), image({ src: 'data:image/svg+xml;base64,PHN2Zz4=' }))
+    const result = validate(bad, { extensions })
+    expect(result.ok && result.doc.content).toEqual([p('x')])
+  })
+
+  it('round-trips through Markdown; an empty alt reads as not described', () => {
+    const doc = docOf(image({ src: 'https://cdn.uz/a b.png', alt: 'A [chart]', title: 'Q3' }))
+    const md = toMarkdown(doc, { extensions })
+    expect(md).toBe('![A \\[chart\\]](<https://cdn.uz/a b.png> "Q3")')
+    expect(fromMarkdown(md, { extensions })).toEqual(doc)
+    expect(fromMarkdown('![](/x.png)', { extensions }).content).toEqual([image({ src: '/x.png' })])
+    expect(fromMarkdown('![x](javascript:alert(1))', { extensions }).content).toEqual([p('x')])
+  })
+})

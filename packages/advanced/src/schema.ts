@@ -1,3 +1,4 @@
+import { isAllowedUrl } from '@mfsv-rte/core'
 import { defineExtension, type Extension } from '@mfsv-rte/core/extension'
 import type { DOMOutputSpec, Node as PMNode } from 'prosemirror-model'
 
@@ -29,86 +30,182 @@ function isChecked(element: HTMLElement): boolean {
   )
 }
 
+const RASTER_DATA_URL = /^data:image\/(?:png|jpeg|jpg|gif|webp);base64,[a-z0-9+/]+={0,2}$/i
+
+export interface ImageSourceOptions {
+  /**
+   * Allow `data:` URLs (base64, only PNG, JPEG, GIF and WebP — never SVG,
+   * which can carry scripts). Off by default: base64 bloats stored documents;
+   * use an upload instead.
+   */
+  dataUrls?: boolean
+}
+
 /**
- * The node types of advanced mode, without their behaviour: task lists and
- * code blocks. Add it to `createEditor()` so documents that use these nodes
+ * Whether `src` is acceptable for an image: http(s), a relative URL, or
+ * (when enabled) a raster `data:` URL. The schema enforces this everywhere,
+ * including on the server.
+ */
+export function isAllowedImageSrc(src: unknown, options: ImageSourceOptions = {}): boolean {
+  if (typeof src !== 'string') return false
+  const cleaned = src.replace(/[\u0000-\u001f\u007f-\u009f\s]/g, '')
+  if (/^data:/i.test(cleaned)) return options.dataUrls === true && RASTER_DATA_URL.test(cleaned)
+  return isAllowedUrl(cleaned, ['http', 'https'])
+}
+
+function validateDimension(value: unknown): void {
+  if (
+    value !== null &&
+    (!Number.isInteger(value) || (value as number) < 1 || (value as number) > 20000)
+  ) {
+    throw new RangeError('[mfsv-rte] image width/height must be null or a whole number of pixels')
+  }
+}
+
+function dimension(element: HTMLElement, name: 'width' | 'height'): number | null {
+  const value = Number.parseInt(element.getAttribute(name) ?? '', 10)
+  return Number.isInteger(value) && value >= 1 && value <= 20000 ? value : null
+}
+
+export interface AdvancedSchemaOptions {
+  image?: ImageSourceOptions
+}
+
+/**
+ * The node types of advanced mode, without their behaviour: task lists,
+ * code blocks and images. Add it to `createEditor()` so documents that use these nodes
  * load and display everywhere (in basic mode the content stays visible and
  * its text editable), then turn on the behaviour with
  * `editor.enable(() => import('@mfsv-rte/advanced'))`. Small, always loaded.
  *
  * Use the same list on the server: `validate(doc, { extensions: [...basic(), advancedSchema()] })`.
  */
-export const advancedSchema: () => Extension = /* @__PURE__ */ defineExtension(() => ({
-  name: 'advancedSchema',
-  nodes: {
-    taskList: {
-      content: 'taskItem+',
-      group: 'block',
-      parseDOM: [
-        { tag: 'ul[data-type="taskList"]', priority: 60 },
-        // GitHub's rendered Markdown.
-        { tag: 'ul.contains-task-list', priority: 60 },
-      ],
-      toDOM: (): DOMOutputSpec => ['ul', { 'data-type': 'taskList' }, 0],
-    },
-    taskItem: {
-      attrs: { checked: { default: false, validate: 'boolean' } },
-      content: 'paragraph block*',
-      defining: true,
-      parseDOM: [
-        {
-          tag: 'li[data-type="taskItem"]',
-          priority: 60,
-          getAttrs: (node) => ({ checked: isChecked(node as HTMLElement) }),
-          contentElement: (node) =>
-            (node as HTMLElement).querySelector<HTMLElement>(':scope > div') ??
-            (node as HTMLElement),
-        },
-        {
-          tag: 'li.task-list-item',
-          priority: 60,
-          getAttrs: (node) => ({ checked: isChecked(node as HTMLElement) }),
-        },
-      ],
-      // Without the advanced behaviour the checkbox is shown but disabled:
-      // a click must not change what the document cannot record.
-      toDOM: (node: PMNode): DOMOutputSpec => [
-        'li',
-        { 'data-type': 'taskItem', 'data-checked': String(node.attrs.checked) },
-        [
-          'input',
-          {
-            type: 'checkbox',
-            disabled: true,
-            checked: node.attrs.checked === true,
-            contenteditable: 'false',
+export const advancedSchema: (options?: AdvancedSchemaOptions) => Extension =
+  /* @__PURE__ */ defineExtension((options: AdvancedSchemaOptions = {}) => {
+    const imageOptions = options.image ?? {}
+    return {
+      name: 'advancedSchema',
+      nodes: {
+        image: {
+          group: 'block',
+          atom: true,
+          draggable: true,
+          attrs: {
+            src: {
+              validate: (value: unknown) => {
+                if (!isAllowedImageSrc(value, imageOptions)) {
+                  throw new RangeError('[mfsv-rte] image src must be an http(s) or relative URL')
+                }
+              },
+            },
+            // null: not described yet. "": decorative, on purpose (screen readers skip it).
+            alt: { default: null, validate: 'string|null' },
+            title: { default: null, validate: 'string|null' },
+            width: { default: null, validate: validateDimension },
+            height: { default: null, validate: validateDimension },
           },
-        ],
-        ['div', 0],
-      ],
-    },
-    codeBlock: {
-      attrs: { language: { default: null, validate: validateLanguage } },
-      content: 'text*',
-      marks: '',
-      group: 'block',
-      code: true,
-      defining: true,
-      parseDOM: [
-        {
-          tag: 'pre',
-          preserveWhitespace: 'full',
-          getAttrs: (node) => ({ language: languageOf(node as HTMLElement) }),
+          parseDOM: [
+            {
+              tag: 'img[src]',
+              getAttrs: (node) => {
+                const element = node as HTMLElement
+                const src = element.getAttribute('src') ?? ''
+                if (!isAllowedImageSrc(src, imageOptions)) return false
+                return {
+                  src,
+                  alt: element.getAttribute('alt'),
+                  title: element.getAttribute('title'),
+                  width: dimension(element, 'width'),
+                  height: dimension(element, 'height'),
+                }
+              },
+            },
+          ],
+          toDOM: (node: PMNode): DOMOutputSpec => {
+            const { src, alt, title, width, height } = node.attrs
+            return [
+              'img',
+              {
+                src,
+                alt,
+                title,
+                width,
+                height,
+                // Lets a kit flag images that still need a description.
+                'data-alt-missing': alt === null ? 'true' : null,
+              },
+            ]
+          },
         },
-      ],
-      toDOM: (node: PMNode): DOMOutputSpec => {
-        const language = node.attrs.language as string | null
-        return [
-          'pre',
-          language ? { 'data-language': language } : {},
-          ['code', language ? { class: `language-${language}` } : {}, 0],
-        ]
+        taskList: {
+          content: 'taskItem+',
+          group: 'block',
+          parseDOM: [
+            { tag: 'ul[data-type="taskList"]', priority: 60 },
+            // GitHub's rendered Markdown.
+            { tag: 'ul.contains-task-list', priority: 60 },
+          ],
+          toDOM: (): DOMOutputSpec => ['ul', { 'data-type': 'taskList' }, 0],
+        },
+        taskItem: {
+          attrs: { checked: { default: false, validate: 'boolean' } },
+          content: 'paragraph block*',
+          defining: true,
+          parseDOM: [
+            {
+              tag: 'li[data-type="taskItem"]',
+              priority: 60,
+              getAttrs: (node) => ({ checked: isChecked(node as HTMLElement) }),
+              contentElement: (node) =>
+                (node as HTMLElement).querySelector<HTMLElement>(':scope > div') ??
+                (node as HTMLElement),
+            },
+            {
+              tag: 'li.task-list-item',
+              priority: 60,
+              getAttrs: (node) => ({ checked: isChecked(node as HTMLElement) }),
+            },
+          ],
+          // Without the advanced behaviour the checkbox is shown but disabled:
+          // a click must not change what the document cannot record.
+          toDOM: (node: PMNode): DOMOutputSpec => [
+            'li',
+            { 'data-type': 'taskItem', 'data-checked': String(node.attrs.checked) },
+            [
+              'input',
+              {
+                type: 'checkbox',
+                disabled: true,
+                checked: node.attrs.checked === true,
+                contenteditable: 'false',
+              },
+            ],
+            ['div', 0],
+          ],
+        },
+        codeBlock: {
+          attrs: { language: { default: null, validate: validateLanguage } },
+          content: 'text*',
+          marks: '',
+          group: 'block',
+          code: true,
+          defining: true,
+          parseDOM: [
+            {
+              tag: 'pre',
+              preserveWhitespace: 'full',
+              getAttrs: (node) => ({ language: languageOf(node as HTMLElement) }),
+            },
+          ],
+          toDOM: (node: PMNode): DOMOutputSpec => {
+            const language = node.attrs.language as string | null
+            return [
+              'pre',
+              language ? { 'data-language': language } : {},
+              ['code', language ? { class: `language-${language}` } : {}, 0],
+            ]
+          },
+        },
       },
-    },
-  },
-}))
+    }
+  })
