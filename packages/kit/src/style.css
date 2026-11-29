@@ -1,0 +1,493 @@
+/*
+ * mfsv-rte default kit. Every rule has the specificity of one class (the
+ * rest is inside :where()), so CSS resets such as Tailwind's preflight do
+ * not undo it, and any rule of yours with a class overrides it. Theme through the
+ * --rte-* variables on .rte-root; dark mode follows the system unless
+ * data-theme="light" or data-theme="dark" is set on .rte-root (or an ancestor).
+ */
+
+:where(.rte-root) {
+  --rte-color-bg: #ffffff;
+  --rte-color-fg: #18181b;
+  --rte-color-muted: #71717a;
+  --rte-color-border: #e4e4e7;
+  --rte-color-surface: #fafafa;
+  --rte-color-hover: #f4f4f5;
+  --rte-color-accent: #4f46e5;
+  --rte-color-accent-fg: #ffffff;
+  --rte-color-accent-soft: #eef2ff;
+  --rte-color-accent-text: #4338ca;
+  --rte-color-danger: #dc2626;
+  --rte-color-code-bg: #f4f4f5;
+  --rte-color-pre-bg: #18181b;
+  --rte-color-pre-fg: #f4f4f5;
+  --rte-color-tooltip-bg: #18181b;
+  --rte-color-tooltip-fg: #fafafa;
+  --rte-color-selected-cell: #e0e7ff;
+  --rte-radius: 10px;
+  --rte-radius-sm: 6px;
+  --rte-font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --rte-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --rte-shadow: 0 10px 30px -10px rgb(0 0 0 / 0.25), 0 2px 6px -2px rgb(0 0 0 / 0.1);
+  --rte-min-height: 12rem;
+}
+
+/* System dark mode, unless a theme is set on the root (all :where, so order decides). */
+@media (prefers-color-scheme: dark) {
+  :where(.rte-root:not([data-theme])) {
+    --rte-color-bg: #18181b;
+    --rte-color-fg: #f4f4f5;
+    --rte-color-muted: #a1a1aa;
+    --rte-color-border: #3f3f46;
+    --rte-color-surface: #111113;
+    --rte-color-hover: #27272a;
+    --rte-color-accent: #818cf8;
+    --rte-color-accent-fg: #111113;
+    --rte-color-accent-soft: rgb(99 102 241 / 0.22);
+    --rte-color-accent-text: #c7d2fe;
+    --rte-color-danger: #f87171;
+    --rte-color-code-bg: #27272a;
+    --rte-color-pre-bg: #09090b;
+    --rte-color-pre-fg: #e4e4e7;
+    --rte-color-tooltip-bg: #f4f4f5;
+    --rte-color-tooltip-fg: #18181b;
+    --rte-color-selected-cell: rgb(99 102 241 / 0.3);
+  }
+}
+
+/* An explicit theme, on .rte-root or an ancestor, wins over the system. */
+:where(.rte-root[data-theme="dark"], [data-theme="dark"] .rte-root) {
+  --rte-color-bg: #18181b;
+  --rte-color-fg: #f4f4f5;
+  --rte-color-muted: #a1a1aa;
+  --rte-color-border: #3f3f46;
+  --rte-color-surface: #111113;
+  --rte-color-hover: #27272a;
+  --rte-color-accent: #818cf8;
+  --rte-color-accent-fg: #111113;
+  --rte-color-accent-soft: rgb(99 102 241 / 0.22);
+  --rte-color-accent-text: #c7d2fe;
+  --rte-color-danger: #f87171;
+  --rte-color-code-bg: #27272a;
+  --rte-color-pre-bg: #09090b;
+  --rte-color-pre-fg: #e4e4e7;
+  --rte-color-tooltip-bg: #f4f4f5;
+  --rte-color-tooltip-fg: #18181b;
+  --rte-color-selected-cell: rgb(99 102 241 / 0.3);
+}
+
+:where(.rte-root[data-theme="light"], [data-theme="light"] .rte-root) {
+  --rte-color-bg: #ffffff;
+  --rte-color-fg: #18181b;
+  --rte-color-muted: #71717a;
+  --rte-color-border: #e4e4e7;
+  --rte-color-surface: #fafafa;
+  --rte-color-hover: #f4f4f5;
+  --rte-color-accent: #4f46e5;
+  --rte-color-accent-fg: #ffffff;
+  --rte-color-accent-soft: #eef2ff;
+  --rte-color-accent-text: #4338ca;
+  --rte-color-danger: #dc2626;
+  --rte-color-code-bg: #f4f4f5;
+  --rte-color-pre-bg: #18181b;
+  --rte-color-pre-fg: #f4f4f5;
+  --rte-color-tooltip-bg: #18181b;
+  --rte-color-tooltip-fg: #fafafa;
+  --rte-color-selected-cell: #e0e7ff;
+}
+
+/* --- frame --------------------------------------------------------------- */
+
+.rte-root {
+  color: var(--rte-color-fg);
+  background: var(--rte-color-bg);
+  border: 1px solid var(--rte-color-border);
+  border-radius: var(--rte-radius);
+  font-family: var(--rte-font);
+  overflow: hidden;
+}
+.rte-root:where(:focus-within) {
+  border-color: var(--rte-color-accent);
+  box-shadow: 0 0 0 3px var(--rte-color-accent-soft);
+}
+.rte-kit-host {
+  /* Reserves the toolbar's height before it mounts (SSR, slow hydration). */
+  min-height: 2.75rem;
+}
+
+/* --- toolbar ------------------------------------------------------------- */
+
+.rte-kit-toolbar {
+  background: var(--rte-color-surface);
+  border-bottom: 1px solid var(--rte-color-border);
+}
+.rte-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 8px;
+}
+.rte-item {
+  position: relative;
+  display: inline-flex;
+}
+.rte-separator {
+  width: 1px;
+  height: 20px;
+  margin: 0 4px;
+  background: var(--rte-color-border);
+}
+.rte-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: var(--rte-radius-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.rte-button:where(:hover:not(:disabled)) {
+  background: var(--rte-color-hover);
+}
+.rte-button:where([aria-pressed="true"]),
+.rte-button:where([aria-expanded="true"]) {
+  background: var(--rte-color-accent-soft);
+  color: var(--rte-color-accent-text);
+}
+.rte-button:where(:disabled) {
+  opacity: 0.4;
+  cursor: default;
+}
+.rte-button:where(:focus-visible),
+.rte-menu-item:where(:focus-visible),
+.rte-input:where(:focus-visible),
+.rte-primary:where(:focus-visible),
+.rte-secondary:where(:focus-visible) {
+  outline: 2px solid var(--rte-color-accent);
+  outline-offset: 1px;
+}
+.rte-icon {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.rte-select {
+  min-width: 10.5rem;
+  justify-content: space-between;
+}
+.rte-select-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* --- menu ---------------------------------------------------------------- */
+
+.rte-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 20;
+  min-width: 13rem;
+  padding: 4px;
+  border: 1px solid var(--rte-color-border);
+  border-radius: var(--rte-radius);
+  background: var(--rte-color-bg);
+  box-shadow: var(--rte-shadow);
+  outline: none;
+}
+.rte-menu:where([hidden]) {
+  display: none;
+}
+.rte-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: var(--rte-radius-sm);
+  font-size: 14px;
+  cursor: pointer;
+  outline: none;
+}
+.rte-menu-item:where(:hover) {
+  background: var(--rte-color-hover);
+}
+.rte-menu-item:where(:focus) {
+  background: var(--rte-color-accent);
+  color: var(--rte-color-accent-fg);
+}
+.rte-menu-item:where([aria-disabled="true"]) {
+  opacity: 0.4;
+  cursor: default;
+}
+.rte-menu-check {
+  display: inline-flex;
+  width: 16px;
+  visibility: hidden;
+}
+.rte-menu-check :where(.rte-icon) {
+  width: 16px;
+  height: 16px;
+}
+.rte-menu-item:where([aria-checked="true"]) :where(.rte-menu-check) {
+  visibility: visible;
+}
+.rte-menu-item:where([data-item="heading1"]) {
+  font-size: 18px;
+  font-weight: 700;
+}
+.rte-menu-item:where([data-item="heading2"]) {
+  font-size: 16px;
+  font-weight: 700;
+}
+.rte-menu-item:where([data-item="heading3"]) {
+  font-weight: 700;
+}
+
+/* --- tooltip ------------------------------------------------------------- */
+
+.rte-tooltip {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  z-index: 30;
+  transform: translateX(-50%);
+  padding: 4px 8px;
+  border-radius: var(--rte-radius-sm);
+  background: var(--rte-color-tooltip-bg);
+  color: var(--rte-color-tooltip-fg);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: pre;
+  pointer-events: auto;
+}
+
+/* --- link form ----------------------------------------------------------- */
+
+.rte-link-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-top: 1px solid var(--rte-color-border);
+}
+.rte-link-form:where([hidden]) {
+  display: none;
+}
+.rte-input {
+  flex: 1 1 16rem;
+  height: 32px;
+  padding: 0 8px;
+  border: 1px solid var(--rte-color-border);
+  border-radius: var(--rte-radius-sm);
+  background: var(--rte-color-bg);
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+}
+.rte-input:where([aria-invalid="true"]) {
+  border-color: var(--rte-color-danger);
+}
+.rte-primary,
+.rte-secondary {
+  height: 32px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--rte-radius-sm);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.rte-primary {
+  background: var(--rte-color-accent);
+  color: var(--rte-color-accent-fg);
+  font-weight: 500;
+}
+.rte-secondary {
+  background: transparent;
+  color: inherit;
+}
+.rte-secondary:where(:hover) {
+  background: var(--rte-color-hover);
+}
+.rte-error {
+  width: 100%;
+  margin: 0;
+  color: var(--rte-color-danger);
+  font-size: 14px;
+}
+.rte-error:where([hidden]),
+.rte-secondary:where([hidden]) {
+  display: none;
+}
+
+/* --- content ------------------------------------------------------------- */
+
+.rte-content :where(.ProseMirror) {
+  min-height: var(--rte-min-height);
+  padding: 16px 20px;
+  outline: none;
+  line-height: 1.65;
+  font-size: 16px;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+.rte-content :where(.ProseMirror > [data-empty])::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  color: var(--rte-color-muted);
+  pointer-events: none;
+}
+.rte-content :where(p, ul, ol, blockquote, pre, table, img) {
+  margin: 0 0 0.75em;
+}
+.rte-content :where(h1, h2, h3, h4) {
+  margin: 1.2em 0 0.5em;
+  line-height: 1.25;
+  font-weight: 700;
+}
+.rte-content :where(h1) {
+  font-size: 1.875em;
+}
+.rte-content :where(h2) {
+  font-size: 1.5em;
+}
+.rte-content :where(h3) {
+  font-size: 1.25em;
+}
+.rte-content :where(.ProseMirror > :first-child) {
+  margin-top: 0;
+}
+.rte-content :where(ul, ol) {
+  padding-left: 1.5em;
+}
+/* Set explicitly: CSS resets (e.g. Tailwind's preflight) remove list markers. */
+.rte-content :where(ul) {
+  list-style: disc;
+}
+.rte-content :where(ul ul) {
+  list-style: circle;
+}
+.rte-content :where(ol) {
+  list-style: decimal;
+}
+.rte-content :where(li > p) {
+  margin: 0.2em 0;
+}
+.rte-content :where(a) {
+  color: var(--rte-color-accent-text);
+  text-decoration: underline;
+}
+.rte-content :where(blockquote) {
+  padding-left: 1em;
+  border-left: 3px solid var(--rte-color-border);
+  color: var(--rte-color-muted);
+}
+.rte-content :where(code) {
+  padding: 0.15em 0.35em;
+  border-radius: 4px;
+  background: var(--rte-color-code-bg);
+  font-family: var(--rte-font-mono);
+  font-size: 0.9em;
+}
+.rte-content :where(pre) {
+  padding: 12px 14px;
+  border-radius: var(--rte-radius-sm);
+  background: var(--rte-color-pre-bg);
+  color: var(--rte-color-pre-fg);
+  overflow-x: auto;
+}
+.rte-content :where(pre code) {
+  padding: 0;
+  background: none;
+  color: inherit;
+  font-size: 0.875em;
+}
+.rte-content :where(img) {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--rte-radius-sm);
+}
+.rte-content :where(img.ProseMirror-selectednode) {
+  outline: 2px solid var(--rte-color-accent);
+}
+.rte-content :where(img[data-alt-missing]) {
+  outline: 2px dashed #d97706;
+  outline-offset: 2px;
+}
+.rte-content :where(table) {
+  width: 100%;
+  border-collapse: collapse;
+}
+.rte-content :where(td, th) {
+  padding: 4px 8px;
+  border: 1px solid var(--rte-color-border);
+  vertical-align: top;
+  text-align: left;
+}
+.rte-content :where(th) {
+  background: var(--rte-color-surface);
+  font-weight: 600;
+}
+.rte-content :where(td > p, th > p) {
+  margin: 0.2em 0;
+}
+.rte-content :where(.selectedCell) {
+  background: var(--rte-color-selected-cell);
+}
+.rte-content :where(ul[data-type="taskList"]) {
+  padding-left: 0;
+  list-style: none;
+}
+.rte-content :where(li[data-type="taskItem"]) {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.rte-content :where(li[data-type="taskItem"] > input) {
+  width: 16px;
+  height: 16px;
+  margin-top: 0.4em;
+  accent-color: var(--rte-color-accent);
+}
+.rte-content :where(li[data-type="taskItem"] > div) {
+  flex: 1;
+}
+.rte-content :where(li[data-type="taskItem"][data-checked="true"] > div) {
+  color: var(--rte-color-muted);
+  text-decoration: line-through;
+}
+.rte-content :where([data-type="mention"]) {
+  padding: 0 0.25em;
+  border-radius: 4px;
+  background: var(--rte-color-accent-soft);
+  color: var(--rte-color-accent-text);
+  font-weight: 500;
+}
+.rte-content :where([data-rte-upload]) {
+  height: 96px;
+  margin: 0 0 0.75em;
+  border-radius: var(--rte-radius-sm);
+  background:
+    linear-gradient(var(--rte-color-accent-soft), var(--rte-color-accent-soft)) no-repeat 0 0 /
+    calc(var(--rte-upload-progress, 0) * 100%) 100%,
+    var(--rte-color-hover);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rte-content :where([data-rte-upload]) {
+    transition: background-size 0.2s ease;
+  }
+}

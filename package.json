@@ -13,7 +13,7 @@
     "test:watch": "vitest",
     "lint": "biome check .",
     "format": "biome check --write .",
-    "size": "size-limit",
+    "size": "size-limit && node scripts/css-size.mjs",
     "changeset": "changeset",
     "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm build && pnpm size"
   },

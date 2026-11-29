@@ -9,6 +9,7 @@ import { advancedContentClass, enableAdvanced } from 'example-shared/advanced'
 import { sampleDoc, sampleImportHTML } from 'example-shared/sample-doc'
 import { useEffect, useMemo, useState } from 'react'
 import { Bubble } from './Bubble'
+import { KitDemo } from './KitDemo'
 import { Suggestions } from './Suggestions'
 import { ThemeSwitch } from './ThemeSwitch'
 import { Toolbar } from './Toolbar'
@@ -128,6 +129,7 @@ export function App() {
         <Panel title="toSafeHTML — serverda tozalangan">{html}</Panel>
         <Panel title="toMarkdown — lazy yuklangan">{markdown}</Panel>
       </div>
+      <KitDemo />
     </main>
   )
 }

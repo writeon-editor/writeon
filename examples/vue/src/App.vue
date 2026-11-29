@@ -10,6 +10,7 @@ import { advancedContentClass, enableAdvanced } from 'example-shared/advanced'
 import { sampleDoc, sampleImportHTML } from 'example-shared/sample-doc'
 import { computed, onMounted, ref, shallowRef } from 'vue'
 import Bubble from './Bubble.vue'
+import KitDemo from './KitDemo.vue'
 import Panel from './Panel.vue'
 import Suggestions from './Suggestions.vue'
 import ThemeSwitch from './ThemeSwitch.vue'
@@ -126,5 +127,6 @@ const json = computed(() => JSON.stringify(doc.value, null, 2))
       <Panel title="toSafeHTML — serverda tozalangan" :text="html" />
       <Panel title="toMarkdown — lazy yuklangan" :text="markdown" />
     </div>
+    <KitDemo />
   </main>
 </template>

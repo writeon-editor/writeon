@@ -1,0 +1,71 @@
+{
+  "name": "@mfsv-rte/kit",
+  "version": "0.0.0",
+  "description": "Default ready-made UI for mfsv-rte: themeable toolbar and content styles, with React and Vue wrappers",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mfsv-rte/mfsv-rte.git",
+    "directory": "packages/kit"
+  },
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": {
+      "@mfsv-rte/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./react": {
+      "@mfsv-rte/source": "./src/react.ts",
+      "types": "./dist/react.d.ts",
+      "import": "./dist/react.js"
+    },
+    "./vue": {
+      "@mfsv-rte/source": "./src/vue.ts",
+      "types": "./dist/vue.d.ts",
+      "import": "./dist/vue.js"
+    },
+    "./style.css": {
+      "@mfsv-rte/source": "./src/style.css",
+      "default": "./dist/style.css"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "LICENSE-lucide"
+  ],
+  "scripts": {
+    "build": "tsdown && cp src/style.css dist/style.css",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@mfsv-rte/ui": "workspace:^"
+  },
+  "devDependencies": {
+    "@mfsv-rte/core": "workspace:^",
+    "@testing-library/react": "16.3.3",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "prosemirror-state": "^1.4.4",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "vue": "3.5.46"
+  },
+  "peerDependencies": {
+    "@mfsv-rte/core": "workspace:^",
+    "react": ">=18",
+    "vue": ">=3.3"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "vue": {
+      "optional": true
+    }
+  }
+}

@@ -147,5 +147,13 @@
     ],
     "limit": "20 KB",
     "gzip": true
+  },
+  {
+    "name": "@mfsv-rte/kit (toolbar + icons)",
+    "path": "packages/kit/dist/index.js",
+    "import": "{ mountToolbar }",
+    "ignore": ["@mfsv-rte/core", "@mfsv-rte/ui"],
+    "limit": "8 KB",
+    "gzip": true
   }
 ]
