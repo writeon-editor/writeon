@@ -1,0 +1,54 @@
+{
+  "name": "@mfsv-rte/advanced",
+  "version": "0.0.0",
+  "description": "Advanced mode for mfsv-rte: task lists, code blocks and more, loaded on demand",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mfsv-rte/mfsv-rte.git",
+    "directory": "packages/advanced"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "@mfsv-rte/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./schema": {
+      "@mfsv-rte/source": "./src/schema.ts",
+      "types": "./dist/schema.d.ts",
+      "import": "./dist/schema.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@mfsv-rte/core": "workspace:^",
+    "@mfsv-rte/html": "workspace:^",
+    "@mfsv-rte/markdown": "workspace:^",
+    "@mfsv-rte/server": "workspace:^",
+    "prosemirror-commands": "^1.7.2",
+    "prosemirror-inputrules": "^1.7.0",
+    "prosemirror-model": "^1.25.13",
+    "prosemirror-schema-list": "^1.6.1",
+    "prosemirror-state": "^1.4.4",
+    "prosemirror-view": "^1.44.0"
+  },
+  "peerDependencies": {
+    "@mfsv-rte/core": "workspace:^",
+    "prosemirror-commands": "^1.7.2",
+    "prosemirror-inputrules": "^1.7.0",
+    "prosemirror-model": "^1.25.13",
+    "prosemirror-schema-list": "^1.6.1",
+    "prosemirror-state": "^1.4.4",
+    "prosemirror-view": "^1.44.0"
+  }
+}

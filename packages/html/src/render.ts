@@ -12,7 +12,7 @@ export interface ToHTMLOptions {
 
 const TAG_NAME = /^[a-z][a-z0-9-]*$/i
 const ATTR_NAME = /^[a-z][a-z0-9_.:-]*$/i
-const VOID_TAGS = new Set(['br', 'hr', 'img', 'wbr', 'col', 'source', 'track'])
+const VOID_TAGS = new Set(['br', 'hr', 'img', 'input', 'wbr', 'col', 'source', 'track'])
 const URL_ATTRS = new Set(['href', 'src', 'action', 'formaction', 'poster', 'cite', 'xlink:href'])
 const BLOCKED_ATTRS = new Set(['style', 'srcdoc', 'srcset'])
 

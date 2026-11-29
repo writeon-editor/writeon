@@ -105,6 +105,19 @@ export interface Editor {
   setEditable(editable: boolean): void
 
   /** Attach to a DOM element. Document and history are kept across mount/unmount. */
+  /**
+   * Add behaviour (commands' keymaps, input rules, plugins) from more
+   * extensions to the running editor, typically loaded on demand. The
+   * document, undo history and selection are kept. Their nodes and marks
+   * must already be in the schema: pass the schema extension (e.g.
+   * `advancedSchema()`) to `createEditor()`. Extensions already added are skipped.
+   *
+   * @example
+   * ```ts
+   * await editor.enable(() => import('@mfsv-rte/advanced'))
+   * ```
+   */
+  enable(source: EditorEnableSource): Promise<void>
   mount(element: HTMLElement): void
   unmount(): void
   /** Release everything. The editor cannot be used afterwards. */
@@ -124,6 +137,11 @@ export interface Editor {
 export interface ExtensionContext {
   readonly schema: Schema
 }
+
+/** Extensions to enable, or a loader for them (a module whose default export is the list works too). */
+export type EditorEnableSource =
+  | readonly Extension[]
+  | (() => Promise<readonly Extension[] | { default: readonly Extension[] }>)
 
 /** What an extension contributes. Returned by the factory given to `defineExtension()`. */
 export interface ExtensionSpec {

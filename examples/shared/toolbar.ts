@@ -1,11 +1,12 @@
 import { basicBlockTypeItems, basicToolbarItems } from '@mfsv-rte/ui'
 import uz from '@mfsv-rte/ui/locales/uz'
+import { advancedItems } from './advanced'
 
 /** The library's ready-made items, in Uzbek. Headings live in the block type menu instead. */
-export const toolbarItems = basicToolbarItems({
-  messages: uz,
-  exclude: ['heading1', 'heading2', 'heading3'],
-})
+export const toolbarItems = [
+  ...basicToolbarItems({ messages: uz, exclude: ['heading1', 'heading2', 'heading3'] }),
+  ...advancedItems,
+]
 
 /** "Oddiy matn", "1-darajali sarlavha", … for the block type menu. */
 export const blockTypeItems = basicBlockTypeItems({ messages: uz })
@@ -23,6 +24,8 @@ export const icons: Record<string, string> = {
   orderedList: '1.',
   blockquote: '❝',
   clearFormatting: '⌫',
+  taskList: '☑',
+  codeBlock: '{ }',
 }
 
 /** A preview of each block type inside the menu. */

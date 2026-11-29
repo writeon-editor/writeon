@@ -5,12 +5,14 @@
   "exports": {
     "./sample-doc": "./sample-doc.ts",
     "./toolbar": "./toolbar.ts",
-    "./theme": "./theme.ts"
+    "./theme": "./theme.ts",
+    "./advanced": "./advanced.ts"
   },
   "scripts": {
     "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {
+    "@mfsv-rte/advanced": "workspace:*",
     "@mfsv-rte/core": "workspace:*",
     "@mfsv-rte/ui": "workspace:*"
   }

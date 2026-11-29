@@ -1,10 +1,12 @@
 <script setup lang="ts">
+import { advancedSchema } from '@mfsv-rte/advanced/schema'
 import { type DocJSON, debounce, type Editor } from '@mfsv-rte/core'
 import { basic } from '@mfsv-rte/core/presets'
 import { fromHTML, officePaste } from '@mfsv-rte/html'
 import { markdownPaste } from '@mfsv-rte/markdown/paste'
 import { toSafeHTML, validate } from '@mfsv-rte/server'
 import { EditorContent, useEditor } from '@mfsv-rte/vue'
+import { advancedContentClass, enableAdvanced } from 'example-shared/advanced'
 import { sampleDoc, sampleImportHTML } from 'example-shared/sample-doc'
 import { computed, onMounted, ref, shallowRef } from 'vue'
 import Panel from './Panel.vue'
@@ -12,10 +14,17 @@ import ThemeSwitch from './ThemeSwitch.vue'
 import Toolbar from './Toolbar.vue'
 
 // Define extensions once (the server would import the same list).
-const extensions = [...basic(), officePaste(), markdownPaste()]
+// advancedSchema() is tiny and always loaded; the advanced behaviour loads on demand.
+const extensions = [...basic(), advancedSchema(), officePaste(), markdownPaste()]
 
 const doc = shallowRef<DocJSON>(sampleDoc)
 const readOnly = ref(false)
+const advancedMode = ref<'off' | 'loading' | 'on'>('off')
+async function turnOnAdvanced(): Promise<void> {
+  advancedMode.value = 'loading'
+  await enableAdvanced(editor)
+  advancedMode.value = 'on'
+}
 const importHTML = ref(sampleImportHTML)
 const loadHTML = (): void => editor.setContent(fromHTML(importHTML.value, { extensions }))
 
@@ -55,6 +64,15 @@ const json = computed(() => JSON.stringify(doc.value, null, 2))
       </div>
       <div class="flex flex-wrap items-center gap-4">
         <ThemeSwitch />
+        <button
+          type="button"
+          :disabled="advancedMode !== 'off'"
+          :aria-pressed="advancedMode === 'on'"
+          class="h-8 rounded-md border border-zinc-300 px-3 text-sm font-medium text-zinc-700 hover:bg-zinc-100 disabled:opacity-60 aria-pressed:border-emerald-600 aria-pressed:bg-emerald-50 aria-pressed:text-emerald-800 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:aria-pressed:bg-emerald-500/20 dark:aria-pressed:text-emerald-300"
+          @click="turnOnAdvanced"
+        >
+          {{ advancedMode === 'on' ? 'Advanced yoqilgan' : advancedMode === 'loading' ? 'Yuklanmoqda…' : 'Advanced rejimni yoqish' }}
+        </button>
         <label class="flex items-center gap-2 text-sm text-zinc-600 dark:text-zinc-400">
         <input v-model="readOnly" type="checkbox" class="size-4 accent-emerald-600" />
         Faqat o‘qish
@@ -68,6 +86,7 @@ const json = computed(() => JSON.stringify(doc.value, null, 2))
       <Toolbar :editor="editor" />
       <EditorContent
         :editor="editor"
+        :class="advancedContentClass"
         class="prose prose-zinc dark:prose-invert max-w-none px-6 py-5 prose-headings:tracking-tight prose-a:text-emerald-700 dark:prose-a:text-emerald-400 prose-code:rounded prose-code:bg-zinc-100 dark:prose-code:bg-zinc-800 prose-code:px-1.5 prose-code:py-0.5 prose-code:font-normal prose-code:before:content-none prose-code:after:content-none [&_.ProseMirror]:min-h-64 [&_.ProseMirror]:outline-none"
       />
     </section>

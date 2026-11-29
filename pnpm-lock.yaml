@@ -212,6 +212,9 @@ importers:
 
   examples/react:
     dependencies:
+      '@mfsv-rte/advanced':
+        specifier: workspace:*
+        version: link:../../packages/advanced
       '@mfsv-rte/core':
         specifier: workspace:*
         version: link:../../packages/core
@@ -267,6 +270,9 @@ importers:
 
   examples/shared:
     dependencies:
+      '@mfsv-rte/advanced':
+        specifier: workspace:*
+        version: link:../../packages/advanced
       '@mfsv-rte/core':
         specifier: workspace:*
         version: link:../../packages/core
@@ -276,6 +282,9 @@ importers:
 
   examples/vue:
     dependencies:
+      '@mfsv-rte/advanced':
+        specifier: workspace:*
+        version: link:../../packages/advanced
       '@mfsv-rte/core':
         specifier: workspace:*
         version: link:../../packages/core
@@ -322,6 +331,39 @@ importers:
       vue-tsc:
         specifier: 3.3.14
         version: 3.3.14(typescript@6.0.3)
+
+  packages/advanced:
+    devDependencies:
+      '@mfsv-rte/core':
+        specifier: workspace:^
+        version: link:../core
+      '@mfsv-rte/html':
+        specifier: workspace:^
+        version: link:../html
+      '@mfsv-rte/markdown':
+        specifier: workspace:^
+        version: link:../markdown
+      '@mfsv-rte/server':
+        specifier: workspace:^
+        version: link:../server
+      prosemirror-commands:
+        specifier: ^1.7.2
+        version: 1.7.2
+      prosemirror-inputrules:
+        specifier: ^1.7.0
+        version: 1.7.0
+      prosemirror-model:
+        specifier: ^1.25.13
+        version: 1.25.13
+      prosemirror-schema-list:
+        specifier: ^1.6.1
+        version: 1.6.1
+      prosemirror-state:
+        specifier: ^1.4.4
+        version: 1.4.4
+      prosemirror-view:
+        specifier: ^1.44.0
+        version: 1.44.0
 
   packages/core:
     devDependencies:

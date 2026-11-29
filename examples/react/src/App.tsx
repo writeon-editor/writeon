@@ -1,20 +1,24 @@
+import { advancedSchema } from '@mfsv-rte/advanced/schema'
 import { type DocJSON, debounce, type Editor } from '@mfsv-rte/core'
 import { basic } from '@mfsv-rte/core/presets'
 import { fromHTML, officePaste } from '@mfsv-rte/html'
 import { markdownPaste } from '@mfsv-rte/markdown/paste'
 import { EditorContent, useEditor } from '@mfsv-rte/react'
 import { toSafeHTML, validate } from '@mfsv-rte/server'
+import { advancedContentClass, enableAdvanced } from 'example-shared/advanced'
 import { sampleDoc, sampleImportHTML } from 'example-shared/sample-doc'
 import { useEffect, useMemo, useState } from 'react'
 import { ThemeSwitch } from './ThemeSwitch'
 import { Toolbar } from './Toolbar'
 
 // Define extensions once, outside components (the server would import the same list).
-const extensions = [...basic(), officePaste(), markdownPaste()]
+// advancedSchema() is tiny and always loaded; the advanced behaviour loads on demand.
+const extensions = [...basic(), advancedSchema(), officePaste(), markdownPaste()]
 
 export function App() {
   const [doc, setDoc] = useState<DocJSON>(sampleDoc)
   const [readOnly, setReadOnly] = useState(false)
+  const [advancedMode, setAdvancedMode] = useState<'off' | 'loading' | 'on'>('off')
   const [importHTML, setImportHTML] = useState(sampleImportHTML)
   const syncDoc = useMemo(() => debounce((e: Editor) => setDoc(e.getJSON()), 250), [])
 
@@ -51,6 +55,23 @@ export function App() {
         </div>
         <div className="flex flex-wrap items-center gap-4">
           <ThemeSwitch />
+          <button
+            type="button"
+            disabled={advancedMode !== 'off'}
+            aria-pressed={advancedMode === 'on'}
+            onClick={async () => {
+              setAdvancedMode('loading')
+              await enableAdvanced(editor)
+              setAdvancedMode('on')
+            }}
+            className="h-8 rounded-md border border-zinc-300 px-3 text-sm font-medium text-zinc-700 hover:bg-zinc-100 disabled:opacity-60 aria-pressed:border-indigo-500 aria-pressed:bg-indigo-50 aria-pressed:text-indigo-700 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:aria-pressed:bg-indigo-500/20 dark:aria-pressed:text-indigo-300"
+          >
+            {advancedMode === 'on'
+              ? 'Advanced yoqilgan'
+              : advancedMode === 'loading'
+                ? 'Yuklanmoqda…'
+                : 'Advanced rejimni yoqish'}
+          </button>
           <label className="flex items-center gap-2 text-sm text-zinc-600 dark:text-zinc-400">
             <input
               type="checkbox"
@@ -67,7 +88,7 @@ export function App() {
         <Toolbar editor={editor} />
         <EditorContent
           editor={editor}
-          className="prose prose-zinc dark:prose-invert max-w-none px-6 py-5 prose-headings:tracking-tight prose-a:text-indigo-600 dark:prose-a:text-indigo-400 prose-code:rounded prose-code:bg-zinc-100 dark:prose-code:bg-zinc-800 prose-code:px-1.5 prose-code:py-0.5 prose-code:font-normal prose-code:before:content-none prose-code:after:content-none [&_.ProseMirror]:min-h-64 [&_.ProseMirror]:outline-none"
+          className={`prose prose-zinc dark:prose-invert max-w-none px-6 py-5 prose-headings:tracking-tight prose-a:text-indigo-600 dark:prose-a:text-indigo-400 prose-code:rounded prose-code:bg-zinc-100 dark:prose-code:bg-zinc-800 prose-code:px-1.5 prose-code:py-0.5 prose-code:font-normal prose-code:before:content-none prose-code:after:content-none [&_.ProseMirror]:min-h-64 [&_.ProseMirror]:outline-none ${advancedContentClass}`}
         />
       </section>
 

@@ -84,6 +84,11 @@ export function toMarkdown(doc: DocJSON, options: ToMarkdownOptions): string {
         return prefixLines(blocks(node), '> ', '>')
       case 'bulletList':
         return listItems(node, () => (alternate ? '* ' : '- '))
+      case 'taskList':
+        return listItems(node, (i) => {
+          const checked = node.child(i).attrs.checked === true
+          return `${alternate ? '*' : '-'} [${checked ? 'x' : ' '}] `
+        })
       case 'orderedList': {
         const start = Number(node.attrs.order ?? 1)
         return listItems(node, (i) => `${start + i}${alternate ? ')' : '.'} `)
@@ -118,7 +123,9 @@ export function toMarkdown(doc: DocJSON, options: ToMarkdownOptions): string {
         parts.push(block(child))
       })
       const body = parts.join(tight ? '\n' : '\n\n')
-      const indent = ' '.repeat(prefix.length)
+      // Continuation lines align with the item's content, after the marker
+      // (and not after a task checkbox, which is part of the content).
+      const indent = ' '.repeat(/^\S+ /.exec(prefix)?.[0].length ?? prefix.length)
       items.push(prefix + prefixLines(body, indent, '').slice(indent.length))
     })
     return items.join(tight ? '\n' : '\n\n')
@@ -203,7 +210,7 @@ export function toMarkdown(doc: DocJSON, options: ToMarkdownOptions): string {
 }
 
 function isList(node: PMNode): boolean {
-  return node.type.name === 'bulletList' || node.type.name === 'orderedList'
+  return ['bulletList', 'orderedList', 'taskList'].includes(node.type.name)
 }
 
 function clampLevel(level: unknown): number {

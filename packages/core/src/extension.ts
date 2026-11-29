@@ -67,6 +67,16 @@ export function createSchema(extensions: readonly Extension[]): Schema {
 export function resolveExtensions(extensions: readonly Extension[]): ResolvedExtensions {
   const all = [coreExtension, ...extensions]
   const schema = buildSchema(all)
+  return { schema, plugins: collectPlugins(all, schema) }
+}
+
+// One set of plugin instances per extension and schema, so rebuilding the
+// plugin list (editor.enable) keeps existing plugins and their state.
+const pluginCache = new WeakMap<Extension, { schema: Schema; plugins: Plugin[] }>()
+
+/** @internal Plugins for extensions whose nodes and marks are already in `schema`, in priority order. */
+export function collectPlugins(extensions: readonly Extension[], schema: Schema): Plugin[] {
+  const all = extensions[0] === coreExtension ? extensions : [coreExtension, ...extensions]
   const ctx: ExtensionContext = { schema }
 
   // Higher priority first; equal priority keeps the given order (sort is stable).
@@ -78,12 +88,18 @@ export function resolveExtensions(extensions: readonly Extension[]): ResolvedExt
   const rules = ordered.flatMap((ext) => ext.spec.inputRules?.(ctx) ?? [])
   if (rules.length > 0) plugins.push(inputRules({ rules }))
   for (const ext of ordered) {
-    const bindings = ext.spec.keymap?.(ctx)
-    if (bindings) plugins.push(keymap(bindings))
-    plugins.push(...(ext.spec.plugins?.(ctx) ?? []))
+    let cached = pluginCache.get(ext)
+    if (!cached || cached.schema !== schema) {
+      const own: Plugin[] = []
+      const bindings = ext.spec.keymap?.(ctx)
+      if (bindings) own.push(keymap(bindings))
+      own.push(...(ext.spec.plugins?.(ctx) ?? []))
+      cached = { schema, plugins: own }
+      pluginCache.set(ext, cached)
+    }
+    plugins.push(...cached.plugins)
   }
-
-  return { schema, plugins }
+  return plugins
 }
 
 function buildSchema(all: readonly Extension[]): Schema {
