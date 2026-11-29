@@ -179,6 +179,19 @@ export default defineConfig({
   // The project's name: brand.json (see scripts/rebrand.mjs).
   title: brand.name,
   cleanUrls: true,
+  // Icons and the social card (files in docs/public).
+  head: [
+    ['link', { rel: 'icon', href: '/favicon.ico', sizes: '48x48' }],
+    ['link', { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon-32x32.png' }],
+    ['link', { rel: 'icon', type: 'image/png', sizes: '16x16', href: '/favicon-16x16.png' }],
+    ['link', { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png' }],
+    ['link', { rel: 'manifest', href: '/site.webmanifest' }],
+    ['meta', { name: 'theme-color', content: '#12666f' }],
+    ['meta', { property: 'og:type', content: 'website' }],
+    ['meta', { property: 'og:site_name', content: brand.name }],
+    ['meta', { property: 'og:image', content: `${brand.docs}/og-image.png` }],
+    ['meta', { name: 'twitter:card', content: 'summary' }],
+  ],
   lastUpdated: false,
   locales: {
     root: {
@@ -204,13 +217,15 @@ export default defineConfig({
     },
   },
   themeConfig: {
+    // The logo has the name in it, so the text title is hidden.
+    logo: { light: '/logo-light.png', dark: '/logo-dark.png', alt: brand.name },
+    siteTitle: false,
     outline: [2, 3],
-    // The author's profile (the repository is not public yet).
     socialLinks: [
       {
         icon: 'github',
-        link: 'https://github.com/mfs1011',
-        ariaLabel: "Ma'ruf Sheraliyev on GitHub",
+        link: `https://github.com/${brand.repository}`,
+        ariaLabel: `${brand.name} on GitHub`,
       },
     ],
     search: {

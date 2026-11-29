@@ -5,6 +5,9 @@ hero:
   name: Writeon
   text: An accessible rich text editor you can shape
   tagline: Headless and framework-agnostic, built on ProseMirror. Use our default kit or bring your own UI.
+  image:
+    src: /logo-icon.png
+    alt: Writeon
   actions:
     - theme: brand
       text: Get started

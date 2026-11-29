@@ -1,8 +1,15 @@
-# Writeon
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/public/logo-dark.png">
+    <img src="docs/public/logo-light.png" alt="Writeon" height="64">
+  </picture>
+</h1>
 
 Framework-agnostic, headless, accessible rich text editor built on ProseMirror.
 
-> **Status:** early development. Not published to npm yet.
+[Documentation](https://writeon.kamgapir.uz) · [npm](https://www.npmjs.com/org/writeon)
+
+> **Status:** early development (0.x). The API may still change before 1.0.
 
 - **Headless** — no styles imposed; bring your own UI or use a kit.
 - **Framework-agnostic** — plain TypeScript core with thin React and Vue adapters.
