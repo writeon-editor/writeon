@@ -1,11 +1,11 @@
 ---
-source: 2972dc4c
+source: 886f53a4
 ---
 
 # Boshlash
 
 ::: warning Dastlabki ishlab chiqish bosqichi
-Writeon hali npm'ga chiqarilmagan. 1.0 versiyagacha API o'zgarishi mumkin.
+Writeon erta bosqichda (0.x). 1.0 versiyagacha API o'zgarishi mumkin.
 :::
 
 ## O'rnatish

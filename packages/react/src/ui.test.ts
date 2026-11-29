@@ -87,9 +87,9 @@ describe('React UI hooks', () => {
     const input = getByTestId('href') as HTMLInputElement
     expect(input.value).toBe('https://')
     await act(async () => {
-      fireEvent.change(input, { target: { value: 'https://epa.uz' } })
+      fireEvent.change(input, { target: { value: 'https://example.com' } })
     })
-    expect((getByTestId('href') as HTMLInputElement).value).toBe('https://epa.uz')
+    expect((getByTestId('href') as HTMLInputElement).value).toBe('https://example.com')
   })
 })
 

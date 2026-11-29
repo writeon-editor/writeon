@@ -25,7 +25,7 @@ const link = (href: string, title: string | null = null) => ({
 describe('fromMarkdown', () => {
   it('parses headings, marks, links and breaks', () => {
     expect(
-      from('## Title\n\na **b** *c* ~~d~~ `e` [f](https://epa.uz "T")\\\nnext').content,
+      from('## Title\n\na **b** *c* ~~d~~ `e` [f](https://example.com "T")\\\nnext').content,
     ).toEqual([
       { type: 'heading', attrs: { level: 2 }, content: [t('Title')] },
       p(
@@ -38,7 +38,7 @@ describe('fromMarkdown', () => {
         t(' '),
         t('e', [{ type: 'code' }]),
         t(' '),
-        t('f', [link('https://epa.uz', 'T')]),
+        t('f', [link('https://example.com', 'T')]),
         { type: 'hardBreak' },
         t('next'),
       ),
@@ -73,8 +73,8 @@ describe('fromMarkdown', () => {
   })
 
   it('links GitHub-style autolinks', () => {
-    expect(from('see www.epa.uz').content).toEqual([
-      p(t('see '), t('www.epa.uz', [link('http://www.epa.uz')])),
+    expect(from('see www.example.com').content).toEqual([
+      p(t('see '), t('www.example.com', [link('http://www.example.com')])),
     ])
   })
 
@@ -129,13 +129,13 @@ describe('toMarkdown', () => {
         t(' '),
         t('a`b', [{ type: 'code' }]),
         t(' '),
-        t('site', [link('https://epa.uz/a b', 'say "hi"')]),
+        t('site', [link('https://example.com/a b', 'say "hi"')]),
         { type: 'hardBreak' },
         t('next'),
       ),
     )
     expect(to(doc)).toBe(
-      '## Title\n\n**bold** *it* ~~del~~ ``a`b`` [site](<https://epa.uz/a b> "say \\"hi\\"")\\\nnext',
+      '## Title\n\n**bold** *it* ~~del~~ ``a`b`` [site](<https://example.com/a b> "say \\"hi\\"")\\\nnext',
     )
   })
 
@@ -144,9 +144,9 @@ describe('toMarkdown', () => {
   })
 
   it('keeps one link around differently formatted parts', () => {
-    const l = link('https://epa.uz')
+    const l = link('https://example.com')
     expect(to(docOf(p(t('a ', [l]), t('b', [l, { type: 'bold' }]))))).toBe(
-      '[a **b**](https://epa.uz)',
+      '[a **b**](https://example.com)',
     )
   })
 
@@ -177,16 +177,20 @@ describe('toMarkdown', () => {
   })
 
   it('round-trips link destinations with spaces, parentheses and brackets', () => {
-    for (const href of ['https://epa.uz/a b', 'https://epa.uz/(x)', 'https://epa.uz/a\\b<c>']) {
+    for (const href of [
+      'https://example.com/a b',
+      'https://example.com/(x)',
+      'https://example.com/a\\b<c>',
+    ]) {
       const doc = docOf(p(t('x', [link(href)])))
       expect(from(to(doc))).toEqual(doc)
     }
   })
 
   it('escapes text so it is not read as Markdown or HTML', () => {
-    const md = to(docOf(p(t('# *a* <b>x</b> [l](u) &amp; www.epa.uz a@b.uz https://x'))))
+    const md = to(docOf(p(t('# *a* <b>x</b> [l](u) &amp; www.example.com a@b.uz https://x'))))
     expect(md).toBe(
-      '\\# \\*a\\* \\<b\\>x\\</b\\> \\[l\\](u) \\&amp; www\\.epa.uz a\\@b.uz https\\://x',
+      '\\# \\*a\\* \\<b\\>x\\</b\\> \\[l\\](u) \\&amp; www\\.example.com a\\@b.uz https\\://x',
     )
   })
 
@@ -218,7 +222,7 @@ describe('round trip', () => {
         t(', '),
         t('code `x`', [{ type: 'code' }]),
         t(' and '),
-        t('a link', [link('https://epa.uz/?a=1&b=(2)', 'Title')]),
+        t('a link', [link('https://example.com/?a=1&b=(2)', 'Title')]),
         { type: 'hardBreak' },
         t('1. not a list'),
       ),

@@ -9,6 +9,17 @@
     "url": "git+https://github.com/writeon-editor/writeon.git",
     "directory": "packages/ui"
   },
+  "homepage": "https://writeon.kamgapir.uz",
+  "bugs": {
+    "url": "https://github.com/writeon-editor/writeon/issues"
+  },
+  "keywords": [
+    "headless-ui",
+    "accessibility",
+    "aria",
+    "editor",
+    "toolbar"
+  ],
   "type": "module",
   "sideEffects": false,
   "exports": {
@@ -45,5 +56,9 @@
   },
   "peerDependencies": {
     "@writeon/core": "workspace:^"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   }
 }

@@ -9,6 +9,16 @@
     "url": "git+https://github.com/writeon-editor/writeon.git",
     "directory": "packages/vue"
   },
+  "homepage": "https://writeon.kamgapir.uz",
+  "bugs": {
+    "url": "https://github.com/writeon-editor/writeon/issues"
+  },
+  "keywords": [
+    "vue",
+    "editor",
+    "rich-text",
+    "prosemirror"
+  ],
   "type": "module",
   "sideEffects": false,
   "exports": {
@@ -39,5 +49,9 @@
   },
   "dependencies": {
     "@writeon/ui": "workspace:^"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   }
 }

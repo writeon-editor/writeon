@@ -28,7 +28,7 @@ describe('validate: valid documents', () => {
       { type: 'heading', attrs: { level: 2 }, content: [t('Title')] },
       p(t('Hello '), t('world', [{ type: 'bold' }])),
       { type: 'bulletList', content: [{ type: 'listItem', content: [p(t('item'))] }] },
-      p(t('site', [{ type: 'link', attrs: { href: 'https://epa.uz', title: null } }])),
+      p(t('site', [{ type: 'link', attrs: { href: 'https://example.com', title: null } }])),
     )
     const result = clean(input)
     expect(result.removed).toEqual([])

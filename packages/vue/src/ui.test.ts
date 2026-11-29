@@ -81,10 +81,10 @@ describe('Vue UI hooks', () => {
     await wrapper.find('[data-testid="link"]').trigger('click')
     const input = wrapper.find('[data-testid="href"]')
     expect((input.element as HTMLInputElement).value).toBe('https://')
-    await input.setValue('https://epa.uz')
+    await input.setValue('https://example.com')
     await nextTick()
     expect((wrapper.find('[data-testid="href"]').element as HTMLInputElement).value).toBe(
-      'https://epa.uz',
+      'https://example.com',
     )
     wrapper.unmount()
   })

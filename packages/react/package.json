@@ -9,6 +9,16 @@
     "url": "git+https://github.com/writeon-editor/writeon.git",
     "directory": "packages/react"
   },
+  "homepage": "https://writeon.kamgapir.uz",
+  "bugs": {
+    "url": "https://github.com/writeon-editor/writeon/issues"
+  },
+  "keywords": [
+    "react",
+    "editor",
+    "rich-text",
+    "prosemirror"
+  ],
   "type": "module",
   "sideEffects": false,
   "exports": {
@@ -42,5 +52,9 @@
   },
   "dependencies": {
     "@writeon/ui": "workspace:^"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   }
 }
