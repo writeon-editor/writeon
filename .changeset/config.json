@@ -6,5 +6,6 @@
   "fixed": [],
   "linked": [],
   "updateInternalDependencies": "patch",
-  "ignore": []
+  "ignore": [],
+  "format": false
 }
