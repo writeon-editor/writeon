@@ -39,7 +39,10 @@ export function fromHTML(html: string, options: FromHTMLOptions): DocJSON {
   // Never fall back to a normal element: in a live document, <img onerror>
   // would load and run before the schema could drop it.
   if (!template.content)
-    throw new TypeError('[mfsv-rte] The given document lacks <template> support.')
+    throw new TypeError(
+      '[mfsv-rte] The given document lacks <template> support. Use a DOM that has it, ' +
+        "e.g. linkedom's parseHTML('').document or jsdom.",
+    )
   template.innerHTML = html
   const node = PMDOMParser.fromSchema(schemaFor(options.extensions)).parse(template.content)
   const json = node.toJSON() as { content?: NodeJSON[] }

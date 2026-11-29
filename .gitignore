@@ -9,6 +9,9 @@ docs/.vitepress/cache/
 # generated API reference (docs/scripts/api.mjs); index.md is hand-written
 docs/api/*
 !docs/api/index.md
+# docs for AI assistants, copied into the package by docs/scripts/llms.mjs
+packages/core/llms.txt
+packages/core/llms-full.txt
 
 # test artifacts
 playwright-report/

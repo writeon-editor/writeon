@@ -178,7 +178,11 @@ export function mountAdvanced(
   options: KitAdvancedOptions = {},
 ): KitAdvanced {
   if (!editor.pm.schema.nodes.taskItem) {
-    throw new Error('[mfsv-rte] mountAdvanced() needs advancedSchema() in createEditor().')
+    throw new Error(
+      '[mfsv-rte] mountAdvanced() / <Advanced> needs advancedSchema() in the editor: ' +
+        "import { advancedSchema } from '@mfsv-rte/advanced/schema' and use " +
+        'createEditor({ extensions: [...basic(), advancedSchema()] }) (or useEditor()).',
+    )
   }
   const doc = target.ownerDocument
   const m = resolveMessages(options.messages)

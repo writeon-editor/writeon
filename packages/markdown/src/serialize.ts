@@ -1,5 +1,5 @@
-import { DEFAULT_PROTOCOLS, type DocJSON, isAllowedUrl, migrateDoc } from '@mfsv-rte/core'
-import type { Extension } from '@mfsv-rte/core/extension'
+import { DEFAULT_PROTOCOLS, type DocJSON, isAllowedUrl } from '@mfsv-rte/core'
+import { docFromJSON, type Extension } from '@mfsv-rte/core/extension'
 import type { Mark, Node as PMNode } from 'prosemirror-model'
 import { schemaFor } from './schema'
 
@@ -54,8 +54,7 @@ export function toMarkdown(doc: DocJSON, options: ToMarkdownOptions): string {
   const schema = schemaFor(options.extensions)
   const linkSpec = schema.marks.link?.spec as { protocols?: readonly string[] } | undefined
   const protocols = linkSpec?.protocols ?? DEFAULT_PROTOCOLS
-  const root = schema.nodeFromJSON({ type: 'doc', content: migrateDoc(doc).content })
-  root.check()
+  const root = docFromJSON(schema, doc)
 
   const context: MarkdownSerializeContext = { blocks, inline: (node) => inline(node) }
 
