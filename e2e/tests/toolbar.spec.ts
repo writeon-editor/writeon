@@ -87,7 +87,11 @@ test('the link form closes on a press elsewhere or on another tool', async ({ pa
   await selectText(page, 'docs')
   await page.keyboard.press('ControlOrMeta+k')
   await expect(input).toBeVisible()
-  await page.getByRole('button', { name: /^Text style/ }).click()
+  const bold = page
+    .getByRole('toolbar', { name: 'Formatting' })
+    .getByRole('button', { name: 'Bold', exact: true })
+  await bold.click()
   await expect(input).toBeHidden()
-  await expect(page.getByRole('menu')).toBeVisible()
+  // The other tool still did its job.
+  await expect(bold).toHaveAttribute('aria-pressed', 'true')
 })
