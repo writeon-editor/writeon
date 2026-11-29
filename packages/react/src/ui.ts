@@ -305,8 +305,8 @@ export function useImageDialog(
 export interface UseLinkPopoverResult extends LinkPopoverState {
   /** Open the form, filled with the current link's address or `https://`, and focus the field. */
   openPopover(): void
-  /** Close without applying and focus the editor. */
-  close(): void
+  /** Close without applying. Focuses the editor unless `focusEditor` is false. */
+  close(options?: { focusEditor?: boolean }): void
   /**
    * Props for the toolbar button: aria-label, title with the shortcut, aria-keyshortcuts,
    * aria-pressed (inside a link), aria-expanded, aria-controls. Click toggles the form.
@@ -335,7 +335,7 @@ export function useLinkPopover(
   return {
     ...state,
     openPopover: link.openPopover,
-    close: () => link.close(),
+    close: (closeOptions) => link.close(closeOptions),
     getTriggerProps: () => toReactProps(link.getTriggerProps()),
     getFormProps: () => toReactProps(link.getFormProps()),
     getInputProps: () => toReactProps(link.getInputProps()),
@@ -348,10 +348,10 @@ export function useLinkPopover(
 export interface UseMenuResult extends MenuState {
   /** The items passed in `options`. */
   readonly items: readonly MenuItem[]
-  /** Open and focus the checked item (else the first enabled one). */
-  openMenu(): void
-  /** Close and move focus to the trigger. */
-  close(): void
+  /** Open and focus an enabled item: the checked one (default; else the first), the first or the last. */
+  openMenu(focus?: 'selected' | 'first' | 'last'): void
+  /** Close and move focus to the trigger (default), the editor, or nowhere. */
+  close(options?: { focus?: 'editor' | 'trigger' | 'none' }): void
   /**
    * Props for the menu button: id, aria-label (menu label plus the checked item), aria-haspopup,
    * aria-expanded, aria-controls. Click toggles; ArrowDown, Enter and Space open the menu,
@@ -384,8 +384,8 @@ export function useMenu(editor: Editor, options: MenuOptions): UseMenuResult {
   return {
     ...state,
     items: menu.items,
-    openMenu: () => menu.openMenu(),
-    close: () => menu.close(),
+    openMenu: (focus) => menu.openMenu(focus),
+    close: (closeOptions) => menu.close(closeOptions),
     getTriggerProps: () => toReactProps(menu.getTriggerProps()),
     getMenuProps: () => toReactProps(menu.getMenuProps()),
     getItemProps: (id) => toReactProps(menu.getItemProps(id)),

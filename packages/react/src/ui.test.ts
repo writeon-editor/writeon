@@ -1,10 +1,18 @@
 // @vitest-environment jsdom
 import { basic } from '@mfsv-rte/core/presets'
-import { basicToolbarItems } from '@mfsv-rte/ui'
+import { basicBlockTypeItems, basicToolbarItems } from '@mfsv-rte/ui'
 import { act, cleanup, fireEvent, render } from '@testing-library/react'
 import { createElement } from 'react'
 import { afterEach, describe, expect, it } from 'vitest'
-import { EditorContent, toReactProps, useEditor, useLinkPopover, useToolbar } from './index'
+import {
+  EditorContent,
+  toReactProps,
+  type UseMenuResult,
+  useEditor,
+  useLinkPopover,
+  useMenu,
+  useToolbar,
+} from './index'
 
 ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 const extensions = basic()
@@ -81,6 +89,45 @@ describe('React UI hooks', () => {
       fireEvent.change(input, { target: { value: 'https://epa.uz' } })
     })
     expect((getByTestId('href') as HTMLInputElement).value).toBe('https://epa.uz')
+  })
+})
+
+describe('useMenu', () => {
+  it('passes openMenu and close options to the controller', async () => {
+    let menu: UseMenuResult | undefined
+    function Menu() {
+      const editor = useEditor({ extensions, label: 'Text' })
+      const result = useMenu(editor, { items: basicBlockTypeItems(), label: 'Text style' })
+      menu = result
+      return createElement(
+        'div',
+        null,
+        createElement('button', { ...result.getTriggerProps(), 'data-testid': 'trigger' }),
+        createElement(
+          'div',
+          result.getMenuProps(),
+          ...result.items.map((item) =>
+            createElement('div', { key: item.id, ...result.getItemProps(item.id) }, item.label),
+          ),
+        ),
+        createElement(EditorContent, { editor }),
+      )
+    }
+    const { getByTestId } = render(createElement(Menu))
+    const trigger = getByTestId('trigger')
+
+    await act(async () => menu?.openMenu('last'))
+    await act(() => new Promise((resolve) => setTimeout(resolve, 20)))
+    expect(document.activeElement?.textContent).toBe(menu?.items[menu.items.length - 1]?.label)
+
+    await act(async () => menu?.close({ focus: 'none' }))
+    expect(document.activeElement).not.toBe(trigger)
+
+    // Closing before the item got focus must not let that focus land later.
+    await act(async () => menu?.openMenu())
+    await act(async () => menu?.close())
+    await act(() => new Promise((resolve) => setTimeout(resolve, 50)))
+    expect(document.activeElement).toBe(trigger)
   })
 })
 

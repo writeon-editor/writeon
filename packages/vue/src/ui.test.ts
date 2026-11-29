@@ -1,10 +1,18 @@
 // @vitest-environment jsdom
 import { basic } from '@mfsv-rte/core/presets'
-import { basicToolbarItems } from '@mfsv-rte/ui'
+import { basicBlockTypeItems, basicToolbarItems } from '@mfsv-rte/ui'
 import { mount } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
 import { defineComponent, h, nextTick } from 'vue'
-import { EditorContent, toVueProps, useEditor, useLinkPopover, useToolbar } from './index'
+import {
+  EditorContent,
+  toVueProps,
+  type UseMenuResult,
+  useEditor,
+  useLinkPopover,
+  useMenu,
+  useToolbar,
+} from './index'
 
 const extensions = basic()
 const items = basicToolbarItems({ exclude: ['undo', 'redo'] })
@@ -77,6 +85,48 @@ describe('Vue UI hooks', () => {
     expect((wrapper.find('[data-testid="href"]').element as HTMLInputElement).value).toBe(
       'https://epa.uz',
     )
+    wrapper.unmount()
+  })
+})
+
+describe('useMenu', () => {
+  it('passes openMenu and close options to the controller', async () => {
+    let menu: UseMenuResult | undefined
+    const Menu = defineComponent(() => {
+      const editor = useEditor({ extensions, label: 'Text' })
+      const result = useMenu(editor, { items: basicBlockTypeItems(), label: 'Text style' })
+      menu = result
+      return () =>
+        h('div', [
+          h('button', { ...result.getTriggerProps(), 'data-testid': 'trigger' }),
+          h(
+            'div',
+            result.getMenuProps(),
+            result.items.map((item) =>
+              h('div', { key: item.id, ...result.getItemProps(item.id) }, item.label),
+            ),
+          ),
+          h(EditorContent, { editor }),
+        ])
+    })
+    const wrapper = mount(Menu, { attachTo: document.body })
+    const trigger = wrapper.get('[data-testid="trigger"]').element
+
+    menu?.openMenu('last')
+    await nextTick()
+    await new Promise((resolve) => setTimeout(resolve, 20))
+    expect(document.activeElement?.textContent).toBe(menu?.items[menu.items.length - 1]?.label)
+
+    menu?.close({ focus: 'none' })
+    await nextTick()
+    expect(document.activeElement).not.toBe(trigger)
+
+    // Closing before the item got focus must not let that focus land later.
+    menu?.openMenu()
+    await nextTick()
+    menu?.close()
+    await new Promise((resolve) => setTimeout(resolve, 50))
+    expect(document.activeElement).toBe(trigger)
     wrapper.unmount()
   })
 })
