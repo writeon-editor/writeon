@@ -332,6 +332,9 @@
 
 /* --- content ------------------------------------------------------------- */
 
+/* The editor is either inside .rte-content (React/Vue <EditorContent>) or is
+   that element itself (createEditor({ element })): match both. */
+.rte-content:where(.ProseMirror),
 .rte-content :where(.ProseMirror) {
   min-height: var(--rte-min-height);
   padding: 16px 20px;
@@ -342,6 +345,7 @@
   word-wrap: break-word;
   overflow-wrap: break-word;
 }
+.rte-content:where(.ProseMirror) > :where([data-empty])::before,
 .rte-content :where(.ProseMirror > [data-empty])::before {
   content: attr(data-placeholder);
   float: left;
@@ -366,6 +370,7 @@
 .rte-content :where(h3) {
   font-size: 1.25em;
 }
+.rte-content:where(.ProseMirror) > :where(:first-child),
 .rte-content :where(.ProseMirror > :first-child) {
   margin-top: 0;
 }
