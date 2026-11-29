@@ -21,6 +21,8 @@ export type UIEventName =
   | 'mousedown'
   | 'focus'
   | 'blur'
+  | 'focusin'
+  | 'focusout'
   | 'submit'
   | 'input'
   | 'change'

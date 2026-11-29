@@ -109,11 +109,13 @@ export const EditorContent: DefineSetupFnComponent<EditorContentProps> = defineC
 
 export {
   toVueProps,
+  type UseBubbleMenuResult,
   type UseImageDialogResult,
   type UseLinkPopoverResult,
   type UseMenuResult,
   type UseToolbarResult,
   type UseTooltipResult,
+  useBubbleMenu,
   useImageDialog,
   useLinkPopover,
   useMenu,

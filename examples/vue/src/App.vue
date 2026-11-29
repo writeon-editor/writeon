@@ -9,6 +9,7 @@ import { EditorContent, useEditor } from '@mfsv-rte/vue'
 import { advancedContentClass, enableAdvanced } from 'example-shared/advanced'
 import { sampleDoc, sampleImportHTML } from 'example-shared/sample-doc'
 import { computed, onMounted, ref, shallowRef } from 'vue'
+import Bubble from './Bubble.vue'
 import Panel from './Panel.vue'
 import ThemeSwitch from './ThemeSwitch.vue'
 import Toolbar from './Toolbar.vue'
@@ -87,6 +88,7 @@ const json = computed(() => JSON.stringify(doc.value, null, 2))
       class="overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-sm focus-within:border-emerald-400 dark:focus-within:border-emerald-500 focus-within:ring-4 focus-within:ring-emerald-100 dark:focus-within:ring-emerald-500/20"
     >
       <Toolbar :editor="editor" :can-upload="advancedMode === 'on'" />
+      <Bubble :editor="editor" />
       <EditorContent
         :editor="editor"
         :class="advancedContentClass"

@@ -1,5 +1,7 @@
 import type { Editor } from '@mfsv-rte/core'
 import {
+  type BubbleMenuOptions,
+  createBubbleMenu,
   createImageDialog,
   createLinkPopover,
   createMenu,
@@ -18,6 +20,7 @@ import {
   type ToolbarState,
   type TooltipOptions,
   type TooltipTriggerOptions,
+  type VirtualReference,
 } from '@mfsv-rte/ui'
 import { useState, useSyncExternalStore } from 'react'
 
@@ -36,6 +39,9 @@ const EVENT_NAMES: Record<string, string> = {
   keydown: 'onKeyDown',
   mousedown: 'onMouseDown',
   focus: 'onFocus',
+  // React's onFocus/onBlur already bubble like focusin/focusout.
+  focusin: 'onFocus',
+  focusout: 'onBlur',
   submit: 'onSubmit',
   input: 'onChange',
   change: 'onChange',
@@ -132,6 +138,35 @@ export function useToolbar(editor: Editor, options: ToolbarOptions): UseToolbarR
         },
       }
     },
+  }
+}
+
+export interface UseBubbleMenuResult {
+  readonly open: boolean
+  /** Where the selection is; give it to your positioning code (e.g. Floating UI). */
+  readonly reference: VirtualReference
+  focusFirst(): void
+  dismiss(): void
+  getBubbleProps(): ReactProps
+}
+
+/**
+ * A toolbar that appears next to selected text: shown for text selections in
+ * a focused editor, reached with Alt-F10, left with Escape. Positioning is
+ * yours: place the element at `reference`. Options are read once.
+ */
+export function useBubbleMenu(
+  editor: Editor,
+  options: BubbleMenuOptions = {},
+): UseBubbleMenuResult {
+  const [bubble] = useState(() => createBubbleMenu(editor, options))
+  const state = useSyncExternalStore(bubble.subscribe, bubble.getState, bubble.getState)
+  return {
+    open: state.open,
+    reference: bubble.reference,
+    focusFirst: () => bubble.focusFirst(),
+    dismiss: () => bubble.dismiss(),
+    getBubbleProps: () => toReactProps(bubble.getBubbleProps()),
   }
 }
 
