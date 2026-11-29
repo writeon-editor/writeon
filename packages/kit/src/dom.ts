@@ -1,3 +1,4 @@
+import { applyProps, type ElementProps, type Menu } from '@mfsv-rte/ui'
 import { type IconName, icons } from './icons'
 
 const SVG = 'http://www.w3.org/2000/svg'
@@ -33,3 +34,44 @@ export function icon(doc: Document, name: IconName): SVGSVGElement {
 }
 
 export const hasIcon = (name: string): name is IconName => name in icons
+
+export interface MenuView {
+  /** The `.rte-item` wrapper holding the trigger and the menu. */
+  wrap: HTMLElement
+  trigger: HTMLButtonElement
+  /** Apply state; `triggerProps` are the (merged) props of the trigger button. */
+  render(triggerProps: ElementProps): void
+}
+
+/** DOM for a `createMenu()` controller: a trigger button and its menu below it. */
+export function menuView(
+  doc: Document,
+  menu: Menu,
+  triggerClass: string,
+  triggerChildren: readonly (Node | string)[],
+): MenuView {
+  const trigger = el(doc, 'button', `rte-button ${triggerClass}`, triggerChildren)
+  const list = el(doc, 'div', 'rte-menu')
+  const options = menu.items.map((item) => {
+    // Choices show a check mark; actions show their icon, if there is one.
+    const lead = item.isActive
+      ? el(doc, 'span', 'rte-menu-check', [icon(doc, 'check')])
+      : hasIcon(item.id)
+        ? icon(doc, item.id)
+        : el(doc, 'span', 'rte-menu-check')
+    const option = el(doc, 'div', 'rte-menu-item', [lead, el(doc, 'span', '', [item.label])])
+    option.setAttribute('data-item', item.id)
+    list.append(option)
+    return { item, option }
+  })
+  return {
+    wrap: el(doc, 'span', 'rte-item rte-menu-wrap', [trigger, list]),
+    trigger,
+    render(triggerProps) {
+      applyProps(trigger, triggerProps)
+      list.hidden = !menu.getState().open
+      applyProps(list, menu.getMenuProps())
+      for (const { item, option } of options) applyProps(option, menu.getItemProps(item.id))
+    },
+  }
+}

@@ -38,6 +38,34 @@ export interface Messages {
   cancel: string
   /** `{count}` is replaced with the number of options in a suggestion list. */
   suggestionCount: string
+  taskList: string
+  codeBlock: string
+  /** Name of the table actions menu. */
+  table: string
+  insertTable: string
+  addRowBefore: string
+  addRowAfter: string
+  addColumnBefore: string
+  addColumnAfter: string
+  toggleHeaderRow: string
+  mergeCells: string
+  splitCell: string
+  deleteRow: string
+  deleteColumn: string
+  deleteTable: string
+  imageUpload: string
+  imageFromUrl: string
+  imageUploading: string
+  /** `{name}` is replaced with the file name. */
+  uploadType: string
+  uploadSize: string
+  uploadFailed: string
+  /** Name of the slash command list. */
+  commands: string
+  /** Name of the mention list. */
+  mentions: string
+  /** Name of the toolbar next to selected text. */
+  selectionToolbar: string
 }
 
 export const en: Messages = {
@@ -74,6 +102,29 @@ export const en: Messages = {
   imageSave: 'Save',
   cancel: 'Cancel',
   suggestionCount: '{count} suggestions',
+  taskList: 'Task list',
+  codeBlock: 'Code block',
+  table: 'Table',
+  insertTable: 'Insert table',
+  addRowBefore: 'Add row above',
+  addRowAfter: 'Add row below',
+  addColumnBefore: 'Add column left',
+  addColumnAfter: 'Add column right',
+  toggleHeaderRow: 'Header row',
+  mergeCells: 'Merge cells',
+  splitCell: 'Split cell',
+  deleteRow: 'Delete row',
+  deleteColumn: 'Delete column',
+  deleteTable: 'Delete table',
+  imageUpload: 'Upload from device',
+  imageFromUrl: 'Add by address',
+  imageUploading: 'Uploading image',
+  uploadType: '“{name}”: this file type is not allowed',
+  uploadSize: '“{name}” is too large',
+  uploadFailed: '“{name}” could not be uploaded',
+  commands: 'Commands',
+  mentions: 'People',
+  selectionToolbar: 'Selected text',
 }
 
 /** English with any given overrides. */

@@ -1,0 +1,573 @@
+import { autoUpdate, computePosition, flip, offset, type Placement, shift } from '@floating-ui/dom'
+import {
+  addColumnAfter,
+  addColumnBefore,
+  addRowAfter,
+  addRowBefore,
+  advanced,
+  deleteColumn,
+  deleteRow,
+  deleteTable,
+  type ImageUploadError,
+  imageUpload,
+  insertMention,
+  insertTable,
+  mergeCells,
+  splitCell,
+  toggleCodeBlock,
+  toggleHeaderRow,
+  toggleTaskList,
+  type UploadFn,
+  uploadImages,
+} from '@mfsv-rte/advanced'
+import type { Command, Editor } from '@mfsv-rte/core'
+import {
+  setHeading,
+  toggleBlockquote,
+  toggleBulletList,
+  toggleOrderedList,
+} from '@mfsv-rte/core/commands'
+import {
+  applyProps,
+  ariaShortcut,
+  basicToolbarItems,
+  createBubbleMenu,
+  createImageDialog,
+  createMenu,
+  createSuggestionMenu,
+  createToolbar,
+  displayShortcut,
+  type ElementProps,
+  filterSuggestions,
+  format,
+  type MenuItem,
+  type Messages,
+  mergeElementProps,
+  resolveMessages,
+  type SuggestionItem,
+  type SuggestionMenu,
+  type VirtualReference,
+} from '@mfsv-rte/ui'
+import { el, hasIcon, icon, menuView } from './dom'
+import type { IconName } from './icons'
+import { extendToolbars, type ToolbarSlot } from './registry'
+
+export interface KitMention {
+  /** Stored in the document (user id, handle). */
+  id: string
+  /** Shown after `@`. */
+  label: string
+  /** Extra line in the list, e.g. a job title. */
+  description?: string
+}
+
+export interface KitAdvancedOptions {
+  /** UI texts, e.g. `uz` from `@mfsv-rte/ui/locales/uz`. Default English. */
+  messages?: Partial<Messages>
+  /**
+   * Your image upload (see `fetchUploader()` / `presignedUploader()` in
+   * `@mfsv-rte/advanced`). Turns on drop, paste and "Upload from device".
+   * Without it, images are added by address only.
+   */
+  upload?: UploadFn
+  /** Accepted image types for uploads. Default PNG, JPEG, GIF, WebP (never SVG). */
+  accept?: readonly string[]
+  /** Largest upload in bytes. Default 10 MB. */
+  maxSize?: number
+  /** Called for every refused or failed upload, after the kit has announced it. */
+  onUploadError?: (error: ImageUploadError) => void
+  /**
+   * The `/` command menu. `true` (default) offers headings, lists, quote,
+   * code block, table and image; pass a function to change that list.
+   */
+  slash?: boolean | ((defaults: readonly SuggestionItem[]) => readonly SuggestionItem[])
+  /** People for `@` mentions, for what was typed after `@`. May be async. Off when left out. */
+  mentions?: (query: string) => readonly KitMention[] | Promise<readonly KitMention[]>
+  /** The formatting bubble next to selected text. Default: on, except on touch screens. */
+  bubble?: boolean
+  /** Add image, table, task list and code block buttons to the kit toolbar. Default true. */
+  toolbar?: boolean
+  /** Prefix for element ids, needed when several editors share a page. Default: generated. */
+  idPrefix?: string
+}
+
+export interface KitAdvanced {
+  /** Resolves once the advanced behaviour is turned on in the editor. */
+  readonly ready: Promise<void>
+  /** Remove the advanced UI. The editor keeps its advanced behaviour. */
+  destroy(): void
+}
+
+const DEFAULT_ACCEPT = ['image/png', 'image/jpeg', 'image/gif', 'image/webp']
+const TABLE_ACTIONS = {
+  addRowBefore,
+  addRowAfter,
+  addColumnBefore,
+  addColumnAfter,
+  toggleHeaderRow,
+  mergeCells,
+  splitCell,
+  deleteRow,
+  deleteColumn,
+  deleteTable,
+} as const
+
+let counter = 0
+
+/** A command that runs a UI action (opening a dialog or file picker) instead of changing the document. */
+const action =
+  (fn: () => void): Command =>
+  (_state, dispatch) => {
+    if (dispatch) fn()
+    return true
+  }
+
+const prevent = (event: { preventDefault(): void }): void => event.preventDefault()
+
+/** Keep `floating` next to `reference` while it is shown. Returns a stop function. */
+function follow(
+  reference: VirtualReference,
+  floating: HTMLElement,
+  placement: Placement,
+): () => void {
+  return autoUpdate(reference, floating, () => {
+    computePosition(reference, floating, {
+      strategy: 'fixed',
+      placement,
+      middleware: [offset(8), flip(), shift({ padding: 8 })],
+    }).then(({ x, y }) => {
+      floating.style.left = `${x}px`
+      floating.style.top = `${y}px`
+    })
+  })
+}
+
+/**
+ * Mount the default kit's advanced UI: image dialog and uploads, table
+ * actions, task list and code block buttons in the kit toolbar, the `/`
+ * command menu, `@` mentions and the selection bubble. Also turns on the
+ * advanced behaviour (`editor.enable()`), keeping the document and undo
+ * history. The editor must have `advancedSchema()`. Load this module on
+ * demand, so none of it is in your main bundle.
+ *
+ * @example
+ * ```ts
+ * const { mountAdvanced } = await import('@mfsv-rte/kit/advanced')
+ * mountAdvanced(document.querySelector('.rte-root'), editor, {
+ *   messages: uz,
+ *   upload: fetchUploader({ url: '/api/upload' }),
+ *   mentions: (query) => searchPeople(query),
+ * })
+ * ```
+ */
+export function mountAdvanced(
+  target: HTMLElement,
+  editor: Editor,
+  options: KitAdvancedOptions = {},
+): KitAdvanced {
+  if (!editor.pm.schema.nodes.taskItem) {
+    throw new Error('[mfsv-rte] mountAdvanced() needs advancedSchema() in createEditor().')
+  }
+  const doc = target.ownerDocument
+  const m = resolveMessages(options.messages)
+  const prefix = options.idPrefix ?? `rte-kit-adv-${++counter}`
+  const { upload } = options
+  const offs: (() => void)[] = []
+  const added: HTMLElement[] = []
+  const add = <T extends HTMLElement>(element: T): T => {
+    target.append(element)
+    added.push(element)
+    return element
+  }
+
+  // --- upload errors, announced ---------------------------------------------
+  const alert = add(el(doc, 'div', 'rte-alert'))
+  alert.setAttribute('role', 'alert')
+  alert.hidden = true
+  let alertTimer: ReturnType<typeof setTimeout> | undefined
+  const onError = (error: ImageUploadError): void => {
+    const message =
+      error.code === 'type' ? m.uploadType : error.code === 'size' ? m.uploadSize : m.uploadFailed
+    alert.textContent = format(message, { name: error.file.name })
+    alert.hidden = false
+    clearTimeout(alertTimer)
+    alertTimer = setTimeout(() => {
+      alert.hidden = true
+    }, 6000)
+    options.onUploadError?.(error)
+  }
+  offs.push(() => clearTimeout(alertTimer))
+
+  const ready = editor
+    .enable([
+      ...advanced(),
+      ...(upload
+        ? [
+            imageUpload({
+              upload,
+              onError,
+              label: m.imageUploading,
+              ...(options.accept ? { accept: options.accept } : {}),
+              ...(options.maxSize ? { maxSize: options.maxSize } : {}),
+            }),
+          ]
+        : []),
+    ])
+    .catch((error: unknown) => {
+      console.error(error)
+    })
+
+  const pickFiles = (): void => {
+    const input = el(doc, 'input')
+    input.type = 'file'
+    input.accept = (options.accept ?? DEFAULT_ACCEPT).join(',')
+    input.multiple = true
+    input.addEventListener('change', () => uploadImages(editor, input.files))
+    input.click()
+  }
+
+  // --- image dialog ---------------------------------------------------------
+  const dialog = createImageDialog(editor, { messages: m, idPrefix: `${prefix}-image` })
+  {
+    const backdrop = add(el(doc, 'div', 'rte-backdrop'))
+    const title = el(doc, 'h2', 'rte-dialog-title')
+    const src = el(doc, 'input', 'rte-input')
+    const alt = el(doc, 'input', 'rte-input')
+    const hint = el(doc, 'p', 'rte-hint', [m.imageAltHint])
+    const decorative = el(doc, 'input')
+    const error = el(doc, 'p', 'rte-error')
+    const cancel = el(doc, 'button', 'rte-secondary', [m.cancel])
+    const submit = el(doc, 'button', 'rte-primary')
+    submit.type = 'submit'
+    const form = el(doc, 'form', 'rte-dialog-form', [
+      el(doc, 'label', 'rte-field', [el(doc, 'span', '', [m.imageUrl]), src]),
+      el(doc, 'label', 'rte-field', [el(doc, 'span', '', [m.imageAlt]), alt]),
+      hint,
+      el(doc, 'label', 'rte-check', [decorative, el(doc, 'span', '', [m.imageDecorative])]),
+      error,
+      el(doc, 'div', 'rte-dialog-actions', [cancel, submit]),
+    ])
+    const panel = add(el(doc, 'div', 'rte-dialog', [title, form]))
+    const render = (): void => {
+      const state = dialog.getState()
+      backdrop.hidden = panel.hidden = !state.open
+      title.textContent = state.mode === 'edit' ? m.imageEdit : m.image
+      submit.textContent = state.mode === 'edit' ? m.imageSave : m.imageInsert
+      error.textContent = state.error ?? ''
+      applyProps(backdrop, dialog.getBackdropProps())
+      applyProps(panel, dialog.getDialogProps())
+      applyProps(title, dialog.getTitleProps())
+      applyProps(form, dialog.getFormProps())
+      applyProps(src, dialog.getSrcInputProps())
+      applyProps(alt, dialog.getAltInputProps())
+      applyProps(hint, dialog.getAltHintProps())
+      applyProps(decorative, dialog.getDecorativeProps())
+      applyProps(error, dialog.getErrorProps())
+      applyProps(cancel, dialog.getCancelProps())
+    }
+    offs.push(dialog.subscribe(render))
+    render()
+  }
+
+  // --- suggestion lists (slash commands, mentions) --------------------------
+  const suggestionList = (menu: SuggestionMenu, icons: boolean): void => {
+    const list = add(el(doc, 'div', 'rte-popup rte-suggest'))
+    const status = add(el(doc, 'div', 'rte-sr-only'))
+    let shown: readonly SuggestionItem[] | null = null
+    let options: [string, HTMLElement][] = []
+    let stop: (() => void) | undefined
+    const render = (): void => {
+      const state = menu.getState()
+      list.hidden = !state.open
+      applyProps(list, menu.getListboxProps())
+      applyProps(status, menu.getStatusProps())
+      status.textContent = state.status
+      if (state.items !== shown) {
+        shown = state.items
+        options = state.items.map((item) => {
+          const text = el(doc, 'span', 'rte-suggest-text', [item.label])
+          if (item.description)
+            text.append(el(doc, 'span', 'rte-suggest-description', [item.description]))
+          const option = el(doc, 'div', 'rte-suggest-item', [text])
+          if (icons && hasIcon(item.id)) option.prepend(icon(doc, item.id))
+          return [item.id, option]
+        })
+        list.replaceChildren(...options.map(([, option]) => option))
+      }
+      for (const [id, option] of options) {
+        applyProps(option, menu.getOptionProps(id))
+        if (id === state.activeId) option.scrollIntoView?.({ block: 'nearest' })
+      }
+      if (state.open && !stop) stop = follow(menu.reference, list, 'bottom-start')
+      else if (!state.open && stop) {
+        stop()
+        stop = undefined
+      }
+    }
+    offs.push(menu.subscribe(render), () => stop?.())
+    render()
+  }
+
+  const imageItems = (): SuggestionItem[] => [
+    ...(upload
+      ? [
+          {
+            id: 'upload',
+            label: m.imageUpload,
+            keywords: ['image', 'upload', 'picture'],
+            command: () => action(pickFiles),
+          },
+        ]
+      : []),
+    {
+      id: 'image',
+      label: upload ? m.imageFromUrl : m.image,
+      keywords: ['image', 'img', 'picture', 'url'],
+      command: () => action(() => dialog.openDialog()),
+    },
+  ]
+
+  if (options.slash !== false) {
+    const defaults: SuggestionItem[] = [
+      ...[1, 2, 3].map((level) => ({
+        id: `heading${level}`,
+        label: format(m.heading, { level }),
+        keywords: [`h${level}`, 'heading', 'title'],
+        command: () => setHeading(level),
+      })),
+      {
+        id: 'bulletList',
+        label: m.bulletList,
+        keywords: ['ul', 'list'],
+        command: toggleBulletList,
+      },
+      {
+        id: 'orderedList',
+        label: m.orderedList,
+        keywords: ['ol', 'list', 'number'],
+        command: toggleOrderedList,
+      },
+      { id: 'taskList', label: m.taskList, keywords: ['todo', 'task'], command: toggleTaskList },
+      { id: 'blockquote', label: m.blockquote, keywords: ['quote'], command: toggleBlockquote },
+      {
+        id: 'codeBlock',
+        label: m.codeBlock,
+        keywords: ['code', 'pre'],
+        command: () => toggleCodeBlock(),
+      },
+      { id: 'table', label: m.insertTable, keywords: ['table'], command: () => insertTable() },
+      ...imageItems(),
+    ]
+    const all = typeof options.slash === 'function' ? options.slash(defaults) : defaults
+    suggestionList(
+      createSuggestionMenu(editor, {
+        char: '/',
+        label: m.commands,
+        messages: m,
+        idPrefix: `${prefix}-slash`,
+        // Only what can run here (no table inside a table, nothing in a code block).
+        items: (query) =>
+          filterSuggestions(all, query).filter((item) => editor.can(item.command())),
+      }),
+      true,
+    )
+  }
+
+  const { mentions } = options
+  if (mentions && editor.pm.schema.nodes.mention) {
+    const toItems = (people: readonly KitMention[]): SuggestionItem[] =>
+      people.map((person) => ({
+        id: person.id,
+        label: person.label,
+        ...(person.description ? { description: person.description } : {}),
+        command: () => insertMention({ id: person.id, label: person.label }),
+      }))
+    suggestionList(
+      createSuggestionMenu(editor, {
+        char: '@',
+        label: m.mentions,
+        messages: m,
+        idPrefix: `${prefix}-mention`,
+        items: (query) => {
+          const people = mentions(query)
+          return 'then' in people ? people.then(toItems) : toItems(people)
+        },
+      }),
+      false,
+    )
+  }
+
+  // --- bubble ---------------------------------------------------------------
+  const touch = doc.defaultView?.matchMedia?.('(pointer: coarse)').matches === true
+  if (options.bubble ?? !touch) {
+    const bubble = createBubbleMenu(editor, { idPrefix: `${prefix}-bubble` })
+    const items = basicToolbarItems({ messages: m }).filter((item) => item.group === 'marks')
+    const bar = createToolbar(editor, { items, messages: m, label: m.selectionToolbar })
+    const row = el(doc, 'div', 'rte-toolbar')
+    const buttons = items.map((item) => {
+      const button = el(doc, 'button', 'rte-button')
+      if (hasIcon(item.id)) button.append(icon(doc, item.id))
+      row.append(button)
+      return [item.id, button] as const
+    })
+    const box = add(el(doc, 'div', 'rte-popup rte-bubble', [row]))
+    let stop: (() => void) | undefined
+    const render = (): void => {
+      const { open } = bubble.getState()
+      box.hidden = !open
+      applyProps(box, bubble.getBubbleProps())
+      applyProps(row, bar.getRootProps())
+      for (const [id, button] of buttons) applyProps(button, bar.getItemProps(id))
+      if (open && !stop) stop = follow(bubble.reference, box, 'top')
+      else if (!open && stop) {
+        stop()
+        stop = undefined
+      }
+    }
+    offs.push(bubble.subscribe(render), bar.subscribe(render), () => stop?.())
+    render()
+  }
+
+  // --- toolbar buttons ------------------------------------------------------
+  if (options.toolbar !== false) {
+    offs.push(
+      extendToolbars(editor, (host) => {
+        const slots: ToolbarSlot[] = []
+        const renders: (() => void)[] = []
+        const subs: (() => void)[] = [editor.subscribe(host.render), dialog.subscribe(host.render)]
+        const item = (id: string, tip: string, element: HTMLElement): void => {
+          slots.push({
+            id,
+            tip,
+            wrap: element.classList.contains('rte-item')
+              ? element
+              : el(host.doc, 'span', 'rte-item', [element]),
+          })
+        }
+        const withToolbar = (id: string, props: ElementProps): ElementProps =>
+          mergeElementProps(
+            host.toolbar.getCustomItemProps(id, props),
+            host.tooltip.getTriggerProps(id),
+          )
+        const menu = (id: IconName, label: string, items: MenuItem[]) => {
+          const controller = createMenu(editor, {
+            items,
+            label,
+            idPrefix: `${host.prefix}-${id}`,
+          })
+          subs.push(controller.subscribe(host.render))
+          const view = menuView(host.doc, controller, '', [icon(host.doc, id)])
+          item(id, label, view.wrap)
+          return { controller, view }
+        }
+
+        if (editor.pm.schema.nodes.image) {
+          if (upload) {
+            const { controller, view } = menu('image', m.image, [
+              { id: 'upload', label: m.imageUpload, command: () => action(pickFiles) },
+              {
+                id: 'image',
+                label: m.imageFromUrl,
+                command: () => action(() => dialog.openDialog()),
+              },
+            ])
+            // With an image selected, the button edits it; otherwise it offers both ways to add one.
+            renders.push(() =>
+              view.render(
+                withToolbar(
+                  'image',
+                  dialog.getState().imageSelected
+                    ? dialog.getTriggerProps()
+                    : mergeElementProps(controller.getTriggerProps(), {
+                        attrs: { 'aria-label': m.image },
+                        on: {},
+                      }),
+                ),
+              ),
+            )
+          } else {
+            const button = el(host.doc, 'button', 'rte-button', [icon(host.doc, 'image')])
+            item('image', m.image, button)
+            renders.push(() => applyProps(button, withToolbar('image', dialog.getTriggerProps())))
+          }
+        }
+
+        const tableItems = (Object.keys(TABLE_ACTIONS) as (keyof typeof TABLE_ACTIONS)[]).map(
+          (id): MenuItem => ({ id, label: m[id], command: TABLE_ACTIONS[id] }),
+        )
+        const table = menu('table', m.table, tableItems)
+        // Outside a table the button inserts one; inside, it opens the table actions.
+        renders.push(() => {
+          const inTable = editor.can(addRowAfter())
+          table.view.render(
+            withToolbar(
+              'table',
+              inTable
+                ? mergeElementProps(table.controller.getTriggerProps(), {
+                    attrs: { disabled: false },
+                    on: {},
+                  })
+                : {
+                    attrs: {
+                      type: 'button',
+                      'aria-label': m.insertTable,
+                      'aria-haspopup': undefined,
+                      'aria-expanded': undefined,
+                      'aria-controls': undefined,
+                      'data-state': undefined,
+                      disabled: !editor.can(insertTable()),
+                    },
+                    on: { mousedown: prevent, click: () => editor.run(insertTable()) },
+                  },
+            ),
+          )
+        })
+
+        const toggle = (
+          id: 'taskList' | 'codeBlock',
+          label: string,
+          shortcut: string,
+          command: () => Command,
+        ): void => {
+          const button = el(host.doc, 'button', 'rte-button', [icon(host.doc, id)])
+          item(id, `${label}  ${displayShortcut(shortcut)}`, button)
+          renders.push(() => {
+            const active = editor.isActive(id)
+            applyProps(
+              button,
+              withToolbar(id, {
+                attrs: {
+                  type: 'button',
+                  'aria-label': label,
+                  'aria-keyshortcuts': ariaShortcut(shortcut),
+                  'aria-pressed': String(active),
+                  'data-state': active ? 'on' : 'off',
+                  disabled: !editor.can(command()),
+                },
+                on: { mousedown: prevent, click: () => editor.run(command()) },
+              }),
+            )
+          })
+        }
+        toggle('taskList', m.taskList, 'Mod-Shift-9', toggleTaskList)
+        toggle('codeBlock', m.codeBlock, 'Mod-Alt-c', () => toggleCodeBlock())
+
+        const remove = host.addGroup(slots, () => {
+          for (const render of renders) render()
+        })
+        return () => {
+          for (const off of subs) off()
+          remove()
+        }
+      }),
+    )
+  }
+
+  return {
+    ready,
+    destroy() {
+      for (const off of offs) off()
+      for (const element of added) element.remove()
+    },
+  }
+}

@@ -1,7 +1,7 @@
 {
   "name": "@mfsv-rte/kit",
   "version": "0.0.0",
-  "description": "Default ready-made UI for mfsv-rte: themeable toolbar and content styles, with React and Vue wrappers",
+  "description": "Default ready-made UI for mfsv-rte: themeable toolbar, advanced UI and content styles, with React and Vue wrappers",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -17,6 +17,11 @@
       "@mfsv-rte/source": "./src/index.ts",
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
+    },
+    "./advanced": {
+      "@mfsv-rte/source": "./src/advanced.ts",
+      "types": "./dist/advanced.d.ts",
+      "import": "./dist/advanced.js"
     },
     "./react": {
       "@mfsv-rte/source": "./src/react.ts",
@@ -43,9 +48,11 @@
     "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {
+    "@floating-ui/dom": "^1.7.4",
     "@mfsv-rte/ui": "workspace:^"
   },
   "devDependencies": {
+    "@mfsv-rte/advanced": "workspace:^",
     "@mfsv-rte/core": "workspace:^",
     "@testing-library/react": "16.3.3",
     "@types/react": "19.3.3",
@@ -56,6 +63,7 @@
     "vue": "3.5.46"
   },
   "peerDependencies": {
+    "@mfsv-rte/advanced": "workspace:^",
     "@mfsv-rte/core": "workspace:^",
     "react": ">=18",
     "vue": ">=3.3"
@@ -65,6 +73,9 @@
       "optional": true
     },
     "vue": {
+      "optional": true
+    },
+    "@mfsv-rte/advanced": {
       "optional": true
     }
   }
