@@ -12,10 +12,11 @@ Framework-agnostic, headless, accessible rich text editor built on ProseMirror.
 
 ## Documentation
 
-The guide, recipes and a live demo are in [`docs/`](./docs) (VitePress). Every code sample there is type-checked.
+The guide, recipes, a live demo and the API reference are in [`docs/`](./docs) (VitePress), in English, Uzbek and Russian. Every code sample there is type-checked, and the API reference is generated from JSDoc.
 
 ```sh
 pnpm docs:dev     # http://localhost:5183
+pnpm docs:build   # also writes llms.txt, llms-full.txt and a .md copy of every page
 ```
 
 ## Examples

@@ -1,3 +1,7 @@
+---
+description: "The ready-made UI: one CSS file, a toolbar and the advanced UI, with theming, dark mode and phone layout."
+---
+
 # Default kit
 
 `@mfsv-rte/kit` is a ready-made UI on top of the headless controllers: one CSS file, a toolbar, and the advanced UI.

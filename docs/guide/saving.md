@@ -1,3 +1,7 @@
+---
+description: "Store the JSON document, save with debounce, and convert to and from HTML and Markdown."
+---
+
 # Saving and loading
 
 <<< @/snippets/saving.ts

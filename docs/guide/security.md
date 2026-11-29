@@ -1,3 +1,7 @@
+---
+description: "Never trust editor output: validate documents on the server and render them as safe HTML."
+---
+
 # Security
 
 **The backend never trusts editor output.** Anything the browser sends can be forged; it may not come from the editor at all. Validate before you store a document, and render stored documents with a function that only emits what the schema allows.

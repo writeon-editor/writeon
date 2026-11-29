@@ -1,3 +1,7 @@
+---
+description: "Write your own extension: a mark with a command, a keyboard shortcut and a Markdown-style input rule."
+---
+
 # Your own extension
 
 An extension is a factory made with `defineExtension()`. This one adds a highlight mark with a command, a shortcut and a Markdown-style input rule:

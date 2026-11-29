@@ -1,0 +1,15 @@
+{
+  "guide": [
+    "getting-started",
+    "concepts",
+    "basic-and-advanced",
+    "saving",
+    "ssr",
+    "security",
+    "accessibility",
+    "kit",
+    "headless-ui",
+    "ai"
+  ],
+  "recipes": ["upload-s3", "mentions", "custom-extension", "custom-toolbar"]
+}

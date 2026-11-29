@@ -1,5 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { type DefaultTheme, defineConfig, postcssIsolateStyles } from 'vitepress'
+import pages from './pages.json'
 
 /**
  * Sidebar of the generated API reference (docs/scripts/api.mjs, run before
@@ -29,6 +30,7 @@ const text = {
       accessibility: 'Accessibility',
       kit: 'Default kit',
       'headless-ui': 'Headless UI',
+      ai: 'Working with AI',
       'upload-s3': 'Image uploads to S3',
       mentions: 'Mentions from your backend',
       'custom-extension': 'Your own extension',
@@ -50,6 +52,7 @@ const text = {
       accessibility: 'Qulaylik (accessibility)',
       kit: 'Standart kit',
       'headless-ui': 'Headless UI',
+      ai: 'AI bilan ishlash',
       'upload-s3': "Rasmlarni S3'ga yuklash",
       mentions: "Backend'ingizdan mention'lar",
       'custom-extension': "O'z extension'ingiz",
@@ -71,6 +74,7 @@ const text = {
       accessibility: 'Доступность',
       kit: 'Kit по умолчанию',
       'headless-ui': 'Headless UI',
+      ai: 'Работа с AI',
       'upload-s3': 'Загрузка изображений в S3',
       mentions: "Mention'ы с вашего бэкенда",
       'custom-extension': 'Собственный extension',
@@ -79,18 +83,11 @@ const text = {
   },
 } satisfies Record<Lang, unknown>
 
-const guidePages = [
-  'getting-started',
-  'concepts',
-  'basic-and-advanced',
-  'saving',
-  'ssr',
-  'security',
-  'accessibility',
-  'kit',
-  'headless-ui',
-] as const
-const recipePages = ['upload-s3', 'mentions', 'custom-extension', 'custom-toolbar'] as const
+// Page order, shared with docs/scripts/llms.mjs.
+const { guide: guidePages, recipes: recipePages } = pages as {
+  guide: (keyof typeof text.en.pages)[]
+  recipes: (keyof typeof text.en.pages)[]
+}
 
 /** The English site also shows the reference, under /api/; it is English only. */
 function withApi(lang: Lang, sidebar: DefaultTheme.SidebarItem[]): DefaultTheme.Sidebar {

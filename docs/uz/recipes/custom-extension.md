@@ -1,5 +1,5 @@
 ---
-source: 746c6444
+source: 72f00448
 ---
 
 # O'z extension'ingiz
