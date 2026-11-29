@@ -36,6 +36,7 @@
     "typecheck": "tsc -p tsconfig.json"
   },
   "devDependencies": {
+    "@mfsv-rte/advanced": "workspace:^",
     "@mfsv-rte/core": "workspace:^",
     "prosemirror-model": "^1.25.13",
     "prosemirror-state": "^1.4.4",

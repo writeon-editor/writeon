@@ -24,6 +24,11 @@ export function applyProps(element: HTMLElement, props: ElementProps): void {
       if (input.value !== String(value ?? '')) input.value = String(value ?? '')
       continue
     }
+    if (name === 'checked' && 'checked' in element) {
+      // The property, not the attribute: the attribute is only the initial state.
+      ;(element as HTMLInputElement).checked = value === true
+      continue
+    }
     if (value === undefined || value === false) element.removeAttribute(name)
     else element.setAttribute(name, value === true ? '' : String(value))
   }

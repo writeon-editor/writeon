@@ -1,10 +1,13 @@
 import type { Editor } from '@mfsv-rte/core'
 import {
+  createImageDialog,
   createLinkPopover,
   createMenu,
   createToolbar,
   createTooltip,
   type ElementProps,
+  type ImageDialogOptions,
+  type ImageDialogState,
   type LinkPopoverOptions,
   type LinkPopoverState,
   type MenuItem,
@@ -92,6 +95,53 @@ export function useToolbar(editor: Editor, options: ToolbarOptions): UseToolbarR
         },
       }
     },
+  }
+}
+
+export interface UseImageDialogResult {
+  readonly state: Readonly<ShallowRef<ImageDialogState>>
+  openDialog(): void
+  close(): void
+  getTriggerProps(): VueProps
+  getDialogProps(): VueProps
+  getBackdropProps(): VueProps
+  getTitleProps(): VueProps
+  getFormProps(): VueProps
+  getSrcInputProps(): VueProps
+  getAltInputProps(): VueProps
+  getAltHintProps(): VueProps
+  getDecorativeProps(): VueProps
+  getErrorProps(): VueProps
+  getCancelProps(): VueProps
+}
+
+/**
+ * Add an image by address or edit the selected image's alt text, in an
+ * accessible modal dialog (focus trap, Escape, alt required unless marked
+ * decorative). Needs `advancedSchema()` in the editor. Options are read once.
+ */
+export function useImageDialog(
+  editor: Editor,
+  options: ImageDialogOptions = {},
+): UseImageDialogResult {
+  const dialog = createImageDialog(editor, options)
+  const state = track(dialog)
+  const props = (get: () => ElementProps) => (): VueProps => (void state.value, toVueProps(get()))
+  return {
+    state,
+    openDialog: dialog.openDialog,
+    close: () => dialog.close(),
+    getTriggerProps: props(dialog.getTriggerProps),
+    getDialogProps: props(dialog.getDialogProps),
+    getBackdropProps: props(dialog.getBackdropProps),
+    getTitleProps: props(dialog.getTitleProps),
+    getFormProps: props(dialog.getFormProps),
+    getSrcInputProps: props(dialog.getSrcInputProps),
+    getAltInputProps: props(dialog.getAltInputProps),
+    getAltHintProps: props(dialog.getAltHintProps),
+    getDecorativeProps: props(dialog.getDecorativeProps),
+    getErrorProps: props(dialog.getErrorProps),
+    getCancelProps: props(dialog.getCancelProps),
   }
 }
 

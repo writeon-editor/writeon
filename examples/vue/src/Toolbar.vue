@@ -2,22 +2,35 @@
 import type { Editor } from '@mfsv-rte/core'
 import { displayShortcut } from '@mfsv-rte/ui'
 import uz from '@mfsv-rte/ui/locales/uz'
-import { useLinkPopover, useMenu, useToolbar, useTooltip } from '@mfsv-rte/vue'
+import { useImageDialog, useLinkPopover, useMenu, useToolbar, useTooltip } from '@mfsv-rte/vue'
+import { pickImageFile } from 'example-shared/advanced'
 import {
   blockTypeItems,
   blockTypePreview,
+  dialogClass,
   icons,
   toolbarItems,
   tooltipClass,
 } from 'example-shared/toolbar'
 import { mergeProps } from 'vue'
 
-const props = defineProps<{ editor: Editor }>()
+const props = defineProps<{ editor: Editor; canUpload: boolean }>()
 // title: false — our tooltip replaces the browser's, so only one shows.
 const toolbar = useToolbar(props.editor, { items: toolbarItems, messages: uz, title: false })
 const link = useLinkPopover(props.editor, { messages: uz, title: false })
 const tooltip = useTooltip()
 const blockType = useMenu(props.editor, { items: blockTypeItems, label: uz.blockType })
+const image = useImageDialog(props.editor, { messages: uz })
+const upload = (): void => {
+  image.close()
+  pickImageFile(props.editor)
+}
+// Emerald theme for the Vue example's dialog; one shade darker keeps white text at 4.5:1.
+const accent = (classes: string): string =>
+  classes
+    .replaceAll('indigo-600', 'emerald-700')
+    .replaceAll('indigo-500', 'emerald-600')
+    .replaceAll('indigo', 'emerald')
 
 const button =
   'inline-flex h-8 min-w-8 items-center justify-center rounded-md px-2 text-sm font-medium text-zinc-700 dark:text-zinc-300 ' +
@@ -96,6 +109,60 @@ const separator = 'mx-1 h-5 w-px bg-zinc-200 dark:bg-zinc-700'
           {{ uz.link }} <kbd class="ml-1 font-sans opacity-60">{{ displayShortcut('Mod-k') }}</kbd>
         </span>
       </span>
+      <span class="relative inline-flex">
+        <button
+          v-bind="mergeProps(toolbar.getCustomItemProps('image', image.getTriggerProps()), tooltip.getTriggerProps('image'))"
+          :class="button"
+        >
+          🖼
+        </button>
+        <span
+          v-if="!image.state.value.open && tooltip.state.value.activeId === 'image'"
+          v-bind="tooltip.getTooltipProps('image')"
+          :class="tooltipClass"
+        >
+          {{ image.state.value.imageSelected ? uz.imageEdit : uz.image }}
+        </span>
+      </span>
+    </div>
+
+    <div v-if="image.state.value.open" :class="dialogClass.layer">
+      <div v-bind="image.getBackdropProps()" :class="dialogClass.backdrop" />
+      <div v-bind="image.getDialogProps()" :class="dialogClass.panel">
+        <h2 v-bind="image.getTitleProps()" :class="dialogClass.title">
+          {{ image.state.value.mode === 'edit' ? uz.imageEdit : uz.image }}
+        </h2>
+        <form v-bind="image.getFormProps()" :class="dialogClass.form">
+          <label :class="dialogClass.label">
+            {{ uz.imageUrl }}
+            <input v-bind="image.getSrcInputProps()" :class="accent(dialogClass.input)" />
+          </label>
+          <label :class="dialogClass.label">
+            {{ uz.imageAlt }}
+            <input v-bind="image.getAltInputProps()" :class="accent(dialogClass.input)" />
+            <span v-bind="image.getAltHintProps()" :class="dialogClass.hint">{{ uz.imageAltHint }}</span>
+          </label>
+          <label :class="dialogClass.check">
+            <input v-bind="image.getDecorativeProps()" class="size-4 accent-emerald-600" />
+            {{ uz.imageDecorative }}
+          </label>
+          <p v-bind="image.getErrorProps()" :class="dialogClass.error">{{ image.state.value.error }}</p>
+          <div :class="dialogClass.actions">
+            <button
+              v-if="canUpload && image.state.value.mode === 'insert'"
+              type="button"
+              :class="[dialogClass.secondary, 'mr-auto']"
+              @click="upload"
+            >
+              Kompyuterdan yuklash
+            </button>
+            <button v-bind="image.getCancelProps()" :class="dialogClass.secondary">{{ uz.cancel }}</button>
+            <button type="submit" :class="accent(dialogClass.primary)">
+              {{ image.state.value.mode === 'edit' ? uz.imageSave : uz.imageInsert }}
+            </button>
+          </div>
+        </form>
+      </div>
     </div>
 
     <form

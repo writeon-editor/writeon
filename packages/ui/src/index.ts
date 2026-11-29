@@ -5,6 +5,12 @@ export {
 } from './basic-items'
 export { applyProps } from './dom'
 export {
+  createImageDialog,
+  type ImageDialog,
+  type ImageDialogOptions,
+  type ImageDialogState,
+} from './image-dialog'
+export {
   createLinkPopover,
   type LinkPopover,
   type LinkPopoverOptions,

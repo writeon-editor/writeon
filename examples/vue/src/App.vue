@@ -86,7 +86,7 @@ const json = computed(() => JSON.stringify(doc.value, null, 2))
     <section
       class="overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-sm focus-within:border-emerald-400 dark:focus-within:border-emerald-500 focus-within:ring-4 focus-within:ring-emerald-100 dark:focus-within:ring-emerald-500/20"
     >
-      <Toolbar :editor="editor" />
+      <Toolbar :editor="editor" :can-upload="advancedMode === 'on'" />
       <EditorContent
         :editor="editor"
         :class="advancedContentClass"

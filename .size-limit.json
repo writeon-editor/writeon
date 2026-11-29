@@ -19,7 +19,7 @@
   {
     "name": "@mfsv-rte/react (adapter incl. UI hooks)",
     "path": "packages/react/dist/index.js",
-    "import": "{ useEditor, useEditorState, EditorContent, useToolbar, useLinkPopover, useMenu, useTooltip, mergeProps }",
+    "import": "{ useEditor, useEditorState, EditorContent, useToolbar, useLinkPopover, useMenu, useTooltip, useImageDialog, mergeProps }",
     "ignore": ["react", "@mfsv-rte/core", "@mfsv-rte/ui"],
     "limit": "2 KB",
     "gzip": true
@@ -27,7 +27,7 @@
   {
     "name": "@mfsv-rte/vue (adapter incl. UI hooks)",
     "path": "packages/vue/dist/index.js",
-    "import": "{ useEditor, useEditorState, EditorContent, useToolbar, useLinkPopover, useMenu, useTooltip }",
+    "import": "{ useEditor, useEditorState, EditorContent, useToolbar, useLinkPopover, useMenu, useTooltip, useImageDialog }",
     "ignore": ["vue", "@mfsv-rte/core", "@mfsv-rte/ui"],
     "limit": "2 KB",
     "gzip": true
@@ -35,9 +35,9 @@
   {
     "name": "@mfsv-rte/ui (all controllers + basic items)",
     "path": "packages/ui/dist/index.js",
-    "import": "{ createToolbar, basicToolbarItems, createLinkPopover, createMenu, basicBlockTypeItems, createTooltip, mergeElementProps }",
+    "import": "{ createToolbar, basicToolbarItems, createLinkPopover, createMenu, basicBlockTypeItems, createTooltip, createImageDialog, mergeElementProps }",
     "ignore": ["@mfsv-rte/core"],
-    "limit": "6 KB",
+    "limit": "7 KB",
     "gzip": true
   },
   {

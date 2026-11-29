@@ -1,10 +1,19 @@
 import type { Editor } from '@mfsv-rte/core'
-import { mergeProps, useLinkPopover, useMenu, useToolbar, useTooltip } from '@mfsv-rte/react'
+import {
+  mergeProps,
+  useImageDialog,
+  useLinkPopover,
+  useMenu,
+  useToolbar,
+  useTooltip,
+} from '@mfsv-rte/react'
 import { displayShortcut } from '@mfsv-rte/ui'
 import uz from '@mfsv-rte/ui/locales/uz'
+import { pickImageFile } from 'example-shared/advanced'
 import {
   blockTypeItems,
   blockTypePreview,
+  dialogClass,
   icons,
   toolbarItems,
   tooltipClass,
@@ -17,7 +26,7 @@ const button =
   'aria-pressed:bg-indigo-50 dark:aria-pressed:bg-indigo-500/20 aria-pressed:text-indigo-700 dark:aria-pressed:text-indigo-300 disabled:opacity-40 disabled:hover:bg-transparent'
 const separator = 'mx-1 h-5 w-px bg-zinc-200 dark:bg-zinc-700'
 
-export function Toolbar({ editor }: { editor: Editor }) {
+export function Toolbar({ editor, canUpload }: { editor: Editor; canUpload: boolean }) {
   // title: false — our tooltip replaces the browser's, so only one shows.
   const toolbar = useToolbar(editor, { items: toolbarItems, messages: uz, title: false })
   const link = useLinkPopover(editor, { messages: uz, title: false })
@@ -30,6 +39,7 @@ export function Toolbar({ editor }: { editor: Editor }) {
       </span>
     )
   const blockType = useMenu(editor, { items: blockTypeItems, label: uz.blockType })
+  const image = useImageDialog(editor, { messages: uz })
 
   return (
     <div className="border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50/60 dark:bg-zinc-950/40">
@@ -100,7 +110,70 @@ export function Toolbar({ editor }: { editor: Editor }) {
           </button>
           {!link.open && tip('link', uz.link, 'Mod-k')}
         </span>
+        <span className="relative inline-flex">
+          <button
+            {...mergeProps(
+              toolbar.getCustomItemProps('image', image.getTriggerProps()),
+              tooltip.getTriggerProps('image'),
+            )}
+            className={button}
+          >
+            🖼
+          </button>
+          {!image.open && tip('image', image.imageSelected ? uz.imageEdit : uz.image)}
+        </span>
       </div>
+
+      {image.open && (
+        <div className={dialogClass.layer}>
+          <div {...image.getBackdropProps()} className={dialogClass.backdrop} />
+          <div {...image.getDialogProps()} className={dialogClass.panel}>
+            <h2 {...image.getTitleProps()} className={dialogClass.title}>
+              {image.mode === 'edit' ? uz.imageEdit : uz.image}
+            </h2>
+            <form {...image.getFormProps()} className={dialogClass.form}>
+              <label className={dialogClass.label}>
+                {uz.imageUrl}
+                <input {...image.getSrcInputProps()} className={dialogClass.input} />
+              </label>
+              <label className={dialogClass.label}>
+                {uz.imageAlt}
+                <input {...image.getAltInputProps()} className={dialogClass.input} />
+                <span {...image.getAltHintProps()} className={dialogClass.hint}>
+                  {uz.imageAltHint}
+                </span>
+              </label>
+              <label className={dialogClass.check}>
+                <input {...image.getDecorativeProps()} className="size-4 accent-indigo-600" />
+                {uz.imageDecorative}
+              </label>
+              <p {...image.getErrorProps()} className={dialogClass.error}>
+                {image.error}
+              </p>
+              <div className={dialogClass.actions}>
+                {canUpload && image.mode === 'insert' && (
+                  <button
+                    type="button"
+                    className={`${dialogClass.secondary} mr-auto`}
+                    onClick={() => {
+                      image.close()
+                      pickImageFile(editor)
+                    }}
+                  >
+                    Kompyuterdan yuklash
+                  </button>
+                )}
+                <button {...image.getCancelProps()} className={dialogClass.secondary}>
+                  {uz.cancel}
+                </button>
+                <button type="submit" className={dialogClass.primary}>
+                  {image.mode === 'edit' ? uz.imageSave : uz.imageInsert}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
 
       {link.open && (
         <form
