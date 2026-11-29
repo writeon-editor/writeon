@@ -1,5 +1,6 @@
 import type { ElementProps, UIEvent } from './props'
 
+/** Options for `createTooltip()`. */
 export interface TooltipOptions {
   /** Milliseconds before a tooltip appears on hover or focus. Default 500. */
   delay?: number
@@ -11,11 +12,13 @@ export interface TooltipOptions {
   idPrefix?: string
 }
 
+/** Snapshot of a tooltip controller. */
 export interface TooltipState {
   /** Id of the trigger whose tooltip should be shown, or null. */
   readonly activeId: string | null
 }
 
+/** Options for `Tooltip.getTriggerProps()`. */
 export interface TooltipTriggerOptions {
   /**
    * Link the tooltip with `aria-describedby`. Leave off (default) when the
@@ -25,12 +28,22 @@ export interface TooltipTriggerOptions {
   describe?: boolean
 }
 
+/** Controller returned by `createTooltip()`. */
 export interface Tooltip {
+  /** The current state; the same object until something changes. */
   getState(): TooltipState
+  /** Call `listener` on every state change; returns the unsubscribe function. */
   subscribe(listener: () => void): () => void
+  /** Show the tooltip for `id` at once, without the delay. */
   show(id: string): void
+  /** Hide the visible tooltip at once. */
   hide(): void
+  /**
+   * Props for a trigger: shows its tooltip on hover (not touch) and focus after the delay, hides
+   * on pointer leave, blur and mousedown. Adds aria-describedby only with `describe`.
+   */
   getTriggerProps(id: string, options?: TooltipTriggerOptions): ElementProps
+  /** Props for the tooltip of `id`: id, role="tooltip", aria-hidden, data-state (`open`/`closed`). */
   getTooltipProps(id: string): ElementProps
 }
 

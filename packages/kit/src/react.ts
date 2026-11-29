@@ -1,9 +1,18 @@
+/**
+ * React components for the default kit: `<Toolbar>` and `<Advanced>`.
+ *
+ * @packageDocumentation
+ * @module @mfsv-rte/kit/react
+ */
+
 import type { Editor } from '@mfsv-rte/core'
 import { createElement, type ReactElement, useEffect, useRef } from 'react'
 import type { KitAdvanced, KitAdvancedOptions } from './advanced'
 import { type KitToolbarOptions, mountToolbar } from './toolbar'
 
+/** Props of `<Toolbar>`: the editor plus `KitToolbarOptions`. */
 export interface ToolbarProps extends KitToolbarOptions {
+  /** The editor to control. A different editor remounts the toolbar. */
   editor: Editor
 }
 
@@ -32,7 +41,9 @@ export function Toolbar({ editor, ...options }: ToolbarProps): ReactElement {
   return createElement('div', { ref, className: 'rte-kit-host' })
 }
 
+/** Props of `<Advanced>`: the editor plus `KitAdvancedOptions`. */
 export interface AdvancedProps extends KitAdvancedOptions {
+  /** The editor to control. A different editor remounts the advanced UI. */
   editor: Editor
 }
 

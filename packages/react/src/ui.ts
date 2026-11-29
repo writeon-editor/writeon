@@ -53,6 +53,7 @@ const EVENT_NAMES: Record<string, string> = {
   pointerleave: 'onPointerLeave',
 }
 
+/** Props to spread on a React element, with React names (`tabIndex`, `onKeyDown`). */
 export type ReactProps = Record<string, unknown>
 
 /** Convert framework-neutral props from `@mfsv-rte/ui` to React props. */
@@ -98,10 +99,22 @@ export function mergeProps(...all: ReactProps[]): ReactProps {
   return out
 }
 
+/** Returned by `useToolbar()`. */
 export interface UseToolbarResult {
+  /** The items passed in `options`. */
   readonly items: readonly ToolbarItem[]
+  /** The toolbar state; the component re-renders when it changes. */
   readonly state: ToolbarState
+  /**
+   * Props for the toolbar element: role, aria-label, aria-orientation. Arrow keys, Home and End
+   * move focus between enabled items.
+   */
   getRootProps(): ReactProps
+  /**
+   * Props for an item's button: aria-label, title with the shortcut, aria-keyshortcuts,
+   * aria-pressed and data-state for toggles, disabled, roving tabindex. Click runs the command
+   * without taking focus from the editor. Throws for an unknown id.
+   */
   getItemProps(id: string): ReactProps
   /** Add your own element (e.g. the link trigger) to the toolbar's arrow-key navigation. */
   getCustomItemProps(id: string, props: ReactProps): ReactProps
@@ -144,13 +157,22 @@ export function useToolbar(editor: Editor, options: ToolbarOptions): UseToolbarR
   }
 }
 
+/** Returned by `useSuggestionMenu()`: the controller state as fields, plus actions and prop getters. */
 export interface UseSuggestionMenuResult extends SuggestionMenuState {
   /** Where the trigger character is; give it to your positioning code. */
   readonly reference: VirtualReference
+  /**
+   * Remove the typed trigger and query, run the item's command in the same undo step, and
+   * focus the editor. Does nothing for an unknown id or while closed.
+   */
   select(id: string): void
+  /** Close until the user types somewhere else. */
   dismiss(): void
+  /** Props for the list: id, role="listbox", aria-label. Mousedown is prevented to keep focus in the editor. */
   getListboxProps(): ReactProps
+  /** Props for an option: id, role="option", aria-selected, data-active when highlighted. Click chooses it. */
   getOptionProps(id: string): ReactProps
+  /** A polite live region announcing how many options there are. */
   getStatusProps(): ReactProps
 }
 
@@ -176,12 +198,20 @@ export function useSuggestionMenu(
   }
 }
 
+/** Returned by `useBubbleMenu()`. */
 export interface UseBubbleMenuResult {
+  /** The bubble should be shown. */
   readonly open: boolean
   /** Where the selection is; give it to your positioning code (e.g. Floating UI). */
   readonly reference: VirtualReference
+  /** Move focus to the first control in the bubble (what the focus shortcut does). */
   focusFirst(): void
+  /** Hide until the selection changes; focus goes back to the editor. */
   dismiss(): void
+  /**
+   * Props for the bubble element: id and data-state (`open` or `closed`). Escape
+   * dismisses it, and mousedown outside form fields is prevented to keep the selection.
+   */
   getBubbleProps(): ReactProps
 }
 
@@ -205,19 +235,40 @@ export function useBubbleMenu(
   }
 }
 
+/** Returned by `useImageDialog()`: the controller state as fields, plus actions and prop getters. */
 export interface UseImageDialogResult extends ImageDialogState {
+  /** Open for the selected image (edit) or a new one (insert). */
   openDialog(): void
+  /** Close without applying and focus the editor. Does nothing while closed. */
   close(): void
+  /**
+   * Props for the toolbar button: aria-label (add or edit image), aria-haspopup, aria-expanded,
+   * data-state; disabled without image support. Click opens the dialog; mousedown is prevented
+   * to keep the selection.
+   */
   getTriggerProps(): ReactProps
+  /** The modal panel. Traps Tab inside and closes on Escape. */
   getDialogProps(): ReactProps
+  /** An optional full-screen layer behind the panel; a press on it closes the dialog. */
   getBackdropProps(): ReactProps
+  /** Props for the dialog title: the id the dialog's aria-labelledby points to. */
   getTitleProps(): ReactProps
+  /** Props for the form: submit validates and applies instead of submitting the page. */
   getFormProps(): ReactProps
+  /** Props for the address input: id, value, inputmode="url"; aria-invalid and aria-describedby on error. */
   getSrcInputProps(): ReactProps
+  /**
+   * Props for the alternative text input: id, value, aria-required, aria-describedby (hint, and
+   * error when invalid). Disabled and empty while the image is marked decorative.
+   */
   getAltInputProps(): ReactProps
+  /** Props for the hint text the alt input's aria-describedby points to. */
   getAltHintProps(): ReactProps
+  /** Props for the "decorative image" checkbox. */
   getDecorativeProps(): ReactProps
+  /** Props for the error message: role="alert", hidden while there is no error. */
   getErrorProps(): ReactProps
+  /** Props for the Cancel button, which closes the dialog. */
   getCancelProps(): ReactProps
 }
 
@@ -250,13 +301,24 @@ export function useImageDialog(
   }
 }
 
+/** Returned by `useLinkPopover()`: the controller state as fields, plus actions and prop getters. */
 export interface UseLinkPopoverResult extends LinkPopoverState {
+  /** Open the form, filled with the current link's address or `https://`, and focus the field. */
   openPopover(): void
+  /** Close without applying and focus the editor. */
   close(): void
+  /**
+   * Props for the toolbar button: aria-label, title with the shortcut, aria-keyshortcuts,
+   * aria-pressed (inside a link), aria-expanded, aria-controls. Click toggles the form.
+   */
   getTriggerProps(): ReactProps
+  /** Props for the form: role="group", aria-label. Submit applies the address. */
   getFormProps(): ReactProps
+  /** Props for the address input: aria-label, value, aria-invalid on error. Escape closes. */
   getInputProps(): ReactProps
+  /** Props for the Remove button; hidden unless the selection is in a link. */
   getRemoveProps(): ReactProps
+  /** Props for the error message: role="alert", hidden while there is no error. */
   getErrorProps(): ReactProps
 }
 
@@ -282,12 +344,29 @@ export function useLinkPopover(
   }
 }
 
+/** Returned by `useMenu()`: the controller state as fields, plus actions and prop getters. */
 export interface UseMenuResult extends MenuState {
+  /** The items passed in `options`. */
   readonly items: readonly MenuItem[]
+  /** Open and focus the checked item (else the first enabled one). */
   openMenu(): void
+  /** Close and move focus to the trigger. */
   close(): void
+  /**
+   * Props for the menu button: id, aria-label (menu label plus the checked item), aria-haspopup,
+   * aria-expanded, aria-controls. Click toggles; ArrowDown, Enter and Space open the menu,
+   * ArrowUp opens it on the last item.
+   */
   getTriggerProps(): ReactProps
+  /**
+   * Props for the menu: role="menu", aria-labelledby. Arrow keys, Home and End move focus, letters
+   * jump by label, Enter and Space choose, Escape closes to the trigger, Tab closes.
+   */
   getMenuProps(): ReactProps
+  /**
+   * Props for an item: role `menuitemradio` with aria-checked for choices, `menuitem` for actions;
+   * aria-disabled when it cannot run. Click selects it. Throws for an unknown id.
+   */
   getItemProps(id: string): ReactProps
 }
 
@@ -313,12 +392,20 @@ export function useMenu(editor: Editor, options: MenuOptions): UseMenuResult {
   }
 }
 
+/** Returned by `useTooltip()`. */
 export interface UseTooltipResult {
   /** Id of the trigger whose tooltip is visible, or null. */
   readonly activeId: string | null
+  /** Show the tooltip for `id` at once, without the delay. */
   show(id: string): void
+  /** Hide the visible tooltip at once. */
   hide(): void
+  /**
+   * Props for a trigger: shows its tooltip on hover (not touch) and focus after the delay, hides
+   * on pointer leave, blur and mousedown. Adds aria-describedby only with `describe`.
+   */
   getTriggerProps(id: string, options?: TooltipTriggerOptions): ReactProps
+  /** Props for the tooltip of `id`: id, role="tooltip", aria-hidden, data-state (`open`/`closed`). */
   getTooltipProps(id: string): ReactProps
 }
 

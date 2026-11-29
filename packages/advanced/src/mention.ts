@@ -1,5 +1,6 @@
 import type { Command } from '@mfsv-rte/core'
 
+/** Attributes of a mention node. */
 export interface MentionAttrs {
   /** Your stable identifier (user id, handle). Stored in the document. */
   id: string

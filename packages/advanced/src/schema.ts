@@ -1,3 +1,13 @@
+/**
+ * The node types of the advanced features (task list, code block, image,
+ * table, mention) without their behaviour. Small and eager: include
+ * `advancedSchema()` in the editor from the start, on the client and on the
+ * server.
+ *
+ * @packageDocumentation
+ * @module @mfsv-rte/advanced/schema
+ */
+
 import { isAllowedUrl } from '@mfsv-rte/core'
 import { defineExtension, type Extension } from '@mfsv-rte/core/extension'
 import type { DOMOutputSpec, Node as PMNode } from 'prosemirror-model'
@@ -32,6 +42,7 @@ function isChecked(element: HTMLElement): boolean {
 
 const RASTER_DATA_URL = /^data:image\/(?:png|jpeg|jpg|gif|webp);base64,[a-z0-9+/]+={0,2}$/i
 
+/** Which image sources the schema accepts. */
 export interface ImageSourceOptions {
   /**
    * Allow `data:` URLs (base64, only PNG, JPEG, GIF and WebP — never SVG,
@@ -135,7 +146,9 @@ function validateMentionPart(value: unknown): void {
   }
 }
 
+/** Options for `advancedSchema()`. */
 export interface AdvancedSchemaOptions {
+  /** Which image sources are accepted. Default: http(s) and relative URLs, no `data:` URLs. */
   image?: ImageSourceOptions
 }
 

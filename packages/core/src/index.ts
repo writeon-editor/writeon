@@ -1,3 +1,11 @@
+/**
+ * The editor: `createEditor`, the document format (`DocJSON`) and its
+ * migrations, URL rules and helpers.
+ *
+ * @packageDocumentation
+ * @module @mfsv-rte/core
+ */
+
 export type { Debounced } from './debounce'
 export { debounce } from './debounce'
 export { createEditor } from './editor'

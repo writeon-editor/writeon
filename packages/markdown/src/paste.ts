@@ -1,3 +1,11 @@
+/**
+ * Paste plain-text Markdown as formatted content (`markdownPaste`). The parser
+ * loads lazily.
+ *
+ * @packageDocumentation
+ * @module @mfsv-rte/markdown/paste
+ */
+
 import { defineExtension, type Extension } from '@mfsv-rte/core/extension'
 import { Slice } from 'prosemirror-model'
 import { Plugin } from 'prosemirror-state'
@@ -29,6 +37,7 @@ export function looksLikeMarkdown(text: string): boolean {
   return BLOCK.test(text) || INLINE.test(text)
 }
 
+/** Options for `markdownPaste()`. */
 export interface MarkdownPasteOptions {
   /**
    * When to load the parser: on the editor's first focus (default), right

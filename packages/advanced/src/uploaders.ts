@@ -34,6 +34,7 @@ function send(options: SendOptions, context: UploadContext): Promise<XMLHttpRequ
   })
 }
 
+/** Options for `fetchUploader()`. */
 export interface FetchUploaderOptions {
   /** Endpoint that receives a multipart POST. */
   url: string
@@ -78,6 +79,7 @@ export function fetchUploader(options: FetchUploaderOptions): UploadFn {
   }
 }
 
+/** Upload target returned by `PresignedUploaderOptions.getTarget`. */
 export interface PresignedTarget {
   /** Where to send the file (e.g. an S3 presigned URL). */
   uploadUrl: string
@@ -89,6 +91,7 @@ export interface PresignedTarget {
   headers?: Record<string, string>
 }
 
+/** Options for `presignedUploader()`. */
 export interface PresignedUploaderOptions {
   /** Ask your backend for a signed target for this file. */
   getTarget: (file: File, signal: AbortSignal) => Promise<PresignedTarget>

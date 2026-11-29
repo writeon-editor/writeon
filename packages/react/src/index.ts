@@ -1,3 +1,11 @@
+/**
+ * React bindings: `useEditor`, `useEditorState`, `<EditorContent>` and hooks
+ * for every headless UI controller.
+ *
+ * @packageDocumentation
+ * @module @mfsv-rte/react
+ */
+
 import { createEditor, type Editor, type EditorOptions, type EditorSnapshot } from '@mfsv-rte/core'
 import {
   createElement,
@@ -103,7 +111,9 @@ export function useEditorState<T>(
   return useSyncExternalStore(editor.subscribe, getValue, getValue)
 }
 
+/** Props for `<EditorContent>`. */
 export interface EditorContentProps extends HTMLAttributes<HTMLDivElement> {
+  /** The editor to mount into the inner element; it is unmounted when the component unmounts. */
   editor: Editor
   /**
    * HTML shown until the editor mounts, so server-rendered pages (Next.js,

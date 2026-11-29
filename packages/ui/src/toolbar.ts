@@ -3,6 +3,7 @@ import { type Messages, resolveMessages } from './messages'
 import { ariaShortcut, displayShortcut } from './platform'
 import type { ElementProps, UIEvent } from './props'
 
+/** One button in a toolbar. */
 export interface ToolbarItem {
   /** Unique within the toolbar. */
   id: string
@@ -18,29 +19,48 @@ export interface ToolbarItem {
   group?: string
 }
 
+/** Options for `createToolbar()`. */
 export interface ToolbarOptions {
+  /** The buttons, in display order. */
   items: readonly ToolbarItem[]
   /** Accessible name of the toolbar. Default: `messages.toolbar` ("Formatting"). */
   label?: string
+  /** Which arrow keys move between items, also set as `aria-orientation`. Default `'horizontal'`. */
   orientation?: 'horizontal' | 'vertical'
+  /** Overrides for the default toolbar label; English by default. */
   messages?: Partial<Messages>
   /** Set the native `title` tooltip on items. Turn off when you use `createTooltip()`. Default true. */
   title?: boolean
 }
 
+/** Snapshot of a toolbar. */
 export interface ToolbarState {
+  /** Whether each toggle item (by id) is on. Only items with `isActive` have an entry. */
   readonly active: Readonly<Record<string, boolean>>
+  /** Whether each item's command (by id) can run now (`editor.can()`). */
   readonly enabled: Readonly<Record<string, boolean>>
   /** The item that holds the toolbar's single Tab stop. */
   readonly focusId: string | null
 }
 
+/** Controller returned by `createToolbar()`. */
 export interface Toolbar {
+  /** The items passed in `options`. */
   readonly items: readonly ToolbarItem[]
+  /** The current state; the same object until something changes. */
   getState(): ToolbarState
   /** Listen for state changes. The toolbar follows the editor only while someone listens. */
   subscribe(listener: () => void): () => void
+  /**
+   * Props for the toolbar element: role, aria-label, aria-orientation. Arrow keys, Home and End
+   * move focus between enabled items.
+   */
   getRootProps(): ElementProps
+  /**
+   * Props for an item's button: aria-label, title with the shortcut, aria-keyshortcuts,
+   * aria-pressed and data-state for toggles, disabled, roving tabindex. Click runs the command
+   * without taking focus from the editor. Throws for an unknown id.
+   */
   getItemProps(id: string): ElementProps
   /**
    * Make an element that is not one of `items` (for example the link

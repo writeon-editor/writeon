@@ -1,3 +1,13 @@
+/**
+ * Advanced editing behaviour: task lists, code blocks, image uploads, tables
+ * and mentions. Load it lazily and turn it on with
+ * `editor.enable(advanced())`; the node types come from `@mfsv-
+ * rte/advanced/schema`.
+ *
+ * @packageDocumentation
+ * @module @mfsv-rte/advanced
+ */
+
 import type { Extension } from '@mfsv-rte/core'
 import { codeBlock } from './code-block'
 import { table } from './table'

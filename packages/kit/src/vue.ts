@@ -1,3 +1,10 @@
+/**
+ * Vue components for the default kit: `<Toolbar>` and `<Advanced>`.
+ *
+ * @packageDocumentation
+ * @module @mfsv-rte/kit/vue
+ */
+
 import type { Editor } from '@mfsv-rte/core'
 import {
   type DefineSetupFnComponent,
@@ -10,7 +17,9 @@ import {
 import type { KitAdvanced, KitAdvancedOptions } from './advanced'
 import { type KitToolbar, type KitToolbarOptions, mountToolbar } from './toolbar'
 
+/** Props of `<Toolbar>`: the editor plus `KitToolbarOptions`. */
 export interface ToolbarProps extends KitToolbarOptions {
+  /** The editor to control. Read once, on mount. */
   editor: Editor
 }
 
@@ -52,7 +61,9 @@ export const Toolbar: DefineSetupFnComponent<ToolbarProps> = defineComponent(
   },
 )
 
+/** Props of `<Advanced>`: the editor plus `KitAdvancedOptions`. */
 export interface AdvancedProps extends KitAdvancedOptions {
+  /** The editor to control. Read once, on mount. */
   editor: Editor
 }
 

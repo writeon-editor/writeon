@@ -18,6 +18,7 @@ import {
   tableEditing,
 } from 'prosemirror-tables'
 
+/** Options for `insertTable()`. */
 export interface InsertTableOptions {
   /** Default 3. */
   rows?: number

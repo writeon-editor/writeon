@@ -1,3 +1,11 @@
+/**
+ * The individual extensions behind the `basic()` preset (paragraph, heading,
+ * lists, marks, link, history…), for picking them one by one.
+ *
+ * @packageDocumentation
+ * @module @mfsv-rte/core/extensions
+ */
+
 import { history as pmHistory } from 'prosemirror-history'
 import { InputRule, undoInputRule, wrappingInputRule } from 'prosemirror-inputrules'
 import type { MarkSpec } from 'prosemirror-model'
@@ -135,6 +143,7 @@ export const code: () => Extension = defineExtension(() => ({
   },
 }))
 
+/** Options for the `link` extension. */
 export interface LinkOptions {
   /** Allowed URL protocols. Default: `http`, `https`, `mailto`, `tel`. */
   protocols?: readonly string[]
@@ -190,6 +199,7 @@ export const link: (options?: LinkOptions) => Extension = defineExtension(
 
 // --- nodes ----------------------------------------------------------------
 
+/** Options for the `heading` extension. */
 export interface HeadingOptions {
   /** Heading levels the user can create. Default `[1, 2, 3]`. */
   levels?: readonly number[]
@@ -353,6 +363,7 @@ export const hardBreak: () => Extension = defineExtension(() => ({
   keymap: () => ({ 'Shift-Enter': insertHardBreak(), 'Mod-Enter': insertHardBreak() }),
 }))
 
+/** Options for the `history` extension. */
 export interface HistoryOptions {
   /** How many undo steps to keep. Default 100. */
   depth?: number

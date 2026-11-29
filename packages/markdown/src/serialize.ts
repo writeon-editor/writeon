@@ -13,10 +13,13 @@ export interface MarkdownSerializeContext {
 
 /** Delimiters written around text that has this mark. */
 export interface MarkdownMarkSerializer {
+  /** Text written before the marked text, or a function computing it from the mark. */
   open: string | ((mark: Mark) => string)
+  /** Text written after the marked text, or a function computing it from the mark (e.g. a link's `](href)`). */
   close: string | ((mark: Mark) => string)
 }
 
+/** Options for `toMarkdown()`. */
 export interface ToMarkdownOptions {
   /** The same extensions the editor uses. */
   extensions: readonly Extension[]
