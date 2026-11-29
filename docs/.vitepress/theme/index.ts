@@ -7,8 +7,8 @@ import './brand.css'
 
 export default {
   extends: DefaultTheme,
-  // The home page shows the live editor between the hero and the features.
-  Layout: () => h(DefaultTheme.Layout, null, { 'home-hero-after': () => h(HomeDemo) }),
+  // The home page shows the live editor in the hero, where an image would be.
+  Layout: () => h(DefaultTheme.Layout, null, { 'home-hero-image': () => h(HomeDemo) }),
   enhanceApp({ app }) {
     app.component('LiveEditor', LiveEditor)
   },
