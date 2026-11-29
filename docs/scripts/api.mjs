@@ -36,8 +36,9 @@ for (const entry of readdirSync(out)) {
 const app = await Application.bootstrapWithPlugins({
   entryPoints,
   name: 'API reference',
-  // Source links point at main, not at a commit hash that changes every build.
-  gitRevision: 'main',
+  // No "Defined in" source links while the repository is private: they would
+  // lead nowhere. Turn back on (with gitRevision: 'main') when it is public.
+  disableSources: true,
   entryPointStrategy: 'resolve',
   tsconfig: join(docs, 'tsconfig.api.json'),
   plugin: ['typedoc-plugin-markdown', 'typedoc-vitepress-theme'],

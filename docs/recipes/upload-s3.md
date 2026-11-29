@@ -1,3 +1,7 @@
+---
+description: "Upload images from the browser straight to S3, R2 or GCS with presigned URLs signed by your backend."
+---
+
 # Image uploads to S3
 
 Uploading straight from the browser to object storage (S3, R2, GCS) keeps large files off your app server. Your backend only signs the upload.

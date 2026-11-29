@@ -1,3 +1,7 @@
+---
+description: "The document as JSON, extensions and presets, commands, transactions and snapshots."
+---
+
 # Core concepts
 
 ## The document is JSON

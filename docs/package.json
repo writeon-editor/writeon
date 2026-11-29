@@ -5,7 +5,7 @@
   "scripts": {
     "api": "node scripts/api.mjs",
     "dev": "node scripts/api.mjs && vitepress dev --port 5183",
-    "build": "node scripts/api.mjs --check && vitepress build",
+    "build": "node scripts/api.mjs --check && vitepress build && node scripts/llms.mjs",
     "preview": "vitepress preview",
     "typecheck": "vue-tsc -p tsconfig.json"
   },

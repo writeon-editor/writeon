@@ -1,5 +1,5 @@
 ---
-source: 01c68c4d
+source: 936e5063
 ---
 
 # Rasmlarni S3'ga yuklash

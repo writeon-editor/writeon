@@ -1,3 +1,7 @@
+---
+description: "Server-side rendering with Next.js and Nuxt: what runs on the server and how the editor hydrates."
+---
+
 # Server-side rendering
 
 The core and the adapters run on the server without touching the DOM. The editor itself can only mount in the browser, so on the server `<EditorContent>` renders an empty element, unless you give it the HTML to show.

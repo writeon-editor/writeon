@@ -1,3 +1,7 @@
+---
+description: "Build your own toolbar on the headless controllers, keeping keyboard support and ARIA."
+---
+
 # Your own toolbar
 
 The kit is optional. With `@mfsv-rte/ui` you keep the keyboard support and ARIA and write your own markup, for example with Tailwind:

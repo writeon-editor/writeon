@@ -1,3 +1,7 @@
+---
+description: "Search people on your backend for @ mentions, and read mentions from saved documents on the server."
+---
+
 # Mentions from your backend
 
 With the default kit, pass a search function as `mentions`:

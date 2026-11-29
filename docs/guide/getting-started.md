@@ -1,3 +1,7 @@
+---
+description: "Install the packages and create your first editor in plain JavaScript, React or Vue."
+---
+
 # Getting started
 
 ::: warning Early development

@@ -1,3 +1,7 @@
+---
+description: "What the basic preset covers, and how to add task lists, code blocks, images, tables and mentions without loading them up front."
+---
+
 # Basic and advanced
 
 Most editors need only the basics. Task lists, code blocks, images, tables and mentions are **advanced** and live in `@mfsv-rte/advanced`.

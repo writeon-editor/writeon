@@ -1,3 +1,7 @@
+---
+description: "What WCAG 2.2 AA means for the editor: keyboard use, ARIA patterns, labels and announcements."
+---
+
 # Accessibility
 
 WCAG 2.2 AA is a design goal. What that means in practice:

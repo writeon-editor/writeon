@@ -1,5 +1,5 @@
 ---
-source: 1a91938a
+source: 8906871d
 ---
 
 # Oddiy va kengaytirilgan

@@ -1,3 +1,7 @@
+---
+description: "Behaviour and accessibility without markup: controllers with state and prop getters for your own UI."
+---
+
 # Headless UI
 
 `@mfsv-rte/ui` has the behaviour and accessibility of an editor UI, without any markup or styles. Each controller:
