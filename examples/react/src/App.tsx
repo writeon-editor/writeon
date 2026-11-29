@@ -1,8 +1,9 @@
 import { type DocJSON, debounce, type Editor } from '@mfsv-rte/core'
 import { basic } from '@mfsv-rte/core/presets'
+import { fromHTML } from '@mfsv-rte/html'
 import { EditorContent, useEditor } from '@mfsv-rte/react'
 import { toSafeHTML, validate } from '@mfsv-rte/server'
-import { sampleDoc } from 'example-shared/sample-doc'
+import { sampleDoc, sampleImportHTML } from 'example-shared/sample-doc'
 import { useMemo, useState } from 'react'
 import { ThemeSwitch } from './ThemeSwitch'
 import { Toolbar } from './Toolbar'
@@ -13,6 +14,7 @@ const extensions = basic()
 export function App() {
   const [doc, setDoc] = useState<DocJSON>(sampleDoc)
   const [readOnly, setReadOnly] = useState(false)
+  const [importHTML, setImportHTML] = useState(sampleImportHTML)
   const syncDoc = useMemo(() => debounce((e: Editor) => setDoc(e.getJSON()), 250), [])
 
   const editor = useEditor({
@@ -59,6 +61,29 @@ export function App() {
           editor={editor}
           className="prose prose-zinc dark:prose-invert max-w-none px-6 py-5 prose-headings:tracking-tight prose-a:text-indigo-600 dark:prose-a:text-indigo-400 prose-code:rounded prose-code:bg-zinc-100 dark:prose-code:bg-zinc-800 prose-code:px-1.5 prose-code:py-0.5 prose-code:font-normal prose-code:before:content-none prose-code:after:content-none [&_.ProseMirror]:min-h-64 [&_.ProseMirror]:outline-none"
         />
+      </section>
+
+      <section className="mt-6 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900">
+        <h2 className="border-b border-zinc-200 dark:border-zinc-800 px-4 py-2 text-xs font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
+          <label htmlFor="import-html">fromHTML — HTML import (xavfli qismlar tashlanadi)</label>
+        </h2>
+        <div className="flex flex-col gap-3 p-4">
+          <textarea
+            id="import-html"
+            value={importHTML}
+            onChange={(e) => setImportHTML(e.target.value)}
+            rows={6}
+            spellCheck={false}
+            className="w-full rounded-md border border-zinc-300 dark:border-zinc-700 bg-transparent p-2 font-mono text-xs focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-100 dark:focus:ring-indigo-500/30"
+          />
+          <button
+            type="button"
+            onClick={() => editor.setContent(fromHTML(importHTML, { extensions }))}
+            className="self-start h-8 rounded-md bg-indigo-600 px-3 text-sm font-medium text-white hover:bg-indigo-500"
+          >
+            Editorga yuklash
+          </button>
+        </div>
       </section>
 
       <div className="mt-6 grid gap-4 md:grid-cols-2">

@@ -215,6 +215,9 @@ importers:
       '@mfsv-rte/core':
         specifier: workspace:*
         version: link:../../packages/core
+      '@mfsv-rte/html':
+        specifier: workspace:*
+        version: link:../../packages/html
       '@mfsv-rte/react':
         specifier: workspace:*
         version: link:../../packages/react
@@ -273,6 +276,9 @@ importers:
       '@mfsv-rte/core':
         specifier: workspace:*
         version: link:../../packages/core
+      '@mfsv-rte/html':
+        specifier: workspace:*
+        version: link:../../packages/html
       '@mfsv-rte/server':
         specifier: workspace:*
         version: link:../../packages/server
@@ -341,6 +347,15 @@ importers:
         specifier: ^1.44.0
         version: 1.44.0
 
+  packages/html:
+    devDependencies:
+      '@mfsv-rte/core':
+        specifier: workspace:^
+        version: link:../core
+      prosemirror-model:
+        specifier: ^1.25.13
+        version: 1.25.13
+
   packages/react:
     dependencies:
       '@mfsv-rte/ui':
@@ -350,6 +365,9 @@ importers:
       '@mfsv-rte/core':
         specifier: workspace:^
         version: link:../core
+      '@mfsv-rte/html':
+        specifier: workspace:^
+        version: link:../html
       '@testing-library/react':
         specifier: 16.3.3
         version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -370,6 +388,10 @@ importers:
         version: 19.3.1(react@19.3.1)
 
   packages/server:
+    dependencies:
+      '@mfsv-rte/html':
+        specifier: workspace:^
+        version: link:../html
     devDependencies:
       '@mfsv-rte/core':
         specifier: workspace:^
@@ -402,6 +424,9 @@ importers:
       '@mfsv-rte/core':
         specifier: workspace:^
         version: link:../core
+      '@mfsv-rte/html':
+        specifier: workspace:^
+        version: link:../html
       '@vue/test-utils':
         specifier: 2.6.0
         version: 2.6.0(@vue/compiler-dom@3.5.46)(@vue/server-renderer@3.5.46)(vue@3.5.46(typescript@7.0.2))

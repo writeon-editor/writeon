@@ -27,6 +27,7 @@
   },
   "devDependencies": {
     "@mfsv-rte/core": "workspace:^",
+    "@mfsv-rte/html": "workspace:^",
     "@vue/test-utils": "2.6.0",
     "prosemirror-state": "^1.4.4",
     "vue": "3.5.46"

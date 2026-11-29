@@ -1,6 +1,6 @@
 [
   {
-    "name": "createEditor + basic() — the default setup",
+    "name": "createEditor + basic() \u2014 the default setup",
     "path": ["packages/core/dist/index.js", "packages/core/dist/presets.js"],
     "import": {
       "packages/core/dist/index.js": "{ createEditor }",
@@ -44,6 +44,22 @@
     "name": "@mfsv-rte/ui/locales/uz",
     "path": "packages/ui/dist/locales/uz.js",
     "limit": "1 KB",
+    "gzip": true
+  },
+  {
+    "name": "@mfsv-rte/html toHTML (SSR / server render)",
+    "path": "packages/html/dist/index.js",
+    "import": "{ toHTML }",
+    "ignore": ["@mfsv-rte/core", "prosemirror-model"],
+    "limit": "1.5 KB",
+    "gzip": true
+  },
+  {
+    "name": "@mfsv-rte/html fromHTML + toHTML",
+    "path": "packages/html/dist/index.js",
+    "import": "{ fromHTML, toHTML }",
+    "ignore": ["@mfsv-rte/core", "prosemirror-model"],
+    "limit": "2 KB",
     "gzip": true
   }
 ]
