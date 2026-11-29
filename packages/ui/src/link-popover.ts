@@ -48,7 +48,7 @@ export interface LinkPopover {
   /** Remove the link at the selection and close. */
   remove(): void
   /**
-   * Props for the toolbar button: aria-label, title with the shortcut, aria-keyshortcuts,
+   * Props for the toolbar button: id, aria-label, title with the shortcut, aria-keyshortcuts,
    * aria-pressed (inside a link), aria-expanded, aria-controls. Click toggles the form.
    */
   getTriggerProps(): ElementProps
@@ -68,13 +68,19 @@ let counter = 0
  * Behaviour and accessibility for adding and editing links: a trigger button,
  * a small non-modal form, validation through `setLink()` (unsafe URLs are
  * refused with a message), Escape to close, focus moved to the field on open
- * and back to the editor on close.
+ * and back to the editor on close. A press outside the form and its button
+ * (the page, another toolbar button) closes it and leaves focus there.
  */
 export function createLinkPopover(editor: Editor, options: LinkPopoverOptions = {}): LinkPopover {
   const messages = resolveMessages(options.messages)
   const shortcut = options.shortcut === undefined ? 'Mod-k' : options.shortcut
   const prefix = options.idPrefix ?? `rte-link-${++counter}`
-  const ids = { form: `${prefix}-form`, input: `${prefix}-input`, error: `${prefix}-error` }
+  const ids = {
+    trigger: `${prefix}-trigger`,
+    form: `${prefix}-form`,
+    input: `${prefix}-input`,
+    error: `${prefix}-error`,
+  }
 
   let open = false
   let href = ''
@@ -122,6 +128,17 @@ export function createLinkPopover(editor: Editor, options: LinkPopoverOptions = 
     controller.openPopover()
   }
 
+  // A press anywhere else (the page, another toolbar button) closes the form,
+  // leaving focus where the press put it.
+  function onPointerDown(event: Event): void {
+    if (!open) return
+    const target = event.target as Node | null
+    const form = document.getElementById(ids.form)
+    const trigger = document.getElementById(ids.trigger)
+    if (target && (form?.contains(target) || trigger?.contains(target))) return
+    controller.close({ focusEditor: false })
+  }
+
   const controller: LinkPopover = {
     getState() {
       // Return the same object until something changes (React's useSyncExternalStore requires it).
@@ -136,13 +153,16 @@ export function createLinkPopover(editor: Editor, options: LinkPopoverOptions = 
       if (!detach) {
         const off = editor.subscribe(emit)
         const keyListener = (event: Event): void => onDocumentKeydown(event as KeyboardEvent)
-        if (shortcut && typeof document !== 'undefined') {
-          document.addEventListener('keydown', keyListener, true)
+        if (typeof document !== 'undefined') {
+          if (shortcut) document.addEventListener('keydown', keyListener, true)
+          document.addEventListener('pointerdown', onPointerDown, true)
         }
         detach = () => {
           off()
-          if (typeof document !== 'undefined')
+          if (typeof document !== 'undefined') {
             document.removeEventListener('keydown', keyListener, true)
+            document.removeEventListener('pointerdown', onPointerDown, true)
+          }
         }
         emit()
       }
@@ -194,6 +214,7 @@ export function createLinkPopover(editor: Editor, options: LinkPopoverOptions = 
     },
     getTriggerProps: () => ({
       attrs: {
+        id: ids.trigger,
         type: 'button',
         'aria-label': messages.link,
         title:

@@ -7,7 +7,7 @@ import { officePaste } from '@mfsv-rte/html'
 import '@mfsv-rte/kit/style.css'
 import { mountToolbar } from '@mfsv-rte/kit'
 import { mountAdvanced } from '@mfsv-rte/kit/advanced'
-import { markdownPaste } from '@mfsv-rte/markdown/paste'
+import { markdownPaste, whenLoaded } from '@mfsv-rte/markdown/paste'
 
 const params = new URLSearchParams(location.search)
 const content = params.get('doc')
@@ -46,7 +46,13 @@ const advanced = mountAdvanced(root, editor, {
 
 declare global {
   interface Window {
-    rte: { editor: Editor; uploads: string[]; ready: Promise<void> }
+    rte: {
+      editor: Editor
+      uploads: string[]
+      ready: Promise<void>
+      /** Resolves once the Markdown paste parser (loaded on first focus) is in. */
+      markdownReady: () => Promise<unknown>
+    }
   }
 }
-window.rte = { editor, uploads, ready: advanced.ready }
+window.rte = { editor, uploads, ready: advanced.ready, markdownReady: whenLoaded }
