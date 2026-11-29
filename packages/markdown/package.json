@@ -9,6 +9,15 @@
     "url": "git+https://github.com/writeon-editor/writeon.git",
     "directory": "packages/markdown"
   },
+  "homepage": "https://writeon.kamgapir.uz",
+  "bugs": {
+    "url": "https://github.com/writeon-editor/writeon/issues"
+  },
+  "keywords": [
+    "editor",
+    "markdown",
+    "prosemirror"
+  ],
   "type": "module",
   "sideEffects": false,
   "exports": {
@@ -43,5 +52,9 @@
     "@writeon/core": "workspace:^",
     "prosemirror-model": "^1.25.13",
     "prosemirror-state": "^1.4.4"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   }
 }

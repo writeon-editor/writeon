@@ -31,7 +31,7 @@ describe('fromHTML', () => {
 
   it('round-trips with toHTML', () => {
     const html =
-      '<h1>A</h1><p>x <em>y</em> <a href="https://epa.uz" rel="noopener noreferrer nofollow">z</a></p>' +
+      '<h1>A</h1><p>x <em>y</em> <a href="https://example.com" rel="noopener noreferrer nofollow">z</a></p>' +
       '<ul><li><p>one</p></li></ul><ol start="3"><li><p>two</p></li></ol><blockquote><p>q</p></blockquote>'
     expect(toHTML(fromHTML(html, { extensions }), { extensions })).toBe(html)
   })

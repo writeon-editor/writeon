@@ -9,6 +9,18 @@
     "url": "git+https://github.com/writeon-editor/writeon.git",
     "directory": "packages/core"
   },
+  "homepage": "https://writeon.kamgapir.uz",
+  "bugs": {
+    "url": "https://github.com/writeon-editor/writeon/issues"
+  },
+  "keywords": [
+    "editor",
+    "rich-text",
+    "wysiwyg",
+    "prosemirror",
+    "headless",
+    "accessible"
+  ],
   "type": "module",
   "sideEffects": false,
   "exports": {
@@ -69,5 +81,9 @@
     "prosemirror-state": "^1.4.4",
     "prosemirror-transform": "^1.12.7",
     "prosemirror-view": "^1.44.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   }
 }

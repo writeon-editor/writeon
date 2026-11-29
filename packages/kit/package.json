@@ -9,6 +9,17 @@
     "url": "git+https://github.com/writeon-editor/writeon.git",
     "directory": "packages/kit"
   },
+  "homepage": "https://writeon.kamgapir.uz",
+  "bugs": {
+    "url": "https://github.com/writeon-editor/writeon/issues"
+  },
+  "keywords": [
+    "editor",
+    "toolbar",
+    "ui-kit",
+    "react",
+    "vue"
+  ],
   "type": "module",
   "sideEffects": [
     "*.css"
@@ -79,5 +90,9 @@
     "@writeon/advanced": {
       "optional": true
     }
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   }
 }

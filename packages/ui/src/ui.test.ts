@@ -284,13 +284,13 @@ describe('link popover', () => {
     expect(input.getAttribute('aria-invalid')).toBe('true')
     expect(input.getAttribute('aria-describedby')).toBe('l-error')
 
-    input.value = 'https://epa.uz'
+    input.value = 'https://example.com'
     input.dispatchEvent(new Event('input'))
     expect(link.getState().error).toBeNull()
     form.dispatchEvent(new Event('submit', { cancelable: true }))
     await tick()
     expect(link.getState().open).toBe(false)
-    expect(editor.isActive('link', { href: 'https://epa.uz' })).toBe(true)
+    expect(editor.isActive('link', { href: 'https://example.com' })).toBe(true)
   })
 
   it('closes on a press outside the form and its button, not inside', async () => {

@@ -20,7 +20,8 @@
     "size": "size-limit && node scripts/css-size.mjs",
     "changeset": "changeset",
     "rebrand": "node scripts/rebrand.mjs",
-    "check": "pnpm lint && node scripts/rebrand.mjs --check && pnpm docs:i18n && pnpm typecheck && pnpm test && pnpm build && pnpm size"
+    "check": "pnpm lint && node scripts/rebrand.mjs --check && pnpm docs:i18n && pnpm typecheck && pnpm test && pnpm build && pnpm size",
+    "release": "pnpm build && changeset publish"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.9",

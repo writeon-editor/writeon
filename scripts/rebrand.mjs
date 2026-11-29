@@ -3,8 +3,8 @@
 // error prefixes ([slug]), slugs (slug-theme…), repository links and the
 // display name in prose.
 //
-// To rename: move the current name into "previous" in brand.json, set the
-// new one, then:
+// To rename: move the current name (with its repository and docs URL) into
+// "previous" in brand.json, set the new one, then:
 //   node scripts/rebrand.mjs           rewrite the files, then `pnpm install`
 //   node scripts/rebrand.mjs --check   fail if a previous name is left (part of `check`)
 
@@ -24,8 +24,9 @@ const escape = (text) => text.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')
 function rules(old) {
   const slug = escape(old.slug)
   return [
-    // Repository links.
+    // Repository links and the docs site.
     [new RegExp(`github\\.com/${escape(old.repository)}`, 'g'), `github.com/${brand.repository}`],
+    ...(old.docs ? [[new RegExp(escape(old.docs), 'g'), brand.docs]] : []),
     // npm scope, also written inside regular expressions (@slug\/).
     [new RegExp(`@${slug}(\\\\?/)`, 'g'), `@${brand.slug}$1`],
     // Error prefixes, also inside regular expressions (\[slug\]).

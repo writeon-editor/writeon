@@ -283,10 +283,10 @@ describe('links', () => {
     editor.run(selectAll)
     expect(editor.run(setLink({ href: 'javascript:alert(1)' }))).toBe(false)
     expect(editor.run(setLink({ href: 'java\tscript:alert(1)' }))).toBe(false)
-    expect(editor.run(setLink({ href: 'https://epa.uz' }))).toBe(true)
-    expect(editor.isActive('link', { href: 'https://epa.uz' })).toBe(true)
+    expect(editor.run(setLink({ href: 'https://example.com' }))).toBe(true)
+    expect(editor.isActive('link', { href: 'https://example.com' })).toBe(true)
     const a = el.querySelector('a')
-    expect(a?.getAttribute('href')).toBe('https://epa.uz')
+    expect(a?.getAttribute('href')).toBe('https://example.com')
     expect(a?.getAttribute('rel')).toBe('noopener noreferrer nofollow')
     expect(a?.hasAttribute('target')).toBe(false)
   })
@@ -388,7 +388,7 @@ describe('line breaks', () => {
 
 describe('isAllowedUrl', () => {
   it.each([
-    ['https://epa.uz', true],
+    ['https://example.com', true],
     ['mailto:a@b.uz', true],
     ['tel:+998901234567', true],
     ['/relative/path', true],

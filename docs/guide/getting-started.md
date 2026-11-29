@@ -5,7 +5,7 @@ description: "Install the packages and create your first editor in plain JavaScr
 # Getting started
 
 ::: warning Early development
-Writeon is not published to npm yet. The API may still change before 1.0.
+Writeon is in early development (0.x). The API may still change before 1.0.
 :::
 
 ## Install
