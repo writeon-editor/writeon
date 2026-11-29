@@ -4,7 +4,7 @@ import { fromHTML } from '@mfsv-rte/html'
 import { EditorContent, useEditor } from '@mfsv-rte/react'
 import { toSafeHTML, validate } from '@mfsv-rte/server'
 import { sampleDoc, sampleImportHTML } from 'example-shared/sample-doc'
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { ThemeSwitch } from './ThemeSwitch'
 import { Toolbar } from './Toolbar'
 
@@ -25,6 +25,13 @@ export function App() {
     editable: !readOnly,
     onChange: syncDoc,
   })
+
+  // Markdown is a separate package, loaded only when needed.
+  const [toMarkdown, setToMarkdown] = useState<typeof import('@mfsv-rte/markdown').toMarkdown>()
+  useEffect(() => {
+    import('@mfsv-rte/markdown').then((m) => setToMarkdown(() => m.toMarkdown))
+  }, [])
+  const markdown = toMarkdown ? toMarkdown(doc, { extensions }) : 'Yuklanmoqda…'
 
   // What the backend would do: validate, then render safe HTML.
   const html = useMemo(() => {
@@ -89,6 +96,7 @@ export function App() {
       <div className="mt-6 grid gap-4 md:grid-cols-2">
         <Panel title="DocJSON — bazaga saqlanadi">{JSON.stringify(doc, null, 2)}</Panel>
         <Panel title="toSafeHTML — serverda tozalangan">{html}</Panel>
+        <Panel title="toMarkdown — lazy yuklangan">{markdown}</Panel>
       </div>
     </main>
   )

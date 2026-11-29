@@ -5,7 +5,7 @@ import { fromHTML } from '@mfsv-rte/html'
 import { toSafeHTML, validate } from '@mfsv-rte/server'
 import { EditorContent, useEditor } from '@mfsv-rte/vue'
 import { sampleDoc, sampleImportHTML } from 'example-shared/sample-doc'
-import { computed, ref, shallowRef } from 'vue'
+import { computed, onMounted, ref, shallowRef } from 'vue'
 import Panel from './Panel.vue'
 import ThemeSwitch from './ThemeSwitch.vue'
 import Toolbar from './Toolbar.vue'
@@ -34,6 +34,14 @@ const html = computed(() => {
   const result = validate(doc.value, { extensions })
   return result.ok ? toSafeHTML(result.doc, { extensions }) : `Xato: ${result.errors[0]?.message}`
 })
+// Markdown is a separate package, loaded only when needed.
+const toMarkdown = shallowRef<typeof import('@mfsv-rte/markdown').toMarkdown>()
+onMounted(async () => {
+  toMarkdown.value = (await import('@mfsv-rte/markdown')).toMarkdown
+})
+const markdown = computed(() =>
+  toMarkdown.value ? toMarkdown.value(doc.value, { extensions }) : 'Yuklanmoqda…',
+)
 const json = computed(() => JSON.stringify(doc.value, null, 2))
 </script>
 
@@ -88,6 +96,7 @@ const json = computed(() => JSON.stringify(doc.value, null, 2))
     <div class="mt-6 grid gap-4 md:grid-cols-2">
       <Panel title="DocJSON — bazaga saqlanadi" :text="json" />
       <Panel title="toSafeHTML — serverda tozalangan" :text="html" />
+      <Panel title="toMarkdown — lazy yuklangan" :text="markdown" />
     </div>
   </main>
 </template>

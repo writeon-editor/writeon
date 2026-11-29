@@ -11,6 +11,7 @@
   "dependencies": {
     "@mfsv-rte/core": "workspace:*",
     "@mfsv-rte/html": "workspace:*",
+    "@mfsv-rte/markdown": "workspace:*",
     "@mfsv-rte/react": "workspace:*",
     "@mfsv-rte/server": "workspace:*",
     "@mfsv-rte/ui": "workspace:*",
