@@ -293,6 +293,30 @@ describe('link popover', () => {
     expect(editor.isActive('link', { href: 'https://epa.uz' })).toBe(true)
   })
 
+  it('closes on a press outside the form and its button, not inside', async () => {
+    const { editor } = setup()
+    select(editor, 1, 6)
+    const { link, trigger, input } = renderLink(editor)
+    const elsewhere = document.createElement('button')
+    document.body.append(elsewhere)
+    const press = (target: Element) =>
+      target.dispatchEvent(new Event('pointerdown', { bubbles: true }))
+
+    trigger.click()
+    await tick()
+    press(input)
+    press(trigger)
+    expect(link.getState().open).toBe(true)
+
+    elsewhere.focus()
+    press(elsewhere)
+    expect(link.getState().open).toBe(false)
+    expect(trigger.getAttribute('aria-expanded')).toBe('false')
+    // Focus stays where the press put it, not back in the editor.
+    expect(document.activeElement).toBe(elsewhere)
+    elsewhere.remove()
+  })
+
   it('edits and removes an existing link', async () => {
     const { editor } = setup()
     select(editor, 1, 6)

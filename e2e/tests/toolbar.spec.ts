@@ -73,3 +73,21 @@ test('a javascript: link is refused with a message', async ({ page }) => {
   await expect(input).toHaveAttribute('aria-invalid', 'true')
   expect(JSON.stringify(await json(page))).not.toContain('javascript:')
 })
+
+test('the link form closes on a press elsewhere or on another tool', async ({ page }) => {
+  await open(page, doc(paragraph('see the docs')))
+  await selectText(page, 'docs')
+  const input = page.getByRole('textbox', { name: 'Link address' })
+
+  await page.keyboard.press('ControlOrMeta+k')
+  await expect(input).toBeVisible()
+  await page.getByRole('heading', { name: 'Editor fixture' }).click()
+  await expect(input).toBeHidden()
+
+  await selectText(page, 'docs')
+  await page.keyboard.press('ControlOrMeta+k')
+  await expect(input).toBeVisible()
+  await page.getByRole('button', { name: /^Text style/ }).click()
+  await expect(input).toBeHidden()
+  await expect(page.getByRole('menu')).toBeVisible()
+})

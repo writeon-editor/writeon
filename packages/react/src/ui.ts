@@ -308,7 +308,7 @@ export interface UseLinkPopoverResult extends LinkPopoverState {
   /** Close without applying. Focuses the editor unless `focusEditor` is false. */
   close(options?: { focusEditor?: boolean }): void
   /**
-   * Props for the toolbar button: aria-label, title with the shortcut, aria-keyshortcuts,
+   * Props for the toolbar button: id, aria-label, title with the shortcut, aria-keyshortcuts,
    * aria-pressed (inside a link), aria-expanded, aria-controls. Click toggles the form.
    */
   getTriggerProps(): ReactProps
