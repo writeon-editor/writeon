@@ -36,6 +36,8 @@ export interface Messages {
   imageInsert: string
   imageSave: string
   cancel: string
+  /** `{count}` is replaced with the number of options in a suggestion list. */
+  suggestionCount: string
 }
 
 export const en: Messages = {
@@ -71,6 +73,7 @@ export const en: Messages = {
   imageInsert: 'Insert',
   imageSave: 'Save',
   cancel: 'Cancel',
+  suggestionCount: '{count} suggestions',
 }
 
 /** English with any given overrides. */

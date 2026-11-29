@@ -34,6 +34,7 @@ const ru: Messages = {
   imageInsert: 'Вставить',
   imageSave: 'Сохранить',
   cancel: 'Отмена',
+  suggestionCount: 'Вариантов: {count}',
 }
 
 export default ru

@@ -19,7 +19,7 @@
   {
     "name": "@mfsv-rte/react (adapter incl. UI hooks)",
     "path": "packages/react/dist/index.js",
-    "import": "{ useEditor, useEditorState, EditorContent, useToolbar, useLinkPopover, useMenu, useTooltip, useImageDialog, useBubbleMenu, mergeProps }",
+    "import": "{ useEditor, useEditorState, EditorContent, useToolbar, useLinkPopover, useMenu, useTooltip, useImageDialog, useBubbleMenu, useSuggestionMenu, mergeProps }",
     "ignore": ["react", "@mfsv-rte/core", "@mfsv-rte/ui"],
     "limit": "2 KB",
     "gzip": true
@@ -27,7 +27,7 @@
   {
     "name": "@mfsv-rte/vue (adapter incl. UI hooks)",
     "path": "packages/vue/dist/index.js",
-    "import": "{ useEditor, useEditorState, EditorContent, useToolbar, useLinkPopover, useMenu, useTooltip, useImageDialog, useBubbleMenu }",
+    "import": "{ useEditor, useEditorState, EditorContent, useToolbar, useLinkPopover, useMenu, useTooltip, useImageDialog, useBubbleMenu, useSuggestionMenu }",
     "ignore": ["vue", "@mfsv-rte/core", "@mfsv-rte/ui"],
     "limit": "2 KB",
     "gzip": true
@@ -35,9 +35,9 @@
   {
     "name": "@mfsv-rte/ui (all controllers + basic items)",
     "path": "packages/ui/dist/index.js",
-    "import": "{ createToolbar, basicToolbarItems, createLinkPopover, createMenu, basicBlockTypeItems, createTooltip, createImageDialog, createBubbleMenu, mergeElementProps }",
+    "import": "{ createToolbar, basicToolbarItems, createLinkPopover, createMenu, basicBlockTypeItems, createTooltip, createImageDialog, createBubbleMenu, createSuggestionMenu, filterSuggestions, mergeElementProps }",
     "ignore": ["@mfsv-rte/core"],
-    "limit": "8 KB",
+    "limit": "9 KB",
     "gzip": true
   },
   {

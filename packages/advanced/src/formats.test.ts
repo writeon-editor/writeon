@@ -173,3 +173,29 @@ describe('tables across formats', () => {
     expect(fromMarkdown(md, { extensions })).toEqual(simple)
   })
 })
+
+describe('mentions across formats', () => {
+  const mention: NodeJSON = { type: 'mention', attrs: { id: 'u1', label: 'Ali <V>' } }
+  const doc = docOf({ type: 'paragraph', content: [t('Hi '), mention, t('!')] })
+
+  it('renders escaped HTML and parses it back', () => {
+    const html = toHTML(doc, { extensions })
+    expect(html).toBe(
+      '<p>Hi <span data-type="mention" data-id="u1" data-label="Ali &lt;V&gt;">@Ali &lt;V&gt;</span>!</p>',
+    )
+    expect(fromHTML(html, { extensions })).toEqual(doc)
+  })
+
+  it('server validate() drops a mention without an id', () => {
+    const bad = docOf({
+      type: 'paragraph',
+      content: [t('a'), { type: 'mention', attrs: { id: '', label: 'x' } }],
+    })
+    const result = validate(bad, { extensions })
+    expect(result.ok && result.doc.content).toEqual([p('a')])
+  })
+
+  it('writes Markdown as plain @label text', () => {
+    expect(toMarkdown(doc, { extensions })).toBe('Hi \\@Ali \\<V\\>!')
+  })
+})

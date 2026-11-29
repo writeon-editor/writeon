@@ -13,10 +13,19 @@ export const bubbleItems = basicToolbarItems({ messages: uz }).filter((item) =>
  * Floating UI with the reference the library gives. Returns a cleanup function.
  */
 export function placeBubble(reference: VirtualReference, floating: HTMLElement): () => void {
+  return placeFloating(reference, floating, 'top')
+}
+
+/** Place a popup next to a reference with Floating UI. Returns a cleanup function. */
+export function placeFloating(
+  reference: VirtualReference,
+  floating: HTMLElement,
+  placement: 'top' | 'bottom-start',
+): () => void {
   return autoUpdate(reference, floating, () => {
     computePosition(reference, floating, {
       strategy: 'fixed',
-      placement: 'top',
+      placement,
       middleware: [offset(8), flip(), shift({ padding: 8 })],
     }).then(({ x, y }) => {
       floating.style.left = `${x}px`
