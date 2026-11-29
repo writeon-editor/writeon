@@ -6,6 +6,7 @@ export type {
   Command,
   DocJSON,
   Editor,
+  EditorEnableSource,
   EditorLabel,
   EditorOptions,
   EditorSnapshot,

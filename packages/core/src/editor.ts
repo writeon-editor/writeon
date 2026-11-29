@@ -2,15 +2,17 @@ import { redoDepth, undoDepth } from 'prosemirror-history'
 import type { Node as PMNode, Schema } from 'prosemirror-model'
 import { EditorState, Plugin, Selection, type Transaction } from 'prosemirror-state'
 import { Decoration, DecorationSet, EditorView } from 'prosemirror-view'
-import { resolveExtensions } from './extension'
+import { collectPlugins, resolveExtensions } from './extension'
 import { migrateDoc, SCHEMA_VERSION } from './migrate'
 import type {
   Command,
   DocJSON,
   Editor,
+  EditorEnableSource,
   EditorLabel,
   EditorOptions,
   EditorSnapshot,
+  Extension,
   TransactionScope,
 } from './types'
 
@@ -36,10 +38,12 @@ export function createEditor(options: EditorOptions): Editor {
   let focused = false
   let destroyed = false
   let view: EditorView | null = null
+  const ownPlugins = options.placeholder ? [placeholderPlugin(options.placeholder)] : []
+  const extensions: Extension[] = [...options.extensions]
   let state = EditorState.create({
     schema,
     doc: parseContent(schema, options.content),
-    plugins: options.placeholder ? [...plugins, placeholderPlugin(options.placeholder)] : plugins,
+    plugins: [...plugins, ...ownPlugins],
   })
 
   // --- subscription -------------------------------------------------------
@@ -276,6 +280,36 @@ export function createEditor(options: EditorOptions): Editor {
       view?.setProps({})
       changed()
     },
+    async enable(source) {
+      assertAlive()
+      const added = await loadExtensions(source)
+      if (destroyed) return
+      const names = new Set(extensions.map((ext) => ext.name))
+      const fresh = added.filter((ext) => !names.has(ext.name))
+      if (fresh.length === 0) return
+      for (const ext of fresh) {
+        const spec = ext.spec
+        if (spec.nodes || spec.marks) {
+          throw new Error(
+            `[mfsv-rte] Extension "${ext.name}" defines nodes or marks, which cannot be added to a running editor. ` +
+              'Pass its schema extension to createEditor() and enable only the behaviour.',
+          )
+        }
+        const missing = (spec.requires ?? []).filter(
+          (name) => !names.has(name) && !fresh.some((other) => other.name === name),
+        )
+        if (missing.length > 0) {
+          throw new Error(
+            `[mfsv-rte] Extension "${ext.name}" requires ${missing.map((n) => `"${n}"`).join(', ')}, which is not added.`,
+          )
+        }
+      }
+      extensions.push(...fresh)
+      // Plugins already present keep their instances and state (undo history, selection).
+      state = state.reconfigure({ plugins: [...collectPlugins(extensions, schema), ...ownPlugins] })
+      view?.updateState(state)
+      changed()
+    },
     mount,
     unmount,
     destroy() {
@@ -294,6 +328,11 @@ export function createEditor(options: EditorOptions): Editor {
 }
 
 // --- helpers --------------------------------------------------------------
+
+async function loadExtensions(source: EditorEnableSource): Promise<readonly Extension[]> {
+  const loaded = typeof source === 'function' ? await source() : source
+  return 'default' in loaded ? (loaded as { default: readonly Extension[] }).default : loaded
+}
 
 function validateLabel(label: EditorLabel | undefined): EditorLabel {
   const ok =

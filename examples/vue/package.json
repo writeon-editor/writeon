@@ -9,6 +9,7 @@
     "typecheck": "vue-tsc -p tsconfig.json"
   },
   "dependencies": {
+    "@mfsv-rte/advanced": "workspace:*",
     "@mfsv-rte/core": "workspace:*",
     "@mfsv-rte/html": "workspace:*",
     "@mfsv-rte/markdown": "workspace:*",

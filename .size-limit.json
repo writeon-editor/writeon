@@ -111,5 +111,39 @@
     ],
     "limit": "3 KB",
     "gzip": true
+  },
+  {
+    "name": "@mfsv-rte/advanced/schema (always loaded)",
+    "path": "packages/advanced/dist/schema.js",
+    "import": "{ advancedSchema }",
+    "ignore": [
+      "@mfsv-rte/core",
+      "@mfsv-rte/core/extension",
+      "prosemirror-model",
+      "prosemirror-state",
+      "prosemirror-view",
+      "prosemirror-commands",
+      "prosemirror-inputrules",
+      "prosemirror-schema-list"
+    ],
+    "limit": "1.5 KB",
+    "gzip": true
+  },
+  {
+    "name": "@mfsv-rte/advanced (loaded on demand)",
+    "path": "packages/advanced/dist/index.js",
+    "import": "*",
+    "ignore": [
+      "@mfsv-rte/core",
+      "@mfsv-rte/core/extension",
+      "prosemirror-model",
+      "prosemirror-state",
+      "prosemirror-view",
+      "prosemirror-commands",
+      "prosemirror-inputrules",
+      "prosemirror-schema-list"
+    ],
+    "limit": "4 KB",
+    "gzip": true
   }
 ]

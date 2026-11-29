@@ -218,6 +218,21 @@ export function markdownToNode(
   }
 
   function list(token: Tokens.List): PMNode[] {
+    // A list where every item has a checkbox is a task list, when the schema has one.
+    if (
+      !token.ordered &&
+      nodes.taskList &&
+      nodes.taskItem &&
+      token.items.every((item) => item.task)
+    ) {
+      const taskItems = token.items.map((item) =>
+        create(nodes.taskItem, { checked: item.checked === true }, context.blocks(item.tokens)),
+      )
+      if (taskItems.every((item): item is PMNode => item !== null)) {
+        const node = create(nodes.taskList, null, taskItems)
+        if (node) return [node]
+      }
+    }
     const items = token.items.map((item) => {
       const content = context.blocks(item.tokens)
       return create(nodes.listItem, null, content) ?? content
