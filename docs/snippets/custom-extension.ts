@@ -1,9 +1,6 @@
-import { type Command, createEditor } from '@mfsv-rte/core'
-import {
-  defineExtension,
-  markInputRule,
-} from '@mfsv-rte/core/extension'
-import { basic } from '@mfsv-rte/core/presets'
+import { type Command, createEditor } from '@writeon/core'
+import { defineExtension, markInputRule } from '@writeon/core/extension'
+import { basic } from '@writeon/core/presets'
 import { toggleMark } from 'prosemirror-commands'
 
 // Toggles the highlight mark.

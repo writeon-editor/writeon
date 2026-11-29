@@ -1,6 +1,6 @@
-import { advancedSchema } from '@mfsv-rte/advanced/schema'
-import { createEditor } from '@mfsv-rte/core'
-import { basic } from '@mfsv-rte/core/presets'
+import { advancedSchema } from '@writeon/advanced/schema'
+import { createEditor } from '@writeon/core'
+import { basic } from '@writeon/core/presets'
 
 // The node types are small and loaded up front, so every document
 // opens and renders before the advanced behaviour arrives.
@@ -12,5 +12,5 @@ const editor = createEditor({ extensions, label: 'Notes' })
 // and the rest come in a separate chunk.
 // The document, undo history and selection are kept.
 export async function turnOnAdvanced(): Promise<void> {
-  await editor.enable(() => import('@mfsv-rte/advanced'))
+  await editor.enable(() => import('@writeon/advanced'))
 }

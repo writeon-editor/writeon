@@ -1,19 +1,19 @@
 {
-  "name": "@mfsv-rte/react",
+  "name": "@writeon/react",
   "version": "0.0.0",
-  "description": "React bindings for the mfsv-rte editor",
+  "description": "React bindings for the Writeon editor",
   "license": "MIT",
   "author": "Ma'ruf Sheraliyev (https://github.com/mfs1011)",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/mfsv-rte/mfsv-rte.git",
+    "url": "git+https://github.com/writeon-editor/writeon.git",
     "directory": "packages/react"
   },
   "type": "module",
   "sideEffects": false,
   "exports": {
     ".": {
-      "@mfsv-rte/source": "./src/index.ts",
+      "@writeon/source": "./src/index.ts",
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
@@ -27,8 +27,8 @@
     "typecheck": "tsc -p tsconfig.json"
   },
   "devDependencies": {
-    "@mfsv-rte/core": "workspace:^",
-    "@mfsv-rte/html": "workspace:^",
+    "@writeon/core": "workspace:^",
+    "@writeon/html": "workspace:^",
     "@testing-library/react": "16.3.3",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
@@ -37,10 +37,10 @@
     "react-dom": "19.3.1"
   },
   "peerDependencies": {
-    "@mfsv-rte/core": "workspace:^",
+    "@writeon/core": "workspace:^",
     "react": ">=18"
   },
   "dependencies": {
-    "@mfsv-rte/ui": "workspace:^"
+    "@writeon/ui": "workspace:^"
   }
 }

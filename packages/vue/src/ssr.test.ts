@@ -1,6 +1,6 @@
 // Plain Node: server rendering must not touch the DOM.
-import { basic } from '@mfsv-rte/core/presets'
-import { toHTML } from '@mfsv-rte/html'
+import { basic } from '@writeon/core/presets'
+import { toHTML } from '@writeon/html'
 import { describe, expect, it } from 'vitest'
 import { createSSRApp, defineComponent, h } from 'vue'
 import { renderToString } from 'vue/server-renderer'
@@ -21,7 +21,7 @@ const App = defineComponent(
   { props: ['html'] },
 )
 
-describe('@mfsv-rte/vue SSR', () => {
+describe('@writeon/vue SSR', () => {
   it('renders an empty editor box without a DOM', async () => {
     expect(typeof document).toBe('undefined')
     expect(await renderToString(createSSRApp(App))).toBe('<div><div></div></div>')

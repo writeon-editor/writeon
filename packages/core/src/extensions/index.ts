@@ -3,7 +3,7 @@
  * lists, marks, link, history…), for picking them one by one.
  *
  * @packageDocumentation
- * @module @mfsv-rte/core/extensions
+ * @module @writeon/core/extensions
  */
 
 import { history as pmHistory } from 'prosemirror-history'
@@ -162,7 +162,7 @@ export const link: (options?: LinkOptions) => Extension = defineExtension(
         href: {
           validate: (value: unknown) => {
             if (typeof value !== 'string' || !isAllowedUrl(value, protocols)) {
-              throw new RangeError('[mfsv-rte] link href must be a URL with an allowed protocol')
+              throw new RangeError('[writeon] link href must be a URL with an allowed protocol')
             }
           },
         },
@@ -220,7 +220,7 @@ export const heading: (options?: HeadingOptions) => Extension = defineExtension(
               validate: (value: unknown) => {
                 if (!levels.includes(value as number)) {
                   throw new RangeError(
-                    `[mfsv-rte] heading level must be one of ${levels.join(', ')}`,
+                    `[writeon] heading level must be one of ${levels.join(', ')}`,
                   )
                 }
               },
@@ -273,7 +273,7 @@ export const list: () => Extension = defineExtension(() => ({
           default: 1,
           validate: (value: unknown) => {
             if (!Number.isInteger(value) || (value as number) < 0 || (value as number) > 1e9) {
-              throw new RangeError('[mfsv-rte] orderedList order must be a non-negative integer')
+              throw new RangeError('[writeon] orderedList order must be a non-negative integer')
             }
           },
         },

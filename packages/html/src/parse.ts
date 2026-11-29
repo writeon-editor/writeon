@@ -1,5 +1,5 @@
-import { type DocJSON, type NodeJSON, SCHEMA_VERSION } from '@mfsv-rte/core'
-import type { Extension } from '@mfsv-rte/core/extension'
+import { type DocJSON, type NodeJSON, SCHEMA_VERSION } from '@writeon/core'
+import type { Extension } from '@writeon/core/extension'
 import { DOMParser as PMDOMParser } from 'prosemirror-model'
 import { schemaFor } from './schema'
 
@@ -31,7 +31,7 @@ export function fromHTML(html: string, options: FromHTMLOptions): DocJSON {
   const doc = options.document ?? (typeof document === 'undefined' ? undefined : document)
   if (!doc) {
     throw new TypeError(
-      '[mfsv-rte] fromHTML needs a DOM. Outside the browser pass one: ' +
+      '[writeon] fromHTML needs a DOM. Outside the browser pass one: ' +
         "fromHTML(html, { extensions, document }) — e.g. from linkedom's parseHTML('').",
     )
   }
@@ -40,7 +40,7 @@ export function fromHTML(html: string, options: FromHTMLOptions): DocJSON {
   // would load and run before the schema could drop it.
   if (!template.content)
     throw new TypeError(
-      '[mfsv-rte] The given document lacks <template> support. Use a DOM that has it, ' +
+      '[writeon] The given document lacks <template> support. Use a DOM that has it, ' +
         "e.g. linkedom's parseHTML('').document or jsdom.",
     )
   template.innerHTML = html

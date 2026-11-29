@@ -1,12 +1,12 @@
 {
-  "name": "@mfsv-rte/kit",
+  "name": "@writeon/kit",
   "version": "0.0.0",
-  "description": "Default ready-made UI for mfsv-rte: themeable toolbar, advanced UI and content styles, with React and Vue wrappers",
+  "description": "Default ready-made UI for Writeon: themeable toolbar, advanced UI and content styles, with React and Vue wrappers",
   "license": "MIT",
   "author": "Ma'ruf Sheraliyev (https://github.com/mfs1011)",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/mfsv-rte/mfsv-rte.git",
+    "url": "git+https://github.com/writeon-editor/writeon.git",
     "directory": "packages/kit"
   },
   "type": "module",
@@ -15,27 +15,27 @@
   ],
   "exports": {
     ".": {
-      "@mfsv-rte/source": "./src/index.ts",
+      "@writeon/source": "./src/index.ts",
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
     "./advanced": {
-      "@mfsv-rte/source": "./src/advanced.ts",
+      "@writeon/source": "./src/advanced.ts",
       "types": "./dist/advanced.d.ts",
       "import": "./dist/advanced.js"
     },
     "./react": {
-      "@mfsv-rte/source": "./src/react.ts",
+      "@writeon/source": "./src/react.ts",
       "types": "./dist/react.d.ts",
       "import": "./dist/react.js"
     },
     "./vue": {
-      "@mfsv-rte/source": "./src/vue.ts",
+      "@writeon/source": "./src/vue.ts",
       "types": "./dist/vue.d.ts",
       "import": "./dist/vue.js"
     },
     "./style.css": {
-      "@mfsv-rte/source": "./src/style.css",
+      "@writeon/source": "./src/style.css",
       "default": "./dist/style.css"
     },
     "./package.json": "./package.json"
@@ -50,11 +50,11 @@
   },
   "dependencies": {
     "@floating-ui/dom": "^1.7.4",
-    "@mfsv-rte/ui": "workspace:^"
+    "@writeon/ui": "workspace:^"
   },
   "devDependencies": {
-    "@mfsv-rte/advanced": "workspace:^",
-    "@mfsv-rte/core": "workspace:^",
+    "@writeon/advanced": "workspace:^",
+    "@writeon/core": "workspace:^",
     "@testing-library/react": "16.3.3",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
@@ -64,8 +64,8 @@
     "vue": "3.5.46"
   },
   "peerDependencies": {
-    "@mfsv-rte/advanced": "workspace:^",
-    "@mfsv-rte/core": "workspace:^",
+    "@writeon/advanced": "workspace:^",
+    "@writeon/core": "workspace:^",
     "react": ">=18",
     "vue": ">=3.3"
   },
@@ -76,7 +76,7 @@
     "vue": {
       "optional": true
     },
-    "@mfsv-rte/advanced": {
+    "@writeon/advanced": {
       "optional": true
     }
   }

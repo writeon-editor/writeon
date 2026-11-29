@@ -4,8 +4,8 @@ import {
   isAllowedUrl,
   migrateDoc,
   SCHEMA_VERSION,
-} from '@mfsv-rte/core'
-import { createSchema, type Extension } from '@mfsv-rte/core/extension'
+} from '@writeon/core'
+import { createSchema, type Extension } from '@writeon/core/extension'
 import {
   type Attrs,
   Fragment,

@@ -76,8 +76,7 @@ export function createEditor(options: EditorOptions): Editor {
   }
 
   const assertAlive = (): void => {
-    if (destroyed)
-      throw new Error('[mfsv-rte] This editor was destroyed and can no longer be used.')
+    if (destroyed) throw new Error('[writeon] This editor was destroyed and can no longer be used.')
   }
 
   // --- view ---------------------------------------------------------------
@@ -105,7 +104,7 @@ export function createEditor(options: EditorOptions): Editor {
 
   const mount = (element: HTMLElement): void => {
     assertAlive()
-    if (view) throw new Error('[mfsv-rte] Editor is already mounted. Call unmount() first.')
+    if (view) throw new Error('[writeon] Editor is already mounted. Call unmount() first.')
     view = new EditorView(
       { mount: element },
       {
@@ -295,7 +294,7 @@ export function createEditor(options: EditorOptions): Editor {
         const spec = ext.spec
         if (spec.nodes || spec.marks) {
           throw new Error(
-            `[mfsv-rte] Extension "${ext.name}" defines nodes or marks, which cannot be added to a running editor. ` +
+            `[writeon] Extension "${ext.name}" defines nodes or marks, which cannot be added to a running editor. ` +
               'Pass its schema extension to createEditor() and enable only the behaviour.',
           )
         }
@@ -304,8 +303,8 @@ export function createEditor(options: EditorOptions): Editor {
         )
         if (missing.length > 0) {
           throw new Error(
-            `[mfsv-rte] Extension "${ext.name}" requires ${missing.map((n) => `"${n}"`).join(', ')}, which is not added. ` +
-              'Add it to createEditor({ extensions }) (an editor cannot gain nodes or marks later), e.g. advancedSchema() from @mfsv-rte/advanced/schema for advanced().',
+            `[writeon] Extension "${ext.name}" requires ${missing.map((n) => `"${n}"`).join(', ')}, which is not added. ` +
+              'Add it to createEditor({ extensions }) (an editor cannot gain nodes or marks later), e.g. advancedSchema() from @writeon/advanced/schema for advanced().',
           )
         }
       }
@@ -345,7 +344,7 @@ function validateLabel(label: EditorLabel | undefined): EditorLabel {
     (typeof label === 'object' && label !== null && label.labelledBy.trim() !== '')
   if (!ok) {
     throw new TypeError(
-      '[mfsv-rte] `label` is required: pass a string (aria-label) or { labelledBy: "element-id" }. ' +
+      '[writeon] `label` is required: pass a string (aria-label) or { labelledBy: "element-id" }. ' +
         'Screen reader users need it to know what the editor is for.',
     )
   }
@@ -356,7 +355,7 @@ function parseContent(schema: Schema, content: DocJSON | null | undefined): PMNo
   if (content == null) return schema.topNodeType.createAndFill() as PMNode
   if (typeof content !== 'object' || content.type !== 'doc' || !Array.isArray(content.content)) {
     throw new TypeError(
-      '[mfsv-rte] `content` must be a DocJSON object ({ type: "doc", schemaVersion, content: [...] }). ' +
+      '[writeon] `content` must be a DocJSON object ({ type: "doc", schemaVersion, content: [...] }). ' +
         'Convert HTML or Markdown first with fromHTML() / fromMarkdown().',
     )
   }
@@ -370,7 +369,7 @@ function parseContent(schema: Schema, content: DocJSON | null | undefined): PMNo
 function checkResult(method: string, result: unknown): boolean {
   if (typeof result === 'function') {
     throw new TypeError(
-      `[mfsv-rte] ${method} got a command factory instead of a command. Commands are factories: ` +
+      `[writeon] ${method} got a command factory instead of a command. Commands are factories: ` +
         'call them first, as in editor.run(toggleBold()) or editor.run(setHeading(2)), not editor.run(toggleBold).',
     )
   }

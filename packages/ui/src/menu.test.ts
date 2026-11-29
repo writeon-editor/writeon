@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
-import { createEditor, type DocJSON, type Editor } from '@mfsv-rte/core'
-import { basic } from '@mfsv-rte/core/presets'
+import { createEditor, type DocJSON, type Editor } from '@writeon/core'
+import { basic } from '@writeon/core/presets'
 import { afterEach, describe, expect, it } from 'vitest'
 import { applyProps, basicBlockTypeItems, createMenu } from './index'
 import uz from './locales/uz'

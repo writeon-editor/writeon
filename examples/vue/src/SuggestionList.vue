@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { UseSuggestionMenuResult } from '@mfsv-rte/vue'
+import type { UseSuggestionMenuResult } from '@writeon/vue'
 import { placeFloating } from 'example-shared/bubble'
 import { suggestionClass } from 'example-shared/suggestions'
 import { onBeforeUnmount, ref, watch } from 'vue'

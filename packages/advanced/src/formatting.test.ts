@@ -1,10 +1,10 @@
 // @vitest-environment jsdom
-import { createEditor, type DocJSON } from '@mfsv-rte/core'
-import { defineExtension } from '@mfsv-rte/core/extension'
-import { basic } from '@mfsv-rte/core/presets'
-import { fromHTML, toHTML } from '@mfsv-rte/html'
-import { toMarkdown } from '@mfsv-rte/markdown'
-import { validate } from '@mfsv-rte/server'
+import { createEditor, type DocJSON } from '@writeon/core'
+import { defineExtension } from '@writeon/core/extension'
+import { basic } from '@writeon/core/presets'
+import { fromHTML, toHTML } from '@writeon/html'
+import { toMarkdown } from '@writeon/markdown'
+import { validate } from '@writeon/server'
 import { TextSelection } from 'prosemirror-state'
 import { describe, expect, it, vi } from 'vitest'
 import {

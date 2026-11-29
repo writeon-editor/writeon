@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import { fetchUploader } from '@mfsv-rte/advanced'
-import { advancedSchema } from '@mfsv-rte/advanced/schema'
-import { basic } from '@mfsv-rte/core/presets'
-import '@mfsv-rte/kit/style.css'
-import { Advanced, Toolbar } from '@mfsv-rte/kit/vue'
-import uz from '@mfsv-rte/ui/locales/uz'
-import { EditorContent, useEditor } from '@mfsv-rte/vue'
+import { fetchUploader } from '@writeon/advanced'
+import { advancedSchema } from '@writeon/advanced/schema'
+import { basic } from '@writeon/core/presets'
+import '@writeon/kit/style.css'
+import { Advanced, Toolbar } from '@writeon/kit/vue'
+import uz from '@writeon/ui/locales/uz'
+import { EditorContent, useEditor } from '@writeon/vue'
 import { sampleDoc } from 'example-shared/sample-doc'
 import { searchPeople } from 'example-shared/suggestions'
 
@@ -25,7 +25,7 @@ const upload = fetchUploader({ url: '/api/upload' })
   <section class="mt-12">
     <h2 class="text-lg font-semibold tracking-tight">Default kit</h2>
     <p class="mb-4 mt-1 text-sm text-zinc-600 dark:text-zinc-400">
-      <code>@mfsv-rte/kit/style.css</code>, <code>&lt;Toolbar /&gt;</code> va
+      <code>@writeon/kit/style.css</code>, <code>&lt;Toolbar /&gt;</code> va
       <code>&lt;Advanced /&gt;</code> — o‘z stilingiz kerak emas.
     </p>
     <div class="rte-root">

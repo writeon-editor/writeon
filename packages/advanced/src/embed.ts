@@ -6,11 +6,11 @@
  * anything else. Small and eager: add `embed()` to the editor from the start.
  *
  * @packageDocumentation
- * @module @mfsv-rte/advanced/embed
+ * @module @writeon/advanced/embed
  */
 
-import type { Command } from '@mfsv-rte/core'
-import { defineExtension, type Extension } from '@mfsv-rte/core/extension'
+import type { Command } from '@writeon/core'
+import { defineExtension, type Extension } from '@writeon/core/extension'
 import type { NodeType, Node as PMNode } from 'prosemirror-model'
 import { type EditorState, NodeSelection, TextSelection } from 'prosemirror-state'
 
@@ -204,13 +204,13 @@ export const embed: (options: EmbedOptions) => Extension = /* @__PURE__ */ defin
     for (const kind of options.kinds) {
       if (!ID.test(kind.id)) {
         throw new TypeError(
-          `[mfsv-rte] embed(): kind "${kind.id}" needs an id of letters, digits, - or _.`,
+          `[writeon] embed(): kind "${kind.id}" needs an id of letters, digits, - or _.`,
         )
       }
       for (const key of Object.keys(kind.props ?? {})) {
         if (!KEY.test(key)) {
           throw new TypeError(
-            `[mfsv-rte] embed(): field "${key}" of "${kind.id}" needs a name of letters, digits or _.`,
+            `[writeon] embed(): field "${key}" of "${kind.id}" needs a name of letters, digits or _.`,
           )
         }
       }
@@ -242,7 +242,7 @@ export const embed: (options: EmbedOptions) => Extension = /* @__PURE__ */ defin
             kind: {
               validate: (value: unknown) => {
                 if (typeof value !== 'string' || !byId.has(value)) {
-                  throw new RangeError(`[mfsv-rte] Unknown embed kind: ${JSON.stringify(value)}`)
+                  throw new RangeError(`[writeon] Unknown embed kind: ${JSON.stringify(value)}`)
                 }
               },
             },
@@ -251,13 +251,13 @@ export const embed: (options: EmbedOptions) => Extension = /* @__PURE__ */ defin
               validate: (value: unknown) => {
                 if (!isFlatProps(value)) {
                   throw new RangeError(
-                    '[mfsv-rte] Embed props must be an object of text, numbers and true/false.',
+                    '[writeon] Embed props must be an object of text, numbers and true/false.',
                   )
                 }
               },
             },
           },
-          // Read by validate() from @mfsv-rte/server: props must fit their kind.
+          // Read by validate() from @writeon/server: props must fit their kind.
           validateAttrs: (attrs: { kind: string; props: unknown }) => {
             const kind = byId.get(attrs.kind)
             const error = kind ? embedPropsError(kind, attrs.props) : 'unknown kind'

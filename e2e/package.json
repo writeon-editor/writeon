@@ -8,12 +8,12 @@
     "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {
-    "@mfsv-rte/advanced": "workspace:*",
-    "@mfsv-rte/core": "workspace:*",
-    "@mfsv-rte/html": "workspace:*",
-    "@mfsv-rte/kit": "workspace:*",
-    "@mfsv-rte/markdown": "workspace:*",
-    "@mfsv-rte/ui": "workspace:*"
+    "@writeon/advanced": "workspace:*",
+    "@writeon/core": "workspace:*",
+    "@writeon/html": "workspace:*",
+    "@writeon/kit": "workspace:*",
+    "@writeon/markdown": "workspace:*",
+    "@writeon/ui": "workspace:*"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.0",

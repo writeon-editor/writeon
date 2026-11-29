@@ -6,7 +6,7 @@
 //   /<page>.md        each page as clean Markdown
 //
 // llms.txt and llms-full.txt are also copied into packages/core, which ships
-// them on npm (node_modules/@mfsv-rte/core/llms-full.txt).
+// them on npm (node_modules/@writeon/core/llms-full.txt).
 //
 // Clean means: snippet includes (`<<< @/snippets/…`) replaced by the code,
 // VitePress containers and Vue components removed, links pointing at the .md
@@ -18,6 +18,7 @@ import { dirname, extname, join, posix, relative, resolve, sep } from 'node:path
 const docs = resolve(import.meta.dirname, '..')
 const dist = join(docs, '.vitepress', 'dist')
 const pages = JSON.parse(readFileSync(join(docs, '.vitepress', 'pages.json'), 'utf8'))
+const brand = JSON.parse(readFileSync(join(docs, '..', 'brand.json'), 'utf8'))
 
 if (!existsSync(dist)) {
   console.error('docs/.vitepress/dist is missing: run `vitepress build` first')
@@ -155,7 +156,7 @@ const modules = sidebar.map((item) => ({
 const site = readFileSync(join(docs, 'index.md'), 'utf8')
 const tagline = site.match(/^\s+tagline:\s*(.+)$/m)?.[1] ?? ''
 const index = [
-  '# mfsv-rte',
+  `# ${brand.name}`,
   '',
   '> A framework-agnostic, headless, accessible rich text editor built on ProseMirror.',
   '',
@@ -179,7 +180,7 @@ for (const { name, page } of modules) {
 write('llms.txt', index.join('\n'))
 
 // llms-full.txt: every page, separated, with its address.
-const full = ['# mfsv-rte', '', index[2], '']
+const full = [`# ${brand.name}`, '', index[2], '']
 const add = (page, markdown) => full.push('---', '', `Source: /${page}.md`, '', markdown.trim(), '')
 for (const [, list] of sections) for (const page of list) add(page, written.get(page))
 add('api/index', packagesPage)
@@ -194,7 +195,7 @@ if (found.length > 0) {
   console.error(`llms-full.txt still contains VitePress syntax: ${found.join(', ')}`)
   process.exit(1)
 }
-// Ship both with @mfsv-rte/core (a peer of every package), so assistants find
+// Ship both with @writeon/core (a peer of every package), so assistants find
 // the docs of the installed version in node_modules, with no site or setup.
 const core = resolve(docs, '..', 'packages', 'core')
 for (const file of ['llms.txt', 'llms-full.txt']) {

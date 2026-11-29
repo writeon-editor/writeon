@@ -1,18 +1,18 @@
-import type { Command, Editor } from '@mfsv-rte/core'
-import type { MenuItem, ToolbarItem } from '@mfsv-rte/ui'
+import type { Command, Editor } from '@writeon/core'
+import type { MenuItem, ToolbarItem } from '@writeon/ui'
 
-type AdvancedModule = typeof import('@mfsv-rte/advanced')
+type AdvancedModule = typeof import('@writeon/advanced')
 
 // Loaded on demand: none of this code is in the main bundle until the user asks.
 let advanced: AdvancedModule | undefined
 const unavailable: Command = () => false
 
-/** Load @mfsv-rte/advanced and turn its behaviour on, keeping the document and undo history. */
+/** Load @writeon/advanced and turn its behaviour on, keeping the document and undo history. */
 export async function enableAdvanced(
   editor: Editor,
   onUploadError: (message: string) => void = () => {},
 ): Promise<void> {
-  advanced ??= await import('@mfsv-rte/advanced')
+  advanced ??= await import('@writeon/advanced')
   await editor.enable([
     ...advanced.advanced(),
     advanced.imageUpload({

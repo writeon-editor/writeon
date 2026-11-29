@@ -1,5 +1,5 @@
-import type { Editor } from '@mfsv-rte/core'
-import type { Toolbar, Tooltip } from '@mfsv-rte/ui'
+import type { Editor } from '@writeon/core'
+import type { Toolbar, Tooltip } from '@writeon/ui'
 
 /** One button or menu added to a kit toolbar by an extension. */
 export interface ToolbarSlot {
@@ -10,7 +10,7 @@ export interface ToolbarSlot {
   wrap: HTMLElement
 }
 
-/** What a kit toolbar offers to code that adds buttons to it (`@mfsv-rte/kit/advanced`). */
+/** What a kit toolbar offers to code that adds buttons to it (`@writeon/kit/advanced`). */
 export interface ToolbarHost {
   readonly editor: Editor
   readonly doc: Document

@@ -1,6 +1,6 @@
-import { createEditor } from '@mfsv-rte/core'
-import { toggleBold } from '@mfsv-rte/core/commands'
-import { basic } from '@mfsv-rte/core/presets'
+import { createEditor } from '@writeon/core'
+import { toggleBold } from '@writeon/core/commands'
+import { basic } from '@writeon/core/presets'
 
 // <div id="editor"></div> and <button id="bold">Bold</button>
 const element = document.querySelector<HTMLElement>('#editor')

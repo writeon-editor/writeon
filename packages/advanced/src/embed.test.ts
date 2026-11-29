@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
-import { createEditor, type DocJSON, type Editor } from '@mfsv-rte/core'
-import { basic } from '@mfsv-rte/core/presets'
-import { fromHTML, toHTML } from '@mfsv-rte/html'
-import { fromMarkdown, toMarkdown } from '@mfsv-rte/markdown'
-import { validate } from '@mfsv-rte/server'
+import { createEditor, type DocJSON, type Editor } from '@writeon/core'
+import { basic } from '@writeon/core/presets'
+import { fromHTML, toHTML } from '@writeon/html'
+import { fromMarkdown, toMarkdown } from '@writeon/markdown'
+import { validate } from '@writeon/server'
 import { NodeSelection } from 'prosemirror-state'
 import { describe, expect, it } from 'vitest'
 import {

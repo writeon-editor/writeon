@@ -1,4 +1,4 @@
-import type { Editor } from '@mfsv-rte/core'
+import type { Editor } from '@writeon/core'
 import {
   type BubbleMenuOptions,
   type BubbleMenuState,
@@ -26,13 +26,13 @@ import {
   type TooltipState,
   type TooltipTriggerOptions,
   type VirtualReference,
-} from '@mfsv-rte/ui'
+} from '@writeon/ui'
 import { getCurrentScope, onScopeDispose, type ShallowRef, shallowRef } from 'vue'
 
 /** Props for `v-bind` on a Vue element, with Vue event names (`onKeydown`). */
 export type VueProps = Record<string, unknown>
 
-/** Convert framework-neutral props from `@mfsv-rte/ui` to Vue props (`onKeydown`, not `onKeyDown`). */
+/** Convert framework-neutral props from `@writeon/ui` to Vue props (`onKeydown`, not `onKeyDown`). */
 export function toVueProps(props: ElementProps): VueProps {
   const out: VueProps = {}
   for (const [name, value] of Object.entries(props.attrs)) {

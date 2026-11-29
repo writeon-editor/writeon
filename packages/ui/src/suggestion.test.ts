@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
-import { insertMention } from '@mfsv-rte/advanced'
-import { advancedSchema } from '@mfsv-rte/advanced/schema'
-import { createEditor, type DocJSON, type Editor, type NodeJSON } from '@mfsv-rte/core'
-import { setHeading, toggleBulletList, undo } from '@mfsv-rte/core/commands'
-import { basic } from '@mfsv-rte/core/presets'
+import { insertMention } from '@writeon/advanced'
+import { advancedSchema } from '@writeon/advanced/schema'
+import { createEditor, type DocJSON, type Editor, type NodeJSON } from '@writeon/core'
+import { setHeading, toggleBulletList, undo } from '@writeon/core/commands'
+import { basic } from '@writeon/core/presets'
 import { TextSelection } from 'prosemirror-state'
 import { afterEach, describe, expect, it } from 'vitest'
 import {

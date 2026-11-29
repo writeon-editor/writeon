@@ -1,10 +1,10 @@
-# @mfsv-rte/server
+# @writeon/server
 
-Never trust what the browser sends. Validate [mfsv-rte](../../README.md) documents on the server and
+Never trust what the browser sends. Validate [writeon](../../README.md) documents on the server and
 render them as safe HTML.
 
 ```ts
-import { toSafeHTML, validate } from '@mfsv-rte/server'
+import { toSafeHTML, validate } from '@writeon/server'
 
 // The same extensions array as the editor.
 const result = validate(body, { extensions, limits: { maxBytes: 500_000 } })
@@ -20,7 +20,7 @@ await db.posts.save(id, result.doc, html) // store result.doc, not body
 
 ## Documentation
 
-- Guide, recipes and API reference: the mfsv-rte documentation site.
+- Guide, recipes and API reference: the Writeon documentation site.
 - **For AI coding assistants:** the whole documentation for this version is installed with the
-  package, in `node_modules/@mfsv-rte/core/llms-full.txt` (index: `llms.txt` next to it). Read it
+  package, in `node_modules/@writeon/core/llms-full.txt` (index: `llms.txt` next to it). Read it
   before writing editor code instead of guessing the API.

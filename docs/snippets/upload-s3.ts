@@ -1,5 +1,5 @@
-import { imageUpload, presignedUploader } from '@mfsv-rte/advanced'
-import type { Editor } from '@mfsv-rte/core'
+import { imageUpload, presignedUploader } from '@writeon/advanced'
+import type { Editor } from '@writeon/core'
 
 interface SignedUpload {
   uploadUrl: string

@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
-import { basic } from '@mfsv-rte/core/presets'
-import { basicBlockTypeItems, basicToolbarItems } from '@mfsv-rte/ui'
+
 import { mount } from '@vue/test-utils'
+import { basic } from '@writeon/core/presets'
+import { basicBlockTypeItems, basicToolbarItems } from '@writeon/ui'
 import { describe, expect, it } from 'vitest'
 import { defineComponent, h, nextTick } from 'vue'
 import {

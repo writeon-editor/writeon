@@ -3,7 +3,7 @@
  * `createSchema`, `docFromJSON`, `markInputRule`.
  *
  * @packageDocumentation
- * @module @mfsv-rte/core/extension
+ * @module @writeon/core/extension
  */
 
 export { docFromJSON } from '../doc'

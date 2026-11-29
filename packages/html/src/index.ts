@@ -3,7 +3,7 @@
  * pasted Word and Google Docs content (`officePaste`).
  *
  * @packageDocumentation
- * @module @mfsv-rte/html
+ * @module @writeon/html
  */
 
 export { cleanOfficeHTML, officePaste } from './office'

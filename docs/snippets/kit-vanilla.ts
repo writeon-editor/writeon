@@ -1,8 +1,8 @@
-import { advancedSchema } from '@mfsv-rte/advanced/schema'
-import { createEditor } from '@mfsv-rte/core'
-import { basic } from '@mfsv-rte/core/presets'
-import '@mfsv-rte/kit/style.css'
-import { mountToolbar } from '@mfsv-rte/kit'
+import { advancedSchema } from '@writeon/advanced/schema'
+import { createEditor } from '@writeon/core'
+import { basic } from '@writeon/core/presets'
+import '@writeon/kit/style.css'
+import { mountToolbar } from '@writeon/kit'
 
 // <div class="rte-root">
 //   <div id="toolbar"></div>
@@ -23,5 +23,5 @@ const editor = createEditor({
 mountToolbar(toolbarHost, editor)
 
 // The advanced UI and its behaviour come in a separate chunk.
-const { mountAdvanced } = await import('@mfsv-rte/kit/advanced')
+const { mountAdvanced } = await import('@writeon/kit/advanced')
 mountAdvanced(root, editor, { slash: true })

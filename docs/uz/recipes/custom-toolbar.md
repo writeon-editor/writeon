@@ -1,10 +1,10 @@
 ---
-source: 5ff4452c
+source: fe83fa84
 ---
 
 # O'z toolbar'ingiz
 
-Kit (tayyor to'plam) majburiy emas. `@mfsv-rte/ui` bilan klaviatura qo'llab-quvvatlashi va ARIA saqlanib qoladi, markup'ni esa o'zingiz yozasiz, masalan Tailwind bilan:
+Kit (tayyor to'plam) majburiy emas. `@writeon/ui` bilan klaviatura qo'llab-quvvatlashi va ARIA saqlanib qoladi, markup'ni esa o'zingiz yozasiz, masalan Tailwind bilan:
 
 <<< @/snippets/l10n/uz/headless-react.tsx
 

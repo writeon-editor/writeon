@@ -1,10 +1,10 @@
-import type { DocJSON } from '@mfsv-rte/core'
+import type { DocJSON } from '@writeon/core'
 
 export const sampleDoc: DocJSON = {
   type: 'doc',
   schemaVersion: 1,
   content: [
-    { type: 'heading', attrs: { level: 1 }, content: [{ type: 'text', text: 'mfsv-rte sinovi' }] },
+    { type: 'heading', attrs: { level: 1 }, content: [{ type: 'text', text: 'Writeon sinovi' }] },
     {
       type: 'paragraph',
       content: [
@@ -17,7 +17,10 @@ export const sampleDoc: DocJSON = {
           type: 'text',
           text: 'Repo',
           marks: [
-            { type: 'link', attrs: { href: 'https://github.com/mfsv-rte/mfsv-rte', title: null } },
+            {
+              type: 'link',
+              attrs: { href: 'https://github.com/writeon-editor/writeon', title: null },
+            },
           ],
         },
         { type: 'text', text: '.' },

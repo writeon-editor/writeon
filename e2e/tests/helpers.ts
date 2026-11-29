@@ -1,5 +1,5 @@
-import type { DocJSON } from '@mfsv-rte/core'
 import { expect, type Locator, type Page } from '@playwright/test'
+import type { DocJSON } from '@writeon/core'
 
 /** Open the fixture, optionally with a document, and wait for the kit. */
 export async function open(page: Page, doc?: DocJSON): Promise<Locator> {

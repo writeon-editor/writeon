@@ -1,4 +1,4 @@
-import { applyProps, type ElementProps, type Menu } from '@mfsv-rte/ui'
+import { applyProps, type ElementProps, type Menu } from '@writeon/ui'
 import { type IconName, icons } from './icons'
 
 const SVG = 'http://www.w3.org/2000/svg'

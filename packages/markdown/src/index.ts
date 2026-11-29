@@ -3,7 +3,7 @@
  * extensible with your own rules.
  *
  * @packageDocumentation
- * @module @mfsv-rte/markdown
+ * @module @writeon/markdown
  */
 
 export type { FromMarkdownOptions, MarkdownParseContext, MarkdownRule } from './parse'

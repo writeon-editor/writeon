@@ -1,4 +1,4 @@
-import { createSchema, type Extension } from '@mfsv-rte/core/extension'
+import { createSchema, type Extension } from '@writeon/core/extension'
 import type { Schema } from 'prosemirror-model'
 
 const cache = new WeakMap<readonly Extension[], Schema>()

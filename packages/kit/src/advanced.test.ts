@@ -1,10 +1,11 @@
 // @vitest-environment jsdom
-import type { UploadFn } from '@mfsv-rte/advanced'
-import { advancedSchema } from '@mfsv-rte/advanced/schema'
-import { createEditor, type DocJSON, type Editor } from '@mfsv-rte/core'
-import { basic } from '@mfsv-rte/core/presets'
-import uz from '@mfsv-rte/ui/locales/uz'
+
 import { act, render } from '@testing-library/react'
+import type { UploadFn } from '@writeon/advanced'
+import { advancedSchema } from '@writeon/advanced/schema'
+import { createEditor, type DocJSON, type Editor } from '@writeon/core'
+import { basic } from '@writeon/core/presets'
+import uz from '@writeon/ui/locales/uz'
 import { createElement } from 'react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { createApp, h, nextTick } from 'vue'
@@ -177,7 +178,7 @@ describe('mountAdvanced', () => {
     expect(items).toContain('Upload from device')
     expect(items).toContain('Add by address')
 
-    const { uploadImages } = await import('@mfsv-rte/advanced')
+    const { uploadImages } = await import('@writeon/advanced')
     uploadImages(editor, [new File(['<svg/>'], 'logo.svg', { type: 'image/svg+xml' })])
     await tick()
     const alert = root.querySelector('.rte-alert') as HTMLElement

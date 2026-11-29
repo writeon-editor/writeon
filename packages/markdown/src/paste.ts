@@ -3,10 +3,10 @@
  * loads lazily.
  *
  * @packageDocumentation
- * @module @mfsv-rte/markdown/paste
+ * @module @writeon/markdown/paste
  */
 
-import { defineExtension, type Extension } from '@mfsv-rte/core/extension'
+import { defineExtension, type Extension } from '@writeon/core/extension'
 import { Slice } from 'prosemirror-model'
 import { Plugin } from 'prosemirror-state'
 
@@ -42,7 +42,7 @@ export interface MarkdownPasteOptions {
   /**
    * When to load the parser: on the editor's first focus (default), right
    * away, or never on its own (call nothing; pastes stay plain until another
-   * import of `@mfsv-rte/markdown` loads it).
+   * import of `@writeon/markdown` loads it).
    */
   preload?: 'focus' | 'now' | false
 }
@@ -58,7 +58,7 @@ export interface MarkdownPasteOptions {
  *
  * @example
  * ```ts
- * import { markdownPaste } from '@mfsv-rte/markdown/paste'
+ * import { markdownPaste } from '@writeon/markdown/paste'
  * createEditor({ extensions: [...basic(), markdownPaste()], label: 'Text' })
  * ```
  */

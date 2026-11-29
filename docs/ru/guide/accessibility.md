@@ -1,5 +1,5 @@
 ---
-source: 4e3edc11
+source: b3ddeae9
 ---
 
 # Доступность
@@ -14,7 +14,7 @@ source: 4e3edc11
 
 ## UI-контроллеры
 
-Всё в `@mfsv-rte/ui` и построенный на нём kit (готовый набор интерфейса) следуют WAI-ARIA Authoring Practices:
+Всё в `@writeon/ui` и построенный на нём kit (готовый набор интерфейса) следуют WAI-ARIA Authoring Practices:
 
 | Контроллер             | Паттерн                         | Клавиатура                                                   |
 | ---------------------- | ------------------------------- | ------------------------------------------------------------ |
@@ -34,10 +34,10 @@ source: 4e3edc11
 
 ## Переводы
 
-Тексты интерфейса по умолчанию на английском. В комплект входят `@mfsv-rte/ui/locales/uz` и `@mfsv-rte/ui/locales/ru`; передайте их в `messages` или переопределите отдельные тексты:
+Тексты интерфейса по умолчанию на английском. В комплект входят `@writeon/ui/locales/uz` и `@writeon/ui/locales/ru`; передайте их в `messages` или переопределите отдельные тексты:
 
 ```ts
-import uz from '@mfsv-rte/ui/locales/uz'
+import uz from '@writeon/ui/locales/uz'
 
 createToolbar(editor, { items, messages: uz })
 createToolbar(editor, { items, messages: { bold: 'Strong' } })

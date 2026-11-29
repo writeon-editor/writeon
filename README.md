@@ -1,4 +1,4 @@
-# mfsv-rte
+# Writeon
 
 Framework-agnostic, headless, accessible rich text editor built on ProseMirror.
 
@@ -8,7 +8,7 @@ Framework-agnostic, headless, accessible rich text editor built on ProseMirror.
 - **Framework-agnostic** — plain TypeScript core with thin React and Vue adapters.
 - **Accessible** — WCAG 2.2 AA is a design goal, not an afterthought.
 - **Small** — tree-shakable functions; advanced features load lazily.
-- **Safe** — `@mfsv-rte/server` validates and sanitizes documents on the backend.
+- **Safe** — `@writeon/server` validates and sanitizes documents on the backend.
 
 ## Documentation
 
@@ -21,12 +21,19 @@ pnpm docs:build   # also writes llms.txt, llms-full.txt and a .md copy of every 
 
 ## Examples
 
-Two playgrounds with Tailwind CSS: a toolbar with ARIA toolbar semantics, live `DocJSON`, and the HTML that `@mfsv-rte/server` would produce. Both use the library sources directly, so library edits show up instantly.
+Two playgrounds with Tailwind CSS: a toolbar with ARIA toolbar semantics, live `DocJSON`, and the HTML that `@writeon/server` would produce. Both use the library sources directly, so library edits show up instantly.
 
 ```sh
 pnpm --filter example-react dev   # http://localhost:5181
 pnpm --filter example-vue dev     # http://localhost:5182
 ```
+
+## Name
+
+The project's name is in [`brand.json`](./brand.json). The docs read it from there; npm scopes
+and import paths cannot, so `pnpm rebrand` writes it everywhere else: move the current name to
+`"previous"`, set the new one, run `pnpm rebrand` and `pnpm install`. `pnpm check` fails while a
+previous name is still used anywhere.
 
 ## Author
 
@@ -38,7 +45,7 @@ pnpm --filter example-vue dev     # http://localhost:5182
 
 ## Development
 
-Working on mfsv-rte itself requires Node.js 20.19+ and pnpm (version pinned in `package.json`). Apps that use the packages can install them with any package manager (npm, pnpm, yarn, bun).
+Working on Writeon itself requires Node.js 20.19+ and pnpm (version pinned in `package.json`). Apps that use the packages can install them with any package manager (npm, pnpm, yarn, bun).
 
 ```sh
 pnpm install

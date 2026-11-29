@@ -5,11 +5,11 @@
  * server.
  *
  * @packageDocumentation
- * @module @mfsv-rte/advanced/schema
+ * @module @writeon/advanced/schema
  */
 
-import { isAllowedUrl } from '@mfsv-rte/core'
-import { defineExtension, type Extension } from '@mfsv-rte/core/extension'
+import { isAllowedUrl } from '@writeon/core'
+import { defineExtension, type Extension } from '@writeon/core/extension'
 import type { DOMOutputSpec, Node as PMNode } from 'prosemirror-model'
 
 const LANGUAGE = /^[a-zA-Z0-9+#._-]{1,32}$/
@@ -17,7 +17,7 @@ const LANGUAGE = /^[a-zA-Z0-9+#._-]{1,32}$/
 function validateLanguage(value: unknown): void {
   if (value !== null && (typeof value !== 'string' || !LANGUAGE.test(value))) {
     throw new RangeError(
-      '[mfsv-rte] codeBlock language must be null or a short identifier like "ts"',
+      '[writeon] codeBlock language must be null or a short identifier like "ts"',
     )
   }
 }
@@ -69,7 +69,7 @@ function validateDimension(value: unknown): void {
     value !== null &&
     (!Number.isInteger(value) || (value as number) < 1 || (value as number) > 20000)
   ) {
-    throw new RangeError('[mfsv-rte] image width/height must be null or a whole number of pixels')
+    throw new RangeError('[writeon] image width/height must be null or a whole number of pixels')
   }
 }
 
@@ -81,7 +81,7 @@ function dimension(element: HTMLElement, name: 'width' | 'height'): number | nul
 function validateSpan(value: unknown): void {
   if (!Number.isInteger(value) || (value as number) < 1 || (value as number) > 1000) {
     throw new RangeError(
-      '[mfsv-rte] table cell colspan/rowspan must be a whole number from 1 to 1000',
+      '[writeon] table cell colspan/rowspan must be a whole number from 1 to 1000',
     )
   }
 }
@@ -92,7 +92,7 @@ function validateColwidth(value: unknown): void {
     (Array.isArray(value) &&
       value.every((w) => w === 0 || (Number.isInteger(w) && w > 0 && w <= 10000)))
   if (!ok)
-    throw new RangeError('[mfsv-rte] table cell colwidth must be null or a list of pixel widths')
+    throw new RangeError('[writeon] table cell colwidth must be null or a list of pixel widths')
 }
 
 // Attribute names and roles follow prosemirror-tables, which the behaviour uses.
@@ -141,7 +141,7 @@ const isMentionPart = (value: unknown): value is string =>
 function validateMentionPart(value: unknown): void {
   if (!isMentionPart(value)) {
     throw new RangeError(
-      '[mfsv-rte] mention id and label must be non-empty strings of up to 200 characters',
+      '[writeon] mention id and label must be non-empty strings of up to 200 characters',
     )
   }
 }
@@ -157,7 +157,7 @@ export interface AdvancedSchemaOptions {
  * code blocks, images, tables and mentions. Add it to `createEditor()` so documents that use these nodes
  * load and display everywhere (in basic mode the content stays visible and
  * its text editable), then turn on the behaviour with
- * `editor.enable(() => import('@mfsv-rte/advanced'))`. Small, always loaded.
+ * `editor.enable(() => import('@writeon/advanced'))`. Small, always loaded.
  *
  * Use the same list on the server: `validate(doc, { extensions: [...basic(), advancedSchema()] })`.
  */
@@ -233,7 +233,7 @@ export const advancedSchema: (options?: AdvancedSchemaOptions) => Extension =
             src: {
               validate: (value: unknown) => {
                 if (!isAllowedImageSrc(value, imageOptions)) {
-                  throw new RangeError('[mfsv-rte] image src must be an http(s) or relative URL')
+                  throw new RangeError('[writeon] image src must be an http(s) or relative URL')
                 }
               },
             },

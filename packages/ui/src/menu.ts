@@ -1,5 +1,5 @@
-import type { Command, Editor } from '@mfsv-rte/core'
-import { setHeading, setParagraph } from '@mfsv-rte/core/commands'
+import type { Command, Editor } from '@writeon/core'
+import { setHeading, setParagraph } from '@writeon/core/commands'
 import { type Messages, resolveMessages } from './messages'
 import type { ElementProps, UIEvent } from './props'
 import { format } from './toolbar'
@@ -277,7 +277,7 @@ export function createMenu(editor: Editor, options: MenuOptions): Menu {
     }),
     getItemProps(id) {
       const item = byId.get(id)
-      if (!item) throw new Error(`[mfsv-rte] Unknown menu item "${id}".`)
+      if (!item) throw new Error(`[writeon] Unknown menu item "${id}".`)
       const enabled = state.enabled[id] === true
       const choice = item.isActive !== undefined
       return {

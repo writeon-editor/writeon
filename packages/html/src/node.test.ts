@@ -1,5 +1,5 @@
 // Plain Node: toHTML must work without a DOM; fromHTML must explain what it needs.
-import { basic } from '@mfsv-rte/core/presets'
+import { basic } from '@writeon/core/presets'
 import { describe, expect, it } from 'vitest'
 import { fromHTML, toHTML } from './index'
 

@@ -15,8 +15,8 @@
   },
   "dependencies": {
     "@floating-ui/dom": "1.7.4",
-    "@mfsv-rte/advanced": "workspace:*",
-    "@mfsv-rte/core": "workspace:*",
-    "@mfsv-rte/ui": "workspace:*"
+    "@writeon/advanced": "workspace:*",
+    "@writeon/core": "workspace:*",
+    "@writeon/ui": "workspace:*"
   }
 }

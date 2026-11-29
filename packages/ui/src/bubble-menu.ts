@@ -1,4 +1,4 @@
-import type { Editor } from '@mfsv-rte/core'
+import type { Editor } from '@writeon/core'
 import { matchesShortcut } from './platform'
 import type { ElementProps, UIEvent } from './props'
 

@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
-import type { DocJSON, NodeJSON } from '@mfsv-rte/core'
-import { basic } from '@mfsv-rte/core/presets'
+import type { DocJSON, NodeJSON } from '@writeon/core'
+import { basic } from '@writeon/core/presets'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { fromHTML, toHTML } from './index'
 

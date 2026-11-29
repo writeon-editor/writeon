@@ -1,10 +1,10 @@
 // @vitest-environment jsdom
 // Advanced nodes through every format: HTML, server validation, Markdown.
-import type { DocJSON, NodeJSON } from '@mfsv-rte/core'
-import { basic } from '@mfsv-rte/core/presets'
-import { fromHTML, toHTML } from '@mfsv-rte/html'
-import { fromMarkdown, toMarkdown } from '@mfsv-rte/markdown'
-import { validate } from '@mfsv-rte/server'
+import type { DocJSON, NodeJSON } from '@writeon/core'
+import { basic } from '@writeon/core/presets'
+import { fromHTML, toHTML } from '@writeon/html'
+import { fromMarkdown, toMarkdown } from '@writeon/markdown'
+import { validate } from '@writeon/server'
 import { describe, expect, it } from 'vitest'
 import { advancedSchema } from './schema'
 

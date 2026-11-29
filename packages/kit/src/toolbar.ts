@@ -1,4 +1,4 @@
-import type { Editor } from '@mfsv-rte/core'
+import type { Editor } from '@writeon/core'
 import {
   applyProps,
   basicBlockTypeItems,
@@ -12,13 +12,13 @@ import {
   type Messages,
   mergeElementProps,
   resolveMessages,
-} from '@mfsv-rte/ui'
+} from '@writeon/ui'
 import { el, hasIcon, icon, menuView } from './dom'
 import { registerHost, type ToolbarHost } from './registry'
 
 /** Options for `mountToolbar()`. */
 export interface KitToolbarOptions {
-  /** UI texts, e.g. `uz` from `@mfsv-rte/ui/locales/uz`. Default English. */
+  /** UI texts, e.g. `uz` from `@writeon/ui/locales/uz`. Default English. */
   messages?: Partial<Messages>
   /** Show the "Text style" menu (paragraph, headings). Default true. */
   blockTypes?: boolean
@@ -48,12 +48,12 @@ let counter = 0
 /**
  * Mount the default kit's toolbar into `target`: undo/redo, text style menu,
  * marks, lists, quote, clear formatting and link, with tooltips. Built on
- * `@mfsv-rte/ui`, so it has the same keyboard support and ARIA. Styles come
- * from `@mfsv-rte/kit/style.css`.
+ * `@writeon/ui`, so it has the same keyboard support and ARIA. Styles come
+ * from `@writeon/kit/style.css`.
  *
  * @example
  * ```ts
- * import '@mfsv-rte/kit/style.css'
+ * import '@writeon/kit/style.css'
  * const toolbar = mountToolbar(document.querySelector('#toolbar'), editor, { messages: uz })
  * ```
  */

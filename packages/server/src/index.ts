@@ -3,7 +3,7 @@
  * and limits, `toSafeHTML` renders it to safe HTML.
  *
  * @packageDocumentation
- * @module @mfsv-rte/server
+ * @module @writeon/server
  */
 
 export type { ToSafeHTMLOptions } from './render'

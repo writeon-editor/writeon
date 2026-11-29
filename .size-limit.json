@@ -17,42 +17,42 @@
     "gzip": true
   },
   {
-    "name": "@mfsv-rte/react (adapter incl. UI hooks)",
+    "name": "@writeon/react (adapter incl. UI hooks)",
     "path": "packages/react/dist/index.js",
     "import": "{ useEditor, useEditorState, EditorContent, useToolbar, useLinkPopover, useMenu, useTooltip, useImageDialog, useBubbleMenu, useSuggestionMenu, mergeProps }",
-    "ignore": ["react", "@mfsv-rte/core", "@mfsv-rte/ui"],
+    "ignore": ["react", "@writeon/core", "@writeon/ui"],
     "limit": "2 KB",
     "gzip": true
   },
   {
-    "name": "@mfsv-rte/vue (adapter incl. UI hooks)",
+    "name": "@writeon/vue (adapter incl. UI hooks)",
     "path": "packages/vue/dist/index.js",
     "import": "{ useEditor, useEditorState, EditorContent, useToolbar, useLinkPopover, useMenu, useTooltip, useImageDialog, useBubbleMenu, useSuggestionMenu }",
-    "ignore": ["vue", "@mfsv-rte/core", "@mfsv-rte/ui"],
+    "ignore": ["vue", "@writeon/core", "@writeon/ui"],
     "limit": "2 KB",
     "gzip": true
   },
   {
-    "name": "@mfsv-rte/ui (all controllers + basic items)",
+    "name": "@writeon/ui (all controllers + basic items)",
     "path": "packages/ui/dist/index.js",
     "import": "{ createToolbar, basicToolbarItems, createLinkPopover, createMenu, basicBlockTypeItems, createTooltip, createImageDialog, createBubbleMenu, createSuggestionMenu, filterSuggestions, mergeElementProps }",
-    "ignore": ["@mfsv-rte/core"],
+    "ignore": ["@writeon/core"],
     "limit": "9 KB",
     "gzip": true
   },
   {
-    "name": "@mfsv-rte/ui/locales/uz",
+    "name": "@writeon/ui/locales/uz",
     "path": "packages/ui/dist/locales/uz.js",
     "limit": "1 KB",
     "gzip": true
   },
   {
-    "name": "@mfsv-rte/html toHTML (SSR / server render)",
+    "name": "@writeon/html toHTML (SSR / server render)",
     "path": "packages/html/dist/index.js",
     "import": "{ toHTML }",
     "ignore": [
-      "@mfsv-rte/core",
-      "@mfsv-rte/core/extension",
+      "@writeon/core",
+      "@writeon/core/extension",
       "prosemirror-model",
       "prosemirror-state"
     ],
@@ -60,12 +60,12 @@
     "gzip": true
   },
   {
-    "name": "@mfsv-rte/html fromHTML + toHTML",
+    "name": "@writeon/html fromHTML + toHTML",
     "path": "packages/html/dist/index.js",
     "import": "{ fromHTML, toHTML }",
     "ignore": [
-      "@mfsv-rte/core",
-      "@mfsv-rte/core/extension",
+      "@writeon/core",
+      "@writeon/core/extension",
       "prosemirror-model",
       "prosemirror-state"
     ],
@@ -73,12 +73,12 @@
     "gzip": true
   },
   {
-    "name": "@mfsv-rte/markdown (fromMarkdown + toMarkdown, incl. marked)",
+    "name": "@writeon/markdown (fromMarkdown + toMarkdown, incl. marked)",
     "path": "packages/markdown/dist/index.js",
     "import": "{ fromMarkdown, toMarkdown }",
     "ignore": [
-      "@mfsv-rte/core",
-      "@mfsv-rte/core/extension",
+      "@writeon/core",
+      "@writeon/core/extension",
       "prosemirror-model",
       "prosemirror-state"
     ],
@@ -86,12 +86,12 @@
     "gzip": true
   },
   {
-    "name": "@mfsv-rte/html officePaste",
+    "name": "@writeon/html officePaste",
     "path": "packages/html/dist/index.js",
     "import": "{ officePaste }",
     "ignore": [
-      "@mfsv-rte/core",
-      "@mfsv-rte/core/extension",
+      "@writeon/core",
+      "@writeon/core/extension",
       "prosemirror-model",
       "prosemirror-state"
     ],
@@ -99,12 +99,12 @@
     "gzip": true
   },
   {
-    "name": "@mfsv-rte/markdown/paste (incl. its lazy parser chunk, excl. marked)",
+    "name": "@writeon/markdown/paste (incl. its lazy parser chunk, excl. marked)",
     "path": "packages/markdown/dist/paste.js",
     "import": "{ markdownPaste }",
     "ignore": [
-      "@mfsv-rte/core",
-      "@mfsv-rte/core/extension",
+      "@writeon/core",
+      "@writeon/core/extension",
       "prosemirror-model",
       "prosemirror-state",
       "marked"
@@ -113,12 +113,12 @@
     "gzip": true
   },
   {
-    "name": "@mfsv-rte/advanced/schema (always loaded)",
+    "name": "@writeon/advanced/schema (always loaded)",
     "path": "packages/advanced/dist/schema.js",
     "import": "{ advancedSchema }",
     "ignore": [
-      "@mfsv-rte/core",
-      "@mfsv-rte/core/extension",
+      "@writeon/core",
+      "@writeon/core/extension",
       "prosemirror-model",
       "prosemirror-state",
       "prosemirror-view",
@@ -130,12 +130,12 @@
     "gzip": true
   },
   {
-    "name": "@mfsv-rte/advanced/formatting (fonts, colours, alignment)",
+    "name": "@writeon/advanced/formatting (fonts, colours, alignment)",
     "path": "packages/advanced/dist/formatting.js",
     "import": "*",
     "ignore": [
-      "@mfsv-rte/core",
-      "@mfsv-rte/core/extension",
+      "@writeon/core",
+      "@writeon/core/extension",
       "prosemirror-model",
       "prosemirror-state",
       "prosemirror-view",
@@ -147,12 +147,12 @@
     "gzip": true
   },
   {
-    "name": "@mfsv-rte/advanced/embed (custom blocks)",
+    "name": "@writeon/advanced/embed (custom blocks)",
     "path": "packages/advanced/dist/embed.js",
     "import": "*",
     "ignore": [
-      "@mfsv-rte/core",
-      "@mfsv-rte/core/extension",
+      "@writeon/core",
+      "@writeon/core/extension",
       "prosemirror-model",
       "prosemirror-state",
       "prosemirror-view",
@@ -164,12 +164,12 @@
     "gzip": true
   },
   {
-    "name": "@mfsv-rte/advanced (loaded on demand)",
+    "name": "@writeon/advanced (loaded on demand)",
     "path": "packages/advanced/dist/index.js",
     "import": "*",
     "ignore": [
-      "@mfsv-rte/core",
-      "@mfsv-rte/core/extension",
+      "@writeon/core",
+      "@writeon/core/extension",
       "prosemirror-model",
       "prosemirror-state",
       "prosemirror-view",
@@ -183,18 +183,18 @@
     "gzip": true
   },
   {
-    "name": "@mfsv-rte/kit (toolbar + icons)",
+    "name": "@writeon/kit (toolbar + icons)",
     "path": "packages/kit/dist/index.js",
     "import": "{ mountToolbar }",
-    "ignore": ["@mfsv-rte/core", "@mfsv-rte/ui"],
+    "ignore": ["@writeon/core", "@writeon/ui"],
     "limit": "8 KB",
     "gzip": true
   },
   {
-    "name": "@mfsv-rte/kit/advanced (loaded on demand, incl. floating-ui)",
+    "name": "@writeon/kit/advanced (loaded on demand, incl. floating-ui)",
     "path": "packages/kit/dist/advanced.js",
     "import": "{ mountAdvanced }",
-    "ignore": ["@mfsv-rte/core", "@mfsv-rte/core/commands", "@mfsv-rte/ui", "@mfsv-rte/advanced"],
+    "ignore": ["@writeon/core", "@writeon/core/commands", "@writeon/ui", "@writeon/advanced"],
     "limit": "12 KB",
     "gzip": true
   }

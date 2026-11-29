@@ -29,7 +29,7 @@ The editor's content is a `DocJSON` value: a tree of nodes (paragraphs, headings
 An extension adds node or mark types to the schema, plus behaviour: keyboard shortcuts, input rules (Markdown-style shortcuts such as `## `), and ProseMirror plugins. Presets are just arrays of extensions:
 
 ```ts
-import { basic } from '@mfsv-rte/core/presets'
+import { basic } from '@writeon/core/presets'
 
 basic() // everything
 basic({ strike: false }) // without strikethrough
@@ -43,7 +43,7 @@ To write your own, see [Your own extension](../recipes/custom-extension).
 
 ## Commands change the document
 
-Commands are **factories**: `toggleBold()` returns a command, which you pass to `editor.run()`. Commands live in `@mfsv-rte/core/commands` and in the packages that add features.
+Commands are **factories**: `toggleBold()` returns a command, which you pass to `editor.run()`. Commands live in `@writeon/core/commands` and in the packages that add features.
 
 <<< @/snippets/commands.ts
 

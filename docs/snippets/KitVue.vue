@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import { advancedSchema } from '@mfsv-rte/advanced/schema'
-import { basic } from '@mfsv-rte/core/presets'
-import '@mfsv-rte/kit/style.css'
-import { Advanced, Toolbar } from '@mfsv-rte/kit/vue'
-import uz from '@mfsv-rte/ui/locales/uz'
-import { EditorContent, useEditor } from '@mfsv-rte/vue'
+import { advancedSchema } from '@writeon/advanced/schema'
+import { basic } from '@writeon/core/presets'
+import '@writeon/kit/style.css'
+import { Advanced, Toolbar } from '@writeon/kit/vue'
+import uz from '@writeon/ui/locales/uz'
+import { EditorContent, useEditor } from '@writeon/vue'
 
 const editor = useEditor({
   extensions: [...basic(), advancedSchema()],

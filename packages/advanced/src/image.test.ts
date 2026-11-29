@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
-import { createEditor, type DocJSON, type Editor, type NodeJSON } from '@mfsv-rte/core'
-import { basic } from '@mfsv-rte/core/presets'
+import { createEditor, type DocJSON, type Editor, type NodeJSON } from '@writeon/core'
+import { basic } from '@writeon/core/presets'
 import { NodeSelection } from 'prosemirror-state'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import {

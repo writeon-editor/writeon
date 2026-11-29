@@ -1,4 +1,4 @@
-import type { Command, Editor } from '@mfsv-rte/core'
+import type { Command, Editor } from '@writeon/core'
 import {
   clearFormatting,
   redo,
@@ -12,7 +12,7 @@ import {
   toggleStrike,
   toggleUnderline,
   undo,
-} from '@mfsv-rte/core/commands'
+} from '@writeon/core/commands'
 import { type Messages, resolveMessages } from './messages'
 import { format, type ToolbarItem } from './toolbar'
 
@@ -47,7 +47,7 @@ export interface BasicToolbarItemsOptions {
  *
  * @example
  * ```ts
- * import uz from '@mfsv-rte/ui/locales/uz'
+ * import uz from '@writeon/ui/locales/uz'
  * basicToolbarItems({ messages: uz, exclude: ['strike'] })
  * ```
  */

@@ -5,10 +5,10 @@
  * rte/advanced/schema`.
  *
  * @packageDocumentation
- * @module @mfsv-rte/advanced
+ * @module @writeon/advanced
  */
 
-import type { Extension } from '@mfsv-rte/core'
+import type { Extension } from '@writeon/core'
 import { codeBlock } from './code-block'
 import { table } from './table'
 import { taskList } from './task-list'
@@ -58,13 +58,13 @@ export { fetchUploader, presignedUploader } from './uploaders'
  * createEditor({ extensions: [...basic(), advancedSchema(), ...advanced()], label })
  * // or on demand, keeping the document, undo history and selection
  * createEditor({ extensions: [...basic(), advancedSchema()], label })
- * await editor.enable(() => import('@mfsv-rte/advanced'))
+ * await editor.enable(() => import('@writeon/advanced'))
  * ```
  */
 export function advanced(): Extension[] {
   return [taskList(), codeBlock(), table()]
 }
 
-/** The default export, so `editor.enable(() => import('@mfsv-rte/advanced'))` works. */
+/** The default export, so `editor.enable(() => import('@writeon/advanced'))` works. */
 const extensions: Extension[] = /* @__PURE__ */ advanced()
 export default extensions

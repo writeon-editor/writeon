@@ -21,9 +21,9 @@ function send(options: SendOptions, context: UploadContext): Promise<XMLHttpRequ
     }
     xhr.onload = () => {
       if (xhr.status >= 200 && xhr.status < 300) resolve(xhr)
-      else reject(new Error(`[mfsv-rte] Upload failed with HTTP ${xhr.status}.`))
+      else reject(new Error(`[writeon] Upload failed with HTTP ${xhr.status}.`))
     }
-    xhr.onerror = () => reject(new Error('[mfsv-rte] Upload failed: network error.'))
+    xhr.onerror = () => reject(new Error('[writeon] Upload failed: network error.'))
     xhr.onabort = () => reject(new DOMException('Upload aborted', 'AbortError'))
     if (context.signal.aborted) {
       reject(new DOMException('Upload aborted', 'AbortError'))
@@ -74,7 +74,7 @@ export function fetchUploader(options: FetchUploaderOptions): UploadFn {
     const json: unknown = JSON.parse(xhr.responseText)
     if (options.parse) return options.parse(json)
     const url = (json as { url?: unknown } | null)?.url
-    if (typeof url !== 'string') throw new Error('[mfsv-rte] Upload response has no "url" string.')
+    if (typeof url !== 'string') throw new Error('[writeon] Upload response has no "url" string.')
     return url
   }
 }

@@ -1,5 +1,5 @@
-import { basicBlockTypeItems, basicToolbarItems } from '@mfsv-rte/ui'
-import uz from '@mfsv-rte/ui/locales/uz'
+import { basicBlockTypeItems, basicToolbarItems } from '@writeon/ui'
+import uz from '@writeon/ui/locales/uz'
 import { advancedItems } from './advanced'
 
 /** The library's ready-made items, in Uzbek. Headings live in the block type menu instead. */

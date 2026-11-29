@@ -1,29 +1,29 @@
 {
-  "name": "@mfsv-rte/ui",
+  "name": "@writeon/ui",
   "version": "0.0.0",
-  "description": "Headless, accessible UI controllers (toolbar, link popover) for the mfsv-rte editor",
+  "description": "Headless, accessible UI controllers (toolbar, link popover) for the Writeon editor",
   "license": "MIT",
   "author": "Ma'ruf Sheraliyev (https://github.com/mfs1011)",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/mfsv-rte/mfsv-rte.git",
+    "url": "git+https://github.com/writeon-editor/writeon.git",
     "directory": "packages/ui"
   },
   "type": "module",
   "sideEffects": false,
   "exports": {
     ".": {
-      "@mfsv-rte/source": "./src/index.ts",
+      "@writeon/source": "./src/index.ts",
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
     "./locales/uz": {
-      "@mfsv-rte/source": "./src/locales/uz.ts",
+      "@writeon/source": "./src/locales/uz.ts",
       "types": "./dist/locales/uz.d.ts",
       "import": "./dist/locales/uz.js"
     },
     "./locales/ru": {
-      "@mfsv-rte/source": "./src/locales/ru.ts",
+      "@writeon/source": "./src/locales/ru.ts",
       "types": "./dist/locales/ru.d.ts",
       "import": "./dist/locales/ru.js"
     },
@@ -37,13 +37,13 @@
     "typecheck": "tsc -p tsconfig.json"
   },
   "devDependencies": {
-    "@mfsv-rte/advanced": "workspace:^",
-    "@mfsv-rte/core": "workspace:^",
+    "@writeon/advanced": "workspace:^",
+    "@writeon/core": "workspace:^",
     "prosemirror-model": "^1.25.13",
     "prosemirror-state": "^1.4.4",
     "prosemirror-view": "^1.44.0"
   },
   "peerDependencies": {
-    "@mfsv-rte/core": "workspace:^"
+    "@writeon/core": "workspace:^"
   }
 }

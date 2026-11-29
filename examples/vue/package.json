@@ -9,14 +9,14 @@
     "typecheck": "vue-tsc -p tsconfig.json"
   },
   "dependencies": {
-    "@mfsv-rte/advanced": "workspace:*",
-    "@mfsv-rte/core": "workspace:*",
-    "@mfsv-rte/html": "workspace:*",
-    "@mfsv-rte/kit": "workspace:*",
-    "@mfsv-rte/markdown": "workspace:*",
-    "@mfsv-rte/server": "workspace:*",
-    "@mfsv-rte/ui": "workspace:*",
-    "@mfsv-rte/vue": "workspace:*",
+    "@writeon/advanced": "workspace:*",
+    "@writeon/core": "workspace:*",
+    "@writeon/html": "workspace:*",
+    "@writeon/kit": "workspace:*",
+    "@writeon/markdown": "workspace:*",
+    "@writeon/server": "workspace:*",
+    "@writeon/ui": "workspace:*",
+    "@writeon/vue": "workspace:*",
     "example-shared": "workspace:*",
     "vue": "3.5.46"
   },

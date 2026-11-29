@@ -1,5 +1,5 @@
 ---
-source: 4806d1af
+source: 669bd992
 ---
 
 # Основные понятия
@@ -29,7 +29,7 @@ source: 4806d1af
 Extension (расширение) добавляет в schema (схему документа) типы node и mark, а также поведение: сочетания клавиш, правила ввода (сокращения в стиле Markdown, например `## `) и плагины ProseMirror. Preset'ы (готовые наборы) — это просто массивы extension'ов:
 
 ```ts
-import { basic } from '@mfsv-rte/core/presets'
+import { basic } from '@writeon/core/presets'
 
 basic() // everything
 basic({ strike: false }) // without strikethrough
@@ -43,7 +43,7 @@ basic({ link: { protocols: ['https'] } }) // https links only
 
 ## Command'ы изменяют документ
 
-Command'ы (команды) — это **фабрики**: `toggleBold()` возвращает command, который вы передаёте в `editor.run()`. Command'ы находятся в `@mfsv-rte/core/commands` и в пакетах, добавляющих возможности.
+Command'ы (команды) — это **фабрики**: `toggleBold()` возвращает command, который вы передаёте в `editor.run()`. Command'ы находятся в `@writeon/core/commands` и в пакетах, добавляющих возможности.
 
 <<< @/snippets/l10n/ru/commands.ts
 

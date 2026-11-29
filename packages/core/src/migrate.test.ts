@@ -35,7 +35,7 @@ describe('migrations', () => {
   })
 
   it('refuses documents from a newer release', () => {
-    expect(() => migrateDoc(doc(SCHEMA_VERSION + 1))).toThrow(/Update @mfsv-rte/)
+    expect(() => migrateDoc(doc(SCHEMA_VERSION + 1))).toThrow(/Update @writeon/)
   })
 
   it('refuses invalid versions and missing steps', () => {

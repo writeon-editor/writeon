@@ -1,6 +1,6 @@
-import type { Editor } from '@mfsv-rte/core'
-import { useToolbar } from '@mfsv-rte/react'
-import { basicToolbarItems } from '@mfsv-rte/ui'
+import type { Editor } from '@writeon/core'
+import { useToolbar } from '@writeon/react'
+import { basicToolbarItems } from '@writeon/ui'
 
 // All the basic buttons, without underline.
 const items = basicToolbarItems({ exclude: ['underline'] })

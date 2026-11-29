@@ -1,11 +1,11 @@
-# @mfsv-rte/vue
+# @writeon/vue
 
-Vue bindings for [mfsv-rte](../../README.md). Vue 3.3+.
+Vue bindings for [writeon](../../README.md). Vue 3.3+.
 
 ```vue
 <script setup lang="ts">
-import { EditorContent, useEditor, useEditorState } from '@mfsv-rte/vue'
-import { toggleBold } from '@mfsv-rte/core/commands'
+import { EditorContent, useEditor, useEditorState } from '@writeon/vue'
+import { toggleBold } from '@writeon/core/commands'
 import { extensions } from './editor-config' // basic(), defined once
 
 const props = defineProps<{ initial: DocJSON; readonly?: boolean }>()
@@ -44,7 +44,7 @@ The library ships no styles, but ProseMirror needs this rule to keep spaces and 
 
 ## Documentation
 
-- Guide, recipes and API reference: the mfsv-rte documentation site.
+- Guide, recipes and API reference: the Writeon documentation site.
 - **For AI coding assistants:** the whole documentation for this version is installed with the
-  package, in `node_modules/@mfsv-rte/core/llms-full.txt` (index: `llms.txt` next to it). Read it
+  package, in `node_modules/@writeon/core/llms-full.txt` (index: `llms.txt` next to it). Read it
   before writing editor code instead of guessing the API.

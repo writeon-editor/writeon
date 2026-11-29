@@ -3,7 +3,7 @@
  * configurable or switchable off.
  *
  * @packageDocumentation
- * @module @mfsv-rte/core/presets
+ * @module @writeon/core/presets
  */
 
 import {

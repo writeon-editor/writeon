@@ -2,10 +2,10 @@
  * Vue components for the default kit: `<Toolbar>` and `<Advanced>`.
  *
  * @packageDocumentation
- * @module @mfsv-rte/kit/vue
+ * @module @writeon/kit/vue
  */
 
-import type { Editor } from '@mfsv-rte/core'
+import type { Editor } from '@writeon/core'
 import {
   type DefineSetupFnComponent,
   defineComponent,

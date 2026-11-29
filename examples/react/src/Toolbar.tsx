@@ -1,4 +1,4 @@
-import type { Editor } from '@mfsv-rte/core'
+import type { Editor } from '@writeon/core'
 import {
   mergeProps,
   useImageDialog,
@@ -6,9 +6,9 @@ import {
   useMenu,
   useToolbar,
   useTooltip,
-} from '@mfsv-rte/react'
-import { displayShortcut } from '@mfsv-rte/ui'
-import uz from '@mfsv-rte/ui/locales/uz'
+} from '@writeon/react'
+import { displayShortcut } from '@writeon/ui'
+import uz from '@writeon/ui/locales/uz'
 import { pickImageFile, tableMenuItems } from 'example-shared/advanced'
 import {
   blockTypeItems,

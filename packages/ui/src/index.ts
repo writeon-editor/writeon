@@ -4,7 +4,7 @@
  * menu and suggestions. Renders nothing.
  *
  * @packageDocumentation
- * @module @mfsv-rte/ui
+ * @module @writeon/ui
  */
 
 export {

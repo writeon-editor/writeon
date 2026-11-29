@@ -2,7 +2,7 @@
  * Uzbek (Latin) messages for the UI controllers and the kit.
  *
  * @packageDocumentation
- * @module @mfsv-rte/ui/locales/uz
+ * @module @writeon/ui/locales/uz
  */
 
 import type { Messages } from '../messages'

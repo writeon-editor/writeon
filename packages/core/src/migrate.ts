@@ -30,18 +30,18 @@ export function runMigrations(
 ): DocJSON {
   const from = doc.schemaVersion ?? 1
   if (!Number.isInteger(from) || from < 1) {
-    throw new TypeError(`[mfsv-rte] Invalid schemaVersion: ${String(doc.schemaVersion)}.`)
+    throw new TypeError(`[writeon] Invalid schemaVersion: ${String(doc.schemaVersion)}.`)
   }
   if (from > target) {
     throw new RangeError(
-      `[mfsv-rte] This document uses format version ${from}, but this release only reads up to ` +
-        `version ${target}. Update @mfsv-rte/* to load it.`,
+      `[writeon] This document uses format version ${from}, but this release only reads up to ` +
+        `version ${target}. Update @writeon/* to load it.`,
     )
   }
   let content = doc.content
   for (let version = from; version < target; version++) {
     const migration = migrations[version]
-    if (!migration) throw new Error(`[mfsv-rte] Missing migration from version ${version}.`)
+    if (!migration) throw new Error(`[writeon] Missing migration from version ${version}.`)
     content = migration(content)
   }
   return { type: 'doc', schemaVersion: target, content }

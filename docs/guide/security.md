@@ -8,7 +8,7 @@ description: "Never trust editor output: validate documents on the server and re
 
 ## validate() and toSafeHTML()
 
-`@mfsv-rte/server` has both. Give it the same extensions as the editor:
+`@writeon/server` has both. Give it the same extensions as the editor:
 
 <<< @/snippets/server.ts
 

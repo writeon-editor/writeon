@@ -1,6 +1,6 @@
 ---
-'@mfsv-rte/kit': patch
-'@mfsv-rte/ui': patch
+'@writeon/kit': patch
+'@writeon/ui': patch
 ---
 
 Fixes found by the new browser tests:

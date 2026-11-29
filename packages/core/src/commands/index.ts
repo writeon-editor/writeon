@@ -3,7 +3,7 @@
  * lists, links, history.
  *
  * @packageDocumentation
- * @module @mfsv-rte/core/commands
+ * @module @writeon/core/commands
  */
 
 import { lift, setBlockType, toggleMark, wrapIn } from 'prosemirror-commands'

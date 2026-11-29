@@ -1,4 +1,4 @@
-import type { Command, Editor } from '@mfsv-rte/core'
+import type { Command, Editor } from '@writeon/core'
 import type { VirtualReference } from './bubble-menu'
 import { type Messages, resolveMessages } from './messages'
 import type { ElementProps } from './props'

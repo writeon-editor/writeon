@@ -1,7 +1,7 @@
 import { autoUpdate, computePosition, flip, offset, shift } from '@floating-ui/dom'
-import type { VirtualReference } from '@mfsv-rte/ui'
-import { basicToolbarItems } from '@mfsv-rte/ui'
-import uz from '@mfsv-rte/ui/locales/uz'
+import type { VirtualReference } from '@writeon/ui'
+import { basicToolbarItems } from '@writeon/ui'
+import uz from '@writeon/ui/locales/uz'
 
 /** What the bubble offers: inline formatting only. */
 export const bubbleItems = basicToolbarItems({ messages: uz }).filter((item) =>

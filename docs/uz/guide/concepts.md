@@ -1,5 +1,5 @@
 ---
-source: 4806d1af
+source: 669bd992
 ---
 
 # Asosiy tushunchalar
@@ -29,7 +29,7 @@ Muharrir kontenti `DocJSON` qiymatidir: node'lar (tugunlar: paragraflar, sarlavh
 Extension (kengaytma) schema'ga (sxemaga) node yoki mark turlarini qo'shadi, shuningdek xatti-harakat ham qo'shadi: tezkor tugmalar, input rule'lar (`## ` kabi Markdown uslubidagi qisqartmalar) va ProseMirror plaginlari. Preset'lar (tayyor to'plamlar) shunchaki extension'lar massividir:
 
 ```ts
-import { basic } from '@mfsv-rte/core/presets'
+import { basic } from '@writeon/core/presets'
 
 basic() // everything
 basic({ strike: false }) // without strikethrough
@@ -43,7 +43,7 @@ O'zingiznikini yozish uchun [O'z extension'ingiz](../recipes/custom-extension) s
 
 ## Command'lar hujjatni o'zgartiradi
 
-Command'lar (buyruqlar) **fabrika** funksiyalardir: `toggleBold()` command qaytaradi, uni `editor.run()`'ga berasiz. Command'lar `@mfsv-rte/core/commands`'da va yangi imkoniyat qo'shadigan paketlarda joylashgan.
+Command'lar (buyruqlar) **fabrika** funksiyalardir: `toggleBold()` command qaytaradi, uni `editor.run()`'ga berasiz. Command'lar `@writeon/core/commands`'da va yangi imkoniyat qo'shadigan paketlarda joylashgan.
 
 <<< @/snippets/l10n/uz/commands.ts
 

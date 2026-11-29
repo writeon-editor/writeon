@@ -1,5 +1,5 @@
-import type { Command } from '@mfsv-rte/core'
-import { defineExtension, type Extension } from '@mfsv-rte/core/extension'
+import type { Command } from '@writeon/core'
+import { defineExtension, type Extension } from '@writeon/core/extension'
 import { InputRule } from 'prosemirror-inputrules'
 import { Fragment, type Node as PMNode, type ResolvedPos } from 'prosemirror-model'
 import { liftListItem, sinkListItem, splitListItem, wrapInList } from 'prosemirror-schema-list'

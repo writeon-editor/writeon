@@ -4,7 +4,7 @@ import type { DocJSON } from './types'
 
 const VALIDATE_HINT =
   'Documents that come from outside the editor (a request body, an import, another app) ' +
-  'should go through validate() from @mfsv-rte/server first: it drops what the schema does not allow.'
+  'should go through validate() from @writeon/server first: it drops what the schema does not allow.'
 
 /**
  * Turn a `DocJSON` into a ProseMirror document of `schema`: migrates older
@@ -29,7 +29,7 @@ export function docFromJSON(schema: Schema, json: DocJSON): PMNode {
     !Array.isArray(json.content)
   ) {
     throw new TypeError(
-      '[mfsv-rte] Expected a DocJSON object ({ type: "doc", schemaVersion, content: [...] }). ' +
+      '[writeon] Expected a DocJSON object ({ type: "doc", schemaVersion, content: [...] }). ' +
         'Convert HTML or Markdown first with fromHTML() / fromMarkdown().',
     )
   }
@@ -51,13 +51,13 @@ function explain(error: unknown): Error {
   const missing = node ? `a "${node}" node` : mark ? `a "${mark}" mark` : null
   if (missing) {
     return new RangeError(
-      `[mfsv-rte] The document has ${missing}, but none of the extensions defines it. ` +
+      `[writeon] The document has ${missing}, but none of the extensions defines it. ` +
         'Add the extension that does to the same extensions array everywhere (editor, server, HTML/Markdown); ' +
-        'tables, task lists, code blocks, images and mentions come from advancedSchema() in @mfsv-rte/advanced/schema. ' +
+        'tables, task lists, code blocks, images and mentions come from advancedSchema() in @writeon/advanced/schema. ' +
         VALIDATE_HINT,
     )
   }
   return new RangeError(
-    `[mfsv-rte] The document does not fit the schema: ${message}. ${VALIDATE_HINT}`,
+    `[writeon] The document does not fit the schema: ${message}. ${VALIDATE_HINT}`,
   )
 }

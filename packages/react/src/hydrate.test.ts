@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
-import type { Editor } from '@mfsv-rte/core'
-import { basic } from '@mfsv-rte/core/presets'
-import { toHTML } from '@mfsv-rte/html'
+import type { Editor } from '@writeon/core'
+import { basic } from '@writeon/core/presets'
+import { toHTML } from '@writeon/html'
 import { act, createElement } from 'react'
 import { hydrateRoot } from 'react-dom/client'
 import { renderToString } from 'react-dom/server'
@@ -28,7 +28,7 @@ afterEach(() => {
   editor = null
 })
 
-describe('@mfsv-rte/react hydration', () => {
+describe('@writeon/react hydration', () => {
   it('hydrates server HTML without mismatch and hands the element to the editor', async () => {
     const html = toHTML(doc, { extensions })
     const container = document.createElement('div')

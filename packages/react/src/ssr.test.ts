@@ -1,6 +1,6 @@
 // Plain Node: server rendering must not touch the DOM.
-import { basic } from '@mfsv-rte/core/presets'
-import { toHTML } from '@mfsv-rte/html'
+import { basic } from '@writeon/core/presets'
+import { toHTML } from '@writeon/html'
 import { createElement } from 'react'
 import { renderToString } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
@@ -23,7 +23,7 @@ function App({ html }: { html?: string }) {
   )
 }
 
-describe('@mfsv-rte/react SSR', () => {
+describe('@writeon/react SSR', () => {
   it('renders on the server without a DOM', () => {
     expect(typeof document).toBe('undefined')
     expect(renderToString(createElement(App))).toBe(

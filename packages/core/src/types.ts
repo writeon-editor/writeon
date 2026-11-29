@@ -157,7 +157,7 @@ export interface Editor {
    *
    * @example
    * ```ts
-   * await editor.enable(() => import('@mfsv-rte/advanced'))
+   * await editor.enable(() => import('@writeon/advanced'))
    * ```
    */
   enable(source: EditorEnableSource): Promise<void>

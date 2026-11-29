@@ -3,8 +3,8 @@ import {
   toggleBlockquote,
   toggleBulletList,
   toggleOrderedList,
-} from '@mfsv-rte/core/commands'
-import { filterSuggestions, type SuggestionItem } from '@mfsv-rte/ui'
+} from '@writeon/core/commands'
+import { filterSuggestions, type SuggestionItem } from '@writeon/ui'
 import { loadedAdvanced } from './advanced'
 
 const basicCommands: SuggestionItem[] = [

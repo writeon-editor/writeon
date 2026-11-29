@@ -1,5 +1,5 @@
 /*
- * mfsv-rte default kit. Every rule has the specificity of one class (the
+ * Writeon default kit. Every rule has the specificity of one class (the
  * rest is inside :where()), so CSS resets such as Tailwind's preflight do
  * not undo it, and any rule of yours with a class overrides it. Theme through the
  * --rte-* variables on .rte-root; dark mode follows the system unless

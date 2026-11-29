@@ -1,4 +1,4 @@
-import type { Command, Editor } from '@mfsv-rte/core'
+import type { Command, Editor } from '@writeon/core'
 import { type Messages, resolveMessages } from './messages'
 import { ariaShortcut, displayShortcut } from './platform'
 import type { ElementProps, UIEvent } from './props'
@@ -197,7 +197,7 @@ export function createToolbar(editor: Editor, options: ToolbarOptions): Toolbar 
     }),
     getItemProps(id) {
       const item = byId.get(id)
-      if (!item) throw new Error(`[mfsv-rte] Unknown toolbar item "${id}".`)
+      if (!item) throw new Error(`[writeon] Unknown toolbar item "${id}".`)
       see(id)
       const isToggle = item.isActive !== undefined
       const pressed = state.active[id] === true

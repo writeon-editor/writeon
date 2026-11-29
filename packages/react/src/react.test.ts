@@ -1,8 +1,9 @@
 // @vitest-environment jsdom
-import type { Command, Editor } from '@mfsv-rte/core'
-import { toggleBold } from '@mfsv-rte/core/commands'
-import { basic } from '@mfsv-rte/core/presets'
+
 import { act, cleanup, fireEvent, render } from '@testing-library/react'
+import type { Command, Editor } from '@writeon/core'
+import { toggleBold } from '@writeon/core/commands'
+import { basic } from '@writeon/core/presets'
 import { AllSelection } from 'prosemirror-state'
 import { createElement, Fragment, StrictMode } from 'react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
@@ -53,7 +54,7 @@ afterEach(() => {
   renders = 0
 })
 
-describe('@mfsv-rte/react', () => {
+describe('@writeon/react', () => {
   it('mounts the editor with accessible semantics and passes props to the div', () => {
     const { getByTestId } = render(createElement(App))
     const wrapper = getByTestId('ed')

@@ -2,7 +2,7 @@
  * Russian messages for the UI controllers and the kit.
  *
  * @packageDocumentation
- * @module @mfsv-rte/ui/locales/ru
+ * @module @writeon/ui/locales/ru
  */
 
 import type { Messages } from '../messages'
