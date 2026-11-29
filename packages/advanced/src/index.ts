@@ -3,8 +3,24 @@ import { codeBlock } from './code-block'
 import { taskList } from './task-list'
 
 export { codeBlock, setCodeBlockLanguage, toggleCodeBlock } from './code-block'
-export { advancedSchema } from './schema'
+export type {
+  ImageAttrs,
+  ImageUploadErrorCode,
+  ImageUploadOptions,
+  UploadContext,
+  UploadFn,
+  UploadResult,
+} from './image'
+export { ImageUploadError, imageUpload, insertImage, updateImage, uploadImages } from './image'
+export type { AdvancedSchemaOptions, ImageSourceOptions } from './schema'
+export { advancedSchema, isAllowedImageSrc } from './schema'
 export { taskList, toggleTaskChecked, toggleTaskList } from './task-list'
+export type {
+  FetchUploaderOptions,
+  PresignedTarget,
+  PresignedUploaderOptions,
+} from './uploaders'
+export { fetchUploader, presignedUploader } from './uploaders'
 
 /**
  * All advanced behaviour. Pair it with `advancedSchema()` in `createEditor()`.

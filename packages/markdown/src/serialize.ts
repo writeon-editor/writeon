@@ -100,6 +100,14 @@ export function toMarkdown(doc: DocJSON, options: ToMarkdownOptions): string {
       }
       case 'horizontalRule':
         return '---'
+      case 'image': {
+        const src = String(node.attrs.src ?? '')
+        const alt = escapeText(String(node.attrs.alt ?? ''), false)
+        const title = node.attrs.title
+          ? ` "${String(node.attrs.title).replace(/["\\]/g, '\\$&')}"`
+          : ''
+        return `![${alt}](${linkDestination(src)}${title})`
+      }
       default:
         return node.isTextblock ? inline(node) : blocks(node)
     }

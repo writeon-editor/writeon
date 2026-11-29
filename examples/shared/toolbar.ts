@@ -26,6 +26,7 @@ export const icons: Record<string, string> = {
   clearFormatting: '⌫',
   taskList: '☑',
   codeBlock: '{ }',
+  image: '🖼',
 }
 
 /** A preview of each block type inside the menu. */

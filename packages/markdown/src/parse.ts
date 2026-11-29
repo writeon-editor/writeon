@@ -165,8 +165,10 @@ export function markdownToNode(
       case 'space':
       case 'def':
         return []
-      case 'paragraph':
-        return paragraph(context.inline(token.tokens ?? []))
+      case 'paragraph': {
+        const images = imagesOnly(token.tokens ?? [])
+        return images ?? paragraph(context.inline(token.tokens ?? []))
+      }
       case 'text':
         // Text directly inside a tight list item.
         return paragraph(token.tokens ? context.inline(token.tokens) : inline(token, []))
@@ -215,6 +217,33 @@ export function markdownToNode(
         return typeof generic.text === 'string' ? paragraph(lines(generic.text, [])) : []
       }
     }
+  }
+
+  // A paragraph holding only images (a common Markdown idiom) becomes image
+  // nodes when the schema has a block image; otherwise images become alt text.
+  function imagesOnly(tokens: readonly Token[]): PMNode[] | null {
+    const image = nodes.image
+    if (!image) return null
+    const found = tokens.filter((t) => t.type === 'image') as Tokens.Image[]
+    const rest = tokens.filter((t) => t.type !== 'image')
+    if (found.length === 0 || !rest.every((t) => t.type === 'text' && t.text.trim() === ''))
+      return null
+    const out: PMNode[] = []
+    for (const token of found) {
+      try {
+        const node = image.create({
+          src: decodeEntities(token.href),
+          // Empty alt reads as "not described yet", never as decorative by accident.
+          alt: token.text ? decodeEntities(token.text) : null,
+          title: token.title ? decodeEntities(token.title) : null,
+        })
+        node.check() // the schema decides which sources are safe
+        out.push(node)
+      } catch {
+        out.push(...paragraph(textNodes(decodeEntities(token.text), [])))
+      }
+    }
+    return out
   }
 
   function list(token: Tokens.List): PMNode[] {

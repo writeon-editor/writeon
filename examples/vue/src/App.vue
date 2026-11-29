@@ -20,9 +20,12 @@ const extensions = [...basic(), advancedSchema(), officePaste(), markdownPaste()
 const doc = shallowRef<DocJSON>(sampleDoc)
 const readOnly = ref(false)
 const advancedMode = ref<'off' | 'loading' | 'on'>('off')
+const uploadError = ref('')
 async function turnOnAdvanced(): Promise<void> {
   advancedMode.value = 'loading'
-  await enableAdvanced(editor)
+  await enableAdvanced(editor, (message) => {
+    uploadError.value = message
+  })
   advancedMode.value = 'on'
 }
 const importHTML = ref(sampleImportHTML)
@@ -90,6 +93,7 @@ const json = computed(() => JSON.stringify(doc.value, null, 2))
         class="prose prose-zinc dark:prose-invert max-w-none px-6 py-5 prose-headings:tracking-tight prose-a:text-emerald-700 dark:prose-a:text-emerald-400 prose-code:rounded prose-code:bg-zinc-100 dark:prose-code:bg-zinc-800 prose-code:px-1.5 prose-code:py-0.5 prose-code:font-normal prose-code:before:content-none prose-code:after:content-none [&_.ProseMirror]:min-h-64 [&_.ProseMirror]:outline-none"
       />
     </section>
+    <p role="alert" class="mt-2 min-h-5 text-sm text-red-600 dark:text-red-400">{{ uploadError }}</p>
 
     <section class="mt-6 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900">
       <h2 class="border-b border-zinc-200 dark:border-zinc-800 px-4 py-2 text-xs font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
