@@ -10,7 +10,7 @@ source: 07aeb3c9
 
 Обе функции есть в `@mfsv-rte/server`. Передайте ему те же extension'ы (расширения), что и редактору:
 
-<<< @/snippets/server.ts
+<<< @/snippets/l10n/ru/server.ts
 
 `validate()`:
 

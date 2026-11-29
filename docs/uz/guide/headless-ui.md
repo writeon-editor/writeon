@@ -14,13 +14,13 @@ source: f3bd4ded
 
 `applyProps(element, props)` prop getter natijasini DOM elementiga qo'llaydi; har bir o'zgarishdan keyin uni qayta chaqiring.
 
-<<< @/snippets/headless-vanilla.ts
+<<< @/snippets/l10n/uz/headless-vanilla.ts
 
 ## React va Vue
 
 Adapterlar har bir controller'ni framework props qaytaradigan hook'ga o'raydi (`useToolbar`, `useMenu`, `useLinkPopover`, `useTooltip`, `useImageDialog`, `useBubbleMenu`, `useSuggestionMenu`).
 
-<<< @/snippets/headless-react.tsx
+<<< @/snippets/l10n/uz/headless-react.tsx
 
 ## Joylashtirish
 

@@ -12,11 +12,11 @@ source: 06be299c
 
 ::: code-group
 
-<<< @/snippets/kit-react.tsx [React]
+<<< @/snippets/l10n/ru/kit-react.tsx [React]
 
-<<< @/snippets/KitVue.vue [Vue]
+<<< @/snippets/l10n/ru/KitVue.vue [Vue]
 
-<<< @/snippets/kit-vanilla.ts [Vanilla]
+<<< @/snippets/l10n/ru/kit-vanilla.ts [Vanilla]
 
 :::
 

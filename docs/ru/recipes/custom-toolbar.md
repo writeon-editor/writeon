@@ -6,7 +6,7 @@ source: 5ff4452c
 
 Kit (готовый набор интерфейса) необязателен. С `@mfsv-rte/ui` вы сохраняете поддержку клавиатуры и ARIA, а разметку пишете сами — например, на Tailwind:
 
-<<< @/snippets/headless-react.tsx
+<<< @/snippets/l10n/ru/headless-react.tsx
 
 Что даёт `getItemProps()`: `type="button"`, `aria-label`, `aria-pressed` для переключателей, `aria-keyshortcuts`, `disabled`, когда command (команду) здесь выполнить нельзя, перемещаемый (roving) `tabindex` и обработчики, которые сохраняют выделение в редакторе при нажатии кнопки.
 

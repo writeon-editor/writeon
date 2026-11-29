@@ -10,7 +10,7 @@ source: 07aeb3c9
 
 `@mfsv-rte/server`'da ikkalasi ham bor. Unga muharrirdagi extension'larning (kengaytmalarning) aynan o'zini bering:
 
-<<< @/snippets/server.ts
+<<< @/snippets/l10n/uz/server.ts
 
 `validate()`:
 

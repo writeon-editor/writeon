@@ -7,8 +7,15 @@ import { EditorContent, useEditor } from '@mfsv-rte/react'
 const extensions = basic()
 
 export function PostEditor({ doc }: { doc: DocJSON }) {
-  const editor = useEditor({ extensions, content: doc, label: 'Post' })
-  // Rendered on the server, so the text is visible before JavaScript runs.
-  // The editor takes over this element when it mounts.
-  return <EditorContent editor={editor} html={toHTML(doc, { extensions })} />
+  const editor = useEditor({
+    extensions,
+    content: doc,
+    label: 'Post',
+  })
+
+  // Rendered on the server: the text is visible before JavaScript
+  // runs. The editor takes over this element when it mounts.
+  const html = toHTML(doc, { extensions })
+
+  return <EditorContent editor={editor} html={html} />
 }

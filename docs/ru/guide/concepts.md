@@ -45,7 +45,7 @@ basic({ link: { protocols: ['https'] } }) // https links only
 
 Command'ы (команды) — это **фабрики**: `toggleBold()` возвращает command, который вы передаёте в `editor.run()`. Command'ы находятся в `@mfsv-rte/core/commands` и в пакетах, добавляющих возможности.
 
-<<< @/snippets/commands.ts
+<<< @/snippets/l10n/ru/commands.ts
 
 ## Состояние для интерфейса
 

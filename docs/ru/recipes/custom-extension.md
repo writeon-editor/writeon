@@ -6,7 +6,7 @@ source: 72f00448
 
 Extension (расширение) — это фабрика, созданная через `defineExtension()`. Этот пример добавляет mark (метку форматирования) для выделения цветом вместе с command (командой), сочетанием клавиш и правилом ввода в стиле Markdown:
 
-<<< @/snippets/custom-extension.ts
+<<< @/snippets/l10n/ru/custom-extension.ts
 
 Из чего состоит extension:
 

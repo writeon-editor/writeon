@@ -4,7 +4,7 @@ source: e6cbfb66
 
 # Saqlash va yuklash
 
-<<< @/snippets/saving.ts
+<<< @/snippets/l10n/uz/saving.ts
 
 ## onChange
 
