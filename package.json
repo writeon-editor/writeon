@@ -11,6 +11,8 @@
     "typecheck": "pnpm -r typecheck",
     "test": "vitest run",
     "test:watch": "vitest",
+    "docs:dev": "pnpm --filter docs dev",
+    "docs:build": "pnpm --filter docs build",
     "lint": "biome check .",
     "format": "biome check --write .",
     "size": "size-limit && node scripts/css-size.mjs",
