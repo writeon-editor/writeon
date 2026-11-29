@@ -41,12 +41,13 @@ pnpm install
 pnpm check        # lint, typecheck, test, build, bundle size
 ```
 
-| Command                     | What it does                            |
-| --------------------------- | --------------------------------------- |
-| `pnpm build`                | Build every package with tsdown         |
-| `pnpm test`                 | Run unit tests (Vitest)                 |
-| `pnpm typecheck`            | Type-check every package                |
-| `pnpm lint` / `pnpm format` | Check / fix lint and formatting (Biome) |
-| `pnpm size`                 | Check bundle size budgets (size-limit)  |
-| `pnpm docs:dev`             | Run the documentation site              |
-| `pnpm changeset`            | Describe a change for the next release  |
+| Command                     | What it does                                                                                                           |
+| --------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `pnpm build`                | Build every package with tsdown                                                                                        |
+| `pnpm test`                 | Run unit tests (Vitest)                                                                                                |
+| `pnpm e2e`                  | Browser tests: Chromium, Firefox, WebKit, phones (Playwright + axe); first `pnpm --filter e2e exec playwright install` |
+| `pnpm typecheck`            | Type-check every package                                                                                               |
+| `pnpm lint` / `pnpm format` | Check / fix lint and formatting (Biome)                                                                                |
+| `pnpm size`                 | Check bundle size budgets (size-limit)                                                                                 |
+| `pnpm docs:dev`             | Run the documentation site                                                                                             |
+| `pnpm changeset`            | Describe a change for the next release                                                                                 |

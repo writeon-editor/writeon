@@ -85,6 +85,10 @@ export function createToolbar(editor: Editor, options: ToolbarOptions): Toolbar 
   const orientation = options.orientation ?? 'horizontal'
   let preferredFocus: string | null = null
   const customIds = new Set<string>()
+  // Item ids in the order the UI asked for their props, which is DOM order.
+  // Until then, the built-in items' order.
+  const order: string[] = []
+  let refreshQueued = false
   let state = compute()
   const listeners = new Set<() => void>()
   let unsubscribeEditor: (() => void) | null = null
@@ -98,9 +102,13 @@ export function createToolbar(editor: Editor, options: ToolbarOptions): Toolbar 
     }
     const focusable = (id: string | null): boolean =>
       id !== null && (enabled[id] === true || customIds.has(id))
+    const candidates = [
+      ...order,
+      ...items.map((item) => item.id).filter((id) => !order.includes(id)),
+    ]
     const focusId = focusable(preferredFocus)
       ? preferredFocus
-      : (items.find((item) => enabled[item.id])?.id ?? null)
+      : (candidates.find((id) => focusable(id)) ?? null)
     return { active, enabled, focusId }
   }
 
@@ -132,6 +140,21 @@ export function createToolbar(editor: Editor, options: ToolbarOptions): Toolbar 
     else if (event.key === 'Home') next = 0
     else next = buttons.length - 1
     buttons[next]?.focus()
+  }
+
+  // The first render tells where custom items sit; the tab stop may move to
+  // one of them, so recompute once that render is done.
+  const see = (id: string): void => {
+    if (order.includes(id)) return
+    order.push(id)
+    if (refreshQueued) return
+    refreshQueued = true
+    queueMicrotask(() => {
+      refreshQueued = false
+      // Nobody renders it any more (and the editor may be gone): nothing to do.
+      if (listeners.size === 0 || !unsubscribeEditor) return
+      refresh()
+    })
   }
 
   const setPreferred = (id: string): void => {
@@ -175,6 +198,7 @@ export function createToolbar(editor: Editor, options: ToolbarOptions): Toolbar 
     getItemProps(id) {
       const item = byId.get(id)
       if (!item) throw new Error(`[mfsv-rte] Unknown toolbar item "${id}".`)
+      see(id)
       const isToggle = item.isActive !== undefined
       const pressed = state.active[id] === true
       const title =
@@ -207,6 +231,7 @@ export function createToolbar(editor: Editor, options: ToolbarOptions): Toolbar 
     },
     getCustomItemProps(id, props) {
       customIds.add(id)
+      see(id)
       const ownFocus = props.on.focus
       return {
         attrs: {

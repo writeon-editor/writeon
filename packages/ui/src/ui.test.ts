@@ -181,6 +181,33 @@ describe('toolbar', () => {
     expect((buttons.get('heading1') as HTMLButtonElement).tabIndex).toBe(-1)
   })
 
+  it('puts the first Tab stop on a custom item rendered before the built-in ones', async () => {
+    const { editor } = setup()
+    const toolbar = createToolbar(editor, {
+      items: basicToolbarItems({ exclude: ['undo', 'redo'] }),
+    })
+    // A custom item (like the kit's text style menu) first in the DOM.
+    const root = document.createElement('div')
+    document.body.append(root)
+    const custom = document.createElement('button')
+    root.append(custom)
+    const buttons = toolbar.items.map((item) => {
+      const button = document.createElement('button')
+      root.append(button)
+      return { id: item.id, button }
+    })
+    const render = () => {
+      applyProps(root, toolbar.getRootProps())
+      applyProps(custom, toolbar.getCustomItemProps('style', { attrs: {}, on: {} }))
+      for (const { id, button } of buttons) applyProps(button, toolbar.getItemProps(id))
+    }
+    subscriptions.push(toolbar.subscribe(render))
+    render()
+    await tick()
+    expect(custom.tabIndex).toBe(0)
+    expect(buttons.filter(({ button }) => button.tabIndex === 0)).toHaveLength(0)
+  })
+
   it('keeps the editor selection on mouse down', () => {
     const { editor } = setup()
     const toolbar = createToolbar(editor, { items: basicToolbarItems() })

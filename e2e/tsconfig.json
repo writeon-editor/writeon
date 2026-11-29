@@ -1,0 +1,10 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "isolatedDeclarations": false,
+    "declaration": false,
+    "types": ["node", "vite/client"]
+  },
+  "include": ["fixture/**/*.ts", "tests/**/*.ts", "*.ts"]
+}
