@@ -1,10 +1,17 @@
 import { baseKeymap } from 'prosemirror-commands'
 import { inputRules } from 'prosemirror-inputrules'
 import { keymap } from 'prosemirror-keymap'
-import { type MarkSpec, type NodeSpec, Schema } from 'prosemirror-model'
+import {
+  type DOMOutputSpec,
+  type MarkSpec,
+  type NodeSpec,
+  type Node as PMNode,
+  Schema,
+  type TagParseRule,
+} from 'prosemirror-model'
 import type { Plugin } from 'prosemirror-state'
 import { clearFormatting } from './commands'
-import type { Extension, ExtensionContext, ExtensionSpec } from './types'
+import type { Extension, ExtensionContext, ExtensionSpec, NodeAttribute } from './types'
 
 const DEFAULT_PRIORITY = 100
 
@@ -147,5 +154,93 @@ function buildSchema(all: readonly Extension[]): Schema {
       marks[key] = spec
     }
   }
+  for (const ext of all) {
+    for (const attribute of ext.spec.attributes ?? []) {
+      for (const type of attribute.types) {
+        const spec = nodes[type]
+        if (!spec) continue
+        claim('Attribute', `${type}.${attribute.name}`, ext.name)
+        if (spec.attrs?.[attribute.name]) {
+          throw new Error(
+            `[mfsv-rte] Extension "${ext.name}" adds attribute "${attribute.name}" to "${type}", which already has it.`,
+          )
+        }
+        nodes[type] = withAttribute(spec, attribute)
+      }
+    }
+  }
   return new Schema({ nodes, marks })
+}
+
+/** A node spec with one more attribute: stored, parsed from the DOM and rendered. */
+function withAttribute(spec: NodeSpec, attribute: NodeAttribute): NodeSpec {
+  const { name, validate } = attribute
+  const read = (element: HTMLElement): unknown => {
+    const value = attribute.parse(element)
+    return value === undefined || (validate && !validate(value)) ? attribute.default : value
+  }
+  return {
+    ...spec,
+    attrs: {
+      ...spec.attrs,
+      [name]: {
+        default: attribute.default,
+        ...(validate && {
+          validate: (value: unknown) => {
+            if (value !== attribute.default && !validate(value)) {
+              throw new RangeError(`[mfsv-rte] Invalid value for ${name}: ${JSON.stringify(value)}`)
+            }
+          },
+        }),
+      },
+    },
+    ...(spec.parseDOM && {
+      parseDOM: spec.parseDOM.map((rule): TagParseRule => {
+        const own = rule.getAttrs
+        return {
+          ...rule,
+          getAttrs: (element: HTMLElement) => {
+            const base = own ? own(element) : (rule.attrs ?? {})
+            if (base === false || base === null) return base
+            return { ...base, [name]: read(element) }
+          },
+        }
+      }),
+    }),
+    ...(spec.toDOM && {
+      toDOM: (node: PMNode) =>
+        addDOMAttrs(
+          (spec.toDOM as (n: PMNode) => DOMOutputSpec)(node),
+          attribute.render(node.attrs[name]),
+        ),
+    }),
+  }
+}
+
+/** Merge attributes into the outer element of an output spec (styles are joined). */
+function addDOMAttrs(
+  out: DOMOutputSpec,
+  extra: Readonly<Record<string, string>> | null,
+): DOMOutputSpec {
+  if (!extra) return out
+  if (Array.isArray(out)) {
+    const [tag, ...rest] = out as unknown[]
+    const first = rest[0]
+    const own =
+      first && typeof first === 'object' && !Array.isArray(first) && !('nodeType' in first)
+        ? (rest.shift() as Record<string, string>)
+        : {}
+    const merged: Record<string, string> = { ...own, ...extra }
+    if (own.style && extra.style)
+      merged.style = `${own.style.replace(/;?\s*$/, ';')} ${extra.style}`
+    return [tag, merged, ...rest] as unknown as DOMOutputSpec
+  }
+  const element = (out as { dom?: unknown }).dom ?? out
+  if (element && typeof (element as Element).setAttribute === 'function') {
+    for (const [key, value] of Object.entries(extra)) {
+      const previous = key === 'style' ? (element as Element).getAttribute('style') : null
+      ;(element as Element).setAttribute(key, previous ? `${previous}; ${value}` : value)
+    }
+  }
+  return out
 }

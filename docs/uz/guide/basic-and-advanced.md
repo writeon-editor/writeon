@@ -1,5 +1,5 @@
 ---
-source: 8906871d
+source: 6bb2bdbf
 ---
 
 # Oddiy va kengaytirilgan
@@ -36,6 +36,24 @@ createEditor({ extensions: [...basic(), advancedSchema(), ...advanced()], label:
 | Rasmlar            | `insertImage()`, `updateImage()`, `uploadImages()` | drop, paste va progress uchun `imageUpload()`           |
 | Jadvallar          | `insertTable()`, `addRowAfter()`, `mergeCells()`…  | Sukut bo'yicha sarlavha qatori bor; Tab kataklar orasida yuradi |
 | Mention'lar        | `insertMention({ id, label })`                     | Taklif menyusi bilan birga ishlating                    |
+
+## Shrift, rang va tekislash
+
+`@mfsv-rte/advanced/formatting` (taxminan 2 KB, schema kabi oldindan yuklanadi) dizayningiz ruxsat bergan qiymatlar bilan sozlanadigan uchta extension qo'shadi:
+
+| Extension | Nima saqlanadi | HTML'da |
+| --- | --- | --- |
+| `fontFamily({ fonts })` | `{ font: 'inter' }` mark'i, shuning uchun bitta paragrafda bir nechta shrift bo'lishi mumkin | `<span data-font style="font-family: …">` |
+| `textColor({ colors })` | `{ color: 'brand' }` mark'i | `<span data-color style="color: …">` |
+| `textAlign()` | paragraf va sarlavhalarda `align` (`null` = chap) | `style="text-align: …"`; `Mod-Shift-l/e/r` |
+
+<<< @/snippets/l10n/uz/formatting.ts
+
+- **Faqat id saqlanadi.** Sozlanmagan id schema'ga mos kelmaydi, shuning uchun `validate()` uni olib tashlaydi, `toHTML()` esa faqat `text-align`, `font-family` va `color`'ni qat'iy qiymatlar bilan yozadi.
+- **Joylashtirilgan matnda** `font-family` sizning shriftlaringizdan biri bilan boshlansa shrift, rang aynan sizniki bo'lsa rang, tekislash esa doim saqlanadi.
+- **Kontrast:** rang fonda (`background`, sukut bo'yicha oq) 4.5:1 dan past bo'lsa, `textColor()` ishlab chiqish paytida ogohlantiradi.
+- **Markdown**'da shrift va rang yo'q: `toMarkdown()` matnni ularsiz saqlaydi.
+- Menyular uchun `activeFontFamily(state)` va `activeTextColor(state)` joriy id'ni, `textAlignmentAt(state)` esa tekislashni beradi.
 
 ### Rasm manzillari
 

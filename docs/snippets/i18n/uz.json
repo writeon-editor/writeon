@@ -33,5 +33,9 @@
   "Never trust what the browser sends. It may not come from the editor at all.": "Brauzer yuborganiga hech qachon ishonmang. U umuman editordan kelmagan bo'lishi mumkin.",
   "Save the checked document, not the body. result.removed lists what was dropped (unknown nodes, javascript: links…).": "body'ni emas, tekshirilgan hujjatni saqlang. result.removed nima olib tashlanganini sanaydi (noma'lum node'lar, javascript: havolalar…).",
   "Your backend checks the type and size, signs a PUT for one object key and says where the file can be loaded from later.": "Backend'ingiz tur va hajmni tekshiradi, bitta object key uchun PUT'ni imzolaydi va faylni keyin qayerdan yuklash mumkinligini aytadi.",
-  "5 MB": "5 MB"
+  "5 MB": "5 MB",
+  "The values your design allows. Documents store only the ids.": "Dizayningiz ruxsat bergan qiymatlar. Hujjatlarda faqat id'lar saqlanadi.",
+  "On the selection, or on what is typed next.": "Belgilangan matnga yoki keyin yoziladigan matnga.",
+  "On the selected paragraphs and headings.": "Belgilangan paragraf va sarlavhalarga.",
+  "null removes the font or the colour.": "null shrift yoki rangni olib tashlaydi."
 }

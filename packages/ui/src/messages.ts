@@ -112,6 +112,20 @@ export interface Messages {
   mentions: string
   /** Name of the toolbar next to selected text. */
   selectionToolbar: string
+  /** Font family menu. */
+  fontFamily: string
+  /** The menu choice that removes the font (the editor's own). */
+  defaultFont: string
+  /** Text colour menu. */
+  textColor: string
+  /** The menu choice that removes the colour. */
+  defaultColor: string
+  /** Align left button. */
+  alignLeft: string
+  /** Center button. */
+  alignCenter: string
+  /** Align right button. */
+  alignRight: string
 }
 
 /** The built-in English messages. */
@@ -172,6 +186,13 @@ export const en: Messages = {
   commands: 'Commands',
   mentions: 'People',
   selectionToolbar: 'Selected text',
+  fontFamily: 'Font',
+  defaultFont: 'Default font',
+  textColor: 'Text color',
+  defaultColor: 'Default color',
+  alignLeft: 'Align left',
+  alignCenter: 'Center',
+  alignRight: 'Align right',
 }
 
 /** English with any given overrides. */

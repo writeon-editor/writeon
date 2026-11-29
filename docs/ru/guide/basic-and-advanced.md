@@ -1,5 +1,5 @@
 ---
-source: 8906871d
+source: 6bb2bdbf
 ---
 
 # Базовые и расширенные возможности
@@ -36,6 +36,24 @@ createEditor({ extensions: [...basic(), advancedSchema(), ...advanced()], label:
 | Изображения   | `insertImage()`, `updateImage()`, `uploadImages()` | `imageUpload()` для перетаскивания, вставки и прогресса |
 | Таблицы       | `insertTable()`, `addRowAfter()`, `mergeCells()`…  | Строка заголовка по умолчанию; Tab переключает ячейки   |
 | Mention'ы     | `insertMention({ id, label })`                     | Используйте вместе с меню подсказок                     |
+
+## Шрифт, цвет и выравнивание
+
+`@mfsv-rte/advanced/formatting` (около 2 КБ, загружается сразу, как и schema) добавляет три extension, которые настраиваются значениями, разрешёнными вашим дизайном:
+
+| Extension | Что хранится | В HTML |
+| --- | --- | --- |
+| `fontFamily({ fonts })` | mark `{ font: 'inter' }`, поэтому в одном абзаце могут быть разные шрифты | `<span data-font style="font-family: …">` |
+| `textColor({ colors })` | mark `{ color: 'brand' }` | `<span data-color style="color: …">` |
+| `textAlign()` | `align` у абзацев и заголовков (`null` — по левому краю) | `style="text-align: …"`; `Mod-Shift-l/e/r` |
+
+<<< @/snippets/l10n/ru/formatting.ts
+
+- **Хранятся только id.** Ненастроенный id не подходит к schema, поэтому `validate()` его удаляет, а `toHTML()` пишет только `text-align`, `font-family` и `color` со строго проверенными значениями.
+- **Во вставленном тексте** сохраняются шрифт, если его `font-family` начинается с одного из ваших, цвет, если он в точности один из ваших, и выравнивание.
+- **Контраст:** при разработке `textColor()` предупреждает, если у цвета контраст ниже 4.5:1 на фоне (`background`, по умолчанию белый).
+- **В Markdown** нет шрифтов и цветов: `toMarkdown()` сохраняет текст без них.
+- Для меню `activeFontFamily(state)` и `activeTextColor(state)` дают текущий id, а `textAlignmentAt(state)` — выравнивание.
 
 ### Адреса изображений
 

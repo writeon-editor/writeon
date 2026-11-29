@@ -65,6 +65,13 @@ const ru: Messages = {
   commands: 'Команды',
   mentions: 'Люди',
   selectionToolbar: 'Выделенный текст',
+  fontFamily: 'Шрифт',
+  defaultFont: 'Шрифт по умолчанию',
+  textColor: 'Цвет текста',
+  defaultColor: 'Цвет по умолчанию',
+  alignLeft: 'По левому краю',
+  alignCenter: 'По центру',
+  alignRight: 'По правому краю',
 }
 
 export default ru

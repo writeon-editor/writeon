@@ -22,6 +22,11 @@
       "types": "./dist/schema.d.ts",
       "import": "./dist/schema.js"
     },
+    "./formatting": {
+      "@mfsv-rte/source": "./src/formatting.ts",
+      "types": "./dist/formatting.d.ts",
+      "import": "./dist/formatting.js"
+    },
     "./package.json": "./package.json"
   },
   "files": [

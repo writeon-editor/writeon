@@ -1,5 +1,13 @@
 // The page the browser tests drive: the default kit with every feature, in
 // plain JavaScript. `window.rte` gives the tests the editor and a few hooks.
+import {
+  fontFamily,
+  setFontFamily,
+  setTextAlign,
+  setTextColor,
+  textAlign,
+  textColor,
+} from '@mfsv-rte/advanced/formatting'
 import { advancedSchema } from '@mfsv-rte/advanced/schema'
 import { createEditor, type DocJSON, type Editor } from '@mfsv-rte/core'
 import { basic } from '@mfsv-rte/core/presets'
@@ -27,7 +35,20 @@ const uploads: string[] = []
 
 const editor: Editor = createEditor({
   element,
-  extensions: [...basic(), advancedSchema(), officePaste(), markdownPaste()],
+  extensions: [
+    ...basic(),
+    advancedSchema(),
+    fontFamily({
+      fonts: [
+        { id: 'inter', label: 'Inter', css: 'Inter, sans-serif' },
+        { id: 'serif', label: 'Serif', css: 'Georgia, serif' },
+      ],
+    }),
+    textColor({ colors: [{ id: 'brand', label: 'Red', value: '#C00414' }] }),
+    textAlign(),
+    officePaste(),
+    markdownPaste(),
+  ],
   label: 'Fixture text',
   placeholder: 'Write something…',
   content: content ? (JSON.parse(content) as DocJSON) : null,
@@ -50,9 +71,20 @@ declare global {
       editor: Editor
       uploads: string[]
       ready: Promise<void>
+      commands: {
+        setFontFamily: typeof setFontFamily
+        setTextColor: typeof setTextColor
+        setTextAlign: typeof setTextAlign
+      }
       /** Resolves once the Markdown paste parser (loaded on first focus) is in. */
       markdownReady: () => Promise<unknown>
     }
   }
 }
-window.rte = { editor, uploads, ready: advanced.ready, markdownReady: whenLoaded }
+window.rte = {
+  editor,
+  uploads,
+  ready: advanced.ready,
+  commands: { setFontFamily, setTextColor, setTextAlign },
+  markdownReady: whenLoaded,
+}

@@ -37,6 +37,24 @@ createEditor({ extensions: [...basic(), advancedSchema(), ...advanced()], label:
 | Tables      | `insertTable()`, `addRowAfter()`, `mergeCells()`…  | Header row by default; Tab moves between cells |
 | Mentions    | `insertMention({ id, label })`                     | Use with a suggestion menu                     |
 
+## Fonts, colours and alignment
+
+`@mfsv-rte/advanced/formatting` (about 2 KB, loaded up front like the schema) adds three extensions configured with what your design allows:
+
+| Extension | Stores | Renders |
+| --- | --- | --- |
+| `fontFamily({ fonts })` | `{ font: 'inter' }` mark, so one paragraph can mix fonts | `<span data-font style="font-family: …">` |
+| `textColor({ colors })` | `{ color: 'brand' }` mark | `<span data-color style="color: …">` |
+| `textAlign()` | `align` on paragraphs and headings (`null` is left) | `style="text-align: …"`; `Mod-Shift-l/e/r` |
+
+<<< @/snippets/formatting.ts
+
+- **Only ids are stored.** An id that is not configured does not fit the schema, so `validate()` drops it, and `toHTML()` writes nothing but `text-align`, `font-family` and `color` with strict values.
+- **Pasted text keeps** a font when its `font-family` starts with one of yours, a colour when it is exactly one of yours, and alignment.
+- **Contrast:** `textColor()` warns while you develop when a colour is under 4.5:1 on the background (`background`, default white).
+- **Markdown** has no fonts or colours: `toMarkdown()` keeps the text without them.
+- For menus, `activeFontFamily(state)` and `activeTextColor(state)` give the current id, and `textAlignmentAt(state)` the alignment.
+
 ### Image addresses
 
 Image `src` is checked by the schema: `http(s)` or relative URLs only. `data:` URLs are refused unless you allow raster ones with `advancedSchema({ image: { dataUrls: true } })`. SVG is never allowed, because an SVG served from your domain can run scripts.
