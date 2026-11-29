@@ -1,3 +1,11 @@
+/**
+ * Command factories for `editor.run()` and `editor.can()`: marks, block types,
+ * lists, links, history.
+ *
+ * @packageDocumentation
+ * @module @mfsv-rte/core/commands
+ */
+
 import { lift, setBlockType, toggleMark, wrapIn } from 'prosemirror-commands'
 import { redo as pmRedo, undo as pmUndo } from 'prosemirror-history'
 import type { Mark, MarkType, NodeSpec, Node as PMNode, ResolvedPos } from 'prosemirror-model'
@@ -156,8 +164,11 @@ export function liftListItem(): Command {
 
 // --- links ----------------------------------------------------------------
 
+/** Attributes for `setLink()`. */
 export interface LinkAttrs {
+  /** Link target. Trimmed; must use an allowed protocol. */
   href: string
+  /** Optional `title` attribute. Default: none. */
   title?: string | null
 }
 

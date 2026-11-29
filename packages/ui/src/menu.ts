@@ -4,9 +4,13 @@ import { type Messages, resolveMessages } from './messages'
 import type { ElementProps, UIEvent } from './props'
 import { format } from './toolbar'
 
+/** One entry in a menu. */
 export interface MenuItem {
+  /** Unique within the menu. */
   id: string
+  /** Text shown for the item; also used for type-ahead. */
   label: string
+  /** The command the item runs; also decides whether it is enabled (`editor.can()`). */
   command: () => Command
   /**
    * Makes the item a choice (`menuitemradio`); the checked item is the first
@@ -16,7 +20,9 @@ export interface MenuItem {
   isActive?: (editor: Editor) => boolean
 }
 
+/** Options for `createMenu()`. */
 export interface MenuOptions {
+  /** The menu items, in display order. */
   items: readonly MenuItem[]
   /** Accessible name of the menu and its button. */
   label: string
@@ -24,22 +30,45 @@ export interface MenuOptions {
   idPrefix?: string
 }
 
+/** Snapshot of a menu. */
 export interface MenuState {
+  /** The menu is open. */
   readonly open: boolean
   /** The checked item (e.g. the current block type), or null. */
   readonly selected: MenuItem | null
+  /** Whether each item (by id) can run now. The checked item is always enabled. */
   readonly enabled: Readonly<Record<string, boolean>>
 }
 
+/** Controller returned by `createMenu()`. */
 export interface Menu {
+  /** The items passed in `options`. */
   readonly items: readonly MenuItem[]
+  /** The current state; the same object until something changes. */
   getState(): MenuState
+  /** Call `listener` on every state change; returns the unsubscribe function. */
   subscribe(listener: () => void): () => void
+  /** Open and focus an enabled item: the checked one (default; else the first), the first or the last. */
   openMenu(focus?: 'selected' | 'first' | 'last'): void
+  /** Close and move focus to the trigger (default), the editor, or nowhere. */
   close(options?: { focus?: 'editor' | 'trigger' | 'none' }): void
+  /** Close, focus the editor and run the item's command. Ignored for a disabled or unknown item. */
   select(id: string): void
+  /**
+   * Props for the menu button: id, aria-label (menu label plus the checked item), aria-haspopup,
+   * aria-expanded, aria-controls. Click toggles; ArrowDown, Enter and Space open the menu,
+   * ArrowUp opens it on the last item.
+   */
   getTriggerProps(): ElementProps
+  /**
+   * Props for the menu: role="menu", aria-labelledby. Arrow keys, Home and End move focus, letters
+   * jump by label, Enter and Space choose, Escape closes to the trigger, Tab closes.
+   */
   getMenuProps(): ElementProps
+  /**
+   * Props for an item: role `menuitemradio` with aria-checked for choices, `menuitem` for actions;
+   * aria-disabled when it cannot run. Click selects it. Throws for an unknown id.
+   */
   getItemProps(id: string): ElementProps
 }
 
@@ -268,7 +297,9 @@ export function createMenu(editor: Editor, options: MenuOptions): Menu {
   return controller
 }
 
+/** Options for `basicBlockTypeItems()`. */
 export interface BasicBlockTypeItemsOptions {
+  /** Labels to override; English by default. */
   messages?: Partial<Messages>
   /** Heading levels to offer. Default `[1, 2, 3]`; match `basic({ heading: { levels } })`. */
   levels?: readonly number[]

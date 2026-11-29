@@ -16,6 +16,7 @@ import {
 import { type Messages, resolveMessages } from './messages'
 import { format, type ToolbarItem } from './toolbar'
 
+/** Ids of the items `basicToolbarItems()` returns. */
 export type BasicToolbarItemId =
   | 'undo'
   | 'redo'
@@ -32,7 +33,9 @@ export type BasicToolbarItemId =
   | 'blockquote'
   | 'clearFormatting'
 
+/** Options for `basicToolbarItems()`. */
 export interface BasicToolbarItemsOptions {
+  /** Labels to override; English by default. */
   messages?: Partial<Messages>
   /** Items to leave out. */
   exclude?: readonly BasicToolbarItemId[]

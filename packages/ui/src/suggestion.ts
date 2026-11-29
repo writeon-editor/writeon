@@ -4,9 +4,11 @@ import { type Messages, resolveMessages } from './messages'
 import type { ElementProps } from './props'
 import { format } from './toolbar'
 
+/** One option in a suggestion menu. */
 export interface SuggestionItem {
   /** Unique within the list. */
   id: string
+  /** Text shown for the option; `filterSuggestions()` matches it. */
   label: string
   /** Extra line shown and announced with the option. */
   description?: string
@@ -16,6 +18,7 @@ export interface SuggestionItem {
   command: () => Command
 }
 
+/** Options for `createSuggestionMenu()`. */
 export interface SuggestionMenuOptions {
   /** The character that opens the menu, e.g. `/` or `@`. */
   char: string
@@ -25,14 +28,19 @@ export interface SuggestionMenuOptions {
   label: string
   /** Longest query that keeps the menu open. Default 50. */
   maxQueryLength?: number
+  /** Overrides for the status text (`suggestionCount`); English by default. */
   messages?: Partial<Messages>
   /** Prefix for element ids. Default: generated. */
   idPrefix?: string
 }
 
+/** Snapshot of a suggestion menu. */
 export interface SuggestionMenuState {
+  /** A trigger match is active and there is at least one item. */
   readonly open: boolean
+  /** What was typed after the trigger character. Empty while closed. */
   readonly query: string
+  /** The items for the current query. Empty while closed. */
   readonly items: readonly SuggestionItem[]
   /** Id of the highlighted option, or null. */
   readonly activeId: string | null
@@ -42,15 +50,24 @@ export interface SuggestionMenuState {
   readonly status: string
 }
 
+/** Controller returned by `createSuggestionMenu()`. */
 export interface SuggestionMenu {
+  /** The current state; the same object until something changes. */
   getState(): SuggestionMenuState
+  /** Call `listener` on every state change; returns the unsubscribe function. */
   subscribe(listener: () => void): () => void
   /** Where the trigger character is on screen; pass it to your positioning code. */
   readonly reference: VirtualReference
+  /**
+   * Remove the typed trigger and query, run the item's command in the same undo step, and
+   * focus the editor. Does nothing for an unknown id or while closed.
+   */
   select(id: string): void
   /** Close until the user types somewhere else. */
   dismiss(): void
+  /** Props for the list: id, role="listbox", aria-label. Mousedown is prevented to keep focus in the editor. */
   getListboxProps(): ElementProps
+  /** Props for an option: id, role="option", aria-selected, data-active when highlighted. Click chooses it. */
   getOptionProps(id: string): ElementProps
   /** A polite live region announcing how many options there are. */
   getStatusProps(): ElementProps

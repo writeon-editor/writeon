@@ -1,3 +1,12 @@
+/**
+ * Ready-made UI for the advanced features: image dialog and uploads, table
+ * menu, slash commands, mentions and the selection bubble (`mountAdvanced`).
+ * Loaded on demand.
+ *
+ * @packageDocumentation
+ * @module @mfsv-rte/kit/advanced
+ */
+
 import { autoUpdate, computePosition, flip, offset, type Placement, shift } from '@floating-ui/dom'
 import {
   addColumnAfter,
@@ -52,6 +61,7 @@ import { el, hasIcon, icon, menuView } from './dom'
 import type { IconName } from './icons'
 import { extendToolbars, type ToolbarSlot } from './registry'
 
+/** A person offered in the `@` mention list. */
 export interface KitMention {
   /** Stored in the document (user id, handle). */
   id: string
@@ -61,6 +71,7 @@ export interface KitMention {
   description?: string
 }
 
+/** Options for `mountAdvanced()`. */
 export interface KitAdvancedOptions {
   /** UI texts, e.g. `uz` from `@mfsv-rte/ui/locales/uz`. Default English. */
   messages?: Partial<Messages>
@@ -91,6 +102,7 @@ export interface KitAdvancedOptions {
   idPrefix?: string
 }
 
+/** The mounted advanced UI, returned by `mountAdvanced()`. */
 export interface KitAdvanced {
   /** Resolves once the advanced behaviour is turned on in the editor. */
   readonly ready: Promise<void>

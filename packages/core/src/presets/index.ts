@@ -1,3 +1,11 @@
+/**
+ * The `basic()` preset: everything a typical text field needs, each part
+ * configurable or switchable off.
+ *
+ * @packageDocumentation
+ * @module @mfsv-rte/core/presets
+ */
+
 import {
   blockquote,
   bold,
@@ -18,16 +26,27 @@ import type { Extension } from '../types'
 
 /** Per-extension settings for `basic()`. `false` leaves an extension out. */
 export interface BasicOptions {
+  /** Headings, or their options. */
   heading?: false | HeadingOptions
+  /** Bold. */
   bold?: false
+  /** Italic. */
   italic?: false
+  /** Underline. */
   underline?: false
+  /** Strikethrough. */
   strike?: false
+  /** Inline code. */
   code?: false
+  /** Links, or their options. */
   link?: false | LinkOptions
+  /** Bullet and ordered lists. */
   list?: false
+  /** Blockquotes. */
   blockquote?: false
+  /** Line breaks (`Shift-Enter`). */
   hardBreak?: false
+  /** Undo and redo, or their options. */
   history?: false | HistoryOptions
 }
 

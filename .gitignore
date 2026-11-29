@@ -6,6 +6,9 @@ dist/
 *.tsbuildinfo
 coverage/
 docs/.vitepress/cache/
+# generated API reference (docs/scripts/api.mjs); index.md is hand-written
+docs/api/*
+!docs/api/index.md
 
 # test artifacts
 playwright-report/

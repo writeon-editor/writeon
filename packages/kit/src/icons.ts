@@ -1,6 +1,7 @@
 // Generated from lucide-static 0.555.0 (ISC License, see LICENSE-lucide). Do not edit by hand.
 // Each value is the inner markup of a 24×24 stroke icon.
 
+/** Names of the built-in toolbar icons. */
 export type IconName =
   | 'undo'
   | 'redo'
@@ -27,6 +28,7 @@ export type IconName =
   | 'paragraph'
   | 'upload'
 
+/** Built-in icons (Lucide): the inner SVG markup of each 24×24 stroke icon, by name. */
 export const icons: Readonly<Record<IconName, string>> = {
   undo: '<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/>',
   redo: '<path d="m15 14 5-5-5-5"/><path d="M20 9H9.5A5.5 5.5 0 0 0 4 14.5A5.5 5.5 0 0 0 9.5 20H13"/>',

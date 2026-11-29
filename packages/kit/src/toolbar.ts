@@ -16,6 +16,7 @@ import {
 import { el, hasIcon, icon, menuView } from './dom'
 import { registerHost, type ToolbarHost } from './registry'
 
+/** Options for `mountToolbar()`. */
 export interface KitToolbarOptions {
   /** UI texts, e.g. `uz` from `@mfsv-rte/ui/locales/uz`. Default English. */
   messages?: Partial<Messages>
@@ -36,6 +37,7 @@ export interface KitToolbarOptions {
   mobile?: boolean
 }
 
+/** A mounted toolbar, returned by `mountToolbar()`. */
 export interface KitToolbar {
   /** Remove the toolbar and stop listening to the editor. */
   destroy(): void

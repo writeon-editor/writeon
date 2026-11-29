@@ -7,11 +7,13 @@ import type { ElementProps, UIEvent } from './props'
  * Floating UI's virtual elements (`computePosition(reference, floating)`).
  */
 export interface VirtualReference {
+  /** The rectangle to place the popup next to, in viewport coordinates. */
   getBoundingClientRect(): DOMRect
   /** The editor element, for scroll and clipping ancestors. */
   readonly contextElement?: Element
 }
 
+/** Options for `createBubbleMenu()`. */
 export interface BubbleMenuOptions {
   /**
    * When the bubble may show, on top of the built-in rules (text selected,
@@ -25,12 +27,17 @@ export interface BubbleMenuOptions {
   idPrefix?: string
 }
 
+/** Snapshot of a bubble menu. */
 export interface BubbleMenuState {
+  /** The bubble should be shown. */
   readonly open: boolean
 }
 
+/** Controller returned by `createBubbleMenu()`. */
 export interface BubbleMenu {
+  /** The current state; the same object until something changes. */
   getState(): BubbleMenuState
+  /** Call `listener` on every state change; returns the unsubscribe function. */
   subscribe(listener: () => void): () => void
   /** Where the selection is on screen; pass it to your positioning code. */
   readonly reference: VirtualReference
@@ -38,6 +45,10 @@ export interface BubbleMenu {
   focusFirst(): void
   /** Hide until the selection changes; focus goes back to the editor. */
   dismiss(): void
+  /**
+   * Props for the bubble element: id and data-state (`open` or `closed`). Escape
+   * dismisses it, and mousedown outside form fields is prevented to keep the selection.
+   */
   getBubbleProps(): ElementProps
 }
 

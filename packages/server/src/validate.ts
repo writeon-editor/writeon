@@ -16,6 +16,7 @@ import {
   type Schema,
 } from 'prosemirror-model'
 
+/** Kind of problem reported in an `Issue`. */
 export type IssueCode =
   | 'invalid-json'
   | 'invalid-shape'
@@ -31,11 +32,15 @@ export type IssueCode =
 
 /** Something that was wrong with the input. `path` points into the input, e.g. `content[2].marks[0]`. */
 export interface Issue {
+  /** Kind of problem. */
   code: IssueCode
+  /** Where in the input the problem is; `''` for the document itself. */
   path: string
+  /** Human-readable description, in English. */
   message: string
 }
 
+/** Size limits for `validate()`. Exceeding any of them rejects the document. */
 export interface ValidateLimits {
   /** Maximum size of the serialized input in bytes (UTF-8). Default 1 000 000. */
   maxBytes?: number
@@ -45,6 +50,7 @@ export interface ValidateLimits {
   maxNodes?: number
 }
 
+/** Options for `validate()`. */
 export interface ValidateOptions {
   /** The same extensions the editor uses. Pass one shared array; its schema is cached. */
   extensions: readonly Extension[]
@@ -54,14 +60,31 @@ export interface ValidateOptions {
    * Limit violations are always rejected.
    */
   mode?: 'strip' | 'strict'
+  /** Size limits. Defaults are listed on `ValidateLimits`. */
   limits?: ValidateLimits
   /** Allowed protocols for every `href`/`src` attribute. Default: http, https, mailto, tel. */
-  urls?: { protocols?: readonly string[] }
+  urls?: {
+    /** Allowed URL protocols, without the colon. */
+    protocols?: readonly string[]
+  }
 }
 
+/** Result of `validate()`: the clean document, or why it was rejected. */
 export type ValidateResult =
-  | { ok: true; doc: DocJSON; removed: Issue[] }
-  | { ok: false; errors: Issue[] }
+  | {
+      /** The document is accepted. */
+      ok: true
+      /** The rebuilt document, migrated to the current `schemaVersion`. */
+      doc: DocJSON
+      /** What was stripped from the input. Always empty in `'strict'` mode. */
+      removed: Issue[]
+    }
+  | {
+      /** The document is rejected. */
+      ok: false
+      /** Why it was rejected. */
+      errors: Issue[]
+    }
 
 const FORBIDDEN_KEYS = new Set(['__proto__', 'constructor', 'prototype'])
 const NODE_KEYS = new Set(['type', 'attrs', 'content', 'text', 'marks'])

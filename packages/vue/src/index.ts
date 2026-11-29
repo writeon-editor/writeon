@@ -1,3 +1,11 @@
+/**
+ * Vue bindings: `useEditor`, `useEditorState`, `<EditorContent>` and
+ * composables for every headless UI controller.
+ *
+ * @packageDocumentation
+ * @module @mfsv-rte/vue
+ */
+
 import { createEditor, type Editor, type EditorOptions, type EditorSnapshot } from '@mfsv-rte/core'
 import {
   type DefineSetupFnComponent,
@@ -17,6 +25,7 @@ import {
 
 /** Options for `useEditor()`. `element` is handled by `<EditorContent>`; `editable` may be a ref. */
 export interface UseEditorOptions extends Omit<EditorOptions, 'element' | 'editable'> {
+  /** Whether the user can edit. A ref or getter is watched and applied on change. Default true. */
   editable?: MaybeRefOrGetter<boolean>
 }
 
@@ -68,7 +77,9 @@ export function useEditorState<T>(
   return state
 }
 
+/** Props for `<EditorContent>`. */
 export interface EditorContentProps {
+  /** The editor to mount into the inner element; it is unmounted when the component unmounts. */
   editor: Editor
   /**
    * HTML shown until the editor mounts, so server-rendered pages (Nuxt) show

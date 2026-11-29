@@ -1,4 +1,14 @@
+import { existsSync, readFileSync } from 'node:fs'
 import { type DefaultTheme, defineConfig, postcssIsolateStyles } from 'vitepress'
+
+/**
+ * Sidebar of the generated API reference (docs/scripts/api.mjs, run before
+ * `dev` and `build`). Empty when the reference has not been generated.
+ */
+function apiSidebar(): DefaultTheme.SidebarItem[] {
+  const file = new URL('../api/typedoc-sidebar.json', import.meta.url)
+  return existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : []
+}
 
 type Lang = 'en' | 'uz' | 'ru'
 
@@ -82,6 +92,18 @@ const guidePages = [
 ] as const
 const recipePages = ['upload-s3', 'mentions', 'custom-extension', 'custom-toolbar'] as const
 
+/** The English site also shows the reference, under /api/; it is English only. */
+function withApi(lang: Lang, sidebar: DefaultTheme.SidebarItem[]): DefaultTheme.Sidebar {
+  if (lang !== 'en') return sidebar
+  return {
+    '/api/': [
+      { text: text.en.api, items: [{ text: text.en.packages, link: '/api/' }] },
+      ...apiSidebar(),
+    ],
+    '/': sidebar,
+  }
+}
+
 function themeFor(lang: Lang): DefaultTheme.Config {
   const t = text[lang]
   const base = lang === 'en' ? '' : `/${lang}`
@@ -91,7 +113,7 @@ function themeFor(lang: Lang): DefaultTheme.Config {
       { text: t.recipes, link: `${base}/recipes/upload-s3` },
       { text: t.api, link: `${base}/api/` },
     ],
-    sidebar: [
+    sidebar: withApi(lang, [
       {
         text: t.guide,
         items: guidePages.map((page) => ({ text: t.pages[page], link: `${base}/guide/${page}` })),
@@ -104,7 +126,7 @@ function themeFor(lang: Lang): DefaultTheme.Config {
         })),
       },
       { text: t.api, items: [{ text: t.packages, link: `${base}/api/` }] },
-    ],
+    ]),
   }
 }
 

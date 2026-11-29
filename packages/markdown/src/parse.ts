@@ -13,6 +13,7 @@ import { schemaFor } from './schema'
 
 /** Helpers passed to custom rules, so a rule can convert nested tokens. */
 export interface MarkdownParseContext {
+  /** The schema built from the extensions. */
   readonly schema: Schema
   /** Convert block-level tokens. */
   blocks(tokens: readonly Token[]): PMNode[]
@@ -27,6 +28,7 @@ export interface MarkdownParseContext {
  */
 export type MarkdownRule = (token: Token, context: MarkdownParseContext) => PMNode[] | null
 
+/** Options for `fromMarkdown()`. */
 export interface FromMarkdownOptions {
   /** The same extensions the editor uses. */
   extensions: readonly Extension[]

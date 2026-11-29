@@ -3,17 +3,23 @@ import type { Node as PMNode } from 'prosemirror-model'
 import { type Messages, resolveMessages } from './messages'
 import type { ElementProps, UIEvent } from './props'
 
+/** Options for `createImageDialog()`. */
 export interface ImageDialogOptions {
+  /** Overrides for the trigger labels and error messages; English by default. */
   messages?: Partial<Messages>
   /** Prefix for element ids, needed when several editors share a page. Default: generated. */
   idPrefix?: string
 }
 
+/** Snapshot of an image dialog. */
 export interface ImageDialogState {
+  /** The dialog is open. */
   readonly open: boolean
   /** "insert" adds a new image by address; "edit" changes the selected image. */
   readonly mode: 'insert' | 'edit'
+  /** Current value of the address field. */
   readonly src: string
+  /** Current value of the alternative text field. */
   readonly alt: string
   /** Decorative images get `alt=""` and are skipped by screen readers. */
   readonly decorative: boolean
@@ -27,29 +33,52 @@ export interface ImageDialogState {
   readonly imageSelected: boolean
 }
 
+/** Controller returned by `createImageDialog()`. */
 export interface ImageDialog {
+  /** The current state; the same object until something changes. */
   getState(): ImageDialogState
+  /** Call `listener` on every state change; returns the unsubscribe function. */
   subscribe(listener: () => void): () => void
   /** Open for the selected image (edit) or a new one (insert). */
   openDialog(): void
+  /** Close without applying and focus the editor. Does nothing while closed. */
   close(): void
+  /** Set the address field; clears an address error. */
   setSrc(src: string): void
+  /** Set the alternative text field; clears an alt text error. */
   setAlt(alt: string): void
+  /** Mark the image as decorative (stored with `alt=""`); turning it on clears an alt text error. */
   setDecorative(decorative: boolean): void
   /** Validate and apply. Returns false and sets `error` when something is missing or refused. */
   apply(): boolean
+  /**
+   * Props for the toolbar button: aria-label (add or edit image), aria-haspopup, aria-expanded,
+   * data-state; disabled without image support. Click opens the dialog; mousedown is prevented
+   * to keep the selection.
+   */
   getTriggerProps(): ElementProps
   /** The modal panel. Traps Tab inside and closes on Escape. */
   getDialogProps(): ElementProps
   /** An optional full-screen layer behind the panel; a press on it closes the dialog. */
   getBackdropProps(): ElementProps
+  /** Props for the dialog title: the id the dialog's aria-labelledby points to. */
   getTitleProps(): ElementProps
+  /** Props for the form: submit calls `apply()` instead of submitting the page. */
   getFormProps(): ElementProps
+  /** Props for the address input: id, value, inputmode="url"; aria-invalid and aria-describedby on error. */
   getSrcInputProps(): ElementProps
+  /**
+   * Props for the alternative text input: id, value, aria-required, aria-describedby (hint, and
+   * error when invalid). Disabled and empty while the image is marked decorative.
+   */
   getAltInputProps(): ElementProps
+  /** Props for the hint text the alt input's aria-describedby points to. */
   getAltHintProps(): ElementProps
+  /** Props for the "decorative image" checkbox. */
   getDecorativeProps(): ElementProps
+  /** Props for the error message: role="alert", hidden while there is no error. */
   getErrorProps(): ElementProps
+  /** Props for the Cancel button, which closes the dialog. */
   getCancelProps(): ElementProps
 }
 

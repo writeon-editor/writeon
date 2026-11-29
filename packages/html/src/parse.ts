@@ -3,6 +3,7 @@ import type { Extension } from '@mfsv-rte/core/extension'
 import { DOMParser as PMDOMParser } from 'prosemirror-model'
 import { schemaFor } from './schema'
 
+/** Options for `fromHTML()`. */
 export interface FromHTMLOptions {
   /** The same extensions the editor uses. */
   extensions: readonly Extension[]

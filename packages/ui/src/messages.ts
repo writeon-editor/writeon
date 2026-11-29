@@ -1,64 +1,110 @@
 /** Every text the UI shows or announces. English is built in; other languages are separate imports. */
 export interface Messages {
+  /** Accessible name of the main toolbar. */
   toolbar: string
   /** Name of the block type menu. */
   blockType: string
+  /** Block type menu item for a plain paragraph. */
   paragraph: string
+  /** Undo button label. */
   undo: string
+  /** Redo button label. */
   redo: string
   /** `{level}` is replaced with the heading level. */
   heading: string
+  /** Bold button label. */
   bold: string
+  /** Italic button label. */
   italic: string
+  /** Underline button label. */
   underline: string
+  /** Strikethrough button label. */
   strike: string
+  /** Inline code button label. */
   code: string
+  /** Bulleted list button label. */
   bulletList: string
+  /** Numbered list button label. */
   orderedList: string
+  /** Quote button label. */
   blockquote: string
+  /** Clear formatting button label. */
   clearFormatting: string
+  /** Link popover trigger label. */
   link: string
+  /** Accessible name of the link form. */
   linkDialog: string
+  /** Label of the link address input. */
   linkUrl: string
+  /** Button that applies the link. */
   linkApply: string
+  /** Button that removes the link. */
   linkRemove: string
+  /** Error shown when the link address is not allowed. */
   linkInvalid: string
   /** Trigger and dialog title when adding an image. */
   image: string
   /** Trigger and dialog title when an image is selected. */
   imageEdit: string
+  /** Label of the image address input. */
   imageUrl: string
+  /** Label of the alternative text input. */
   imageAlt: string
+  /** Hint under the alternative text input. */
   imageAltHint: string
+  /** Label of the "decorative image" checkbox. */
   imageDecorative: string
+  /** Error shown when there is no alternative text and the image is not marked decorative. */
   imageAltRequired: string
+  /** Error shown when the image address is not allowed. */
   imageInvalid: string
+  /** Submit button when adding an image. */
   imageInsert: string
+  /** Submit button when editing an image. */
   imageSave: string
+  /** Cancel button in dialogs. */
   cancel: string
   /** `{count}` is replaced with the number of options in a suggestion list. */
   suggestionCount: string
+  /** Task list button label. */
   taskList: string
+  /** Code block button label. */
   codeBlock: string
   /** Name of the table actions menu. */
   table: string
+  /** Label of the insert table button and slash command. */
   insertTable: string
+  /** Table menu item. */
   addRowBefore: string
+  /** Table menu item. */
   addRowAfter: string
+  /** Table menu item. */
   addColumnBefore: string
+  /** Table menu item. */
   addColumnAfter: string
+  /** Table menu item that turns the header row on or off. */
   toggleHeaderRow: string
+  /** Table menu item. */
   mergeCells: string
+  /** Table menu item. */
   splitCell: string
+  /** Table menu item. */
   deleteRow: string
+  /** Table menu item. */
   deleteColumn: string
+  /** Table menu item. */
   deleteTable: string
+  /** Image menu item that opens the file picker. */
   imageUpload: string
+  /** Menu item that opens the image dialog to add an image by address. */
   imageFromUrl: string
+  /** Accessible label of the placeholder shown while an image uploads. */
   imageUploading: string
   /** `{name}` is replaced with the file name. */
   uploadType: string
+  /** Error when a file is too large. `{name}` is replaced with the file name. */
   uploadSize: string
+  /** Error when an upload fails. `{name}` is replaced with the file name. */
   uploadFailed: string
   /** Name of the slash command list. */
   commands: string
@@ -68,6 +114,7 @@ export interface Messages {
   selectionToolbar: string
 }
 
+/** The built-in English messages. */
 export const en: Messages = {
   toolbar: 'Formatting',
   blockType: 'Text style',

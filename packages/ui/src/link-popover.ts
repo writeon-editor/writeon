@@ -4,9 +4,11 @@ import { type Messages, resolveMessages } from './messages'
 import { ariaShortcut, displayShortcut, matchesShortcut } from './platform'
 import type { ElementProps, UIEvent } from './props'
 
+/** Options for `createLinkPopover()`. */
 export interface LinkPopoverOptions {
   /** Shortcut that opens the popover from the editor. Default `Mod-k`; `false` turns it off. */
   shortcut?: string | false
+  /** Overrides for the labels and the error message; English by default. */
   messages?: Partial<Messages>
   /** Prefix for element ids, needed when several editors share a page. Default: generated. */
   idPrefix?: string
@@ -14,7 +16,9 @@ export interface LinkPopoverOptions {
   title?: boolean
 }
 
+/** Snapshot of a link popover. */
 export interface LinkPopoverState {
+  /** The form is open. */
   readonly open: boolean
   /** Current value of the address field. */
   readonly href: string
@@ -24,18 +28,37 @@ export interface LinkPopoverState {
   readonly isEditing: boolean
 }
 
+/** Controller returned by `createLinkPopover()`. */
 export interface LinkPopover {
+  /** The current state; the same object until something changes. */
   getState(): LinkPopoverState
+  /** Call `listener` on every state change; returns the unsubscribe function. */
   subscribe(listener: () => void): () => void
+  /** Open the form, filled with the current link's address or `https://`, and focus the field. */
   openPopover(): void
+  /** Close without applying. Focuses the editor unless `focusEditor` is false. */
   close(options?: { focusEditor?: boolean }): void
+  /** Set the address field; clears the error. */
   setHref(href: string): void
+  /**
+   * Apply the address with `setLink()` and close. An empty address removes the link. Returns
+   * false and sets `error` when the address is refused.
+   */
   apply(): boolean
+  /** Remove the link at the selection and close. */
   remove(): void
+  /**
+   * Props for the toolbar button: aria-label, title with the shortcut, aria-keyshortcuts,
+   * aria-pressed (inside a link), aria-expanded, aria-controls. Click toggles the form.
+   */
   getTriggerProps(): ElementProps
+  /** Props for the form: role="group", aria-label. Submit calls `apply()`. */
   getFormProps(): ElementProps
+  /** Props for the address input: aria-label, value, aria-invalid on error. Escape closes. */
   getInputProps(): ElementProps
+  /** Props for the Remove button; hidden unless the selection is in a link. */
   getRemoveProps(): ElementProps
+  /** Props for the error message: role="alert", hidden while there is no error. */
   getErrorProps(): ElementProps
 }
 

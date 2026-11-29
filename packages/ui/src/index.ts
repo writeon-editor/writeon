@@ -1,3 +1,12 @@
+/**
+ * Headless UI controllers: behaviour and accessibility as state and prop
+ * getters for toolbars, menus, links, tooltips, the image dialog, the bubble
+ * menu and suggestions. Renders nothing.
+ *
+ * @packageDocumentation
+ * @module @mfsv-rte/ui
+ */
+
 export {
   type BasicToolbarItemId,
   type BasicToolbarItemsOptions,

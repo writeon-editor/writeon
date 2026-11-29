@@ -3,12 +3,17 @@ import { defineExtension, type Extension } from '@mfsv-rte/core/extension'
 import { type EditorState, NodeSelection, Plugin, PluginKey } from 'prosemirror-state'
 import { Decoration, DecorationSet, type EditorView } from 'prosemirror-view'
 
+/** Attributes of an image node. */
 export interface ImageAttrs {
+  /** Image URL. Must pass `isAllowedImageSrc()`. */
   src: string
   /** Text alternative. `""` marks a decorative image; leave it out only if you will ask for it later. */
   alt?: string | null
+  /** Optional `title` attribute. */
   title?: string | null
+  /** Width in pixels (1–20000), so the page does not jump while loading. */
   width?: number | null
+  /** Height in pixels (1–20000). */
   height?: number | null
 }
 
@@ -50,6 +55,7 @@ export function updateImage(attrs: Partial<ImageAttrs>): Command {
 
 // --- upload -----------------------------------------------------------------
 
+/** Passed to your `UploadFn` with each file. */
 export interface UploadContext {
   /** Aborted when the editor is destroyed or the upload is cancelled. */
   signal: AbortSignal
@@ -58,15 +64,32 @@ export interface UploadContext {
 }
 
 /** What an upload resolves to: the stored file's URL, optionally with its size. */
-export type UploadResult = string | { src: string; width?: number; height?: number }
+export type UploadResult =
+  | string
+  | {
+      /** URL of the stored file. */
+      src: string
+      /** Width in pixels. Default: measured from the file, if ready in time. */
+      width?: number
+      /** Height in pixels. Default: measured from the file, if ready in time. */
+      height?: number
+    }
 
 /** Store a file and return where it can be loaded from. */
 export type UploadFn = (file: File, context: UploadContext) => Promise<UploadResult>
 
+/**
+ * Why a file was refused or failed: `'type'` not an accepted MIME type,
+ * `'size'` too large, `'upload'` the upload rejected, `'src'` the schema
+ * refused the returned URL.
+ */
 export type ImageUploadErrorCode = 'type' | 'size' | 'upload' | 'src'
 
+/** A refused or failed image upload, passed to `ImageUploadOptions.onError`. */
 export class ImageUploadError extends Error {
+  /** Why the file was refused or failed. */
   readonly code: ImageUploadErrorCode
+  /** The file concerned. */
   readonly file: File
   constructor(
     code: ImageUploadErrorCode,
@@ -82,6 +105,7 @@ export class ImageUploadError extends Error {
   }
 }
 
+/** Options for `imageUpload()`. */
 export interface ImageUploadOptions {
   /** Your upload. See `fetchUploader()` and `presignedUploader()` for ready-made ones. */
   upload: UploadFn

@@ -1,6 +1,7 @@
 import type { Editor } from '@mfsv-rte/core'
 import {
   type BubbleMenuOptions,
+  type BubbleMenuState,
   createBubbleMenu,
   createImageDialog,
   createLinkPopover,
@@ -28,6 +29,7 @@ import {
 } from '@mfsv-rte/ui'
 import { getCurrentScope, onScopeDispose, type ShallowRef, shallowRef } from 'vue'
 
+/** Props for `v-bind` on a Vue element, with Vue event names (`onKeydown`). */
 export type VueProps = Record<string, unknown>
 
 /** Convert framework-neutral props from `@mfsv-rte/ui` to Vue props (`onKeydown`, not `onKeyDown`). */
@@ -57,10 +59,22 @@ function track<T>(controller: {
   return state
 }
 
+/** Returned by `useToolbar()`. */
 export interface UseToolbarResult {
+  /** The items passed in `options`. */
   readonly items: readonly ToolbarItem[]
+  /** The controller state as a shallow ref; updated on the client while the scope is alive. */
   readonly state: Readonly<ShallowRef<ToolbarState>>
+  /**
+   * Props for the toolbar element: role, aria-label, aria-orientation. Arrow keys, Home and End
+   * move focus between enabled items.
+   */
   getRootProps(): VueProps
+  /**
+   * Props for an item's button: aria-label, title with the shortcut, aria-keyshortcuts,
+   * aria-pressed and data-state for toggles, disabled, roving tabindex. Click runs the command
+   * without taking focus from the editor. Throws for an unknown id.
+   */
   getItemProps(id: string): VueProps
   /** Add your own element (e.g. the link trigger) to the toolbar's arrow-key navigation. */
   getCustomItemProps(id: string, props: VueProps): VueProps
@@ -104,14 +118,24 @@ export function useToolbar(editor: Editor, options: ToolbarOptions): UseToolbarR
   }
 }
 
+/** Returned by `useSuggestionMenu()`. */
 export interface UseSuggestionMenuResult {
+  /** The controller state as a shallow ref; updated on the client while the scope is alive. */
   readonly state: Readonly<ShallowRef<SuggestionMenuState>>
   /** Where the trigger character is; give it to your positioning code. */
   readonly reference: VirtualReference
+  /**
+   * Remove the typed trigger and query, run the item's command in the same undo step, and
+   * focus the editor. Does nothing for an unknown id or while closed.
+   */
   select(id: string): void
+  /** Close until the user types somewhere else. */
   dismiss(): void
+  /** Props for the list: id, role="listbox", aria-label. Mousedown is prevented to keep focus in the editor. */
   getListboxProps(): VueProps
+  /** Props for an option: id, role="option", aria-selected, data-active when highlighted. Click chooses it. */
   getOptionProps(id: string): VueProps
+  /** A polite live region announcing how many options there are. */
   getStatusProps(): VueProps
 }
 
@@ -137,12 +161,20 @@ export function useSuggestionMenu(
   }
 }
 
+/** Returned by `useBubbleMenu()`. */
 export interface UseBubbleMenuResult {
-  readonly state: Readonly<ShallowRef<{ readonly open: boolean }>>
+  /** The controller state as a shallow ref; updated on the client while the scope is alive. */
+  readonly state: Readonly<ShallowRef<BubbleMenuState>>
   /** Where the selection is; give it to your positioning code (e.g. Floating UI). */
   readonly reference: VirtualReference
+  /** Move focus to the first control in the bubble (what the focus shortcut does). */
   focusFirst(): void
+  /** Hide until the selection changes; focus goes back to the editor. */
   dismiss(): void
+  /**
+   * Props for the bubble element: id and data-state (`open` or `closed`). Escape
+   * dismisses it, and mousedown outside form fields is prevented to keep the selection.
+   */
   getBubbleProps(): VueProps
 }
 
@@ -166,20 +198,42 @@ export function useBubbleMenu(
   }
 }
 
+/** Returned by `useImageDialog()`. */
 export interface UseImageDialogResult {
+  /** The controller state as a shallow ref; updated on the client while the scope is alive. */
   readonly state: Readonly<ShallowRef<ImageDialogState>>
+  /** Open for the selected image (edit) or a new one (insert). */
   openDialog(): void
+  /** Close without applying and focus the editor. Does nothing while closed. */
   close(): void
+  /**
+   * Props for the toolbar button: aria-label (add or edit image), aria-haspopup, aria-expanded,
+   * data-state; disabled without image support. Click opens the dialog; mousedown is prevented
+   * to keep the selection.
+   */
   getTriggerProps(): VueProps
+  /** The modal panel. Traps Tab inside and closes on Escape. */
   getDialogProps(): VueProps
+  /** An optional full-screen layer behind the panel; a press on it closes the dialog. */
   getBackdropProps(): VueProps
+  /** Props for the dialog title: the id the dialog's aria-labelledby points to. */
   getTitleProps(): VueProps
+  /** Props for the form: submit validates and applies instead of submitting the page. */
   getFormProps(): VueProps
+  /** Props for the address input: id, value, inputmode="url"; aria-invalid and aria-describedby on error. */
   getSrcInputProps(): VueProps
+  /**
+   * Props for the alternative text input: id, value, aria-required, aria-describedby (hint, and
+   * error when invalid). Disabled and empty while the image is marked decorative.
+   */
   getAltInputProps(): VueProps
+  /** Props for the hint text the alt input's aria-describedby points to. */
   getAltHintProps(): VueProps
+  /** Props for the "decorative image" checkbox. */
   getDecorativeProps(): VueProps
+  /** Props for the error message: role="alert", hidden while there is no error. */
   getErrorProps(): VueProps
+  /** Props for the Cancel button, which closes the dialog. */
   getCancelProps(): VueProps
 }
 
@@ -213,14 +267,26 @@ export function useImageDialog(
   }
 }
 
+/** Returned by `useLinkPopover()`. */
 export interface UseLinkPopoverResult {
+  /** The controller state as a shallow ref; updated on the client while the scope is alive. */
   readonly state: Readonly<ShallowRef<LinkPopoverState>>
+  /** Open the form, filled with the current link's address or `https://`, and focus the field. */
   openPopover(): void
+  /** Close without applying and focus the editor. */
   close(): void
+  /**
+   * Props for the toolbar button: aria-label, title with the shortcut, aria-keyshortcuts,
+   * aria-pressed (inside a link), aria-expanded, aria-controls. Click toggles the form.
+   */
   getTriggerProps(): VueProps
+  /** Props for the form: role="group", aria-label. Submit applies the address. */
   getFormProps(): VueProps
+  /** Props for the address input: aria-label, value, aria-invalid on error. Escape closes. */
   getInputProps(): VueProps
+  /** Props for the Remove button; hidden unless the selection is in a link. */
   getRemoveProps(): VueProps
+  /** Props for the error message: role="alert", hidden while there is no error. */
   getErrorProps(): VueProps
 }
 
@@ -247,13 +313,31 @@ export function useLinkPopover(
   }
 }
 
+/** Returned by `useMenu()`. */
 export interface UseMenuResult {
+  /** The items passed in `options`. */
   readonly items: readonly MenuItem[]
+  /** The controller state as a shallow ref; updated on the client while the scope is alive. */
   readonly state: Readonly<ShallowRef<MenuState>>
+  /** Open and focus the checked item (else the first enabled one). */
   openMenu(): void
+  /** Close and move focus to the trigger. */
   close(): void
+  /**
+   * Props for the menu button: id, aria-label (menu label plus the checked item), aria-haspopup,
+   * aria-expanded, aria-controls. Click toggles; ArrowDown, Enter and Space open the menu,
+   * ArrowUp opens it on the last item.
+   */
   getTriggerProps(): VueProps
+  /**
+   * Props for the menu: role="menu", aria-labelledby. Arrow keys, Home and End move focus, letters
+   * jump by label, Enter and Space choose, Escape closes to the trigger, Tab closes.
+   */
   getMenuProps(): VueProps
+  /**
+   * Props for an item: role `menuitemradio` with aria-checked for choices, `menuitem` for actions;
+   * aria-disabled when it cannot run. Click selects it. Throws for an unknown id.
+   */
   getItemProps(id: string): VueProps
 }
 
@@ -279,11 +363,20 @@ export function useMenu(editor: Editor, options: MenuOptions): UseMenuResult {
   }
 }
 
+/** Returned by `useTooltip()`. */
 export interface UseTooltipResult {
+  /** The controller state as a shallow ref; updated on the client while the scope is alive. */
   readonly state: Readonly<ShallowRef<TooltipState>>
+  /** Show the tooltip for `id` at once, without the delay. */
   show(id: string): void
+  /** Hide the visible tooltip at once. */
   hide(): void
+  /**
+   * Props for a trigger: shows its tooltip on hover (not touch) and focus after the delay, hides
+   * on pointer leave, blur and mousedown. Adds aria-describedby only with `describe`.
+   */
   getTriggerProps(id: string, options?: TooltipTriggerOptions): VueProps
+  /** Props for the tooltip of `id`: id, role="tooltip", aria-hidden, data-state (`open`/`closed`). */
   getTooltipProps(id: string): VueProps
 }
 

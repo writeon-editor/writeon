@@ -3,11 +3,15 @@ import type { Extension } from '@mfsv-rte/core/extension'
 import type { DOMOutputSpec, Fragment, Mark, Node as PMNode } from 'prosemirror-model'
 import { schemaFor } from './schema'
 
+/** Options for `toHTML()`. */
 export interface ToHTMLOptions {
   /** The same extensions the editor uses. */
   extensions: readonly Extension[]
   /** Allowed protocols for `href`/`src`. Default: http, https, mailto, tel. */
-  urls?: { protocols?: readonly string[] }
+  urls?: {
+    /** Allowed URL protocols, without the colon. */
+    protocols?: readonly string[]
+  }
 }
 
 const TAG_NAME = /^[a-z][a-z0-9-]*$/i

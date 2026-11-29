@@ -28,7 +28,9 @@ function englishPages(dir = root) {
     if (statSync(path).isDirectory()) {
       if (!skip.has(name)) pages.push(...englishPages(path))
     } else if (name.endsWith('.md')) {
-      pages.push(relative(root, path).split(sep).join('/'))
+      const page = relative(root, path).split(sep).join('/')
+      // The generated API reference (api/*/…) is English only.
+      if (!page.startsWith('api/') || page === 'api/index.md') pages.push(page)
     }
   }
   return pages.sort()
