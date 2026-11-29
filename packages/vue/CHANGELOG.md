@@ -1,0 +1,40 @@
+# @writeon/vue
+
+## 0.1.0
+
+### Minor Changes
+
+- edcee9f: Add React and Vue adapters: `useEditor()`, `useEditorState()` and `<EditorContent>`.
+- d82e213: Add `@writeon/html` with `toHTML()` (DOM-free, safe by construction) and `fromHTML()` (parses in an inert template and keeps only what the schema allows). `@writeon/server`'s `toSafeHTML()` now uses the same renderer. `EditorContent` in React and Vue accepts an optional `html` prop so server-rendered pages show the content before the editor mounts.
+- 5fb910c: The project is now called Writeon: packages are `@writeon/*` (were `@mfsv-rte/*`), error messages start with `[writeon]`, and the source export condition is `@writeon/source`.
+- 2255f7d: Add slash commands and mentions. `createSuggestionMenu({ char, items, label })` (and `useSuggestionMenu()` for React and Vue) opens an inline list after a typed character; focus stays in the editor, which gets `aria-controls`, `aria-activedescendant` and `aria-autocomplete`, while arrows, Enter/Tab and Escape drive the list and a live region announces the count. Items may load asynchronously; stale answers are ignored. `filterSuggestions()` helps with static lists. `advancedSchema()` gains an inline `mention` node and `@writeon/advanced` an `insertMention()` command.
+- f3c1854: Add the block type menu: `createMenu()` (WAI-ARIA menu button with `menuitemradio`), `basicBlockTypeItems()`, and `useMenu()` in the React and Vue adapters. New messages: `blockType`, `paragraph` (en, uz, ru).
+- f5b7fe9: Add `createBubbleMenu()` (and `useBubbleMenu()` for React and Vue): a toolbar that appears next to selected text. It shows for text selections in a focused, editable editor once the pointer has finished selecting, is reached with Alt-F10 and left with Escape (focus and selection return to the editor), and gives a Floating UI–compatible `reference` for positioning. New `focusin`/`focusout` UI events.
+- d60e17e: Add `createImageDialog()` (and `useImageDialog()` for React and Vue): an accessible modal dialog to add an image by address or edit the selected image. Focus moves in and is trapped, Escape closes, focus returns to the editor; alt text is required unless the image is marked decorative (`alt=""`). New messages in en/uz/ru. `applyProps()` now sets `checked` as a property.
+- a253b96: Add `@writeon/ui`: headless, accessible toolbar (`createToolbar`, `basicToolbarItems`, `getCustomItemProps`) and link popover (`createLinkPopover`, `Mod-k` shortcut that can be changed or turned off), messages in English (default), Uzbek and Russian, and `applyProps` for use without a framework. React and Vue get `useToolbar` and `useLinkPopover`.
+- 9680624: Add accessible tooltips (`createTooltip`, WCAG 1.4.13: hover and focus, Escape, hoverable, not on touch), `mergeElementProps` / React `mergeProps` to combine props on one element, a `title: false` option for the toolbar and link popover, and `useTooltip` in the React and Vue adapters.
+
+### Patch Changes
+
+- fb89d1a: The link form (`createLinkPopover()`, `useLinkPopover()`, the kit's link button) now closes on a press outside the form and its button — the page or another toolbar button — and leaves focus where the press put it. Before, it stayed open until Escape, Apply or Remove. The trigger props now include an `id`.
+- 9cfccb2: `useMenu()` and `useLinkPopover()` now pass `openMenu(focus)`, `close({ focus })` and `close({ focusEditor })` options through to the controller, like `@writeon/ui` does.
+- Updated dependencies [45a5dd9]
+- Updated dependencies [d7ab2ba]
+- Updated dependencies [00f5395]
+- Updated dependencies [4df575e]
+- Updated dependencies [3a38467]
+- Updated dependencies [79e2f37]
+- Updated dependencies [0849110]
+- Updated dependencies [66ed5dd]
+- Updated dependencies [fb89d1a]
+- Updated dependencies [5fb910c]
+- Updated dependencies [f539081]
+- Updated dependencies [2255f7d]
+- Updated dependencies [f3c1854]
+- Updated dependencies [f5b7fe9]
+- Updated dependencies [d60e17e]
+- Updated dependencies [9cfccb2]
+- Updated dependencies [a253b96]
+- Updated dependencies [9680624]
+  - @writeon/core@0.1.0
+  - @writeon/ui@0.1.0

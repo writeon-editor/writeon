@@ -1,0 +1,38 @@
+# @writeon/ui
+
+## 0.1.0
+
+### Minor Changes
+
+- d7ab2ba: Add tables. `advancedSchema()` gains `table`, `tableRow`, `tableCell` and `tableHeader` (compatible with prosemirror-tables; spans and column widths validated). New `table()` behaviour (cell selection, Tab between cells without trapping focus) and commands: `insertTable` (header row by default), add/delete rows and columns, merge/split cells, `toggleHeaderRow`, `deleteTable`. Markdown reads and writes GitHub tables. `createMenu()` items without `isActive` are actions (`menuitem`), for menus like table commands.
+- 0849110: Font family, text colour and text alignment.
+  
+  - `@writeon/advanced/formatting`: `fontFamily({ fonts })` and `textColor({ colors })` marks (documents store only the configured ids; pasted text keeps a matching font or colour), `textAlign()` (`align` on paragraphs and headings, Mod-Shift-l/e/r), commands `setFontFamily()`, `setTextColor()`, `setTextAlign()`, and `activeFontFamily()`, `activeTextColor()`, `textAlignmentAt()` for menus. `textColor()` warns about colours under 4.5:1 contrast.
+  - `@writeon/core`: `ExtensionSpec.attributes` lets an extension add an attribute (stored, parsed, rendered) to other extensions' node types.
+  - `@writeon/html`: `toHTML()` / `toSafeHTML()` now write `style` with only `text-align`, `font-family` and `color` declarations whose values match strict patterns; everything else is still dropped.
+  - `@writeon/ui`: messages for the font, colour and alignment controls (en, uz, ru).
+- 66ed5dd: Kit part B: `@writeon/kit/advanced` (`mountAdvanced`, loaded on demand) and `<Advanced />` for React and Vue — image dialog and uploads with announced errors, table actions, task list and code block buttons in the kit toolbar, the `/` command menu, `@` mentions and the selection bubble, positioned with Floating UI. The kit toolbar docks above the on-screen keyboard on touch screens (`mobile: false` turns it off). New UI messages for these, in English, Uzbek and Russian.
+- 5fb910c: The project is now called Writeon: packages are `@writeon/*` (were `@mfsv-rte/*`), error messages start with `[writeon]`, and the source export condition is `@writeon/source`.
+- 2255f7d: Add slash commands and mentions. `createSuggestionMenu({ char, items, label })` (and `useSuggestionMenu()` for React and Vue) opens an inline list after a typed character; focus stays in the editor, which gets `aria-controls`, `aria-activedescendant` and `aria-autocomplete`, while arrows, Enter/Tab and Escape drive the list and a live region announces the count. Items may load asynchronously; stale answers are ignored. `filterSuggestions()` helps with static lists. `advancedSchema()` gains an inline `mention` node and `@writeon/advanced` an `insertMention()` command.
+- f3c1854: Add the block type menu: `createMenu()` (WAI-ARIA menu button with `menuitemradio`), `basicBlockTypeItems()`, and `useMenu()` in the React and Vue adapters. New messages: `blockType`, `paragraph` (en, uz, ru).
+- f5b7fe9: Add `createBubbleMenu()` (and `useBubbleMenu()` for React and Vue): a toolbar that appears next to selected text. It shows for text selections in a focused, editable editor once the pointer has finished selecting, is reached with Alt-F10 and left with Escape (focus and selection return to the editor), and gives a Floating UI–compatible `reference` for positioning. New `focusin`/`focusout` UI events.
+- d60e17e: Add `createImageDialog()` (and `useImageDialog()` for React and Vue): an accessible modal dialog to add an image by address or edit the selected image. Focus moves in and is trapped, Escape closes, focus returns to the editor; alt text is required unless the image is marked decorative (`alt=""`). New messages in en/uz/ru. `applyProps()` now sets `checked` as a property.
+- a253b96: Add `@writeon/ui`: headless, accessible toolbar (`createToolbar`, `basicToolbarItems`, `getCustomItemProps`) and link popover (`createLinkPopover`, `Mod-k` shortcut that can be changed or turned off), messages in English (default), Uzbek and Russian, and `applyProps` for use without a framework. React and Vue get `useToolbar` and `useLinkPopover`.
+- 9680624: Add accessible tooltips (`createTooltip`, WCAG 1.4.13: hover and focus, Escape, hoverable, not on touch), `mergeElementProps` / React `mergeProps` to combine props on one element, a `title: false` option for the toolbar and link popover, and `useTooltip` in the React and Vue adapters.
+
+### Patch Changes
+
+- 79e2f37: Fixes found by the new browser tests:
+  
+  - Kit content styles now apply when the editor is mounted with `createEditor({ element })` on the `.rte-content` element itself (plain JavaScript). Before, only the React/Vue `<EditorContent>` layout was styled, so `white-space: pre-wrap` was missing and browsers stored typed spaces as non-breaking spaces.
+  - The toolbar's first Tab stop is the first enabled item in DOM order, custom items included (the kit's text style menu). Before, it skipped custom items while Home moved to them.
+- fb89d1a: The link form (`createLinkPopover()`, `useLinkPopover()`, the kit's link button) now closes on a press outside the form and its button — the page or another toolbar button — and leaves focus where the press put it. Before, it stayed open until Escape, Apply or Remove. The trigger props now include an `id`.
+- 9cfccb2: A menu closed right after opening no longer moves focus to an item a frame later.
+- Updated dependencies [45a5dd9]
+- Updated dependencies [00f5395]
+- Updated dependencies [4df575e]
+- Updated dependencies [3a38467]
+- Updated dependencies [0849110]
+- Updated dependencies [5fb910c]
+- Updated dependencies [f539081]
+  - @writeon/core@0.1.0

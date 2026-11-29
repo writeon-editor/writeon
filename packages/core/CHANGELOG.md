@@ -1,0 +1,24 @@
+# @writeon/core
+
+## 0.1.0
+
+### Minor Changes
+
+- 45a5dd9: Add advanced mode. `editor.enable(source)` adds extensions' behaviour to a running editor, keeping the document, undo history and selection. New `@writeon/advanced` with task lists and code blocks: `advancedSchema()` (node types, always loaded) plus `taskList()` / `codeBlock()` behaviour loaded on demand. HTML and Markdown read and write both node types.
+- 00f5395: Error messages that say how to fix the mistake, and docs inside the package:
+  
+  - Loading a document with a node or mark no extension defines now names it and points at `advancedSchema()` and `validate()`, instead of ProseMirror's "Unknown node type". Content that does not fit the schema says so the same way. An empty document (`content: []`) is accepted.
+  - `editor.run()`, `editor.can()` and `tx.run()` throw when given a command factory (`toggleBold` instead of `toggleBold()`); before, nothing happened.
+  - Duplicate and missing-extension errors say how to configure the preset or what to add.
+  - New `docFromJSON(schema, json)` in `@writeon/core/extension`, used by the editor, `toHTML()` and `toMarkdown()`.
+  - Every package has a README; `@writeon/core` ships `llms.txt` and `llms-full.txt` (the whole documentation of its version) for AI coding assistants.
+- 4df575e: Add the basic preset (`@writeon/core/presets`), its extensions (`@writeon/core/extensions`) and commands (`@writeon/core/commands`): headings, bold, italic, underline, strike, inline code, links, bullet/ordered lists, blockquote, hard break and history, with keyboard shortcuts and markdown-style input rules. Links only accept safe protocols (`isAllowedUrl`).
+- 3a38467: Add `createEditor()` and the extension system (`defineExtension()` from `@writeon/core/extension`), following the agreed Core API: command factories run through `editor.run()` / `editor.can()`, `editor.transaction()` for single undo steps, immutable snapshots with microtask-batched `subscribe()`, DocJSON content, mount/unmount, and built-in textbox semantics with a required accessible label.
+- 0849110: Font family, text colour and text alignment.
+  
+  - `@writeon/advanced/formatting`: `fontFamily({ fonts })` and `textColor({ colors })` marks (documents store only the configured ids; pasted text keeps a matching font or colour), `textAlign()` (`align` on paragraphs and headings, Mod-Shift-l/e/r), commands `setFontFamily()`, `setTextColor()`, `setTextAlign()`, and `activeFontFamily()`, `activeTextColor()`, `textAlignmentAt()` for menus. `textColor()` warns about colours under 4.5:1 contrast.
+  - `@writeon/core`: `ExtensionSpec.attributes` lets an extension add an attribute (stored, parsed, rendered) to other extensions' node types.
+  - `@writeon/html`: `toHTML()` / `toSafeHTML()` now write `style` with only `text-align`, `font-family` and `color` declarations whose values match strict patterns; everything else is still dropped.
+  - `@writeon/ui`: messages for the font, colour and alignment controls (en, uz, ru).
+- 5fb910c: The project is now called Writeon: packages are `@writeon/*` (were `@mfsv-rte/*`), error messages start with `[writeon]`, and the source export condition is `@writeon/source`.
+- f539081: Add `@writeon/server` with `validate()` (strip/strict modes, size/depth/node limits, URL allow-list, prototype-pollution safe) and `toSafeHTML()` (DOM-free, escaped, schema-only output). Core adds `migrateDoc()` for the document format version, `createSchema()` in `@writeon/core/extension`, strict attribute validation for heading levels, list numbers and link URLs, and puts `link` first in `basic()` so links are not split by other marks.

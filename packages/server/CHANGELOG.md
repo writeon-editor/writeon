@@ -1,0 +1,28 @@
+# @writeon/server
+
+## 0.1.0
+
+### Minor Changes
+
+- 1a18056: Custom blocks: `@writeon/advanced/embed`.
+  
+  - `embed({ kinds })`: a block node `{ kind, props }` for content your front end renders (a product list, pickup branches…). Each kind can have typed settings (`string`, `number`, `boolean`, `enum`; required, default, min/max). Rendered as `<div data-embed data-props>[[Label]]</div>`; Markdown `[[kind {json}]]` both ways.
+  - Commands `insertEmbed(kind, props)`, `updateEmbed(props)`; helpers `embedKinds()`, `selectedEmbed()`, `embedPropsError()`, `embedDefaults()`.
+  - `@writeon/server`: attributes may be flat objects of plain values (no nesting, no `__proto__`), and a node type can define `validateAttrs(attrs)` for checks across attributes; `validate()` removes nodes that fail it.
+- d82e213: Add `@writeon/html` with `toHTML()` (DOM-free, safe by construction) and `fromHTML()` (parses in an inert template and keeps only what the schema allows). `@writeon/server`'s `toSafeHTML()` now uses the same renderer. `EditorContent` in React and Vue accepts an optional `html` prop so server-rendered pages show the content before the editor mounts.
+- 5fb910c: The project is now called Writeon: packages are `@writeon/*` (were `@mfsv-rte/*`), error messages start with `[writeon]`, and the source export condition is `@writeon/source`.
+- f539081: Add `@writeon/server` with `validate()` (strip/strict modes, size/depth/node limits, URL allow-list, prototype-pollution safe) and `toSafeHTML()` (DOM-free, escaped, schema-only output). Core adds `migrateDoc()` for the document format version, `createSchema()` in `@writeon/core/extension`, strict attribute validation for heading levels, list numbers and link URLs, and puts `link` first in `basic()` so links are not split by other marks.
+
+### Patch Changes
+
+- Updated dependencies [45a5dd9]
+- Updated dependencies [00f5395]
+- Updated dependencies [4df575e]
+- Updated dependencies [3a38467]
+- Updated dependencies [0849110]
+- Updated dependencies [d82e213]
+- Updated dependencies [c7fec76]
+- Updated dependencies [5fb910c]
+- Updated dependencies [f539081]
+  - @writeon/core@0.1.0
+  - @writeon/html@0.1.0
