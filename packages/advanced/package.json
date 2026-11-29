@@ -27,6 +27,11 @@
       "types": "./dist/formatting.d.ts",
       "import": "./dist/formatting.js"
     },
+    "./embed": {
+      "@mfsv-rte/source": "./src/embed.ts",
+      "types": "./dist/embed.d.ts",
+      "import": "./dist/embed.js"
+    },
     "./package.json": "./package.json"
   },
   "files": [

@@ -228,12 +228,25 @@ export function validate(input: unknown, options: ValidateOptions): ValidateResu
         report('unknown-attr', attrPath, `Unknown attribute "${key}".`)
         continue
       }
-      const value = rawAttrs[key]
-      if (value !== null && !['string', 'number', 'boolean'].includes(typeof value)) {
+      let value = rawAttrs[key]
+      if (isPlainObject(value)) {
+        // A flat object of plain values (e.g. an embed's props), copied so
+        // nothing but own, ordinary keys survive.
+        const flat = flatObject(value)
+        if (!flat) {
+          report(
+            'invalid-attr',
+            attrPath,
+            'Object attributes may only hold strings, numbers, booleans or null, at most 64 keys.',
+          )
+          continue
+        }
+        value = flat
+      } else if (value !== null && !['string', 'number', 'boolean'].includes(typeof value)) {
         report(
           'invalid-attr',
           attrPath,
-          'Attribute values must be strings, numbers, booleans or null.',
+          'Attribute values must be strings, numbers, booleans, null or a flat object of those.',
         )
         continue
       }
@@ -310,6 +323,15 @@ export function validate(input: unknown, options: ValidateOptions): ValidateResu
         report('invalid-content', path, `Node "${type.name}" was removed. Its content was kept.`)
         return children
       }
+    }
+
+    // Checks across attributes that a node type defines (an embed's props
+    // depend on its kind); a node that fails them is removed.
+    const validateAttrs = type.spec.validateAttrs as ((a: Attrs) => string | null) | undefined
+    const problem = validateAttrs?.(type.create(attrs).attrs)
+    if (problem) {
+      report('invalid-attr', path, `${problem} Node "${type.name}" was removed.`)
+      return children
     }
 
     try {
@@ -418,6 +440,19 @@ export function validate(input: unknown, options: ValidateOptions): ValidateResu
     doc: { type: 'doc', schemaVersion: SCHEMA_VERSION, content: json.content ?? [] },
     removed: issues,
   }
+}
+
+function flatObject(value: Record<string, unknown>): Record<string, unknown> | null {
+  const keys = Object.keys(value)
+  if (keys.length > 64) return null
+  const out: Record<string, unknown> = {}
+  for (const key of keys) {
+    if (FORBIDDEN_KEYS.has(key)) return null
+    const item = value[key]
+    if (item !== null && !['string', 'number', 'boolean'].includes(typeof item)) return null
+    out[key] = item
+  }
+  return out
 }
 
 function isPlainObject(value: unknown): value is Record<string, unknown> {

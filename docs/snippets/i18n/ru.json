@@ -37,5 +37,8 @@
   "The values your design allows. Documents store only the ids.": "Значения, которые разрешает ваш дизайн. В документах хранятся только id.",
   "On the selection, or on what is typed next.": "К выделению или к тексту, который будет набран дальше.",
   "On the selected paragraphs and headings.": "К выделенным абзацам и заголовкам.",
-  "null removes the font or the colour.": "null убирает шрифт или цвет."
+  "null removes the font or the colour.": "null убирает шрифт или цвет.",
+  "The blocks your front end knows how to render.": "Блоки, которые умеет рисовать ваш фронтенд.",
+  "Fails (returns false) while a required field is missing.": "Не сработает (вернёт false), пока не заполнено обязательное поле.",
+  "With the block selected: change its settings.": "Когда блок выделен: изменить его настройки."
 }

@@ -89,6 +89,23 @@ export function markdownToNode(
     }
   }
 
+  // A paragraph that is only [[kind]] or [[kind {json}]] is a custom block,
+  // when the schema has embeds and the kind and props fit.
+  const EMBED = /^\[\[([a-z0-9_-]{1,64})(?:\s+(\{.*\}))?\]\]$/i
+  const embedBlock = (raw: string): PMNode | null => {
+    const type = nodes.embed
+    const match = type ? EMBED.exec(raw.trim()) : null
+    if (!type || !match) return null
+    try {
+      const props = match[2] ? (JSON.parse(match[2]) as unknown) : {}
+      const node = type.create({ kind: match[1], props })
+      const validateAttrs = type.spec.validateAttrs as ((a: unknown) => string | null) | undefined
+      return validateAttrs?.(node.attrs) ? null : node
+    } catch {
+      return null
+    }
+  }
+
   const textNodes = (text: string, active: readonly Mark[]): PMNode[] =>
     text === '' ? [] : [schema.text(text, active)]
 
@@ -168,6 +185,8 @@ export function markdownToNode(
       case 'def':
         return []
       case 'paragraph': {
+        const embed = embedBlock(token.raw)
+        if (embed) return [embed]
         const images = imagesOnly(token.tokens ?? [])
         return images ?? paragraph(context.inline(token.tokens ?? []))
       }

@@ -1,7 +1,12 @@
 import { defineConfig } from 'tsdown'
 
 export default defineConfig({
-  entry: { index: 'src/index.ts', schema: 'src/schema.ts', formatting: 'src/formatting.ts' },
+  entry: {
+    index: 'src/index.ts',
+    schema: 'src/schema.ts',
+    formatting: 'src/formatting.ts',
+    embed: 'src/embed.ts',
+  },
   format: 'esm',
   platform: 'neutral',
   target: 'es2019',

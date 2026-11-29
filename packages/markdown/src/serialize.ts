@@ -112,6 +112,12 @@ export function toMarkdown(doc: DocJSON, options: ToMarkdownOptions): string {
           : ''
         return `![${alt}](${linkDestination(src)}${title})`
       }
+      case 'embed': {
+        // A custom block: [[kind]] or [[kind {"key":"value"}]].
+        const props = node.attrs.props as Record<string, unknown> | null
+        const json = props && Object.keys(props).length > 0 ? ` ${JSON.stringify(props)}` : ''
+        return `[[${String(node.attrs.kind)}${json}]]`
+      }
       default:
         return node.isTextblock ? inline(node) : blocks(node)
     }
