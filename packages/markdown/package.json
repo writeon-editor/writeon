@@ -16,6 +16,11 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
+    "./paste": {
+      "@mfsv-rte/source": "./src/paste.ts",
+      "types": "./dist/paste.d.ts",
+      "import": "./dist/paste.js"
+    },
     "./package.json": "./package.json"
   },
   "files": [
@@ -30,10 +35,12 @@
   },
   "devDependencies": {
     "@mfsv-rte/core": "workspace:^",
-    "prosemirror-model": "^1.25.13"
+    "prosemirror-model": "^1.25.13",
+    "prosemirror-state": "^1.4.4"
   },
   "peerDependencies": {
     "@mfsv-rte/core": "workspace:^",
-    "prosemirror-model": "^1.25.13"
+    "prosemirror-model": "^1.25.13",
+    "prosemirror-state": "^1.4.4"
   }
 }

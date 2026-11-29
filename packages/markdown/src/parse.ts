@@ -53,11 +53,21 @@ export interface FromMarkdownOptions {
  * ```
  */
 export function fromMarkdown(markdown: string, options: FromMarkdownOptions): DocJSON {
+  const doc = markdownToNode(markdown, schemaFor(options.extensions), options)
+  const json = doc.toJSON() as { content?: NodeJSON[] }
+  return { type: 'doc', schemaVersion: SCHEMA_VERSION, content: json.content ?? [] }
+}
+
+/** @internal Parse Markdown into a ProseMirror document for a given schema. */
+export function markdownToNode(
+  markdown: string,
+  schema: Schema,
+  options: Omit<FromMarkdownOptions, 'extensions'> = {},
+): PMNode {
   const maxLength = options.maxLength ?? 1_000_000
   if (markdown.length > maxLength) {
     throw new RangeError(`[mfsv-rte] Markdown is longer than maxLength (${maxLength}).`)
   }
-  const schema = schemaFor(options.extensions)
   const rules = options.rules ?? {}
   const { nodes, marks } = schema
   const linkSpec = marks.link?.spec as { protocols?: readonly string[] } | undefined
@@ -229,8 +239,7 @@ export function fromMarkdown(markdown: string, options: FromMarkdownOptions): Do
   const doc = schema.topNodeType.createAndFill(null, content)
   if (!doc) throw new TypeError('[mfsv-rte] Could not build a document from the Markdown.')
   doc.check()
-  const json = doc.toJSON() as { content?: NodeJSON[] }
-  return { type: 'doc', schemaVersion: SCHEMA_VERSION, content: json.content ?? [] }
+  return doc
 }
 
 function contentOf(node: PMNode): PMNode[] {
