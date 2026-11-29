@@ -5,6 +5,9 @@ hero:
   name: Writeon
   text: Доступный редактор форматированного текста, который можно подстроить под себя
   tagline: Headless и без привязки к фреймворку, на основе ProseMirror. Возьмите наш kit по умолчанию или подключите собственный интерфейс.
+  image:
+    src: /logo-icon.png
+    alt: Writeon
   actions:
     - theme: brand
       text: Начать работу
@@ -26,7 +29,7 @@ features:
     details: Документ хранится в JSON, правила для URL заданы в schema, а серверный пакет проверяет и очищает всё, что присылает браузер.
   - title: Готов к работе с ИИ-ассистентами
     details: У каждой публичной функции есть JSDoc с примерами, а все примеры кода на этом сайте проходят проверку типов.
-source: 4ba8dd49
+source: 7693430a
 ---
 
 <div class="vp-doc" style="max-width: 768px; margin: 0 auto; padding: 0 24px 48px">
