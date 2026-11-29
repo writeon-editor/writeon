@@ -219,6 +219,28 @@ export interface ExtensionSpec {
   inputRules?: (ctx: ExtensionContext) => InputRule[]
   /** Extra ProseMirror plugins. */
   plugins?: (ctx: ExtensionContext) => Plugin[]
+  /**
+   * Attributes added to node types defined by other extensions, such as text
+   * alignment on paragraphs and headings. Node types that are not in the
+   * schema are skipped.
+   */
+  attributes?: NodeAttribute[]
+}
+
+/** An attribute an extension adds to other extensions' node types. */
+export interface NodeAttribute {
+  /** Node type names, e.g. `['paragraph', 'heading']`. */
+  types: readonly string[]
+  /** Attribute name, e.g. `'align'`. */
+  name: string
+  /** Value when the attribute is not set. */
+  default: unknown
+  /** Whether a value is allowed. A document with any other value does not fit the schema. */
+  validate?: (value: unknown) => boolean
+  /** Read the value from a pasted or parsed element; `undefined` means the default. */
+  parse: (element: HTMLElement) => unknown
+  /** DOM attributes for a value (a `style` is appended to the node's own), or null for none. */
+  render: (value: unknown) => Readonly<Record<string, string>> | null
 }
 
 /** Opaque extension value produced by a `defineExtension()` factory. */

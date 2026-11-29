@@ -1,6 +1,6 @@
 [
   {
-    "name": "createEditor + basic() — the default setup",
+    "name": "createEditor + basic() \u2014 the default setup",
     "path": ["packages/core/dist/index.js", "packages/core/dist/presets.js"],
     "import": {
       "packages/core/dist/index.js": "{ createEditor }",
@@ -127,6 +127,23 @@
       "prosemirror-schema-list"
     ],
     "limit": "2 KB",
+    "gzip": true
+  },
+  {
+    "name": "@mfsv-rte/advanced/formatting (fonts, colours, alignment)",
+    "path": "packages/advanced/dist/formatting.js",
+    "import": "*",
+    "ignore": [
+      "@mfsv-rte/core",
+      "@mfsv-rte/core/extension",
+      "prosemirror-model",
+      "prosemirror-state",
+      "prosemirror-view",
+      "prosemirror-commands",
+      "prosemirror-inputrules",
+      "prosemirror-schema-list"
+    ],
+    "limit": "2.5 KB",
     "gzip": true
   },
   {

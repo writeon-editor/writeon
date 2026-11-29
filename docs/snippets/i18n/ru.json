@@ -33,5 +33,9 @@
   "Never trust what the browser sends. It may not come from the editor at all.": "Никогда не доверяйте тому, что присылает браузер. Это может прийти вовсе не из редактора.",
   "Save the checked document, not the body. result.removed lists what was dropped (unknown nodes, javascript: links…).": "Сохраняйте проверенный документ, а не body. result.removed перечисляет, что было удалено (неизвестные node, ссылки javascript:…).",
   "Your backend checks the type and size, signs a PUT for one object key and says where the file can be loaded from later.": "Ваш бэкенд проверяет тип и размер, подписывает PUT для одного ключа объекта и сообщает, откуда файл можно будет загрузить.",
-  "5 MB": "5 МБ"
+  "5 MB": "5 МБ",
+  "The values your design allows. Documents store only the ids.": "Значения, которые разрешает ваш дизайн. В документах хранятся только id.",
+  "On the selection, or on what is typed next.": "К выделению или к тексту, который будет набран дальше.",
+  "On the selected paragraphs and headings.": "К выделенным абзацам и заголовкам.",
+  "null removes the font or the colour.": "null убирает шрифт или цвет."
 }

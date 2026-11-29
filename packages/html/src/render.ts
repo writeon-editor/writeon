@@ -18,13 +18,37 @@ const TAG_NAME = /^[a-z][a-z0-9-]*$/i
 const ATTR_NAME = /^[a-z][a-z0-9_.:-]*$/i
 const VOID_TAGS = new Set(['br', 'hr', 'img', 'input', 'wbr', 'col', 'source', 'track'])
 const URL_ATTRS = new Set(['href', 'src', 'action', 'formaction', 'poster', 'cite', 'xlink:href'])
-const BLOCKED_ATTRS = new Set(['style', 'srcdoc', 'srcset'])
+const BLOCKED_ATTRS = new Set(['srcdoc', 'srcset'])
+
+/**
+ * The only CSS a document can carry: alignment, a font family and a colour,
+ * each with a strict value pattern. Extensions such as `textAlign()`,
+ * `fontFamily()` and `textColor()` render these; anything else is dropped.
+ */
+const SAFE_STYLES: Readonly<Record<string, RegExp>> = {
+  'text-align': /^(left|center|right|justify)$/,
+  'font-family': /^[\w\s,'"-]{1,200}$/,
+  color: /^(#[0-9a-f]{3,8}|var\(--[\w-]{1,64}\))$/i,
+}
+
+function safeStyle(style: string): string {
+  const kept: string[] = []
+  for (const declaration of style.split(';')) {
+    const colon = declaration.indexOf(':')
+    if (colon < 0) continue
+    const property = declaration.slice(0, colon).trim().toLowerCase()
+    const value = declaration.slice(colon + 1).trim()
+    if (SAFE_STYLES[property]?.test(value)) kept.push(`${property}: ${value}`)
+  }
+  return kept.join('; ')
+}
 
 /**
  * Render a document to an HTML string without a DOM, in the browser, in Node
  * or during SSR. Safe by construction: only tags produced by the schema are
- * emitted, all text and attribute values are escaped, event-handler and
- * `style` attributes are never written and URLs are checked again. A
+ * emitted, all text and attribute values are escaped, event handlers are
+ * never written, `style` keeps only alignment, font family and colour
+ * declarations with strict values, and URLs are checked again. A
  * document that does not fit the schema throws; on a server, run untrusted
  * input through `validate()` from `@mfsv-rte/server` first.
  *
@@ -131,8 +155,12 @@ function renderAttrs(attrs: Record<string, unknown>, protocols: readonly string[
     if (value === null || value === undefined || value === false) continue
     const lower = name.toLowerCase()
     if (!ATTR_NAME.test(name) || lower.startsWith('on') || BLOCKED_ATTRS.has(lower)) continue
-    const text = value === true ? '' : String(value)
+    let text = value === true ? '' : String(value)
     if (URL_ATTRS.has(lower) && !isAllowedUrl(text, protocols)) continue
+    if (lower === 'style') {
+      text = safeStyle(text)
+      if (!text) continue
+    }
     out += value === true ? ` ${name}` : ` ${name}="${escapeAttr(text)}"`
   }
   return out

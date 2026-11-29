@@ -65,6 +65,13 @@ const uz: Messages = {
   commands: 'Buyruqlar',
   mentions: 'Odamlar',
   selectionToolbar: 'Tanlangan matn',
+  fontFamily: 'Shrift',
+  defaultFont: 'Standart shrift',
+  textColor: 'Matn rangi',
+  defaultColor: 'Standart rang',
+  alignLeft: 'Chapga tekislash',
+  alignCenter: 'Markazga',
+  alignRight: 'O‘ngga tekislash',
 }
 
 export default uz
