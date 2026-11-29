@@ -64,6 +64,15 @@ describe('embed commands', () => {
     ])
   })
 
+  it('leave the cursor in a paragraph after the block', () => {
+    const editor = editorWith(doc(paragraph('a')))
+    editor.run(insertEmbed('pickup-branches'))
+    const { selection, doc: d } = editor.pm.state
+    expect(selection.empty).toBe(true)
+    expect(selection.$from.parent.type.name).toBe('paragraph')
+    expect(d.child(selection.$from.index(0) - 1).type.name).toBe('embed')
+  })
+
   it('refuse unknown kinds, missing required fields and bad values', () => {
     const editor = editorWith()
     expect(editor.can(insertEmbed('unknown'))).toBe(false)

@@ -12,7 +12,7 @@
 import type { Command } from '@mfsv-rte/core'
 import { defineExtension, type Extension } from '@mfsv-rte/core/extension'
 import type { NodeType, Node as PMNode } from 'prosemirror-model'
-import { type EditorState, NodeSelection } from 'prosemirror-state'
+import { type EditorState, NodeSelection, TextSelection } from 'prosemirror-state'
 
 /** A text field of an embed. */
 export interface EmbedStringProp {
@@ -320,9 +320,11 @@ function check(type: NodeType | undefined, kindId: string, props: EmbedProps, st
 }
 
 /**
- * Insert an embed of `kind` at the selection, with the defaults and `props`.
- * Fails (returns false) for an unknown kind or props that are not valid,
- * e.g. a required field left out: ask for them first.
+ * Insert an embed of `kind` with the defaults and `props`: in place of an
+ * empty paragraph, after the paragraph holding the cursor (text is never
+ * split) or after a selected node. The cursor ends in the paragraph below.
+ * Fails (returns false) for an unknown kind, an unknown field or a value
+ * that is not valid, e.g. a required field left out: ask for them first.
  */
 export function insertEmbed(kind: string, props: EmbedProps = {}): Command {
   return (state, dispatch) => {
@@ -330,14 +332,35 @@ export function insertEmbed(kind: string, props: EmbedProps = {}): Command {
     const valid = check(type, kind, props, state)
     if (!type || !valid) return false
     const node = type.create({ kind, props: valid.props })
-    const { $from } = state.selection
-    // Not inside a code block or a table cell's inline content: only where a block fits.
-    const index = $from.index($from.depth - 1)
-    if ($from.depth < 1 || !$from.node($from.depth - 1).canReplaceWith(index, index + 1, type)) {
-      return false
+    const { selection } = state
+
+    // Where the block goes: after a selected node; in place of an empty
+    // paragraph; otherwise after the paragraph the cursor is in (text is
+    // never split).
+    let from: number
+    let to: number
+    if (selection instanceof NodeSelection) {
+      from = to = selection.to
+    } else {
+      const { $from } = selection
+      if (!$from.parent.isTextblock || $from.depth < 1) return false
+      const empty = $from.parent.content.size === 0 && selection.empty
+      from = empty ? $from.before() : $from.after()
+      to = empty ? $from.after() : from
     }
+    const $at = state.doc.resolve(from)
+    const index = $at.index()
+    if (!$at.parent.canReplaceWith(index, to > from ? index + 1 : index, type)) return false
+
     if (dispatch) {
-      const tr = state.tr.replaceSelectionWith(node)
+      const tr = state.tr.replaceWith(from, to, node)
+      // Leave the cursor after the block, in a paragraph (made if needed), so
+      // typing goes on below it instead of replacing it.
+      const end = from + node.nodeSize
+      if (!tr.doc.resolve(end).nodeAfter?.isTextblock && state.schema.nodes.paragraph) {
+        tr.insert(end, state.schema.nodes.paragraph.create())
+      }
+      tr.setSelection(TextSelection.create(tr.doc, end + 1))
       dispatch(tr.scrollIntoView())
     }
     return true
