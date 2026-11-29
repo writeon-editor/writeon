@@ -125,6 +125,8 @@ export function createMenu(editor: Editor, options: MenuOptions): Menu {
     // Wait for the framework to render the menu (React may render after the next frame).
     if (typeof requestAnimationFrame === 'undefined') return
     requestAnimationFrame(() => {
+      // Closed in the meantime: focus already went where close() sent it.
+      if (!open) return
       const element = document.getElementById(id)
       if (element) element.focus()
       else if (attempts > 1) focusSoon(id, attempts - 1)

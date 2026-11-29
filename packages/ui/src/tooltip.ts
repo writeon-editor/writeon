@@ -152,8 +152,10 @@ export function createTooltip(options: TooltipOptions = {}): Tooltip {
         attrs: {
           id: tooltipId(id),
           role: 'tooltip',
-          // The visible text repeats the trigger's name and shortcut; hide it
-          // from screen readers unless a trigger opted into aria-describedby.
+          // The visible text repeats the trigger's name and shortcut, so it is
+          // always hidden from screen readers. A trigger that opts into
+          // aria-describedby still gets it as its description: references
+          // read hidden text too.
           'aria-hidden': 'true',
           'data-state': activeId === id ? 'open' : 'closed',
         },
