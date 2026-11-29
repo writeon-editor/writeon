@@ -1,6 +1,6 @@
 [
   {
-    "name": "createEditor + basic() \u2014 the default setup",
+    "name": "createEditor + basic() — the default setup",
     "path": ["packages/core/dist/index.js", "packages/core/dist/presets.js"],
     "import": {
       "packages/core/dist/index.js": "{ createEditor }",
@@ -60,6 +60,14 @@
     "import": "{ fromHTML, toHTML }",
     "ignore": ["@mfsv-rte/core", "prosemirror-model"],
     "limit": "2 KB",
+    "gzip": true
+  },
+  {
+    "name": "@mfsv-rte/markdown (fromMarkdown + toMarkdown, incl. marked)",
+    "path": "packages/markdown/dist/index.js",
+    "import": "{ fromMarkdown, toMarkdown }",
+    "ignore": ["@mfsv-rte/core", "prosemirror-model"],
+    "limit": "21 KB",
     "gzip": true
   }
 ]
