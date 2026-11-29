@@ -5,9 +5,6 @@ hero:
   name: Writeon
   text: An accessible rich text editor you can shape
   tagline: Headless and framework-agnostic, built on ProseMirror. Use our default kit or bring your own UI.
-  image:
-    src: /logo-icon.png
-    alt: Writeon
   actions:
     - theme: brand
       text: Get started
@@ -30,13 +27,3 @@ features:
   - title: Ready for AI assistants
     details: Every public function has JSDoc with examples, and every code sample on this site is type-checked.
 ---
-
-<div class="vp-doc" style="max-width: 768px; margin: 0 auto; padding: 0 24px 48px">
-
-## Live demo
-
-The default kit with the advanced UI, exactly as you would install it.
-
-<LiveEditor />
-
-</div>
