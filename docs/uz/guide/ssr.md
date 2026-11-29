@@ -1,0 +1,23 @@
+---
+source: 45848856
+---
+
+# Serverda render qilish
+
+Yadro va adapterlar serverda DOM'ga tegmasdan ishlaydi. Muharrirning o'zi faqat brauzerda mount bo'la oladi, shuning uchun serverda `<EditorContent>` bo'sh element chiqaradi, agar unga ko'rsatiladigan HTML'ni bermasangiz.
+
+Xuddi shu hujjatdan `toHTML()` bilan yasalgan `html`'ni bering. Sahifa kontentni darhol ko'rsatadi, muharrir esa mount bo'lganda shu elementni o'z qo'liga oladi. Faqat birinchi qiymat ishlatiladi.
+
+::: code-group
+
+<<< @/snippets/ssr-next.tsx [Next.js]
+
+<<< @/snippets/SsrNuxt.vue [Nuxt]
+
+:::
+
+Bilish kerak bo'lgan narsalar:
+
+- `extensions`'ni bir marta (komponentdan tashqarida) yarating va o'sha massivning o'zini ulashing.
+- `useEditor()` `content` va `label`'ni bir marta, yaratilish paytida o'qiydi. Keyinroq hujjatni almashtirish uchun `editor.setContent()`'dan foydalaning.
+- Standart kit'ning `<Toolbar>`'i mount bo'lishidan oldin o'z balandligini band qilib qo'yadi, shuning uchun sahifa sakramaydi.

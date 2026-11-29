@@ -13,11 +13,12 @@
     "test:watch": "vitest",
     "docs:dev": "pnpm --filter docs dev",
     "docs:build": "pnpm --filter docs build",
+    "docs:i18n": "node scripts/docs-i18n.mjs",
     "lint": "biome check .",
     "format": "biome check --write .",
     "size": "size-limit && node scripts/css-size.mjs",
     "changeset": "changeset",
-    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm build && pnpm size"
+    "check": "pnpm lint && pnpm docs:i18n && pnpm typecheck && pnpm test && pnpm build && pnpm size"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.9",
