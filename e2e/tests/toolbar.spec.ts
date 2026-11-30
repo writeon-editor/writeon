@@ -42,10 +42,20 @@ test('text style menu works from the keyboard', async ({ page }) => {
   await page.keyboard.press('ArrowDown')
   const menu = page.getByRole('menu')
   await expect(menu).toBeVisible()
-  await page.getByRole('menuitemradio', { name: 'Heading 2' }).focus()
+  // The menu moves focus to its first item once open (a frame later).
+  // Move with the arrow keys from there, like a keyboard user: focusing an
+  // item directly could be overtaken by that move on a slow machine.
+  await expect(page.getByRole('menuitemradio', { name: 'Normal text' })).toBeFocused()
+  const heading2 = page.getByRole('menuitemradio', { name: 'Heading 2' })
+  for (let i = 0; i < 4 && !(await heading2.evaluate((el) => el === document.activeElement)); i++) {
+    await page.keyboard.press('ArrowDown')
+  }
+  await expect(heading2).toBeFocused()
   await page.keyboard.press('Enter')
   await expect(menu).toBeHidden()
-  expect((await json(page)).content[0]).toMatchObject({ type: 'heading', attrs: { level: 2 } })
+  await expect
+    .poll(async () => (await json(page)).content[0])
+    .toMatchObject({ type: 'heading', attrs: { level: 2 } })
 })
 
 test('Mod-k opens the link form; Enter applies the address', async ({ page }) => {
