@@ -11,6 +11,9 @@ import { EditorContent, useEditor } from '@writeon/vue'
 import { useData } from 'vitepress'
 import { ref } from 'vue'
 
+/** `compact`: the home page hero version, without the document JSON. */
+const { compact = false } = defineProps<{ compact?: boolean }>()
+
 const { isDark, lang } = useData()
 
 type Lang = 'en' | 'uz' | 'ru'
@@ -154,13 +157,13 @@ json.value = JSON.stringify(editor.getJSON(), null, 2)
 </script>
 
 <template>
-  <div class="live-editor vp-raw">
+  <div class="live-editor vp-raw" :class="{ 'live-editor-compact': compact }">
     <div class="rte-root" :data-theme="isDark ? 'dark' : 'light'">
       <Toolbar :editor="editor" :messages="t.messages" />
       <EditorContent :editor="editor" class="rte-content" />
       <Advanced :editor="editor" :mentions="mentions" :messages="t.messages" />
     </div>
-    <details class="live-editor-json">
+    <details v-if="!compact" class="live-editor-json">
       <summary>{{ t.json }}</summary>
       <pre><code>{{ json }}</code></pre>
     </details>
@@ -170,6 +173,9 @@ json.value = JSON.stringify(editor.getJSON(), null, 2)
 <style scoped>
 .live-editor {
   margin: 24px 0;
+}
+.live-editor-compact {
+  margin: 0;
 }
 .live-editor-json {
   margin-top: 8px;
