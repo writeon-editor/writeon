@@ -116,6 +116,14 @@ describe('mountToolbar', () => {
     expect(host.querySelector('.rte-link-form')).toBeNull()
   })
 
+  it('survives the editor being destroyed first, in the same tick', async () => {
+    const { editor, host } = setup()
+    const toolbar = mountToolbar(host, editor)
+    editor.destroy()
+    await frames() // an unhandled "destroyed" error would fail the test
+    toolbar.destroy()
+  })
+
   it('removes itself on destroy', () => {
     const { editor, host } = setup()
     mountToolbar(host, editor).destroy()

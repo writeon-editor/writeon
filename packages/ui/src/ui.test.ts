@@ -217,6 +217,14 @@ describe('toolbar', () => {
     expect(event.defaultPrevented).toBe(true)
   })
 
+  it('does not touch the editor when it is destroyed right after the first render', async () => {
+    const { editor } = setup()
+    renderToolbar(createToolbar(editor, { items: basicToolbarItems() }))
+    // Same tick: the toolbar's deferred first-render refresh is still queued.
+    editor.destroy()
+    await tick() // an unhandled "destroyed" error would fail the test
+  })
+
   it('stops following the editor when nobody listens', () => {
     const { editor } = setup()
     const toolbar = createToolbar(editor, { items: basicToolbarItems() })
