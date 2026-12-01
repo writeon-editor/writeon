@@ -31,6 +31,9 @@ jobs:
       - name: Lint
         run: pnpm lint
 
+      - name: Published exports in sync
+        run: node scripts/publish-exports.mjs --check
+
       - name: Brand (no previous name left)
         run: node scripts/rebrand.mjs --check
 
@@ -48,6 +51,9 @@ jobs:
 
       - name: Bundle size
         run: pnpm size
+
+      - name: Packed packages in plain Node
+        run: pnpm pack:smoke
 
   e2e:
     runs-on: ubuntu-latest

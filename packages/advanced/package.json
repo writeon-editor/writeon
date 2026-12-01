@@ -83,6 +83,25 @@
   },
   "publishConfig": {
     "access": "public",
-    "provenance": true
+    "provenance": true,
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "import": "./dist/index.js"
+      },
+      "./schema": {
+        "types": "./dist/schema.d.ts",
+        "import": "./dist/schema.js"
+      },
+      "./formatting": {
+        "types": "./dist/formatting.d.ts",
+        "import": "./dist/formatting.js"
+      },
+      "./embed": {
+        "types": "./dist/embed.d.ts",
+        "import": "./dist/embed.js"
+      },
+      "./package.json": "./package.json"
+    }
   }
 }
