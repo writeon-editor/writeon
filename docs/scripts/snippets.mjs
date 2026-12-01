@@ -19,9 +19,19 @@ const docs = resolve(import.meta.dirname, '..')
 const source = join(docs, 'snippets')
 const languages = ['uz', 'ru']
 const width = 72
-const code = new Set(['.ts', '.tsx', '.vue'])
+const code = new Set(['.ts', '.tsx', '.vue', '.svelte'])
+// Example sources shown on the pages, built and tested in CI. English pages
+// include them from examples/; the copies get these names.
+const examples = {
+  'svelte-writeon.svelte.ts': '../examples/svelte/src/writeon.svelte.ts',
+  'svelte-App.svelte': '../examples/svelte/src/App.svelte',
+  'angular-writeon.ts': '../examples/angular/src/app/writeon.ts',
+  'angular-app.component.ts': '../examples/angular/src/app/app.component.ts',
+}
 
 const files = readdirSync(source).filter((name) => code.has(extname(name)))
+const read = (name) =>
+  readFileSync(examples[name] ? join(docs, examples[name]) : join(source, name), 'utf8')
 
 /** Split a snippet into lines and comment blocks. */
 function parse(text) {
@@ -91,7 +101,9 @@ function render(parts, translate) {
     .join('\n')
 }
 
-const parsed = new Map(files.map((name) => [name, parse(readFileSync(join(source, name), 'utf8'))]))
+const parsed = new Map(
+  [...files, ...Object.keys(examples)].map((name) => [name, parse(read(name))]),
+)
 const comments = new Set(
   [...parsed.values()].flat().flatMap((part) => (part.kind === 'line' ? [] : [part.text])),
 )

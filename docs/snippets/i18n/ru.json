@@ -40,5 +40,11 @@
   "null removes the font or the colour.": "null убирает шрифт или цвет.",
   "The blocks your front end knows how to render.": "Блоки, которые умеет рисовать ваш фронтенд.",
   "Fails (returns false) while a required field is missing.": "Не сработает (вернёт false), пока не заполнено обязательное поле.",
-  "With the block selected: change its settings.": "Когда блок выделен: изменить его настройки."
+  "With the block selected: change its settings.": "Когда блок выделен: изменить его настройки.",
+  "The editor state as a reactive value: read .current in markup or in $derived. It listens only while something reads it.": "Состояние редактора как реактивное значение: читайте .current в разметке или в $derived. Подписка активна, только пока его кто-то читает.",
+  "use:editorContent={editor} mounts the editable area. The editor is destroyed together with the element.": "use:editorContent={editor} монтирует редактируемую область. Редактор уничтожается вместе с элементом.",
+  "use:kitToolbar={editor} adds the default kit toolbar.": "use:kitToolbar={editor} добавляет тулбар kit по умолчанию.",
+  "One editor per component. It attaches to the DOM in editorContent.": "Один редактор на компонент. Он подключается к DOM в editorContent.",
+  "The editor state as a signal. Call it in an injection context (a field initializer or the constructor); it stops listening when the component is destroyed.": "Состояние редактора как сигнал. Вызывайте в injection context (инициализатор поля или конструктор); подписка снимается, когда компонент уничтожается.",
+  "One editor per component. It attaches to the DOM after the first render, and the toolbar goes before the editor on destroy.": "Один редактор на компонент. Он подключается к DOM после первого рендера, а при уничтожении тулбар удаляется раньше редактора."
 }

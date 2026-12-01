@@ -5,3 +5,7 @@ packages:
   - e2e
 allowBuilds:
   esbuild: false
+  # Angular CLI's optional native helpers ship prebuilt binaries.
+  "@parcel/watcher": false
+  lmdb: false
+  msgpackr-extract: false

@@ -23,9 +23,19 @@ export default defineConfig({
     { name: 'android', use: { ...devices['Pixel 7'] }, grep: /@mobile/ },
     { name: 'iphone', use: { ...devices['iPhone 14'] }, grep: /@mobile/ },
   ],
-  webServer: {
-    command: `vite --port ${port} --strictPort`,
-    port,
-    reuseExistingServer: !process.env.CI,
-  },
+  webServer: [
+    { command: `vite --port ${port} --strictPort`, port, reuseExistingServer: !process.env.CI },
+    // The framework examples (frameworks.spec.ts). Angular reads the built packages.
+    {
+      command: 'pnpm --filter example-svelte dev',
+      port: 5184,
+      reuseExistingServer: !process.env.CI,
+    },
+    {
+      command: 'pnpm --filter example-angular dev',
+      port: 5185,
+      reuseExistingServer: !process.env.CI,
+      timeout: 120_000,
+    },
+  ],
 })
