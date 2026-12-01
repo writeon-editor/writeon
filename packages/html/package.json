@@ -1,6 +1,6 @@
 {
   "name": "@writeon/html",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Convert Writeon documents to and from HTML; safe server-side rendering without a DOM",
   "license": "MIT",
   "author": "Ma'ruf Sheraliyev (https://github.com/mfs1011)",

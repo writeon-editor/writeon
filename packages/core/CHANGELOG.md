@@ -1,5 +1,15 @@
 # @writeon/core
 
+## 0.2.0
+
+### Minor Changes
+
+- cb188ef: `editor.isDestroyed` tells whether `destroy()` was called. The headless toolbar uses it: destroying the editor in the same tick as the first toolbar render (tests, mount-then-unmount) no longer throws "This editor was destroyed" from the toolbar's deferred refresh.
+
+### Patch Changes
+
+- 433c72b: The published `package.json` no longer contains the workspace-only `@writeon/source` export condition, which pointed at `src/` files that are not in the package.
+
 ## 0.1.0
 
 ### Minor Changes
