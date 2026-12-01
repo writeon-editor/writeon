@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import AxeBuilder from '@axe-core/playwright'
 import { expect, type Page, test } from '@playwright/test'
 
@@ -26,7 +27,7 @@ const ORIGINAL = '<p class="legacy">Hello <b>old</b> world</p><div data-x="1">ke
 const escaped = (html: string) =>
   html.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
 
-test('upgrades the textarea: same name, content shown, textarea gone', async ({ page }) => {
+test('upgrades the textarea: same name, content shown, textarea hidden', async ({ page }) => {
   await mount(
     page,
     form(`<writeon-editor label="Article text">
@@ -36,7 +37,13 @@ test('upgrades the textarea: same name, content shown, textarea gone', async ({ 
   const editor = page.getByRole('textbox', { name: 'Article text' })
   await expect(editor).toContainText('Hello old world')
   await expect(editor.locator('strong')).toHaveText('old')
-  await expect(page.locator('writeon-editor textarea')).toHaveCount(0)
+  await expect(page.locator('writeon-editor textarea')).toBeHidden()
+  // One field: the hidden textarea is out of the form.
+  expect(
+    await page.evaluate(() =>
+      new FormData(document.querySelector('form') as HTMLFormElement).getAll('body'),
+    ),
+  ).toEqual([ORIGINAL])
   await expect(page.getByRole('toolbar', { name: 'Formatting' })).toBeVisible()
 })
 
@@ -299,4 +306,55 @@ test('no axe violations, named by <label for> or by label=', async ({ page }) =>
   expect(
     result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(', ')}`),
   ).toEqual([])
+})
+
+test('a copy of the page (Turbo cache, back button) starts with the edited text', async ({
+  page,
+}) => {
+  await mount(
+    page,
+    form(`<div id="live"><writeon-editor label="Text">
+      <textarea name="body">&lt;p&gt;start&lt;/p&gt;</textarea>
+    </writeon-editor></div>`),
+  )
+  const editor = page.getByRole('textbox', { name: 'Text' })
+  await editor.click()
+  await page.keyboard.press('End')
+  await page.keyboard.type(' edited')
+  await expect(editor).toHaveText('start edited')
+  // What Turbo does: keep the HTML of the page, put it back later.
+  await page.evaluate(async () => {
+    const live = document.querySelector('#live') as HTMLElement
+    const snapshot = live.innerHTML
+    live.innerHTML = ''
+    await new Promise((resolve) => setTimeout(resolve, 20))
+    live.innerHTML = snapshot
+  })
+  await expect(page.getByRole('textbox', { name: 'Text' })).toHaveText('start edited')
+  await expect(page.locator('writeon-editor .rte-root')).toHaveCount(1)
+  expect(await submitted(page)).toBe('<p>start edited</p>')
+})
+
+test('the CDN file works on a page without a build step', async ({ page }) => {
+  // The built files, served as if from a CDN (CI builds the packages first).
+  const dist = new URL('../../packages/element/dist/', import.meta.url)
+  await page.route('https://cdn.example/**', (route) => {
+    const file = new URL(route.request().url()).pathname.slice(1)
+    route.fulfill({
+      body: readFileSync(new URL(file, dist)),
+      contentType: file.endsWith('.css') ? 'text/css' : 'text/javascript',
+    })
+  })
+  await page.goto('/element.html')
+  await page.setContent(`<!doctype html>
+    <link rel="stylesheet" href="https://cdn.example/style.css">
+    <script type="module" src="https://cdn.example/cdn/writeon-editor.js"></script>
+    ${form(`<writeon-editor label="Text" advanced><textarea name="body">&lt;p&gt;cdn&lt;/p&gt;</textarea></writeon-editor>`)}`)
+  const editor = page.getByRole('textbox', { name: 'Text' })
+  await expect(editor).toHaveText('cdn')
+  await page.getByRole('button', { name: 'Insert table' }).waitFor()
+  await editor.click()
+  await page.keyboard.press('End')
+  await page.keyboard.type('!')
+  await expect.poll(() => submitted(page)).toBe('<p>cdn!</p>')
 })

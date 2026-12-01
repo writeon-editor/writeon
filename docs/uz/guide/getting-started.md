@@ -1,5 +1,5 @@
 ---
-source: f9a624f8
+source: 8525310b
 ---
 
 # Boshlash
@@ -79,6 +79,7 @@ Yoki [standart kit](./kit)'dan foydalaning: temasini o'zgartirsa bo'ladigan tool
 ## Keyingi qadamlar
 
 - [Boshqa framework'lar](./frameworks): Svelte, Angular, Solid, Lit va boshqalar.
+- [Web komponent](./element): Blade, Twig va oddiy HTML formalari uchun `<writeon-editor>`, build'siz.
 - [Asosiy tushunchalar](./concepts): hujjatlar, extension'lar, command'lar va holat.
 - [Saqlash va yuklash](./saving): JSON'ni saqlang, HTML yoki Markdown'ga o'giring.
 - [Xavfsizlik](./security): saqlash yoki ko'rsatishdan oldin serverda tekshiring.

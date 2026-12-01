@@ -69,6 +69,7 @@ export class WriteonEditor extends Base {
   #focusValue = ''
   #pendingDestroy = false
   #labels: HTMLElement[] = []
+  #textarea: HTMLTextAreaElement | null = null
   // Basic plus the advanced node types, so tables, images and task lists in
   // stored HTML survive even when the advanced UI is off.
   readonly #extensions: Extension[] = [...basic(), advancedSchema()]
@@ -210,12 +211,23 @@ export class WriteonEditor extends Base {
       return
     }
 
-    if (textarea) {
+    // The textarea stays, hidden and out of the form, and keeps the current
+    // value as its text: a copy of the page (Turbo's cache, a clone) then
+    // starts with the right content instead of an empty editor.
+    if (textarea && !textarea.hasAttribute('data-writeon-fallback')) {
       if (!this.hasAttribute('name') && textarea.name) this.setAttribute('name', textarea.name)
       if (!this.hasAttribute('required') && textarea.required) this.setAttribute('required', '')
-      if (textarea.disabled) this.#disabled = true
-      textarea.remove()
+      if (textarea.disabled) this.setAttribute('disabled', '')
+      if (tookId) textarea.removeAttribute('id')
+      textarea.removeAttribute('name')
+      textarea.required = false
+      textarea.disabled = true
+      textarea.setAttribute('data-writeon-fallback', '')
     }
+    if (textarea) textarea.hidden = true
+    this.#textarea = textarea
+    // A copied element brings the old editor's markup along: drop it.
+    for (const old of this.querySelectorAll(':scope > .rte-root')) old.remove()
     this.#initial = initial
     this.#initialDoc = content
 
@@ -284,7 +296,7 @@ export class WriteonEditor extends Base {
     this.#editor?.destroy()
     this.#root?.remove()
     for (const label of this.#labels) label.removeEventListener('click', this.#onLabelClick)
-    this.#advanced = this.#toolbar = this.#editor = this.#root = null
+    this.#advanced = this.#toolbar = this.#editor = this.#root = this.#textarea = null
     this.#labels = []
   }
 
@@ -308,6 +320,7 @@ export class WriteonEditor extends Base {
   #sync(): void {
     const value = this.value
     this.#internals?.setFormValue(value, value)
+    if (this.#textarea) this.#textarea.defaultValue = value
     this.#validate()
   }
 

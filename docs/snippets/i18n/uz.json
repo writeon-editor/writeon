@@ -46,5 +46,7 @@
   "use:kitToolbar={editor} adds the default kit toolbar.": "use:kitToolbar={editor} standart kit toolbar'ini qo'shadi.",
   "One editor per component. It attaches to the DOM in editorContent.": "Har bir komponentga bitta editor. U DOM'ga editorContent'da ulanadi.",
   "The editor state as a signal. Call it in an injection context (a field initializer or the constructor); it stops listening when the component is destroyed.": "Editor holati signal sifatida. Uni injection context'da chaqiring (maydon initsializatori yoki konstruktorda); komponent yo'q qilinganda tinglashni to'xtatadi.",
-  "One editor per component. It attaches to the DOM after the first render, and the toolbar goes before the editor on destroy.": "Har bir komponentga bitta editor. U birinchi render'dan keyin DOM'ga ulanadi; yo'q qilishda toolbar editordan oldin ketadi."
+  "One editor per component. It attaches to the DOM after the first render, and the toolbar goes before the editor on destroy.": "Har bir komponentga bitta editor. U birinchi render'dan keyin DOM'ga ulanadi; yo'q qilishda toolbar editordan oldin ketadi.",
+  "composer require symfony/html-sanitizer:^7.4": "composer require symfony/html-sanitizer:^7.4",
+  "Exactly the tags and attributes <writeon-editor> produces. Anything else (scripts, event handlers, style, iframes, forms) is removed.": "Aynan <writeon-editor> chiqaradigan teg va atributlar. Qolgan hammasi (skriptlar, hodisa handler'lari, style, iframe'lar, formalar) olib tashlanadi."
 }

@@ -211,5 +211,11 @@
     ],
     "limit": "3 KB",
     "gzip": true
+  },
+  {
+    "name": "@writeon/element CDN file (everything, one request)",
+    "path": "packages/element/dist/cdn/writeon-editor.js",
+    "limit": "118 KB",
+    "gzip": true
   }
 ]
