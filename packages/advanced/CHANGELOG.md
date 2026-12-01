@@ -1,5 +1,14 @@
 # @writeon/advanced
 
+## 0.1.1
+
+### Patch Changes
+
+- 433c72b: The published `package.json` no longer contains the workspace-only `@writeon/source` export condition, which pointed at `src/` files that are not in the package.
+- Updated dependencies [433c72b]
+- Updated dependencies [cb188ef]
+  - @writeon/core@0.2.0
+
 ## 0.1.0
 
 ### Minor Changes

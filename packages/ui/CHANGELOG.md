@@ -1,5 +1,15 @@
 # @writeon/ui
 
+## 0.1.1
+
+### Patch Changes
+
+- 433c72b: The published `package.json` no longer contains the workspace-only `@writeon/source` export condition, which pointed at `src/` files that are not in the package.
+- cb188ef: `editor.isDestroyed` tells whether `destroy()` was called. The headless toolbar uses it: destroying the editor in the same tick as the first toolbar render (tests, mount-then-unmount) no longer throws "This editor was destroyed" from the toolbar's deferred refresh.
+- Updated dependencies [433c72b]
+- Updated dependencies [cb188ef]
+  - @writeon/core@0.2.0
+
 ## 0.1.0
 
 ### Minor Changes

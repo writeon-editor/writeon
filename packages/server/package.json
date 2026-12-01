@@ -1,6 +1,6 @@
 {
   "name": "@writeon/server",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Validate, sanitize and render Writeon documents on the server (no DOM needed)",
   "license": "MIT",
   "author": "Ma'ruf Sheraliyev (https://github.com/mfs1011)",
