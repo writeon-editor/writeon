@@ -263,6 +263,9 @@ export function createEditor(options: EditorOptions): Editor {
     get isEmpty() {
       return isDocEmpty(state.doc)
     },
+    get isDestroyed() {
+      return destroyed
+    },
     focus(position) {
       assertAlive()
       if (!view) return

@@ -290,7 +290,9 @@ describe('destroy', () => {
   it('cleans up and refuses further use', () => {
     const el = document.createElement('div')
     const editor = make({ element: el })
+    expect(editor.isDestroyed).toBe(false)
     editor.destroy()
+    expect(editor.isDestroyed).toBe(true)
     expect(el.hasAttribute('role')).toBe(false)
     expect(() => editor.run(insertText('x'))).toThrow(/destroyed/)
     expect(() => editor.destroy()).not.toThrow()

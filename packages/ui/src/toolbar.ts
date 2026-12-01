@@ -151,8 +151,8 @@ export function createToolbar(editor: Editor, options: ToolbarOptions): Toolbar 
     refreshQueued = true
     queueMicrotask(() => {
       refreshQueued = false
-      // Nobody renders it any more (and the editor may be gone): nothing to do.
-      if (listeners.size === 0 || !unsubscribeEditor) return
+      // Nobody renders it any more, or the editor is gone: nothing to do.
+      if (listeners.size === 0 || !unsubscribeEditor || editor.isDestroyed) return
       refresh()
     })
   }

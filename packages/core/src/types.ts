@@ -140,6 +140,11 @@ export interface Editor {
   setContent(doc: DocJSON, options?: { addToHistory?: boolean }): void
   /** Whether the document is a single empty text block. */
   readonly isEmpty: boolean
+  /**
+   * Whether `destroy()` was called. UI that defers work (a timer, a
+   * microtask) checks it before reading the editor again.
+   */
+  readonly isDestroyed: boolean
 
   /** Focus the editable area, optionally moving the cursor to the start or end. Does nothing when not mounted. */
   focus(position?: 'start' | 'end'): void
