@@ -40,5 +40,11 @@
   "null removes the font or the colour.": "null shrift yoki rangni olib tashlaydi.",
   "The blocks your front end knows how to render.": "Front'ingiz chiza oladigan bloklar.",
   "Fails (returns false) while a required field is missing.": "Majburiy maydon to'ldirilmaguncha ishlamaydi (false qaytaradi).",
-  "With the block selected: change its settings.": "Blok tanlangan holda: sozlamalarini o'zgartirish."
+  "With the block selected: change its settings.": "Blok tanlangan holda: sozlamalarini o'zgartirish.",
+  "The editor state as a reactive value: read .current in markup or in $derived. It listens only while something reads it.": "Editor holati reaktiv qiymat sifatida: .current'ni markup'da yoki $derived ichida o'qing. U faqat kimdir o'qiyotgan paytda tinglaydi.",
+  "use:editorContent={editor} mounts the editable area. The editor is destroyed together with the element.": "use:editorContent={editor} tahrirlanadigan maydonni mount qiladi. Editor element bilan birga yo'q qilinadi.",
+  "use:kitToolbar={editor} adds the default kit toolbar.": "use:kitToolbar={editor} standart kit toolbar'ini qo'shadi.",
+  "One editor per component. It attaches to the DOM in editorContent.": "Har bir komponentga bitta editor. U DOM'ga editorContent'da ulanadi.",
+  "The editor state as a signal. Call it in an injection context (a field initializer or the constructor); it stops listening when the component is destroyed.": "Editor holati signal sifatida. Uni injection context'da chaqiring (maydon initsializatori yoki konstruktorda); komponent yo'q qilinganda tinglashni to'xtatadi.",
+  "One editor per component. It attaches to the DOM after the first render, and the toolbar goes before the editor on destroy.": "Har bir komponentga bitta editor. U birinchi render'dan keyin DOM'ga ulanadi; yo'q qilishda toolbar editordan oldin ketadi."
 }

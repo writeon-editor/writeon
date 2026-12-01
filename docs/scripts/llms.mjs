@@ -25,7 +25,16 @@ if (!existsSync(dist)) {
   process.exit(1)
 }
 
-const languages = { ts: 'ts', tsx: 'tsx', vue: 'vue', md: 'md', js: 'js', mjs: 'js', json: 'json' }
+const languages = {
+  ts: 'ts',
+  tsx: 'tsx',
+  vue: 'vue',
+  svelte: 'svelte',
+  md: 'md',
+  js: 'js',
+  mjs: 'js',
+  json: 'json',
+}
 
 /** The frontmatter `description` of a hand-written page. */
 function description(page) {

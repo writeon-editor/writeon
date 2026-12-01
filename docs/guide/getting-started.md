@@ -78,6 +78,7 @@ Or use the [default kit](./kit): a themeable toolbar and content styles in one C
 
 ## Next
 
+- [Other frameworks](./frameworks): Svelte, Angular, Solid, Lit and the rest.
 - [Core concepts](./concepts): documents, extensions, commands and state.
 - [Saving and loading](./saving): store JSON, convert to HTML or Markdown.
 - [Security](./security): validate on the server before you store or render.
