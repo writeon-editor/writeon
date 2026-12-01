@@ -21,8 +21,9 @@
     "pack:smoke": "node scripts/pack-smoke/run.mjs",
     "changeset": "changeset",
     "rebrand": "node scripts/rebrand.mjs",
-    "check": "pnpm lint && node scripts/publish-exports.mjs --check && node scripts/rebrand.mjs --check && pnpm docs:i18n && pnpm typecheck && pnpm test && pnpm build && pnpm size",
-    "release": "pnpm build && pnpm pack:smoke && changeset publish"
+    "check": "pnpm lint && node scripts/publish-exports.mjs --check && node scripts/rebrand.mjs --check && pnpm docs:i18n && pnpm typecheck && pnpm test && pnpm build && node scripts/api-report.mjs --check && pnpm size",
+    "release": "pnpm build && pnpm pack:smoke && changeset publish",
+    "api": "node scripts/api-report.mjs"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.9",

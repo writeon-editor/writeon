@@ -12,7 +12,8 @@
       "!**/coverage",
       "!.changeset/*.md",
       "!docs/**/*.md",
-      "!**/CHANGELOG.md"
+      "!**/CHANGELOG.md",
+      "!api/**"
     ]
   },
   "formatter": {
