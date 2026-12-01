@@ -9,7 +9,7 @@ Packages: `@writeon/core` (editor, `/presets`, `/commands`, `/extension`),
 `@writeon/react`, `@writeon/vue`, `@writeon/ui` (headless controllers),
 `@writeon/kit` (ready-made UI, `/react`, `/vue`, `/advanced`),
 `@writeon/advanced` (+ `/schema`), `@writeon/html`, `@writeon/markdown`,
-`@writeon/server`.
+`@writeon/server`, `@writeon/element` (`<writeon-editor>` web component for HTML forms).
 
 Rules:
 - Store the document as JSON: `editor.getJSON()` (`DocJSON`). HTML and Markdown are
