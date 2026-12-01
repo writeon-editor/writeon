@@ -1,6 +1,6 @@
 {
   "name": "@writeon/element",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "<writeon-editor>: a form-ready web component for plain HTML, Laravel Blade, Symfony Twig and any framework",
   "license": "MIT",
   "author": "Ma'ruf Sheraliyev (https://github.com/mfs1011)",
