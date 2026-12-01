@@ -30,6 +30,7 @@ const languages = {
   tsx: 'tsx',
   vue: 'vue',
   svelte: 'svelte',
+  php: 'php',
   md: 'md',
   js: 'js',
   mjs: 'js',

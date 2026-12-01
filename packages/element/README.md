@@ -4,10 +4,9 @@
 server-rendered pages (Laravel Blade, Symfony Twig, Django) and any framework.
 
 ```html
-<link rel="stylesheet" href="/node_modules/@writeon/element/dist/style.css" />
-<script type="module">
-  import '@writeon/element'
-</script>
+<!-- From a CDN, no build step (or `import '@writeon/element'` with a bundler) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@writeon/element@0.1/dist/style.css" />
+<script type="module" src="https://cdn.jsdelivr.net/npm/@writeon/element@0.1/dist/cdn/writeon-editor.js"></script>
 
 <form method="post">
   <writeon-editor label="Article text" locale="uz">
@@ -19,10 +18,12 @@ server-rendered pages (Laravel Blade, Symfony Twig, Django) and any framework.
 
 - **The `<textarea>` is the field** until the element starts, and for good if JavaScript does not
   load: nothing is lost. Its text is never run as HTML while the page loads, so print it escaped
-  (`{{ }}` in Blade, not `{!! !!}`).
+  (`{{ }}` in Blade, not `{!! !!}`). It stays in the element, hidden and out of the form, holding
+  the current value, so a copied page (Turbo's cache) starts with the edited text.
 - **The form submits HTML** (or the document as JSON with `format="json"`). Until the user changes
   the text, it submits the original value unchanged. **Sanitize or validate it on the server**:
-  a request can be sent without the editor.
+  a request can be sent without the editor. The guide has a tested `symfony/html-sanitizer`
+  configuration for PHP.
 - Works with `required`, form reset, `disabled` fieldsets and `<label for>`; fires `input` and
   `change` like a textarea.
 - Attributes: `label`, `name`, `placeholder`, `locale` (`en`, `uz`, `ru`), `readonly`, `required`,

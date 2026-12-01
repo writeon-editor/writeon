@@ -598,6 +598,9 @@ importers:
         specifier: workspace:^
         version: link:../ui
     devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
       '@writeon/advanced':
         specifier: workspace:^
         version: link:../advanced

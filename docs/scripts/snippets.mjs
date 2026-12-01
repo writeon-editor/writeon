@@ -19,7 +19,7 @@ const docs = resolve(import.meta.dirname, '..')
 const source = join(docs, 'snippets')
 const languages = ['uz', 'ru']
 const width = 72
-const code = new Set(['.ts', '.tsx', '.vue', '.svelte'])
+const code = new Set(['.ts', '.tsx', '.vue', '.svelte', '.php'])
 // Example sources shown on the pages, built and tested in CI. English pages
 // include them from examples/; the copies get these names.
 const examples = {

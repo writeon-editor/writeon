@@ -1,5 +1,5 @@
 ---
-source: f9a624f8
+source: 8525310b
 ---
 
 # Начало работы
@@ -79,6 +79,7 @@ bun add @writeon/vue     # Vue 3.3+
 ## Что дальше
 
 - [Другие фреймворки](./frameworks): Svelte, Angular, Solid, Lit и остальные.
+- [Веб-компонент](./element): `<writeon-editor>` для форм на Blade, Twig и обычном HTML, без сборки.
 - [Основные понятия](./concepts): документы, extension'ы, command'ы и состояние.
 - [Сохранение и загрузка](./saving): хранение JSON, преобразование в HTML или Markdown.
 - [Безопасность](./security): проверка на сервере перед сохранением или выводом.
