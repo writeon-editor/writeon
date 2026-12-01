@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <!-- No inline style attributes: what a strict Content Security Policy allows. -->
+    <meta http-equiv="Content-Security-Policy" content="style-src-attr 'none'" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Writeon e2e · CSP</title>
+  </head>
+  <body>
+    <main id="app">
+      <writeon-editor label="CSP text" advanced>
+        <textarea name="body">&lt;p&gt;hello world&lt;/p&gt;</textarea>
+      </writeon-editor>
+    </main>
+    <script type="module" src="./csp.ts"></script>
+  </body>
+</html>

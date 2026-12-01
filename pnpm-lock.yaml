@@ -282,6 +282,9 @@ importers:
       '@writeon/core':
         specifier: workspace:*
         version: link:../packages/core
+      '@writeon/element':
+        specifier: workspace:*
+        version: link:../packages/element
       '@writeon/html':
         specifier: workspace:*
         version: link:../packages/html
@@ -582,6 +585,25 @@ importers:
       prosemirror-view:
         specifier: ^1.44.0
         version: 1.44.0
+
+  packages/element:
+    dependencies:
+      '@writeon/html':
+        specifier: workspace:^
+        version: link:../html
+      '@writeon/kit':
+        specifier: workspace:^
+        version: link:../kit
+      '@writeon/ui':
+        specifier: workspace:^
+        version: link:../ui
+    devDependencies:
+      '@writeon/advanced':
+        specifier: workspace:^
+        version: link:../advanced
+      '@writeon/core':
+        specifier: workspace:^
+        version: link:../core
 
   packages/html:
     devDependencies:

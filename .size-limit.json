@@ -1,6 +1,6 @@
 [
   {
-    "name": "createEditor + basic() \u2014 the default setup",
+    "name": "createEditor + basic() — the default setup",
     "path": ["packages/core/dist/index.js", "packages/core/dist/presets.js"],
     "import": {
       "packages/core/dist/index.js": "{ createEditor }",
@@ -196,6 +196,20 @@
     "import": "{ mountAdvanced }",
     "ignore": ["@writeon/core", "@writeon/core/commands", "@writeon/ui", "@writeon/advanced"],
     "limit": "12 KB",
+    "gzip": true
+  },
+  {
+    "name": "@writeon/element (the element; core, kit, html, ui are counted above)",
+    "path": "packages/element/dist/index.js",
+    "import": "{ WriteonEditor }",
+    "ignore": [
+      "@writeon/core",
+      "@writeon/kit",
+      "@writeon/html",
+      "@writeon/ui",
+      "@writeon/advanced"
+    ],
+    "limit": "3 KB",
     "gzip": true
   }
 ]

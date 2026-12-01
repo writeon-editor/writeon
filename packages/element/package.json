@@ -1,0 +1,75 @@
+{
+  "name": "@writeon/element",
+  "version": "0.0.0",
+  "description": "<writeon-editor>: a form-ready web component for plain HTML, Laravel Blade, Symfony Twig and any framework",
+  "license": "MIT",
+  "author": "Ma'ruf Sheraliyev (https://github.com/mfs1011)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/writeon-editor/writeon.git",
+    "directory": "packages/element"
+  },
+  "homepage": "https://writeon.kamgapir.uz",
+  "bugs": {
+    "url": "https://github.com/writeon-editor/writeon/issues"
+  },
+  "keywords": [
+    "editor",
+    "rich-text",
+    "web-component",
+    "custom-element",
+    "form"
+  ],
+  "type": "module",
+  "sideEffects": [
+    "./dist/index.js",
+    "./src/index.ts",
+    "*.css"
+  ],
+  "exports": {
+    ".": {
+      "@writeon/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./style.css": {
+      "@writeon/source": "./src/style.css",
+      "default": "./dist/style.css"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsdown && node scripts/style.mjs",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@writeon/html": "workspace:^",
+    "@writeon/kit": "workspace:^",
+    "@writeon/ui": "workspace:^"
+  },
+  "devDependencies": {
+    "@writeon/advanced": "workspace:^",
+    "@writeon/core": "workspace:^"
+  },
+  "peerDependencies": {
+    "@writeon/advanced": "workspace:^",
+    "@writeon/core": "workspace:^"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true,
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "import": "./dist/index.js"
+      },
+      "./style.css": {
+        "default": "./dist/style.css"
+      },
+      "./package.json": "./package.json"
+    }
+  }
+}
