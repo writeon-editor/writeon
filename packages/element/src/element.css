@@ -1,0 +1,11 @@
+/* <writeon-editor>: a block, like the <textarea> it replaces. */
+writeon-editor {
+  display: block;
+}
+/* Before the element is defined (or without JavaScript) the fallback
+   <textarea> is the editor: make it usable. */
+writeon-editor:not(:defined) > textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 12em;
+}

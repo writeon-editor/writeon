@@ -10,6 +10,7 @@
   "dependencies": {
     "@writeon/advanced": "workspace:*",
     "@writeon/core": "workspace:*",
+    "@writeon/element": "workspace:*",
     "@writeon/html": "workspace:*",
     "@writeon/kit": "workspace:*",
     "@writeon/markdown": "workspace:*",

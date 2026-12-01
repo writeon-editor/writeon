@@ -1,12 +1,13 @@
 // Runs inside a fresh app that installed the packed @writeon/* tarballs.
 // Plain Node: no DOM, no framework. Each check throws on failure.
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 
 assert.equal(typeof document, 'undefined', 'this test must run without a DOM')
 
 // 1. Every JavaScript entry point imports without a DOM.
-const names = ['core', 'html', 'markdown', 'server', 'ui', 'advanced', 'kit', 'react', 'vue']
+// Every installed @writeon package: a new one is checked without editing this list.
+const names = readdirSync('node_modules/@writeon')
 let entries = 0
 for (const name of names) {
   const pkg = JSON.parse(readFileSync(`node_modules/@writeon/${name}/package.json`, 'utf8'))

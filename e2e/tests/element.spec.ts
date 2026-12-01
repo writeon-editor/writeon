@@ -1,0 +1,302 @@
+import AxeBuilder from '@axe-core/playwright'
+import { expect, type Page, test } from '@playwright/test'
+
+// <writeon-editor>: the textarea fallback, the form, and what must never be lost.
+
+/** Open the element page with `html` in #app, then define the element. */
+async function mount(page: Page, html: string): Promise<void> {
+  await page.goto('/element.html')
+  await page.evaluate(async (markup) => {
+    const app = document.querySelector('#app') as HTMLElement
+    app.innerHTML = markup
+    await window.loadElement()
+  }, html)
+}
+
+/** What the form would submit for `name`. */
+const submitted = (page: Page, name = 'body') =>
+  page.evaluate((field) => {
+    const form = document.querySelector('form') as HTMLFormElement
+    return new FormData(form).get(field)
+  }, name)
+
+const form = (inner: string) => `<form>${inner}<button type="submit">Save</button></form>`
+
+const ORIGINAL = '<p class="legacy">Hello <b>old</b> world</p><div data-x="1">kept as is</div>'
+const escaped = (html: string) =>
+  html.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
+
+test('upgrades the textarea: same name, content shown, textarea gone', async ({ page }) => {
+  await mount(
+    page,
+    form(`<writeon-editor label="Article text">
+      <textarea name="body">${escaped(ORIGINAL)}</textarea>
+    </writeon-editor>`),
+  )
+  const editor = page.getByRole('textbox', { name: 'Article text' })
+  await expect(editor).toContainText('Hello old world')
+  await expect(editor.locator('strong')).toHaveText('old')
+  await expect(page.locator('writeon-editor textarea')).toHaveCount(0)
+  await expect(page.getByRole('toolbar', { name: 'Formatting' })).toBeVisible()
+})
+
+test('submits the original value until the text changes, then the new HTML', async ({ page }) => {
+  await mount(
+    page,
+    form(`<writeon-editor label="Article text">
+      <textarea name="body">${escaped(ORIGINAL)}</textarea>
+    </writeon-editor>`),
+  )
+  // Untouched: byte for byte what the server sent, even what the schema would drop.
+  expect(await submitted(page)).toBe(ORIGINAL)
+
+  const editor = page.getByRole('textbox', { name: 'Article text' })
+  await editor.click()
+  await page.keyboard.press('End')
+  await page.keyboard.type('!')
+  await expect.poll(() => submitted(page)).toContain('!')
+  const value = await submitted(page)
+  expect(value).toContain('<strong>old</strong>')
+  expect(value).not.toContain('legacy')
+})
+
+test('format="json" submits the document as JSON', async ({ page }) => {
+  const doc = {
+    type: 'doc',
+    schemaVersion: 1,
+    content: [{ type: 'paragraph', content: [{ type: 'text', text: 'json' }] }],
+  }
+  await mount(
+    page,
+    form(`<writeon-editor label="Text" format="json">
+      <textarea name="body">${escaped(JSON.stringify(doc))}</textarea>
+    </writeon-editor>`),
+  )
+  await expect(page.getByRole('textbox', { name: 'Text' })).toHaveText('json')
+  await page.getByRole('textbox', { name: 'Text' }).click()
+  await page.keyboard.press('End')
+  await page.keyboard.type('!')
+  await expect
+    .poll(async () => JSON.parse(String(await submitted(page))).content[0].content[0].text)
+    .toBe('json!')
+})
+
+test('without JavaScript the textarea is the field', async ({ page }) => {
+  await page.setContent(
+    form(`<writeon-editor label="Text">
+      <textarea name="body">${escaped(ORIGINAL)}</textarea>
+    </writeon-editor>`),
+  )
+  expect(await submitted(page)).toBe(ORIGINAL)
+  await expect(page.locator('writeon-editor textarea')).toBeVisible()
+})
+
+test('stored HTML never runs while the page loads or the editor reads it', async ({ page }) => {
+  const evil = '<img src="x" onerror="window.pwned = 1"><p onclick="window.pwned = 2">text</p>'
+  await mount(
+    page,
+    form(
+      `<writeon-editor label="Text"><textarea name="body">${escaped(evil)}</textarea></writeon-editor>`,
+    ),
+  )
+  await expect(page.getByRole('textbox', { name: 'Text' })).toContainText('text')
+  await page.waitForTimeout(300)
+  expect(await page.evaluate(() => (window as { pwned?: number }).pwned)).toBeUndefined()
+  await expect(page.locator('writeon-editor [onerror], writeon-editor [onclick]')).toHaveCount(0)
+})
+
+test('required: invalid while empty, with a message in the editor language', async ({ page }) => {
+  await mount(
+    page,
+    form(
+      `<writeon-editor label="Matn" locale="uz"><textarea name="body" required></textarea></writeon-editor>`,
+    ),
+  )
+  const host = page.locator('writeon-editor')
+  expect(await host.evaluate((el: HTMLFormElement) => el.checkValidity())).toBe(false)
+  expect(await host.evaluate((el: HTMLFormElement) => el.validationMessage)).toBe(
+    "Iltimos, bu maydonni to'ldiring.",
+  )
+  // Submitting is blocked and focus goes to the editor.
+  await page.getByRole('button', { name: 'Save' }).click()
+  await expect(page.getByRole('textbox', { name: 'Matn' })).toBeFocused()
+
+  await page.keyboard.type('salom')
+  await expect.poll(() => host.evaluate((el: HTMLFormElement) => el.checkValidity())).toBe(true)
+})
+
+test('form reset brings back the original text and value', async ({ page }) => {
+  await mount(
+    page,
+    form(
+      `<writeon-editor label="Text"><textarea name="body">${escaped(ORIGINAL)}</textarea></writeon-editor>`,
+    ),
+  )
+  const editor = page.getByRole('textbox', { name: 'Text' })
+  await editor.click()
+  await page.keyboard.press('ControlOrMeta+a')
+  await page.keyboard.type('replaced')
+  await expect(editor).toHaveText('replaced')
+  await page.evaluate(() => (document.querySelector('form') as HTMLFormElement).reset())
+  await expect(editor).toContainText('Hello old world')
+  expect(await submitted(page)).toBe(ORIGINAL)
+})
+
+test('a disabled fieldset makes it read-only and leaves it out of the form', async ({ page }) => {
+  await mount(
+    page,
+    form(`<fieldset disabled><writeon-editor label="Text">
+      <textarea name="body">&lt;p&gt;x&lt;/p&gt;</textarea>
+    </writeon-editor></fieldset>`),
+  )
+  await expect(page.getByRole('textbox', { name: 'Text' })).toHaveAttribute(
+    'contenteditable',
+    'false',
+  )
+  expect(await submitted(page)).toBeNull()
+})
+
+test('<label for> names the editor and focuses it', async ({ page }) => {
+  await mount(
+    page,
+    form(`<label for="body">Post body</label>
+    <writeon-editor><textarea id="body" name="body"></textarea></writeon-editor>`),
+  )
+  const editor = page.getByRole('textbox', { name: 'Post body' })
+  await expect(editor).toBeVisible()
+  await page.getByText('Post body').click()
+  await expect(editor).toBeFocused()
+})
+
+test('without a name for screen readers it stays a textarea and reports why', async ({ page }) => {
+  await page.goto('/element.html')
+  const error = await page.evaluate(async (markup) => {
+    const app = document.querySelector('#app') as HTMLElement
+    const seen = new Promise<string>((resolve) =>
+      app.addEventListener('writeon-error', (event) =>
+        resolve(String((event as CustomEvent<{ error: Error }>).detail.error.message)),
+      ),
+    )
+    const originalError = console.error
+    console.error = () => {}
+    app.innerHTML = markup
+    await window.loadElement()
+    const message = await seen
+    console.error = originalError
+    return message
+  }, form(
+    `<writeon-editor><textarea name="body">&lt;p&gt;keep&lt;/p&gt;</textarea></writeon-editor>`,
+  ))
+  expect(error).toContain('accessible name')
+  expect(await submitted(page)).toBe('<p>keep</p>')
+  await expect(page.locator('writeon-editor textarea')).toBeVisible()
+})
+
+test('an unreadable JSON value keeps the textarea', async ({ page }) => {
+  await mount(
+    page,
+    form(
+      `<writeon-editor label="Text" format="json"><textarea name="body">not json</textarea></writeon-editor>`,
+    ),
+  )
+  await expect(page.locator('writeon-editor textarea')).toBeVisible()
+  expect(await submitted(page)).toBe('not json')
+})
+
+test('moving the element keeps the editor and its undo history', async ({ page }) => {
+  await mount(
+    page,
+    form(`<div id="a"><writeon-editor label="Text">
+      <textarea name="body">&lt;p&gt;start&lt;/p&gt;</textarea>
+    </writeon-editor></div><div id="b"></div>`),
+  )
+  const editor = page.getByRole('textbox', { name: 'Text' })
+  await editor.click()
+  await page.keyboard.press('End')
+  await page.keyboard.type(' typed')
+  await expect(editor).toHaveText('start typed')
+  const same = await page.evaluate(async () => {
+    const host = document.querySelector('writeon-editor') as HTMLElement & { editor: unknown }
+    const before = host.editor
+    document.querySelector('#b')?.append(host)
+    await new Promise((resolve) => setTimeout(resolve, 50))
+    return host.editor === before
+  })
+  expect(same).toBe(true)
+  await page.getByRole('button', { name: 'Undo' }).click()
+  await expect(editor).toHaveText('start')
+})
+
+test('fires input on every change and change when leaving after one', async ({ page }) => {
+  await mount(
+    page,
+    form(`<writeon-editor label="Text"><textarea name="body"></textarea></writeon-editor>
+    <button type="button" id="other">Other</button>`),
+  )
+  await page.evaluate(() => {
+    const host = document.querySelector('writeon-editor') as HTMLElement
+    const log: string[] = []
+    ;(window as unknown as { events: string[] }).events = log
+    host.addEventListener('input', () => log.push('input'))
+    host.addEventListener('change', () => log.push('change'))
+  })
+  await page.getByRole('textbox', { name: 'Text' }).click()
+  await page.keyboard.type('ab')
+  await page.locator('#other').focus()
+  const events = await page.evaluate(() => (window as unknown as { events: string[] }).events)
+  expect(events.filter((e) => e === 'input').length).toBeGreaterThanOrEqual(2)
+  expect(events.filter((e) => e === 'change')).toEqual(['change'])
+  expect(events.at(-1)).toBe('change')
+})
+
+test('several editors on one page have unique ids', async ({ page }) => {
+  await mount(
+    page,
+    form(`<writeon-editor label="One"><textarea name="a"></textarea></writeon-editor>
+    <writeon-editor label="Two" advanced><textarea name="b"></textarea></writeon-editor>`),
+  )
+  await expect(page.getByRole('textbox', { name: 'Two' })).toBeVisible()
+  await page.getByRole('button', { name: 'Insert table' }).waitFor()
+  const duplicates = await page.evaluate(() => {
+    const ids = [...document.querySelectorAll('[id]')].map((el) => el.id)
+    return ids.filter((id, i) => ids.indexOf(id) !== i)
+  })
+  expect(duplicates).toEqual([])
+})
+
+test('works under a CSP without inline style attributes', async ({ page }) => {
+  await page.goto('/csp.html')
+  const editor = page.getByRole('textbox', { name: 'CSP text' })
+  await expect(editor).toContainText('hello world')
+  await page.getByRole('button', { name: 'Insert table' }).waitFor()
+  // Tooltip, text style menu, link form, slash menu, bubble menu.
+  await page.getByRole('button', { name: 'Bold', exact: true }).hover()
+  await editor.click()
+  await page.getByRole('button', { name: /Text style/ }).click()
+  await page.keyboard.press('Escape')
+  await editor.click()
+  await page.keyboard.press('End')
+  await page.keyboard.press('Enter')
+  await page.keyboard.type('/')
+  await expect(page.getByRole('listbox')).toBeVisible()
+  await page.keyboard.press('Escape')
+  await editor.dblclick()
+  await page.waitForTimeout(300)
+  expect(await page.evaluate(() => window.violations)).toEqual([])
+})
+
+test('no axe violations, named by <label for> or by label=', async ({ page }) => {
+  await mount(
+    page,
+    form(`<label for="body">Post body</label>
+    <writeon-editor required><textarea id="body" name="body">&lt;p&gt;x&lt;/p&gt;</textarea></writeon-editor>
+    <writeon-editor label="Summary" advanced><textarea name="summary"></textarea></writeon-editor>`),
+  )
+  await page.getByRole('button', { name: 'Insert table' }).waitFor()
+  const result = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+    .analyze()
+  expect(
+    result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(', ')}`),
+  ).toEqual([])
+})

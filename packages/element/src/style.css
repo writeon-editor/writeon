@@ -1,0 +1,4 @@
+/* Workspace entry: the kit stylesheet and the element's rules. The build
+   writes the same into dist/style.css as one file. */
+@import "@writeon/kit/style.css";
+@import "./element.css";
