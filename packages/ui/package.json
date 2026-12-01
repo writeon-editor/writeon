@@ -59,6 +59,21 @@
   },
   "publishConfig": {
     "access": "public",
-    "provenance": true
+    "provenance": true,
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "import": "./dist/index.js"
+      },
+      "./locales/uz": {
+        "types": "./dist/locales/uz.d.ts",
+        "import": "./dist/locales/uz.js"
+      },
+      "./locales/ru": {
+        "types": "./dist/locales/ru.d.ts",
+        "import": "./dist/locales/ru.js"
+      },
+      "./package.json": "./package.json"
+    }
   }
 }

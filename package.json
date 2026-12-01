@@ -18,10 +18,11 @@
     "lint": "biome check .",
     "format": "biome check --write .",
     "size": "size-limit && node scripts/css-size.mjs",
+    "pack:smoke": "node scripts/pack-smoke/run.mjs",
     "changeset": "changeset",
     "rebrand": "node scripts/rebrand.mjs",
-    "check": "pnpm lint && node scripts/rebrand.mjs --check && pnpm docs:i18n && pnpm typecheck && pnpm test && pnpm build && pnpm size",
-    "release": "pnpm build && changeset publish"
+    "check": "pnpm lint && node scripts/publish-exports.mjs --check && node scripts/rebrand.mjs --check && pnpm docs:i18n && pnpm typecheck && pnpm test && pnpm build && pnpm size",
+    "release": "pnpm build && pnpm pack:smoke && changeset publish"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.9",
