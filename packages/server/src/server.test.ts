@@ -300,7 +300,6 @@ describe('validate: list attributes (like a table cell colwidth)', () => {
     ['a string', ['120']],
     ['a nested list', [[120]]],
     ['an object', [{ w: 120 }]],
-    // biome-ignore lint/suspicious/noSparseArray: a hole is what this checks
     ['a hole', [, 120]],
     ['too many items', Array.from({ length: 1001 }, () => 1)],
   ])('falls back to the default for %s', (_, value) => {

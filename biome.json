@@ -10,7 +10,7 @@
       "**",
       "!**/dist",
       "!**/coverage",
-      "!.changeset/*.md",
+      "!.changeset/**/*.md",
       "!docs/**/*.md",
       "!**/CHANGELOG.md",
       "!api/**",
