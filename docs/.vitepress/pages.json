@@ -15,5 +15,12 @@
     "stability",
     "upgrade-1"
   ],
-  "recipes": ["upload-s3", "mentions", "custom-blocks", "custom-extension", "custom-toolbar"]
+  "recipes": [
+    "upload-s3",
+    "mentions",
+    "custom-blocks",
+    "custom-extension",
+    "custom-toolbar",
+    "existing-html"
+  ]
 }

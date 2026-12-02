@@ -61,6 +61,10 @@ pnpm docs:dev
 - **Bundle budgets** are in `.size-limit.json` (core + basic is close to its 75 KB limit).
 - Accessibility is a feature: every UI change keeps keyboard support and ARIA; e2e runs axe.
 - Errors start with `[writeon]` and say how to fix the mistake.
+- **API shape:** a function that reads input and reports what it did not keep returns the result
+  and a list (`validate()` → `{ doc, removed }`, `inspectHTML()` → `{ doc, dropped }`); callbacks
+  (`onChange`, `onError`) are only for events over time. A report lists everything, each item
+  marked (`code` / `kind`) so the caller filters; it never hides an item as unimportant.
 - **One prefix, `writeon-`,** for CSS classes and variables (`.writeon-root`, `--writeon-*`), data
   attributes, element ids and globals. `node scripts/rebrand.mjs --check` (in `check`) fails on the
   old `rte-`/`mfsv` names; `brand.json` lists them.

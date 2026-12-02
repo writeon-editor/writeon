@@ -186,7 +186,7 @@ function setTextColor(id: string | null): Command;
 
 const textAlign: (options?: TextAlignOptions) => Extension
 
-type TextAlignment = "left" | "center" | "right";
+type TextAlignment = "left" | "center" | "right" | "justify";
 
 interface TextAlignOptions {
     types?: readonly string[];

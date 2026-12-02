@@ -1,5 +1,5 @@
 ---
-source: 44e164d3
+source: 8f22d8c8
 ---
 
 # Saqlash va yuklash
@@ -16,6 +16,7 @@ source: 44e164d3
 
 - `toHTML(doc, { extensions })` semantik HTML chiqaradi. U serverda ham ishlaydi (DOM kerak emas).
 - `fromHTML(html, { extensions })` HTML'ni inert `<template>` ichida parse qiladi, shuning uchun undagi skriptlar hech qachon ishlamaydi va rasmlar yuklanmaydi. Serverda `document` bering (masalan, `linkedom` yoki `jsdom`'dan).
+- `inspectHTML(html, { extensions })` xuddi shunday parse qiladi va hujjat saqlamaydigan narsalarni ham ro'yxat qiladi. HTML'ni boshqa editordan ko'chirishdan oldin ishlating: [Mavjud HTML'ni ko'chirish](../recipes/existing-html) sahifasiga qarang.
 
 `officePaste()` Word va Google Docs'dan joylashtirilgan matnni tozalaydigan extension (kengaytma).
 

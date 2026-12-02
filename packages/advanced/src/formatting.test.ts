@@ -223,6 +223,38 @@ describe('textAlign', () => {
     expect(parsed.content.map((node) => node.attrs?.align)).toEqual(['center', 'right', null])
   })
 
+  it('justifies: command, Mod-Shift-j, HTML both ways', () => {
+    const element = document.createElement('div')
+    document.body.append(element)
+    const editor = createEditor({
+      element,
+      extensions,
+      label: 'Text',
+      content: doc({ type: 'paragraph', content: [text('x')] }),
+    })
+    const view = editor.pm.view
+    if (!view) throw new Error('not mounted')
+    view.someProp('handleKeyDown', (handle) =>
+      handle(
+        view,
+        new KeyboardEvent('keydown', { key: 'J', shiftKey: true, ctrlKey: true, keyCode: 74 }),
+      ),
+    )
+    expect(editor.getJSON().content[0]?.attrs?.align).toBe('justify')
+    expect(activeTextAlign(editor)).toBe('justify')
+    expect(toHTML(editor.getJSON(), { extensions })).toBe('<p style="text-align: justify">x</p>')
+    editor.run(setTextAlign('left'))
+    expect(editor.getJSON().content[0]?.attrs?.align).toBe(null)
+    editor.destroy()
+    element.remove()
+
+    const parsed = fromHTML('<p style="text-align: justify">a</p><p align="justify">b</p>', {
+      extensions,
+    })
+    expect(parsed.content.map((node) => node.attrs?.align)).toEqual(['justify', 'justify'])
+    expect(validate(parsed, { extensions, mode: 'strict' }).ok).toBe(true)
+  })
+
   it('validate() resets an unknown alignment', () => {
     const result = validate(
       doc({ type: 'paragraph', attrs: { align: 'justify;color:red' }, content: [text('x')] }),

@@ -1,5 +1,5 @@
 ---
-source: 7340c5c8
+source: fdcce3cd
 ---
 
 # Oddiy va kengaytirilgan
@@ -45,7 +45,7 @@ createEditor({ extensions: [...basic(), advancedSchema(), ...advanced()], label:
 | --- | --- | --- |
 | `fontFamily({ fonts })` | `{ font: 'inter' }` mark'i, shuning uchun bitta paragrafda bir nechta shrift bo'lishi mumkin | `<span data-font style="font-family: …">` |
 | `textColor({ colors })` | `{ color: 'brand' }` mark'i | `<span data-color style="color: …">` |
-| `textAlign()` | paragraf va sarlavhalarda `align` (`null` = chap) | `style="text-align: …"`; `Mod-Shift-l/e/r` |
+| `textAlign()` | paragraf va sarlavhalarda `align` (`null` = chap) | `style="text-align: …"`; `Mod-Shift-l/e/r/j` |
 
 <<< @/snippets/l10n/uz/formatting.ts
 
