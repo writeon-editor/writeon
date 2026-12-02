@@ -9,12 +9,15 @@ import { TextSelection } from 'prosemirror-state'
 import { describe, expect, it, vi } from 'vitest'
 import {
   activeTextAlign,
+  canAlignText,
+  fontFamilies,
   fontFamily,
   setFontFamily,
   setTextAlign,
   setTextColor,
   textAlign,
   textColor,
+  textColors,
 } from './formatting'
 
 const fonts = [
@@ -302,5 +305,21 @@ describe('active font and colour', () => {
     expect(activeTextColor(editor)).toBe(null)
     selectAll(editor, 3, 5)
     expect(activeTextColor(editor)).toBe('brand')
+  })
+})
+
+describe('palettes for menus', () => {
+  it('lists the configured fonts and colours, and whether text can be aligned', () => {
+    const editor = editorWith(doc({ type: 'paragraph', content: [text('x')] }))
+    expect(fontFamilies(editor)).toEqual(fonts)
+    expect(textColors(editor)).toEqual(colors)
+    expect(canAlignText(editor)).toBe(true)
+    editor.destroy()
+
+    const plain = createEditor({ extensions: basic(), label: 'Text' })
+    expect(fontFamilies(plain)).toEqual([])
+    expect(textColors(plain)).toEqual([])
+    expect(canAlignText(plain)).toBe(false)
+    plain.destroy()
   })
 })

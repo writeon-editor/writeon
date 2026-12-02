@@ -72,6 +72,8 @@ export const fontFamily: (options: FontFamilyOptions) => Extension =
       name: 'fontFamily',
       marks: {
         fontFamily: {
+          // Read by fontFamilies() for menus.
+          fonts: options.fonts,
           attrs: {
             font: {
               validate: (value: unknown) => {
@@ -114,6 +116,22 @@ export function setFontFamily(id: string | null): Command {
 /** The font at the selection: its id, or null for none or a mix. */
 export function activeFontFamily(editor: Editor): string | null {
   return activeMarkAttr(editor.pm.state, 'fontFamily', 'font')
+}
+
+/**
+ * The fonts of `fontFamily()` in this editor, in menu order; empty without
+ * it. For your own font menu.
+ *
+ * @example
+ * ```ts
+ * fontFamilies(editor).map((font) => ({ id: font.id, label: font.label, command: () => setFontFamily(font.id) }))
+ * ```
+ */
+export function fontFamilies(editor: Editor): readonly FontOption[] {
+  const spec = editor.pm.state.schema.marks.fontFamily?.spec as
+    | { fonts?: readonly FontOption[] }
+    | undefined
+  return spec?.fonts ?? []
 }
 
 // --- text colour ------------------------------------------------------------
@@ -178,6 +196,8 @@ export const textColor: (options: TextColorOptions) => Extension = /* @__PURE__ 
       name: 'textColor',
       marks: {
         textColor: {
+          // Read by textColors() for menus.
+          colors: options.colors,
           attrs: {
             color: {
               validate: (value: unknown) => {
@@ -221,6 +241,17 @@ export function setTextColor(id: string | null): Command {
 /** The colour at the selection: its id, or null for none or a mix. */
 export function activeTextColor(editor: Editor): string | null {
   return activeMarkAttr(editor.pm.state, 'textColor', 'color')
+}
+
+/**
+ * The colours of `textColor()` in this editor, in menu order; empty without
+ * it. For your own colour menu (`value` is the CSS colour for a swatch).
+ */
+export function textColors(editor: Editor): readonly ColorOption[] {
+  const spec = editor.pm.state.schema.marks.textColor?.spec as
+    | { colors?: readonly ColorOption[] }
+    | undefined
+  return spec?.colors ?? []
 }
 
 // --- text alignment ---------------------------------------------------------
@@ -296,6 +327,13 @@ export function activeTextAlign(editor: Editor): TextAlignment | null {
   const block = editor.pm.state.selection.$from.parent
   if (!block.type.spec.attrs?.align) return null
   return (block.attrs.align as TextAlignment | null) ?? 'left'
+}
+
+/** Whether `textAlign()` is in this editor, so an alignment menu makes sense. */
+export function canAlignText(editor: Editor): boolean {
+  return Object.values(editor.pm.state.schema.nodes).some(
+    (type) => type.spec.attrs?.align !== undefined,
+  )
 }
 
 function alignable(state: EditorState): { node: PMNode; pos: number }[] {

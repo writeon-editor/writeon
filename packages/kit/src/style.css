@@ -240,6 +240,29 @@
 .writeon-menu-item:where([aria-checked="true"]) :where(.writeon-menu-check) {
   visibility: visible;
 }
+/* Text colour: a swatch per colour in the menu, and the colour at the
+   selection under the letter on the button. */
+.writeon-swatch {
+  display: inline-block;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  border: 1px solid var(--writeon-color-border);
+  background: var(--writeon-swatch, transparent);
+}
+.writeon-swatch:where([data-empty]) {
+  background: linear-gradient(
+    to top right,
+    transparent calc(50% - 1px),
+    var(--writeon-color-border) 50%,
+    transparent calc(50% + 1px)
+  );
+}
+.writeon-color-trigger :where(.writeon-icon path:first-child) {
+  stroke: var(--writeon-swatch, currentColor);
+  stroke-width: 3;
+}
 .writeon-menu-item:where([data-item="heading1"]) {
   font-size: 18px;
   font-weight: 700;

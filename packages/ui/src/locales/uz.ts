@@ -72,6 +72,8 @@ const uz: Messages = {
   alignLeft: 'Chapga tekislash',
   alignCenter: 'Markazga',
   alignRight: 'O‘ngga tekislash',
+  alignJustify: 'Ikki tomonga tekislash',
+  textAlign: 'Tekislash',
 }
 
 export default uz

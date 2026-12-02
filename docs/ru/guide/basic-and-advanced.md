@@ -1,5 +1,5 @@
 ---
-source: fdcce3cd
+source: 1c5275e9
 ---
 
 # Базовые и расширенные возможности
@@ -53,7 +53,8 @@ createEditor({ extensions: [...basic(), advancedSchema(), ...advanced()], label:
 - **Во вставленном тексте** сохраняются шрифт, если его `font-family` начинается с одного из ваших, цвет, если он в точности один из ваших, и выравнивание.
 - **Контраст:** при разработке `textColor()` предупреждает, если у цвета контраст ниже 4.5:1 на фоне (`background`, по умолчанию белый).
 - **В Markdown** нет шрифтов и цветов: `toMarkdown()` сохраняет текст без них.
-- Для меню `activeFontFamily(editor)` и `activeTextColor(editor)` дают текущий id, а `activeTextAlign(editor)` — выравнивание.
+- **Стандартный kit показывает для них меню** в тулбаре: см. [Меню шрифта, цвета и выравнивания](./kit#меню-шрифта-цвета-и-выравнивания).
+- Для своих меню: `fontFamilies(editor)` и `textColors(editor)` перечисляют настроенные шрифты и цвета по порядку, `activeFontFamily(editor)` и `activeTextColor(editor)` дают текущий id, `activeTextAlign(editor)` — выравнивание, а `canAlignText(editor)` — есть ли `textAlign()`.
 
 ### Адреса изображений
 

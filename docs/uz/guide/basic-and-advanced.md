@@ -1,5 +1,5 @@
 ---
-source: fdcce3cd
+source: 1c5275e9
 ---
 
 # Oddiy va kengaytirilgan
@@ -53,7 +53,8 @@ createEditor({ extensions: [...basic(), advancedSchema(), ...advanced()], label:
 - **Joylashtirilgan matnda** `font-family` sizning shriftlaringizdan biri bilan boshlansa shrift, rang aynan sizniki bo'lsa rang, tekislash esa doim saqlanadi.
 - **Kontrast:** rang fonda (`background`, sukut bo'yicha oq) 4.5:1 dan past bo'lsa, `textColor()` ishlab chiqish paytida ogohlantiradi.
 - **Markdown**'da shrift va rang yo'q: `toMarkdown()` matnni ularsiz saqlaydi.
-- Menyular uchun `activeFontFamily(editor)` va `activeTextColor(editor)` joriy id'ni, `activeTextAlign(editor)` esa tekislashni beradi.
+- **Standart kit ular uchun menyularni** toolbar'da ko'rsatadi: [Shrift, rang va tekislash menyulari](./kit#shrift-rang-va-tekislash-menyulari) sahifasiga qarang.
+- O'z menyularingiz uchun: `fontFamilies(editor)` va `textColors(editor)` sozlangan shrift va ranglarni tartib bilan beradi, `activeFontFamily(editor)` va `activeTextColor(editor)` joriy id'ni, `activeTextAlign(editor)` tekislashni beradi, `canAlignText(editor)` esa `textAlign()` bor-yo'qligini aytadi.
 
 ### Rasm manzillari
 

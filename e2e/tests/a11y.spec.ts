@@ -43,6 +43,14 @@ test('text style menu open', async ({ page }) => {
   await audit(page)
 })
 
+test('text colour menu open', async ({ page }) => {
+  await open(page, sample)
+  await selectText(page, 'words')
+  await page.getByRole('button', { name: /^Text color/ }).click()
+  await expect(page.getByRole('menu', { name: 'Text color' })).toBeVisible()
+  await audit(page)
+})
+
 test('link form open', async ({ page }) => {
   await open(page, sample)
   await selectText(page, 'words')

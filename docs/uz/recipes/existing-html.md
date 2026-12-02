@@ -25,7 +25,7 @@ Ro'yxatda hammasi bor, odatda yo'qotsa bo'ladiganlari ham (`class`, matn atrofid
 ## 2. Keraklisini saqlab qoling
 
 - **Buni formatlash extension'i allaqachon qiladi:** tekislash, shriftlar va ranglar [`@writeon/advanced/formatting`](../guide/basic-and-advanced#shrift-rang-va-tekislash)'da. Uni qo'shib, ro'yxatni qayta ishga tushiring.
-- **Writeon'da bor node'dagi atribut**, masalan backend rasmlardan o'qiydigan id: `attributes` bilan extension, [O'z extension'ingiz](./custom-extension#mavjud-nodega-atribut) sahifasiga qarang.
+- **Writeon'da bor node'dagi atribut**, masalan backend rasmlardan o'qiydigan id: `attributes` bilan extension, [O'z extension'ingiz](./custom-extension#mavjud-node-ga-atribut) sahifasiga qarang.
 - **Writeon'da node'i yo'q blok**, masalan video: [maxsus blok](./custom-blocks) yoki extension'dagi o'z node'ingiz.
 - **Ko'rinish uchun klasslar** (`text-2xl`, `list-disc`): render qilingan kontentni o'rniga CSS bilan bezang (`.article h2 { … }`). Writeon oddiy, semantik HTML yozadi.
 

@@ -53,7 +53,8 @@ createEditor({ extensions: [...basic(), advancedSchema(), ...advanced()], label:
 - **Pasted text keeps** a font when its `font-family` starts with one of yours, a colour when it is exactly one of yours, and alignment.
 - **Contrast:** `textColor()` warns while you develop when a colour is under 4.5:1 on the background (`background`, default white).
 - **Markdown** has no fonts or colours: `toMarkdown()` keeps the text without them.
-- For menus, `activeFontFamily(editor)` and `activeTextColor(editor)` give the current id, and `activeTextAlign(editor)` the alignment.
+- **The default kit shows menus for them** in its toolbar: see [Font, colour and alignment menus](./kit#font-colour-and-alignment-menus).
+- For your own menus: `fontFamilies(editor)` and `textColors(editor)` list the configured fonts and colours in order, `activeFontFamily(editor)` and `activeTextColor(editor)` give the current id, `activeTextAlign(editor)` the alignment, and `canAlignText(editor)` tells whether `textAlign()` is there.
 
 ### Image addresses
 

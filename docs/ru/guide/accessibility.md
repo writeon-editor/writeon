@@ -1,5 +1,5 @@
 ---
-source: b3ddeae9
+source: 93a74536
 ---
 
 # Доступность
@@ -41,4 +41,17 @@ import uz from '@writeon/ui/locales/uz'
 
 createToolbar(editor, { items, messages: uz })
 createToolbar(editor, { items, messages: { bold: 'Strong' } })
+```
+
+Для языка, которого нет в Writeon, начинайте с английского: текст, добавленный в минорном релизе, покажется на английском, а не сломает проверку типов:
+
+```ts
+import { en, type Messages } from '@writeon/ui'
+
+export const kk: Messages = {
+  ...en,
+  bold: 'Қалың',
+  italic: 'Курсив',
+  // …остальные тексты, которые вы переводите
+}
 ```

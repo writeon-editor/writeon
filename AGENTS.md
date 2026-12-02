@@ -54,6 +54,9 @@ pnpm docs:dev
 - **Changed `exports` in a package.json?** Run `node scripts/publish-exports.mjs` (CI checks it).
 - **Changed an English docs page?** Update `docs/uz/…` and `docs/ru/…`, then
   `node scripts/docs-i18n.mjs --stamp <translated files>`.
+- **Linking to a heading** (`page#anchor`)? The docs build fails on an anchor that does not exist
+  (`docs/scripts/anchors.mjs`); VitePress makes `node'ga` into `node-ga` and `ё` into `е`, so
+  copy the id from the built page.
 - **New or changed comment in `docs/snippets/*` or a shown example file?** Add its translation to
   `docs/snippets/i18n/{uz,ru}.json` (the docs build fails on a missing one).
 - **New schema node or mark?** Add it to `packages/element/src/everything.fixture.ts` (round-trip
@@ -73,6 +76,9 @@ pnpm docs:dev
 - **One prefix, `writeon-`,** for CSS classes and variables (`.writeon-root`, `--writeon-*`), data
   attributes, element ids and globals. `node scripts/rebrand.mjs --check` (in `check`) fails on the
   old `rte-`/`mfsv` names; `brand.json` lists them.
+- **Adding to a type in a minor** is allowed as the stability page lists ("Types in a minor
+  release"): new optional options, new fields in returned objects, new values in a union you pass
+  in, new `Messages` texts (with en, uz and ru). Never a new required option or parameter.
 - **Renaming or removing a public API** (from 1.0, in a minor): keep the old name as a wrapper
   marked `@deprecated` that warns once with `console.warn('[writeon] … is renamed to …')`, and
   remove it in the next major (as `editor.enable()` → `extend()` was done in 0.x, git history).

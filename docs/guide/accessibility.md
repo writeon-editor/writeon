@@ -42,3 +42,16 @@ import uz from '@writeon/ui/locales/uz'
 createToolbar(editor, { items, messages: uz })
 createToolbar(editor, { items, messages: { bold: 'Strong' } })
 ```
+
+For a language Writeon does not include, start from English, so a text added in a minor release shows in English instead of breaking the type check:
+
+```ts
+import { en, type Messages } from '@writeon/ui'
+
+export const kk: Messages = {
+  ...en,
+  bold: 'Қалың',
+  italic: 'Курсив',
+  // …the rest of the texts you translate
+}
+```

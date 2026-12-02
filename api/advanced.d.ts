@@ -160,11 +160,15 @@ function activeTextAlign(editor: Editor): TextAlignment | null;
 
 function activeTextColor(editor: Editor): string | null;
 
+function canAlignText(editor: Editor): boolean;
+
 interface ColorOption {
     id: string;
     label: string;
     value: string;
 }
+
+function fontFamilies(editor: Editor): readonly FontOption[];
 
 const fontFamily: (options: FontFamilyOptions) => Extension
 
@@ -198,6 +202,8 @@ interface TextColorOptions {
     colors: readonly ColorOption[];
     background?: string;
 }
+
+function textColors(editor: Editor): readonly ColorOption[];
 
 // @writeon/advanced/embed
 

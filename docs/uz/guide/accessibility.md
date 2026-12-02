@@ -1,5 +1,5 @@
 ---
-source: b3ddeae9
+source: 93a74536
 ---
 
 # Qulaylik (accessibility)
@@ -41,4 +41,17 @@ import uz from '@writeon/ui/locales/uz'
 
 createToolbar(editor, { items, messages: uz })
 createToolbar(editor, { items, messages: { bold: 'Strong' } })
+```
+
+Writeon'da yo'q til uchun inglizchadan boshlang, shunda minor relizda qo'shilgan matn tur tekshiruvini buzmaydi, balki inglizcha ko'rinadi:
+
+```ts
+import { en, type Messages } from '@writeon/ui'
+
+export const kk: Messages = {
+  ...en,
+  bold: 'Қалың',
+  italic: 'Курсив',
+  // …tarjima qiladigan qolgan matnlar
+}
 ```

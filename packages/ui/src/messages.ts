@@ -126,6 +126,10 @@ export interface Messages {
   alignCenter: string
   /** Align right button. */
   alignRight: string
+  /** Text alignment menu item. */
+  alignJustify: string
+  /** Name of the text alignment menu. */
+  textAlign: string
 }
 
 /** The built-in English messages. */
@@ -193,6 +197,8 @@ export const en: Messages = {
   alignLeft: 'Align left',
   alignCenter: 'Center',
   alignRight: 'Align right',
+  alignJustify: 'Justify',
+  textAlign: 'Text alignment',
 }
 
 /** English with any given overrides. */

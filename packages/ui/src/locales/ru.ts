@@ -72,6 +72,8 @@ const ru: Messages = {
   alignLeft: 'По левому краю',
   alignCenter: 'По центру',
   alignRight: 'По правому краю',
+  alignJustify: 'По ширине',
+  textAlign: 'Выравнивание',
 }
 
 export default ru

@@ -2,10 +2,13 @@
 
 import { act, render } from '@testing-library/react'
 import type { UploadFn } from '@writeon/advanced'
+import { fontFamily, textAlign, textColor } from '@writeon/advanced/formatting'
 import { advancedSchema } from '@writeon/advanced/schema'
 import { createEditor, type DocJSON, type Editor } from '@writeon/core'
+import type { Extension } from '@writeon/core/extension'
 import { basic } from '@writeon/core/presets'
 import uz from '@writeon/ui/locales/uz'
+import { TextSelection } from 'prosemirror-state'
 import { createElement } from 'react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { createApp, h, nextTick } from 'vue'
@@ -34,7 +37,7 @@ const doc: DocJSON = {
 const tick = (): Promise<void> => new Promise((r) => setTimeout(r, 0))
 const frames = (): Promise<void> => new Promise((r) => setTimeout(r, 50))
 
-function setup(withSchema = true) {
+function setup(withSchema = true, extra: readonly Extension[] = []) {
   const root = document.createElement('div')
   root.className = 'writeon-root'
   const host = document.createElement('div')
@@ -42,7 +45,7 @@ function setup(withSchema = true) {
   root.append(host, element)
   document.body.append(root)
   const editor = createEditor({
-    extensions: withSchema ? [...basic(), advancedSchema()] : basic(),
+    extensions: withSchema ? [...basic(), advancedSchema(), ...extra] : basic(),
     content: doc,
     label: 'Text',
     element,
@@ -255,6 +258,109 @@ describe('mountAdvanced', () => {
     expect(root.querySelector('.writeon-bubble')).toBeNull()
     await adv(root, editor, { bubble: true }).ready
     expect(root.querySelector('.writeon-bubble')).not.toBeNull()
+  })
+})
+
+describe('formatting menus', () => {
+  const colors = [
+    { id: 'red', label: 'Red', value: '#b91c1c' },
+    { id: 'muted', label: 'Gray', value: '#475467' },
+  ]
+  const fonts = [{ id: 'serif', label: 'Serif', css: 'Georgia, serif' }]
+  const trigger = (host: HTMLElement, name: string): HTMLButtonElement =>
+    host.querySelector(`[role=toolbar] [aria-label^="${name}"]`) as HTMLButtonElement
+  const choose = async (host: HTMLElement, name: string, label: string): Promise<void> => {
+    trigger(host, name).click()
+    await frames()
+    const menu = trigger(host, name).parentElement as HTMLElement
+    const option = Array.from(menu.querySelectorAll('[role=menuitemradio]')).find(
+      (item) => item.textContent === label,
+    ) as HTMLElement
+    option.click()
+    await tick()
+  }
+  const selectAll = (editor: Editor): void => {
+    const view = editor.pm.view
+    if (!view) throw new Error('not mounted')
+    view.dispatch(view.state.tr.setSelection(TextSelection.create(view.state.doc, 1, 6)))
+  }
+
+  it('shows no font, colour or alignment menu without their extensions', async () => {
+    const { editor, root, host } = setup()
+    mountToolbar(host, editor)
+    await adv(root, editor).ready
+    for (const name of ['Font', 'Text color', 'Text alignment'])
+      expect(trigger(host, name)).toBeNull()
+  })
+
+  it('aligns the paragraph, and the button shows the alignment', async () => {
+    const { editor, root, host } = setup(true, [textAlign()])
+    mountToolbar(host, editor)
+    await adv(root, editor).ready
+    editor.focus()
+    expect(trigger(host, 'Text alignment').getAttribute('aria-label')).toBe(
+      'Text alignment: Align left',
+    )
+    const before = trigger(host, 'Text alignment').querySelector('svg')?.innerHTML
+    await choose(host, 'Text alignment', 'Justify')
+    expect(editor.getJSON().content[0]?.attrs?.align).toBe('justify')
+    expect(trigger(host, 'Text alignment').getAttribute('aria-label')).toBe(
+      'Text alignment: Justify',
+    )
+    expect(trigger(host, 'Text alignment').querySelector('svg')?.innerHTML).not.toBe(before)
+    await choose(host, 'Text alignment', 'Align left')
+    expect(editor.getJSON().content[0]?.attrs?.align).toBe(null)
+  })
+
+  it('colours the selection from the palette, with swatches, and removes it', async () => {
+    const { editor, root, host } = setup(true, [textColor({ colors })])
+    mountToolbar(host, editor)
+    await adv(root, editor).ready
+    editor.focus()
+    selectAll(editor)
+    trigger(host, 'Text color').click()
+    await frames()
+    const menu = trigger(host, 'Text color').parentElement as HTMLElement
+    const items = Array.from(menu.querySelectorAll('[role=menuitemradio]'))
+    expect(items.map((item) => item.textContent)).toEqual(['Default color', 'Red', 'Gray'])
+    const swatch = items[1]?.querySelector('.writeon-swatch') as HTMLElement
+    expect(swatch.style.getPropertyValue('--writeon-swatch')).toBe('#b91c1c')
+    expect(swatch.getAttribute('aria-hidden')).toBe('true')
+    ;(items[1] as HTMLElement).click()
+    await tick()
+    expect(editor.getJSON().content[0]?.content?.[0]?.marks).toEqual([
+      { type: 'textColor', attrs: { color: 'red' } },
+    ])
+    expect(trigger(host, 'Text color').style.getPropertyValue('--writeon-swatch')).toBe('#b91c1c')
+    await choose(host, 'Text color', 'Default color')
+    expect(editor.getJSON().content[0]?.content?.[0]?.marks).toBeUndefined()
+    expect(trigger(host, 'Text color').style.getPropertyValue('--writeon-swatch')).toBe('')
+  })
+
+  it('sets the font of the selection', async () => {
+    const { editor, root, host } = setup(true, [fontFamily({ fonts })])
+    mountToolbar(host, editor)
+    await adv(root, editor).ready
+    editor.focus()
+    selectAll(editor)
+    await choose(host, 'Font', 'Serif')
+    expect(editor.getJSON().content[0]?.content?.[0]?.marks).toEqual([
+      { type: 'fontFamily', attrs: { font: 'serif' } },
+    ])
+  })
+
+  it('formatting: false leaves them out; messages translate them', async () => {
+    const off = setup(true, [textAlign(), textColor({ colors })])
+    mountToolbar(off.host, off.editor)
+    await adv(off.root, off.editor, { formatting: false }).ready
+    expect(trigger(off.host, 'Text alignment')).toBeNull()
+    expect(trigger(off.host, 'Text color')).toBeNull()
+
+    const on = setup(true, [textAlign(), textColor({ colors })])
+    mountToolbar(on.host, on.editor, { messages: uz })
+    await adv(on.root, on.editor, { messages: uz }).ready
+    expect(trigger(on.host, 'Tekislash')).not.toBeNull()
+    expect(trigger(on.host, 'Matn rangi')).not.toBeNull()
   })
 })
 

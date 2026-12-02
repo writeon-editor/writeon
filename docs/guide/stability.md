@@ -27,6 +27,15 @@ In 0.x a minor release may still break the API; its changelog says how to update
 - **`<writeon-editor>`**: the tag name, its attributes, properties and events, and what it sends with the form.
 - **Error codes** of `validate()` (`unknown-node`, `unsafe-url`, …). Messages are for people and can change.
 
+## Types in a minor release
+
+A minor release only adds to the TypeScript API, but "adds" includes a few changes your code can notice:
+
+- **New optional options and new exports.** Nothing to do.
+- **New fields in objects Writeon gives you** (a snapshot, a result, a menu state). Nothing to do.
+- **New values in a type you pass in**, such as a new `IconName` or `TextAlignment`. Code that passes values keeps working. A `switch` that lists every value, or a `Record<TextAlignment, …>`, gets a type error that points at the new value: add a branch for it.
+- **New UI texts in `Messages`.** A translation typed as a complete `Messages` would miss the new texts. Start from English instead (`{ ...en, … }`, see [Translations](./accessibility#translations)), and new texts show in English until you translate them.
+
 ## What it does not cover
 
 - **`editor.pm`**, the ProseMirror view and state. It follows ProseMirror's own releases.
