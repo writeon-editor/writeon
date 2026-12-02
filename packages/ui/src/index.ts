@@ -54,7 +54,6 @@ export {
 } from './suggestion'
 export {
   createToolbar,
-  format,
   formatMessage,
   type Toolbar,
   type ToolbarItem,

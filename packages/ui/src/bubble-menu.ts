@@ -68,7 +68,7 @@ const EMPTY_RECT = { x: 0, y: 0, top: 0, left: 0, right: 0, bottom: 0, width: 0,
  * element that gets `getBubbleProps()`, and place it at `reference`.
  */
 export function createBubbleMenu(editor: Editor, options: BubbleMenuOptions = {}): BubbleMenu {
-  const id = `${options.idPrefix ?? `rte-bubble-${++counter}`}`
+  const id = `${options.idPrefix ?? `writeon-bubble-${++counter}`}`
   const shortcut = options.focusShortcut === undefined ? 'Alt-F10' : options.focusShortcut
   const shouldShow =
     options.shouldShow ?? ((ed: Editor) => ed.getSnapshot().block.type !== 'codeBlock')

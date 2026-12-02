@@ -9,7 +9,6 @@ import {
   createLinkPopover,
   createToolbar,
   en,
-  format,
   formatMessage,
   type Toolbar,
 } from './index'
@@ -142,7 +141,7 @@ describe('toolbar', () => {
     const h1 = buttons.get('heading1') as HTMLButtonElement
     h1.focus()
     h1.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }))
-    expect(document.activeElement?.getAttribute('data-rte-item')).toBe('heading2')
+    expect(document.activeElement?.getAttribute('data-writeon-item')).toBe('heading2')
     await tick()
     expect(buttons.get('heading2')?.tabIndex).toBe(0)
     expect(h1.tabIndex).toBe(-1)
@@ -150,11 +149,11 @@ describe('toolbar', () => {
       new KeyboardEvent('keydown', { key: 'End', bubbles: true }),
     )
     // clearFormatting is disabled (nothing to clear), so End stops at the last enabled item.
-    expect(document.activeElement?.getAttribute('data-rte-item')).toBe('blockquote')
+    expect(document.activeElement?.getAttribute('data-writeon-item')).toBe('blockquote')
     ;(document.activeElement as HTMLElement).dispatchEvent(
       new KeyboardEvent('keydown', { key: 'Home', bubbles: true }),
     )
-    expect(document.activeElement?.getAttribute('data-rte-item')).toBe('heading1')
+    expect(document.activeElement?.getAttribute('data-writeon-item')).toBe('heading1')
   })
 
   it('includes custom items (such as the link trigger) in arrow navigation', () => {
@@ -403,14 +402,6 @@ describe('stable snapshots', () => {
 describe('formatMessage()', () => {
   it('fills placeholders and keeps unknown ones', () => {
     expect(formatMessage('Heading {level} of {max}', { level: 2 })).toBe('Heading 2 of {max}')
-  })
-
-  it('format() is the deprecated name: same result, one warning', () => {
-    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
-    expect(format('{n} items', { n: 3 })).toBe('3 items')
-    expect(format('{n} items', { n: 4 })).toBe('4 items')
-    expect(warn).toHaveBeenCalledTimes(1)
-    warn.mockRestore()
   })
 })
 

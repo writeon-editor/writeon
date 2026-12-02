@@ -103,7 +103,7 @@ test('uploading a file inserts the returned image', async ({ page }) => {
     ),
   })
   await expect.poll(async () => JSON.stringify(await json(page))).toContain('/pixel.png')
-  expect(await page.evaluate(() => window.rte.uploads)).toEqual(['photo.png'])
+  expect(await page.evaluate(() => window.writeon.uploads)).toEqual(['photo.png'])
 })
 
 test('table: insert, then add a row from the table menu', async ({ page }) => {

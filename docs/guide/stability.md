@@ -16,14 +16,14 @@ In 0.x a minor release may still break the API; its changelog says how to update
 
 - A document carries its format version (`schemaVersion`). When the format changes, the release ships a migration, and `createEditor()` and `validate()` apply it on load. To store the upgraded form, run `migrateDoc()` yourself.
 - An older release refuses a document from a newer one with a clear error instead of loading it partly.
-- A test keeps the promise: documents with every node, mark and attribute, as the published releases since 0.1.0 stored them, must load, pass `validate()` in strict mode and render to the same HTML in every release.
+- A test keeps the promise: documents with every node, mark and attribute, as the published releases since 0.1.0 stored them, must load, pass `validate()` in strict mode and render to the same HTML in every 1.x release. The HTML those releases wrote (what a form with `<writeon-editor>` stores) must read back to the same document.
 
 ## What semver covers
 
 - **The TypeScript API**: everything the package entry points export (`@writeon/core`, `@writeon/advanced/schema`, …). The repository keeps it as text in [`api/`](https://github.com/writeon-editor/writeon/tree/main/api), and a pull request that changes it shows the change there.
 - **The document format**: `DocJSON`, the node, mark and attribute names, and what each value means.
 - **The HTML of `toHTML()` and `toSafeHTML()`**: the elements, attributes and classes they write for a document. A minor release may add an attribute, never remove or rename one. `fromHTML()` reads what every earlier 1.x wrote.
-- **The kit's styling hooks**: the `--rte-*` CSS variables, `.rte-root`, `.rte-content` and `data-theme`.
+- **The kit's styling hooks**: the `--writeon-*` CSS variables, `.writeon-root`, `.writeon-content` and `data-theme`.
 - **`<writeon-editor>`**: the tag name, its attributes, properties and events, and what it sends with the form.
 - **Error codes** of `validate()` (`unknown-node`, `unsafe-url`, …). Messages are for people and can change.
 

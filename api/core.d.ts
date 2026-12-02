@@ -40,8 +40,6 @@ interface Editor {
     blur(): void;
     setEditable(editable: boolean): void;
     extend(source: EditorExtendSource): Promise<void>;
-    /** @deprecated */
-    enable(source: EditorExtendSource): Promise<void>;
     mount(element: HTMLElement): void;
     unmount(): void;
     destroy(): void;

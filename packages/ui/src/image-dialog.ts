@@ -106,7 +106,7 @@ function selectedImage(editor: Editor): { node: PMNode; pos: number } | null {
  */
 export function createImageDialog(editor: Editor, options: ImageDialogOptions = {}): ImageDialog {
   const messages = resolveMessages(options.messages)
-  const prefix = options.idPrefix ?? `rte-image-${++counter}`
+  const prefix = options.idPrefix ?? `writeon-image-${++counter}`
   const ids = {
     dialog: `${prefix}-dialog`,
     title: `${prefix}-title`,

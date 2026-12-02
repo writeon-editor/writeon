@@ -3,5 +3,13 @@
   "slug": "writeon",
   "repository": "writeon-editor/writeon",
   "docs": "https://writeon.kamgapir.uz",
-  "previous": [{ "name": "mfsv-rte", "slug": "mfsv-rte", "repository": "mfsv-rte/mfsv-rte" }]
+  "previous": [
+    {
+      "name": "mfsv-rte",
+      "slug": "mfsv-rte",
+      "repository": "mfsv-rte/mfsv-rte",
+      "prefix": "rte",
+      "camel": "mfsv"
+    }
+  ]
 }

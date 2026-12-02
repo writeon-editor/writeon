@@ -165,7 +165,7 @@ function follow(
  * @example
  * ```ts
  * const { mountAdvanced } = await import('@writeon/kit/advanced')
- * mountAdvanced(document.querySelector('.rte-root'), editor, {
+ * mountAdvanced(document.querySelector('.writeon-root'), editor, {
  *   messages: uz,
  *   upload: fetchUploader({ url: '/api/upload' }),
  *   mentions: (query) => searchPeople(query),
@@ -186,7 +186,7 @@ export function mountAdvanced(
   }
   const doc = target.ownerDocument
   const m = resolveMessages(options.messages)
-  const prefix = options.idPrefix ?? `rte-kit-adv-${++counter}`
+  const prefix = options.idPrefix ?? `writeon-kit-adv-${++counter}`
   const { upload } = options
   const offs: (() => void)[] = []
   const added: HTMLElement[] = []
@@ -197,7 +197,7 @@ export function mountAdvanced(
   }
 
   // --- upload errors, announced ---------------------------------------------
-  const alert = add(el(doc, 'div', 'rte-alert'))
+  const alert = add(el(doc, 'div', 'writeon-alert'))
   alert.setAttribute('role', 'alert')
   alert.hidden = true
   let alertTimer: ReturnType<typeof setTimeout> | undefined
@@ -245,25 +245,25 @@ export function mountAdvanced(
   // --- image dialog ---------------------------------------------------------
   const dialog = createImageDialog(editor, { messages: m, idPrefix: `${prefix}-image` })
   {
-    const backdrop = add(el(doc, 'div', 'rte-backdrop'))
-    const title = el(doc, 'h2', 'rte-dialog-title')
-    const src = el(doc, 'input', 'rte-input')
-    const alt = el(doc, 'input', 'rte-input')
-    const hint = el(doc, 'p', 'rte-hint', [m.imageAltHint])
+    const backdrop = add(el(doc, 'div', 'writeon-backdrop'))
+    const title = el(doc, 'h2', 'writeon-dialog-title')
+    const src = el(doc, 'input', 'writeon-input')
+    const alt = el(doc, 'input', 'writeon-input')
+    const hint = el(doc, 'p', 'writeon-hint', [m.imageAltHint])
     const decorative = el(doc, 'input')
-    const error = el(doc, 'p', 'rte-error')
-    const cancel = el(doc, 'button', 'rte-secondary', [m.cancel])
-    const submit = el(doc, 'button', 'rte-primary')
+    const error = el(doc, 'p', 'writeon-error')
+    const cancel = el(doc, 'button', 'writeon-secondary', [m.cancel])
+    const submit = el(doc, 'button', 'writeon-primary')
     submit.type = 'submit'
-    const form = el(doc, 'form', 'rte-dialog-form', [
-      el(doc, 'label', 'rte-field', [el(doc, 'span', '', [m.imageUrl]), src]),
-      el(doc, 'label', 'rte-field', [el(doc, 'span', '', [m.imageAlt]), alt]),
+    const form = el(doc, 'form', 'writeon-dialog-form', [
+      el(doc, 'label', 'writeon-field', [el(doc, 'span', '', [m.imageUrl]), src]),
+      el(doc, 'label', 'writeon-field', [el(doc, 'span', '', [m.imageAlt]), alt]),
       hint,
-      el(doc, 'label', 'rte-check', [decorative, el(doc, 'span', '', [m.imageDecorative])]),
+      el(doc, 'label', 'writeon-check', [decorative, el(doc, 'span', '', [m.imageDecorative])]),
       error,
-      el(doc, 'div', 'rte-dialog-actions', [cancel, submit]),
+      el(doc, 'div', 'writeon-dialog-actions', [cancel, submit]),
     ])
-    const panel = add(el(doc, 'div', 'rte-dialog', [title, form]))
+    const panel = add(el(doc, 'div', 'writeon-dialog', [title, form]))
     const render = (): void => {
       const state = dialog.getState()
       backdrop.hidden = panel.hidden = !state.open
@@ -287,8 +287,8 @@ export function mountAdvanced(
 
   // --- suggestion lists (slash commands, mentions) --------------------------
   const suggestionList = (menu: SuggestionMenu, icons: boolean): void => {
-    const list = add(el(doc, 'div', 'rte-popup rte-suggest'))
-    const status = add(el(doc, 'div', 'rte-sr-only'))
+    const list = add(el(doc, 'div', 'writeon-popup writeon-suggest'))
+    const status = add(el(doc, 'div', 'writeon-sr-only'))
     let shown: readonly SuggestionItem[] | null = null
     let options: [string, HTMLElement][] = []
     let stop: (() => void) | undefined
@@ -301,10 +301,10 @@ export function mountAdvanced(
       if (state.items !== shown) {
         shown = state.items
         options = state.items.map((item) => {
-          const text = el(doc, 'span', 'rte-suggest-text', [item.label])
+          const text = el(doc, 'span', 'writeon-suggest-text', [item.label])
           if (item.description)
-            text.append(el(doc, 'span', 'rte-suggest-description', [item.description]))
-          const option = el(doc, 'div', 'rte-suggest-item', [text])
+            text.append(el(doc, 'span', 'writeon-suggest-description', [item.description]))
+          const option = el(doc, 'div', 'writeon-suggest-item', [text])
           if (icons && hasIcon(item.id)) option.prepend(icon(doc, item.id))
           return [item.id, option]
         })
@@ -419,14 +419,14 @@ export function mountAdvanced(
     const bubble = createBubbleMenu(editor, { idPrefix: `${prefix}-bubble` })
     const items = basicToolbarItems({ messages: m }).filter((item) => item.group === 'marks')
     const bar = createToolbar(editor, { items, messages: m, label: m.selectionToolbar })
-    const row = el(doc, 'div', 'rte-toolbar')
+    const row = el(doc, 'div', 'writeon-toolbar')
     const buttons = items.map((item) => {
-      const button = el(doc, 'button', 'rte-button')
+      const button = el(doc, 'button', 'writeon-button')
       if (hasIcon(item.id)) button.append(icon(doc, item.id))
       row.append(button)
       return [item.id, button] as const
     })
-    const box = add(el(doc, 'div', 'rte-popup rte-bubble', [row]))
+    const box = add(el(doc, 'div', 'writeon-popup writeon-bubble', [row]))
     let stop: (() => void) | undefined
     const render = (): void => {
       const { open } = bubble.getState()
@@ -455,9 +455,9 @@ export function mountAdvanced(
           slots.push({
             id,
             tip,
-            wrap: element.classList.contains('rte-item')
+            wrap: element.classList.contains('writeon-item')
               ? element
-              : el(host.doc, 'span', 'rte-item', [element]),
+              : el(host.doc, 'span', 'writeon-item', [element]),
           })
         }
         const withToolbar = (id: string, props: ElementProps): ElementProps =>
@@ -502,7 +502,7 @@ export function mountAdvanced(
               ),
             )
           } else {
-            const button = el(host.doc, 'button', 'rte-button', [icon(host.doc, 'image')])
+            const button = el(host.doc, 'button', 'writeon-button', [icon(host.doc, 'image')])
             item('image', m.image, button)
             renders.push(() => applyProps(button, withToolbar('image', dialog.getTriggerProps())))
           }
@@ -545,7 +545,7 @@ export function mountAdvanced(
           shortcut: string,
           command: () => Command,
         ): void => {
-          const button = el(host.doc, 'button', 'rte-button', [icon(host.doc, id)])
+          const button = el(host.doc, 'button', 'writeon-button', [icon(host.doc, id)])
           item(id, `${label}  ${displayShortcut(shortcut)}`, button)
           renders.push(() => {
             const active = editor.isActive(id)

@@ -322,7 +322,7 @@ export const embed: (options: EmbedOptions) => Extension = /* @__PURE__ */ defin
             return [
               'div',
               {
-                class: 'rte-embed',
+                class: 'writeon-embed',
                 'data-embed': node.attrs.kind,
                 ...(hasProps ? { 'data-props': JSON.stringify(props) } : {}),
               },

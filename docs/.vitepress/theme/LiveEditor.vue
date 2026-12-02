@@ -158,9 +158,9 @@ json.value = JSON.stringify(editor.getJSON(), null, 2)
 
 <template>
   <div class="live-editor vp-raw" :class="{ 'live-editor-compact': compact }">
-    <div class="rte-root" :data-theme="isDark ? 'dark' : 'light'">
+    <div class="writeon-root" :data-theme="isDark ? 'dark' : 'light'">
       <Toolbar :editor="editor" :messages="t.messages" />
-      <EditorContent :editor="editor" class="rte-content" />
+      <EditorContent :editor="editor" class="writeon-content" />
       <Advanced :editor="editor" :mentions="mentions" :messages="t.messages" />
     </div>
     <details v-if="!compact" class="live-editor-json">

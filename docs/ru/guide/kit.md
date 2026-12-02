@@ -1,5 +1,5 @@
 ---
-source: 020a2d38
+source: 8819a555
 ---
 
 # Kit по умолчанию
@@ -20,7 +20,7 @@ source: 020a2d38
 
 :::
 
-- `.rte-root` — это рамка; `.rte-content` оформляет документ (заголовки, списки, код, таблицы, списки задач, изображения, mention'ы) без Tailwind Typography.
+- `.writeon-root` — это рамка; `.writeon-content` оформляет документ (заголовки, списки, код, таблицы, списки задач, изображения, mention'ы) без Tailwind Typography.
 - `<Toolbar>` / `mountToolbar()`: отмена/повтор, меню стиля текста, mark'и, списки, цитата, очистка форматирования, ссылка, всплывающие подсказки. Параметры: `messages`, `blockTypes`, `headingLevels`, `link`, `exclude`, `mobile`.
 - `<Advanced>` / `mountAdvanced()` требует `advancedSchema()` в редакторе. Он включает расширенное поведение и добавляет:
   - кнопки изображения, таблицы, списка задач и блока кода в toolbar;
@@ -31,19 +31,19 @@ source: 020a2d38
 
 ## Тема
 
-Каждый цвет, радиус скругления и шрифт — это CSS-переменная на `.rte-root`:
+Каждый цвет, радиус скругления и шрифт — это CSS-переменная на `.writeon-root`:
 
 ```css
-.rte-root {
-  --rte-color-accent: #0d9488;
-  --rte-color-accent-soft: #ccfbf1;
-  --rte-color-accent-text: #115e59;
-  --rte-radius: 4px;
-  --rte-font: "Inter", sans-serif;
+.writeon-root {
+  --writeon-color-accent: #0d9488;
+  --writeon-color-accent-soft: #ccfbf1;
+  --writeon-color-accent-text: #115e59;
+  --writeon-radius: 4px;
+  --writeon-font: "Inter", sans-serif;
 }
 ```
 
-Тёмная тема следует системной. Чтобы выбрать тему явно, задайте `data-theme="dark"` или `data-theme="light"` на `.rte-root` или любом предке.
+Тёмная тема следует системной. Чтобы выбрать тему явно, задайте `data-theme="dark"` или `data-theme="light"` на `.writeon-root` или любом предке.
 
 Каждое правило kit имеет специфичность одного класса, поэтому сбросы CSS вроде preflight из Tailwind его не отменяют, а любое ваше правило с одним классом его переопределяет.
 

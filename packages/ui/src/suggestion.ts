@@ -118,7 +118,7 @@ export function createSuggestionMenu(
   options: SuggestionMenuOptions,
 ): SuggestionMenu {
   const messages = resolveMessages(options.messages)
-  const prefix = options.idPrefix ?? `rte-suggest-${++counter}`
+  const prefix = options.idPrefix ?? `writeon-suggest-${++counter}`
   const listboxId = `${prefix}-listbox`
   const optionId = (id: string): string => `${prefix}-option-${id}`
   const maxLength = options.maxQueryLength ?? 50

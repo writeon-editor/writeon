@@ -113,8 +113,8 @@ describe('embed in HTML and Markdown', () => {
   it('renders a placeholder the front end replaces', () => {
     expect(toHTML(content, { extensions })).toBe(
       '<p>Before</p>' +
-        '<div class="rte-embed" data-embed="product-list" data-props="{&quot;category&quot;:&quot;drills&quot;,&quot;limit&quot;:4}">[[Mahsulotlar]]</div>' +
-        '<div class="rte-embed" data-embed="pickup-branches">[[Olib ketish filiallari]]</div>',
+        '<div class="writeon-embed" data-embed="product-list" data-props="{&quot;category&quot;:&quot;drills&quot;,&quot;limit&quot;:4}">[[Mahsulotlar]]</div>' +
+        '<div class="writeon-embed" data-embed="pickup-branches">[[Olib ketish filiallari]]</div>',
     )
   })
 

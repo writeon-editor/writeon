@@ -4,11 +4,11 @@ import { basic } from '@writeon/core/presets'
 import '@writeon/kit/style.css'
 import { mountToolbar } from '@writeon/kit'
 
-// <div class="rte-root">
+// <div class="writeon-root">
 //   <div id="toolbar"></div>
-//   <div id="editor" class="rte-content"></div>
+//   <div id="editor" class="writeon-content"></div>
 // </div>
-const root = document.querySelector<HTMLElement>('.rte-root')
+const root = document.querySelector<HTMLElement>('.writeon-root')
 const toolbarHost = document.querySelector<HTMLElement>('#toolbar')
 const element = document.querySelector<HTMLElement>('#editor')
 if (!root || !toolbarHost || !element) {

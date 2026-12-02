@@ -24,9 +24,9 @@ export interface ToolbarProps extends KitToolbarOptions {
  * import '@writeon/kit/style.css'
  * import { Toolbar } from '@writeon/kit/react'
  *
- * <div className="rte-root">
+ * <div className="writeon-root">
  *   <Toolbar editor={editor} messages={uz} />
- *   <EditorContent editor={editor} className="rte-content" />
+ *   <EditorContent editor={editor} className="writeon-content" />
  * </div>
  * ```
  */
@@ -38,7 +38,7 @@ export function Toolbar({ editor, ...options }: ToolbarProps): ReactElement {
     const toolbar = mountToolbar(ref.current, editor, options)
     return () => toolbar.destroy()
   }, [editor])
-  return createElement('div', { ref, className: 'rte-kit-host' })
+  return createElement('div', { ref, className: 'writeon-kit-host' })
 }
 
 /** Props of `<Advanced>`: the editor plus `KitAdvancedOptions`. */
@@ -50,14 +50,14 @@ export interface AdvancedProps extends KitAdvancedOptions {
 /**
  * The default kit's advanced UI for React: image dialog and uploads, table
  * actions, the `/` menu, `@` mentions and the selection bubble. Its code is
- * loaded on demand, after mount. Put it inside `.rte-root`, next to
+ * loaded on demand, after mount. Put it inside `.writeon-root`, next to
  * `<Toolbar />`. Options are read once, on mount.
  *
  * @example
  * ```tsx
- * <div className="rte-root">
+ * <div className="writeon-root">
  *   <Toolbar editor={editor} messages={uz} />
- *   <EditorContent editor={editor} className="rte-content" />
+ *   <EditorContent editor={editor} className="writeon-content" />
  *   <Advanced editor={editor} messages={uz} upload={fetchUploader({ url: '/api/upload' })} />
  * </div>
  * ```
@@ -75,5 +75,5 @@ export function Advanced({ editor, ...options }: AdvancedProps): ReactElement {
       mounted?.destroy()
     }
   }, [editor])
-  return createElement('div', { ref, className: 'rte-kit-advanced' })
+  return createElement('div', { ref, className: 'writeon-kit-advanced' })
 }

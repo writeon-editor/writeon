@@ -1,5 +1,5 @@
 ---
-source: 929c40fe
+source: ca8d27bf
 ---
 
 # Barqarorlik
@@ -16,14 +16,14 @@ source: 929c40fe
 
 - Hujjat o'z format versiyasini (`schemaVersion`) saqlaydi. Format o'zgarganda reliz migratsiya bilan chiqadi, `createEditor()` va `validate()` uni yuklashda qo'llaydi. Yangilangan ko'rinishni saqlash uchun `migrateDoc()`'ni o'zingiz chaqiring.
 - Eski reliz yangi relizning hujjatini qisman yuklamaydi, aniq xato bilan rad etadi.
-- Va'dani test ushlab turadi: 0.1.0'dan beri chiqqan relizlar saqlagan, har bir node, mark va atributi bor hujjatlar har relizda yuklanishi, strict rejimda `validate()`'dan o'tishi va o'sha HTML'ga render bo'lishi shart.
+- Va'dani test ushlab turadi: 0.1.0'dan beri chiqqan relizlar saqlagan, har bir node, mark va atributi bor hujjatlar har relizda yuklanishi, strict rejimda `validate()`'dan o'tishi va har bir 1.x relizda o'sha HTML'ga render bo'lishi shart. O'sha relizlar yozgan HTML (`<writeon-editor>` bor forma saqlaydigan narsa) o'sha hujjatga qaytib o'qilishi shart.
 
 ## Semver nimani qamraydi
 
 - **TypeScript API**: paket kirish nuqtalari (`@writeon/core`, `@writeon/advanced/schema`, …) eksport qiladigan hamma narsa. Repozitoriy uni [`api/`](https://github.com/writeon-editor/writeon/tree/main/api) ichida matn sifatida saqlaydi, uni o'zgartirgan pull request o'zgarishni o'sha yerda ko'rsatadi.
 - **Hujjat formati**: `DocJSON`, node, mark va atribut nomlari va har bir qiymatning ma'nosi.
 - **`toHTML()` va `toSafeHTML()` HTML'i**: ular hujjat uchun yozadigan elementlar, atributlar va klasslar. Minor reliz atribut qo'shishi mumkin, olib tashlamaydi va nomini o'zgartirmaydi. `fromHTML()` har bir oldingi 1.x yozganini o'qiydi.
-- **Kit'ning stil ilgaklari**: `--rte-*` CSS o'zgaruvchilari, `.rte-root`, `.rte-content` va `data-theme`.
+- **Kit'ning stil ilgaklari**: `--writeon-*` CSS o'zgaruvchilari, `.writeon-root`, `.writeon-content` va `data-theme`.
 - **`<writeon-editor>`**: teg nomi, atributlari, xossalari va hodisalari, forma bilan nima yuborishi.
 - **`validate()` xato kodlari** (`unknown-node`, `unsafe-url`, …). Xabarlar odamlar uchun va o'zgarishi mumkin.
 

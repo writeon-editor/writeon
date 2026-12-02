@@ -262,16 +262,16 @@ export class WriteonEditor extends Base {
     if (textarea) textarea.hidden = true
     this.#textarea = textarea
     // A copied element brings the old editor's markup along: drop it.
-    for (const old of this.querySelectorAll(':scope > .rte-root')) old.remove()
+    for (const old of this.querySelectorAll(':scope > .writeon-root')) old.remove()
     this.#initial = initial
     this.#initialDoc = content
 
     const locale = this.#locale()
     const root = document.createElement('div')
-    root.className = 'rte-root'
+    root.className = 'writeon-root'
     const toolbarHost = document.createElement('div')
     const element = document.createElement('div')
-    element.className = 'rte-content'
+    element.className = 'writeon-content'
     root.append(toolbarHost, element)
     this.append(root)
     this.#root = root

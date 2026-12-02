@@ -60,11 +60,11 @@ import LiveEditor from './LiveEditor.vue'
   background: rgba(255, 255, 255, 0.55);
 }
 /* The kit draws its own border and radius; the window frame replaces them. */
-.home-demo-window :deep(.rte-root) {
+.home-demo-window :deep(.writeon-root) {
   border: 0;
   border-radius: 0;
 }
-.home-demo-window :deep(.rte-content) {
+.home-demo-window :deep(.writeon-content) {
   min-height: 200px;
 }
 </style>

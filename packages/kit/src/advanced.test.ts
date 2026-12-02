@@ -36,7 +36,7 @@ const frames = (): Promise<void> => new Promise((r) => setTimeout(r, 50))
 
 function setup(withSchema = true) {
   const root = document.createElement('div')
-  root.className = 'rte-root'
+  root.className = 'writeon-root'
   const host = document.createElement('div')
   const element = document.createElement('div')
   root.append(host, element)
@@ -105,7 +105,7 @@ describe('mountAdvanced', () => {
     mounted.destroy()
     expect(button(host, 'Task list')).toBeNull()
     expect(button(second, 'Task list')).toBeNull()
-    expect(root.querySelector('.rte-dialog')).toBeNull()
+    expect(root.querySelector('.writeon-dialog')).toBeNull()
   })
 
   it('toggles a task list from the toolbar', async () => {
@@ -149,7 +149,7 @@ describe('mountAdvanced', () => {
     button(host, 'Image').click()
     const dialog = root.querySelector('[role=dialog]') as HTMLElement
     expect(dialog.hidden).toBe(false)
-    const [src, alt] = Array.from(dialog.querySelectorAll<HTMLInputElement>('.rte-input'))
+    const [src, alt] = Array.from(dialog.querySelectorAll<HTMLInputElement>('.writeon-input'))
     if (!src || !alt) throw new Error('inputs')
     const submit = dialog.querySelector('[type=submit]') as HTMLButtonElement
     src.value = 'https://example.com/a.png'
@@ -181,7 +181,7 @@ describe('mountAdvanced', () => {
     const { uploadImages } = await import('@writeon/advanced')
     uploadImages(editor, [new File(['<svg/>'], 'logo.svg', { type: 'image/svg+xml' })])
     await tick()
-    const alert = root.querySelector('.rte-alert') as HTMLElement
+    const alert = root.querySelector('.writeon-alert') as HTMLElement
     expect(alert.hidden).toBe(false)
     expect(alert.textContent).toContain('logo.svg')
     expect(onUploadError).toHaveBeenCalledOnce()
@@ -192,7 +192,7 @@ describe('mountAdvanced', () => {
     await adv(root, editor, { messages: uz }).ready
     editor.focus()
     await type(editor, ' /')
-    const list = root.querySelector('.rte-suggest') as HTMLElement
+    const list = root.querySelector('.writeon-suggest') as HTMLElement
     expect(list.hidden).toBe(false)
     expect(list.getAttribute('aria-label')).toBe('Buyruqlar')
     expect(list.querySelectorAll('[role=option] svg').length).toBeGreaterThan(5)
@@ -214,7 +214,7 @@ describe('mountAdvanced', () => {
     await adv(root, editor, { slash: (defaults) => defaults.slice(0, 2) }).ready
     editor.focus()
     await type(editor, ' /')
-    expect(root.querySelectorAll('.rte-suggest [role=option]').length).toBe(2)
+    expect(root.querySelectorAll('.writeon-suggest [role=option]').length).toBe(2)
   })
 
   it('suggests people for @ from an async source and inserts a mention', async () => {
@@ -229,7 +229,7 @@ describe('mountAdvanced', () => {
     editor.focus()
     await type(editor, ' @a')
     await tick()
-    const lists = root.querySelectorAll<HTMLElement>('.rte-suggest')
+    const lists = root.querySelectorAll<HTMLElement>('.writeon-suggest')
     const list = lists[lists.length - 1] as HTMLElement
     expect(list.hidden).toBe(false)
     expect(list.textContent).toBe('AzizaDizayner')
@@ -241,7 +241,7 @@ describe('mountAdvanced', () => {
   it('renders the selection bubble as a labelled toolbar of marks', async () => {
     const { editor, root } = setup()
     await adv(root, editor).ready
-    const bubble = root.querySelector('.rte-bubble') as HTMLElement
+    const bubble = root.querySelector('.writeon-bubble') as HTMLElement
     expect(bubble.hidden).toBe(true)
     const bar = bubble.querySelector('[role=toolbar]')
     expect(bar?.getAttribute('aria-label')).toBe('Selected text')
@@ -252,9 +252,9 @@ describe('mountAdvanced', () => {
     touchScreen()
     const { editor, root } = setup()
     await adv(root, editor).ready
-    expect(root.querySelector('.rte-bubble')).toBeNull()
+    expect(root.querySelector('.writeon-bubble')).toBeNull()
     await adv(root, editor, { bubble: true }).ready
-    expect(root.querySelector('.rte-bubble')).not.toBeNull()
+    expect(root.querySelector('.writeon-bubble')).not.toBeNull()
   })
 })
 
@@ -263,12 +263,12 @@ describe('mobile toolbar', () => {
     touchScreen()
     const { editor, host } = setup()
     mountToolbar(host, editor)
-    const toolbar = host.querySelector('.rte-kit-toolbar') as HTMLElement
+    const toolbar = host.querySelector('.writeon-kit-toolbar') as HTMLElement
     expect(toolbar.hasAttribute('data-docked')).toBe(false)
     editor.focus()
     await tick()
     expect(toolbar.hasAttribute('data-docked')).toBe(true)
-    expect(toolbar.style.getPropertyValue('--rte-keyboard')).toBe('0px')
+    expect(toolbar.style.getPropertyValue('--writeon-keyboard')).toBe('0px')
   })
 
   it('stays put with mobile: false', async () => {
@@ -289,7 +289,7 @@ describe('wrappers', () => {
     await act(async () => {
       await frames()
     })
-    expect(view.container.querySelector('.rte-kit-advanced .rte-dialog')).not.toBeNull()
+    expect(view.container.querySelector('.writeon-kit-advanced .writeon-dialog')).not.toBeNull()
     expect(button(host, 'Task list')).not.toBeNull()
     view.unmount()
     expect(button(host, 'Task list')).toBeNull()
@@ -304,7 +304,7 @@ describe('wrappers', () => {
     app.mount(mountPoint)
     await nextTick()
     await frames()
-    expect(mountPoint.querySelector('.rte-kit-advanced .rte-dialog')).not.toBeNull()
+    expect(mountPoint.querySelector('.writeon-kit-advanced .writeon-dialog')).not.toBeNull()
     expect(button(host, 'Vazifalar ro‘yxati')).not.toBeNull()
     app.unmount()
     expect(button(host, 'Vazifalar ro‘yxati')).toBeNull()

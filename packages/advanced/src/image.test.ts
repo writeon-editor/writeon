@@ -132,14 +132,14 @@ describe('imageUpload', () => {
       label: 'Rasm yuklanmoqda',
     })
     expect(paste(editor, [png()])).toBe(true)
-    const placeholder = editor.pm.view?.dom.querySelector('[data-rte-upload]')
+    const placeholder = editor.pm.view?.dom.querySelector('[data-writeon-upload]')
     expect(placeholder?.getAttribute('role')).toBe('progressbar')
     expect(placeholder?.getAttribute('aria-label')).toBe('Rasm yuklanmoqda')
     context?.onProgress(0.42)
     expect(placeholder?.getAttribute('aria-valuenow')).toBe('42')
     finish('https://cdn.uz/up.png')
     await tick()
-    expect(editor.pm.view?.dom.querySelector('[data-rte-upload]')).toBeNull()
+    expect(editor.pm.view?.dom.querySelector('[data-writeon-upload]')).toBeNull()
     expect(editor.getJSON().content).toContainEqual(img({ src: 'https://cdn.uz/up.png' }))
   })
 
@@ -171,7 +171,7 @@ describe('imageUpload', () => {
     uploadImages(editor, [png()])
     await tick()
     expect(errors[0]?.code).toBe('upload')
-    expect(editor.pm.view?.dom.querySelector('[data-rte-upload]')).toBeNull()
+    expect(editor.pm.view?.dom.querySelector('[data-writeon-upload]')).toBeNull()
     expect(editor.getJSON().content).toEqual([p('ab')])
   })
 

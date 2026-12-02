@@ -30,9 +30,9 @@ export function KitDemo() {
         <code>@writeon/kit/style.css</code>, <code>{'<Toolbar />'}</code> va{' '}
         <code>{'<Advanced />'}</code> — o‘z stilingiz kerak emas.
       </p>
-      <div className="rte-root">
+      <div className="writeon-root">
         <Toolbar editor={editor} messages={uz} />
-        <EditorContent editor={editor} className="rte-content" />
+        <EditorContent editor={editor} className="writeon-content" />
         <Advanced editor={editor} messages={uz} upload={upload} mentions={searchPeople} />
       </div>
     </section>

@@ -55,7 +55,7 @@ test('pasted plain-text Markdown becomes formatting', async ({ page, browserName
   const editor = await open(page)
   await editor.click()
   // The Markdown parser loads on first focus; until then a paste is plain text.
-  await page.evaluate(() => window.rte.markdownReady())
+  await page.evaluate(() => window.writeon.markdownReady())
   await paste(page, { 'text/plain': '# Heading\n\n- one\n- two\n\nSome **bold** text' })
   await expect
     .poll(async () => (await json(page)).content.map((node) => node.type))

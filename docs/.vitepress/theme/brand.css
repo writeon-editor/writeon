@@ -23,16 +23,16 @@
 
 /* The live editors on this site use the same teal (the kit's tokens; the
    kit itself keeps its neutral default). */
-.rte-root[data-theme="light"] {
-  --rte-color-accent: #12666f;
-  --rte-color-accent-soft: #e3f4f5;
-  --rte-color-accent-text: #0f5a62;
-  --rte-color-selected-cell: #cdeef1;
+.writeon-root[data-theme="light"] {
+  --writeon-color-accent: #12666f;
+  --writeon-color-accent-soft: #e3f4f5;
+  --writeon-color-accent-text: #0f5a62;
+  --writeon-color-selected-cell: #cdeef1;
 }
-.rte-root[data-theme="dark"] {
-  --rte-color-accent: #6cdbe6;
-  --rte-color-accent-fg: #0b2a2e;
-  --rte-color-accent-soft: rgb(108 219 230 / 0.18);
-  --rte-color-accent-text: #a5ecf2;
-  --rte-color-selected-cell: rgb(108 219 230 / 0.25);
+.writeon-root[data-theme="dark"] {
+  --writeon-color-accent: #6cdbe6;
+  --writeon-color-accent-fg: #0b2a2e;
+  --writeon-color-accent-soft: rgb(108 219 230 / 0.18);
+  --writeon-color-accent-text: #a5ecf2;
+  --writeon-color-selected-cell: rgb(108 219 230 / 0.25);
 }

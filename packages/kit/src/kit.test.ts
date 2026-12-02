@@ -53,10 +53,10 @@ describe('mountToolbar', () => {
     expect(labels.some((l) => l?.startsWith('Matn turi'))).toBe(true)
     expect(labels.some((l) => l?.includes('sarlavha'))).toBe(false) // headings live in the menu
     expect(bar.querySelectorAll('svg[aria-hidden=true]').length).toBeGreaterThan(8)
-    expect(bar.querySelectorAll('.rte-separator').length).toBeGreaterThan(2)
+    expect(bar.querySelectorAll('.writeon-separator').length).toBeGreaterThan(2)
     // One Tab stop.
     expect(bar.querySelectorAll('[tabindex="0"]').length).toBe(1)
-    expect(host.querySelector('.rte-select-label')?.textContent).toBe('Oddiy matn')
+    expect(host.querySelector('.writeon-select-label')?.textContent).toBe('Oddiy matn')
   })
 
   it('runs commands and reflects state', async () => {
@@ -76,7 +76,7 @@ describe('mountToolbar', () => {
   it('opens the text style menu and applies a heading', async () => {
     const { editor, host } = setup()
     mountToolbar(host, editor)
-    const trigger = host.querySelector('.rte-select') as HTMLButtonElement
+    const trigger = host.querySelector('.writeon-select') as HTMLButtonElement
     const menu = host.querySelector('[role=menu]') as HTMLElement
     expect(menu.hidden).toBe(true)
     trigger.click()
@@ -89,14 +89,14 @@ describe('mountToolbar', () => {
     await tick()
     expect(editor.getJSON().content[0]?.type).toBe('heading')
     expect(menu.hidden).toBe(true)
-    expect(host.querySelector('.rte-select-label')?.textContent).toBe('Heading 2')
+    expect(host.querySelector('.writeon-select-label')?.textContent).toBe('Heading 2')
   })
 
   it('shows the link form and a tooltip with the shortcut', async () => {
     vi.useFakeTimers()
     const { editor, host } = setup()
     mountToolbar(host, editor)
-    const form = host.querySelector('.rte-link-form') as HTMLFormElement
+    const form = host.querySelector('.writeon-link-form') as HTMLFormElement
     expect(form.hidden).toBe(true)
     const bold = host.querySelector('[aria-label="Bold"]') as HTMLButtonElement
     bold.dispatchEvent(new Event('focus'))
@@ -113,7 +113,7 @@ describe('mountToolbar', () => {
     mountToolbar(host, editor, { exclude: ['underline'], blockTypes: false, link: false })
     expect(host.querySelector('[aria-label="Underline"]')).toBeNull()
     expect(host.querySelector('[role=menu]')).toBeNull()
-    expect(host.querySelector('.rte-link-form')).toBeNull()
+    expect(host.querySelector('.writeon-link-form')).toBeNull()
   })
 
   it('survives the editor being destroyed first, in the same tick', async () => {
@@ -137,10 +137,10 @@ describe('wrappers', () => {
     const view = render(createElement(ReactToolbar, { editor, messages: uz }))
     await act(async () => {})
     expect(
-      view.container.querySelector('.rte-kit-host [role=toolbar]')?.getAttribute('aria-label'),
+      view.container.querySelector('.writeon-kit-host [role=toolbar]')?.getAttribute('aria-label'),
     ).toBe('Formatlash')
     view.unmount()
-    expect(document.querySelector('.rte-kit-toolbar')).toBeNull()
+    expect(document.querySelector('.writeon-kit-toolbar')).toBeNull()
   })
 
   it('Vue <Toolbar> mounts and unmounts the kit toolbar', async () => {
@@ -150,10 +150,10 @@ describe('wrappers', () => {
     const app = createApp({ render: () => h(VueToolbar, { editor, messages: uz }) })
     app.mount(root)
     await nextTick()
-    expect(root.querySelector('.rte-kit-host [role=toolbar]')?.getAttribute('aria-label')).toBe(
+    expect(root.querySelector('.writeon-kit-host [role=toolbar]')?.getAttribute('aria-label')).toBe(
       'Formatlash',
     )
     app.unmount()
-    expect(root.querySelector('.rte-kit-toolbar')).toBeNull()
+    expect(root.querySelector('.writeon-kit-toolbar')).toBeNull()
   })
 })

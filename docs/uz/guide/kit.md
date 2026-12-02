@@ -1,5 +1,5 @@
 ---
-source: 020a2d38
+source: 8819a555
 ---
 
 # Standart kit
@@ -20,7 +20,7 @@ source: 020a2d38
 
 :::
 
-- `.rte-root` ramka; `.rte-content` hujjatni (sarlavhalar, ro'yxatlar, kod, jadvallar, vazifalar ro'yxati, rasmlar, mention'lar) Tailwind Typography'siz bezaydi.
+- `.writeon-root` ramka; `.writeon-content` hujjatni (sarlavhalar, ro'yxatlar, kod, jadvallar, vazifalar ro'yxati, rasmlar, mention'lar) Tailwind Typography'siz bezaydi.
 - `<Toolbar>` / `mountToolbar()`: undo/redo, matn uslubi menyusi, mark'lar, ro'yxatlar, iqtibos, formatlashni tozalash, havola, maslahat oynalari (tooltip). Parametrlar: `messages`, `blockTypes`, `headingLevels`, `link`, `exclude`, `mobile`.
 - `<Advanced>` / `mountAdvanced()` uchun muharrirda `advancedSchema()` bo'lishi kerak. U kengaytirilgan xatti-harakatni yoqadi va quyidagilarni qo'shadi:
   - toolbar'ga rasm, jadval, vazifalar ro'yxati va kod bloki tugmalari;
@@ -31,19 +31,19 @@ Uning kodi alohida chunk bo'lib, mount qilingandan keyin yuklanadi.
 
 ## Tema {#theme}
 
-Har bir rang, burchak radiusi va shrift `.rte-root`'dagi CSS o'zgaruvchisidir:
+Har bir rang, burchak radiusi va shrift `.writeon-root`'dagi CSS o'zgaruvchisidir:
 
 ```css
-.rte-root {
-  --rte-color-accent: #0d9488;
-  --rte-color-accent-soft: #ccfbf1;
-  --rte-color-accent-text: #115e59;
-  --rte-radius: 4px;
-  --rte-font: "Inter", sans-serif;
+.writeon-root {
+  --writeon-color-accent: #0d9488;
+  --writeon-color-accent-soft: #ccfbf1;
+  --writeon-color-accent-text: #115e59;
+  --writeon-radius: 4px;
+  --writeon-font: "Inter", sans-serif;
 }
 ```
 
-Tungi rejim tizim sozlamasiga ergashadi. Aniq tanlash uchun `.rte-root`'ga yoki uning istalgan ota elementiga `data-theme="dark"` yoki `data-theme="light"` qo'ying.
+Tungi rejim tizim sozlamasiga ergashadi. Aniq tanlash uchun `.writeon-root`'ga yoki uning istalgan ota elementiga `data-theme="dark"` yoki `data-theme="light"` qo'ying.
 
 Kit'ning har bir qoidasi bitta klass specificity'siga ega. Shuning uchun Tailwind preflight kabi CSS reset'lar uni bekor qilmaydi, sizning bitta klassli istalgan qoidangiz esa uni ustidan yozadi.
 

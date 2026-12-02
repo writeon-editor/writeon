@@ -5,7 +5,7 @@ test('font and colour show in the page and are stored as ids', async ({ page }) 
   const editor = await open(page, doc(paragraph('mixed fonts here')))
   await selectText(page, 'fonts')
   await page.evaluate(() => {
-    const { editor, commands } = window.rte
+    const { editor, commands } = window.writeon
     editor.run(commands.setFontFamily('serif'))
     editor.run(commands.setTextColor('brand'))
   })

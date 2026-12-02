@@ -28,9 +28,9 @@ export interface ToolbarProps extends KitToolbarOptions {
  *
  * @example
  * ```vue
- * <div class="rte-root">
+ * <div class="writeon-root">
  *   <Toolbar :editor="editor" :messages="uz" />
- *   <EditorContent :editor="editor" class="rte-content" />
+ *   <EditorContent :editor="editor" class="writeon-content" />
  * </div>
  * ```
  */
@@ -44,7 +44,7 @@ export const Toolbar: DefineSetupFnComponent<ToolbarProps> = defineComponent(
       toolbar = mountToolbar(host.value, editor, options)
     })
     onBeforeUnmount(() => toolbar?.destroy())
-    return () => h('div', { ref: host, class: 'rte-kit-host' })
+    return () => h('div', { ref: host, class: 'writeon-kit-host' })
   },
   {
     name: 'RteToolbar',
@@ -70,14 +70,14 @@ export interface AdvancedProps extends KitAdvancedOptions {
 /**
  * The default kit's advanced UI for Vue: image dialog and uploads, table
  * actions, the `/` menu, `@` mentions and the selection bubble. Its code is
- * loaded on demand, after mount. Put it inside `.rte-root`, next to
+ * loaded on demand, after mount. Put it inside `.writeon-root`, next to
  * `<Toolbar />`. Options are read once, on mount.
  *
  * @example
  * ```vue
- * <div class="rte-root">
+ * <div class="writeon-root">
  *   <Toolbar :editor="editor" :messages="uz" />
- *   <EditorContent :editor="editor" class="rte-content" />
+ *   <EditorContent :editor="editor" class="writeon-content" />
  *   <Advanced :editor="editor" :messages="uz" :upload="upload" />
  * </div>
  * ```
@@ -98,7 +98,7 @@ export const Advanced: DefineSetupFnComponent<AdvancedProps> = defineComponent(
       cancelled = true
       mounted?.destroy()
     })
-    return () => h('div', { ref: host, class: 'rte-kit-advanced' })
+    return () => h('div', { ref: host, class: 'writeon-kit-advanced' })
   },
   {
     name: 'RteAdvanced',
