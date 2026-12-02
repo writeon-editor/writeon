@@ -1,5 +1,12 @@
 # @writeon/core
 
+## 1.0.0-rc.1
+
+### Minor Changes
+
+- ee7252d: - `editor.getText()`: the document as plain text, with a blank line between blocks (`blockSeparator` to change it), for example to count words. A line break is `\n` (also in text copied to the clipboard) and a mention is `@` and its label.
+  - `<writeon-editor>` warns in the console when it has a `value` attribute, which it does not read: put the value in a `<textarea>` inside it, or set the `value` property.
+
 ## 1.0.0-rc.0
 
 ### Major Changes
