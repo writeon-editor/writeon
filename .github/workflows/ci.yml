@@ -49,6 +49,9 @@ jobs:
       - name: Build
         run: pnpm build
 
+      - name: Public API unchanged (or api/ updated)
+        run: node scripts/api-report.mjs --check
+
       - name: Bundle size
         run: pnpm size
 
