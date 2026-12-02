@@ -1,6 +1,6 @@
 {
   "name": "@writeon/kit",
-  "version": "0.2.0",
+  "version": "1.0.0-rc.0",
   "description": "Default ready-made UI for Writeon: themeable toolbar, advanced UI and content styles, with React and Vue wrappers",
   "license": "MIT",
   "author": "Ma'ruf Sheraliyev (https://github.com/mfs1011)",

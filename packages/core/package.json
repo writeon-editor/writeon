@@ -1,6 +1,6 @@
 {
   "name": "@writeon/core",
-  "version": "0.3.0",
+  "version": "1.0.0-rc.0",
   "description": "Framework-agnostic, headless, accessible rich text editor core built on ProseMirror",
   "license": "MIT",
   "author": "Ma'ruf Sheraliyev (https://github.com/mfs1011)",
