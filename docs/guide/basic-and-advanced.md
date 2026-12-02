@@ -45,7 +45,7 @@ createEditor({ extensions: [...basic(), advancedSchema(), ...advanced()], label:
 | --- | --- | --- |
 | `fontFamily({ fonts })` | `{ font: 'inter' }` mark, so one paragraph can mix fonts | `<span data-font style="font-family: …">` |
 | `textColor({ colors })` | `{ color: 'brand' }` mark | `<span data-color style="color: …">` |
-| `textAlign()` | `align` on paragraphs and headings (`null` is left) | `style="text-align: …"`; `Mod-Shift-l/e/r` |
+| `textAlign()` | `align` on paragraphs and headings (`null` is left) | `style="text-align: …"`; `Mod-Shift-l/e/r/j` |
 
 <<< @/snippets/formatting.ts
 

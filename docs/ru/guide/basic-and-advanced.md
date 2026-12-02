@@ -1,5 +1,5 @@
 ---
-source: 7340c5c8
+source: fdcce3cd
 ---
 
 # Базовые и расширенные возможности
@@ -45,7 +45,7 @@ createEditor({ extensions: [...basic(), advancedSchema(), ...advanced()], label:
 | --- | --- | --- |
 | `fontFamily({ fonts })` | mark `{ font: 'inter' }`, поэтому в одном абзаце могут быть разные шрифты | `<span data-font style="font-family: …">` |
 | `textColor({ colors })` | mark `{ color: 'brand' }` | `<span data-color style="color: …">` |
-| `textAlign()` | `align` у абзацев и заголовков (`null` — по левому краю) | `style="text-align: …"`; `Mod-Shift-l/e/r` |
+| `textAlign()` | `align` у абзацев и заголовков (`null` — по левому краю) | `style="text-align: …"`; `Mod-Shift-l/e/r/j` |
 
 <<< @/snippets/l10n/ru/formatting.ts
 

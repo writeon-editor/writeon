@@ -28,6 +28,13 @@ export interface FromHTMLOptions {
  * ```
  */
 export function fromHTML(html: string, options: FromHTMLOptions): DocJSON {
+  const template = templateFor(options)
+  template.innerHTML = html
+  return parseInto(PMDOMParser.fromSchema(schemaFor(options.extensions)), template)
+}
+
+/** @internal An inert `<template>` from the given or global document. */
+export function templateFor(options: FromHTMLOptions): HTMLTemplateElement {
   const doc = options.document ?? (typeof document === 'undefined' ? undefined : document)
   if (!doc) {
     throw new TypeError(
@@ -43,8 +50,12 @@ export function fromHTML(html: string, options: FromHTMLOptions): DocJSON {
       '[writeon] The given document lacks <template> support. Use a DOM that has it, ' +
         "e.g. linkedom's parseHTML('').document or jsdom.",
     )
-  template.innerHTML = html
-  const node = PMDOMParser.fromSchema(schemaFor(options.extensions)).parse(template.content)
+  return template
+}
+
+/** @internal Parse a template's content into a document. */
+export function parseInto(parser: PMDOMParser, template: HTMLTemplateElement): DocJSON {
+  const node = parser.parse(template.content)
   const json = node.toJSON() as { content?: NodeJSON[] }
   return { type: 'doc', schemaVersion: SCHEMA_VERSION, content: json.content ?? [] }
 }

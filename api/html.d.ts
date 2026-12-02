@@ -4,11 +4,25 @@
 
 function cleanOfficeHTML(html: string, doc?: Document): string;
 
+interface DroppedHTML {
+    kind: "element" | "attribute" | "style";
+    name: string;
+    count: number;
+    textKept?: boolean;
+}
+
 function fromHTML(html: string, options: FromHTMLOptions): DocJSON;
 
 interface FromHTMLOptions {
     extensions: readonly Extension[];
     document?: Document;
+}
+
+function inspectHTML(html: string, options: FromHTMLOptions): InspectHTMLResult;
+
+interface InspectHTMLResult {
+    doc: DocJSON;
+    dropped: DroppedHTML[];
 }
 
 const officePaste: () => Extension

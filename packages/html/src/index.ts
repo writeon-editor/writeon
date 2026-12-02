@@ -6,6 +6,8 @@
  * @module @writeon/html
  */
 
+export type { DroppedHTML, InspectHTMLResult } from './inspect'
+export { inspectHTML } from './inspect'
 export { cleanOfficeHTML, officePaste } from './office'
 export type { FromHTMLOptions } from './parse'
 export { fromHTML } from './parse'

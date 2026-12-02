@@ -226,7 +226,7 @@ export function activeTextColor(editor: Editor): string | null {
 // --- text alignment ---------------------------------------------------------
 
 /** A text alignment. Left is the default and is stored as `null`. */
-export type TextAlignment = 'left' | 'center' | 'right'
+export type TextAlignment = 'left' | 'center' | 'right' | 'justify'
 
 /** Options for `textAlign()`. */
 export interface TextAlignOptions {
@@ -234,12 +234,12 @@ export interface TextAlignOptions {
   types?: readonly string[]
 }
 
-const ALIGNMENTS: readonly string[] = ['center', 'right']
+const ALIGNMENTS: readonly string[] = ['center', 'right', 'justify']
 
 /**
  * Text alignment on paragraphs and headings: an `align` attribute (`null` =
- * left, `'center'`, `'right'`), rendered as `style="text-align: …"`.
- * Shortcuts: Mod-Shift-l, Mod-Shift-e, Mod-Shift-r.
+ * left, `'center'`, `'right'`, `'justify'`), rendered as `style="text-align: …"`.
+ * Shortcuts: Mod-Shift-l, Mod-Shift-e, Mod-Shift-r, Mod-Shift-j.
  *
  * @example
  * ```ts
@@ -268,6 +268,7 @@ export const textAlign: (options?: TextAlignOptions) => Extension = /* @__PURE__
       'Mod-Shift-l': setTextAlign('left'),
       'Mod-Shift-e': setTextAlign('center'),
       'Mod-Shift-r': setTextAlign('right'),
+      'Mod-Shift-j': setTextAlign('justify'),
     }),
   }),
 )

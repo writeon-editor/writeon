@@ -41,6 +41,7 @@ const text = {
       'custom-blocks': 'Custom blocks',
       'custom-extension': 'Your own extension',
       'custom-toolbar': 'Your own toolbar',
+      'existing-html': 'Moving existing HTML',
     },
   },
   uz: {
@@ -68,6 +69,7 @@ const text = {
       'custom-blocks': 'Maxsus bloklar',
       'custom-extension': "O'z extension'ingiz",
       'custom-toolbar': "O'z toolbar'ingiz",
+      'existing-html': "Mavjud HTML'ni ko'chirish",
     },
   },
   ru: {
@@ -95,6 +97,7 @@ const text = {
       'custom-blocks': 'Свои блоки',
       'custom-extension': 'Собственный extension',
       'custom-toolbar': 'Собственный toolbar',
+      'existing-html': 'Перенос существующего HTML',
     },
   },
 } satisfies Record<Lang, unknown>

@@ -16,6 +16,7 @@ description: "Store the JSON document, save with debounce, and convert to and fr
 
 - `toHTML(doc, { extensions })` renders semantic HTML. It runs on the server too (no DOM needed).
 - `fromHTML(html, { extensions })` parses HTML inside an inert `<template>`, so scripts and images in it never run or load. On the server, pass a `document` (for example from `linkedom` or `jsdom`).
+- `inspectHTML(html, { extensions })` parses the same way and also lists what the document does not keep. Use it before you move HTML from another editor: see [Moving existing HTML](../recipes/existing-html).
 
 `officePaste()` is an extension that cleans up pastes from Word and Google Docs.
 
