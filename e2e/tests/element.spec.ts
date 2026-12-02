@@ -220,8 +220,10 @@ test('moving the element keeps the editor and its undo history', async ({ page }
   const editor = page.getByRole('textbox', { name: 'Text' })
   await editor.click()
   await page.keyboard.press('End')
-  await page.keyboard.type(' typed')
-  await expect(editor).toHaveText('start typed')
+  // One key is one undo step. Typing more can be split into several steps
+  // (ProseMirror groups edits by time), which made one Undo flaky under load.
+  await page.keyboard.type('!')
+  await expect(editor).toHaveText('start!')
   const same = await page.evaluate(async () => {
     const host = document.querySelector('writeon-editor') as HTMLElement & { editor: unknown }
     const before = host.editor
