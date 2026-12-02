@@ -1,6 +1,6 @@
 {
   "name": "@writeon/advanced",
-  "version": "1.0.0-rc.0",
+  "version": "1.0.0-rc.1",
   "description": "Advanced mode for Writeon: task lists, code blocks and more, loaded on demand",
   "license": "MIT",
   "author": "Ma'ruf Sheraliyev (https://github.com/mfs1011)",
