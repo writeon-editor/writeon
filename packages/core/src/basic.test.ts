@@ -394,6 +394,45 @@ describe('line breaks', () => {
   })
 })
 
+describe('getText', () => {
+  it('separates blocks, keeps line breaks and nested text', () => {
+    const { editor } = setup(
+      docOf(
+        { type: 'heading', attrs: { level: 1 }, content: [{ type: 'text', text: 'Title' }] },
+        {
+          type: 'paragraph',
+          content: [
+            { type: 'text', text: 'one ' },
+            { type: 'text', text: 'bold', marks: [{ type: 'bold' }] },
+            { type: 'hardBreak' },
+            { type: 'text', text: 'two' },
+          ],
+        },
+        { type: 'bulletList', content: [{ type: 'listItem', content: [p('item')] }] },
+      ),
+    )
+    expect(editor.getText()).toBe('Title\n\none bold\ntwo\n\nitem')
+    expect(editor.getText({ blockSeparator: ' ' })).toBe('Title one bold\ntwo item')
+  })
+
+  it('is empty for an empty document and follows edits', () => {
+    const { editor } = setup()
+    expect(editor.getText()).toBe('')
+    editor.run((state, dispatch) => {
+      dispatch?.(state.tr.insertText('Salom dunyo', 1))
+      return true
+    })
+    expect(editor.getText()).toBe('Salom dunyo')
+    expect(editor.getText().split(/\s+/).filter(Boolean)).toHaveLength(2)
+  })
+
+  it('throws after destroy', () => {
+    const { editor } = setup()
+    editor.destroy()
+    expect(() => editor.getText()).toThrow(/destroy/)
+  })
+})
+
 describe('isAllowedUrl', () => {
   it.each([
     ['https://example.com', true],

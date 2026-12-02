@@ -253,6 +253,10 @@ export function createEditor(options: EditorOptions): Editor {
       const json = state.doc.toJSON() as { content?: DocJSON['content'] }
       return { type: 'doc', schemaVersion: SCHEMA_VERSION, content: json.content ?? [] }
     },
+    getText(textOptions) {
+      assertAlive()
+      return state.doc.textBetween(0, state.doc.content.size, textOptions?.blockSeparator ?? '\n\n')
+    },
     setContent(doc, setOptions) {
       assertAlive()
       const next = parseContent(schema, doc)

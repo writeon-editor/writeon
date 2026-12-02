@@ -53,6 +53,15 @@ Commands are **factories**: `toggleBold()` returns a command, which you pass to 
 
 In React, `useEditorState(editor, selector)` re-renders only when the selected value changes; in Vue, it returns a ref.
 
+`editor.getText()` returns the document as plain text, with a blank line between blocks, for example to count words:
+
+```ts
+const words = useEditorState(
+  editor,
+  () => editor.getText().split(/\s+/).filter(Boolean).length,
+)
+```
+
 ## Lifecycle
 
 - `createEditor({ element })` mounts at once; without `element`, call `editor.mount(el)` later. Document and history survive `unmount()` and `mount()`.

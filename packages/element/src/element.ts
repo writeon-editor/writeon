@@ -228,6 +228,12 @@ export class WriteonEditor extends Base {
 
   #start(): void {
     const textarea = this.querySelector<HTMLTextAreaElement>(':scope > textarea')
+    if (this.hasAttribute('value')) {
+      // Easy to write by analogy with <input value>; it would be lost silently.
+      console.warn(
+        '[writeon] <writeon-editor> ignores the value attribute. Put the HTML, escaped, in a <textarea> inside it, or set the value property from JavaScript.',
+      )
+    }
     const initial = textarea ? textarea.value : this.#initial
 
     // Read the value and the name first: if either fails, the textarea stays

@@ -4,8 +4,8 @@ description: "Install the packages and create your first editor in plain JavaScr
 
 # Getting started
 
-::: warning Early development
-Writeon is in early development (0.x). The API may still change before 1.0.
+::: warning Release candidate
+These pages describe 1.0, now a release candidate. Install it with the `rc` tag (`npm install @writeon/core@rc`); without it you get 0.x. Coming from 0.x: [Upgrading to 1.0](./upgrade-1).
 :::
 
 ## Install

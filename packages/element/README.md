@@ -5,8 +5,8 @@ server-rendered pages (Laravel Blade, Symfony Twig, Django) and any framework.
 
 ```html
 <!-- From a CDN, no build step (or `import '@writeon/element'` with a bundler) -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@writeon/element@0.1/dist/style.css" />
-<script type="module" src="https://cdn.jsdelivr.net/npm/@writeon/element@0.1/dist/cdn/writeon-editor.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@writeon/element@1.0.0-rc.0/dist/style.css" />
+<script type="module" src="https://cdn.jsdelivr.net/npm/@writeon/element@1.0.0-rc.0/dist/cdn/writeon-editor.js"></script>
 
 <form method="post">
   <writeon-editor label="Article text" locale="uz">
