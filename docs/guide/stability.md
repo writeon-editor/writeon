@@ -53,6 +53,6 @@ Dropping a browser that is still within the two years is a breaking change.
 
 ## Node.js
 
-`@writeon/html`, `@writeon/markdown` and `@writeon/server` run on the server without a DOM, on the maintained LTS versions of Node.js: 22 and 24, both tested on every change. The packages are ES modules only: load them with `import`.
+`@writeon/html`, `@writeon/markdown` and `@writeon/server` run on the server without a DOM, on the maintained LTS versions of Node.js: 22, 24 and 26, all tested on every change. The packages are ES modules only: load them with `import`.
 
 A major release of Writeon may drop a Node.js version that has reached its end of life.

@@ -60,12 +60,20 @@ jobs:
         env:
           PACK_SMOKE_DIR: ${{ runner.temp }}/pack-smoke
 
-      # docs/guide/stability.md: Node.js 22 (.nvmrc, above) and 24.
+      # docs/guide/stability.md: Node.js 22 (.nvmrc, above), 24 and 26.
       - uses: actions/setup-node@v4
         with:
           node-version: 24
 
       - name: Packed packages in Node 24
+        working-directory: ${{ runner.temp }}/pack-smoke/app
+        run: node --version && node smoke.mjs
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+
+      - name: Packed packages in Node 26
         working-directory: ${{ runner.temp }}/pack-smoke/app
         run: node --version && node smoke.mjs
 

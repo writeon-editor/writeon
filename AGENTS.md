@@ -84,7 +84,7 @@ Now: **the road to 1.0** (agreed):
 
 1. Done: API reports (`api/`).
 2. Done: stability policy, `docs/guide/stability.md` (semver scope, stored documents with
-   fixtures from real releases, deprecations, browsers, Node.js 22 and 24 tested in CI).
+   fixtures from real releases, deprecations, browsers, Node.js 22, 24 and 26 tested in CI).
 3. API review of all exports: list proposals first, the maintainer chooses, then change.
 4. `1.0.0-rc.0` (changesets pre mode), tried in real projects, then `1.0.0`.
 

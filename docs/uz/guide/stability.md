@@ -1,5 +1,5 @@
 ---
-source: a3edd7ce
+source: 47e2ad4a
 ---
 
 # Barqarorlik
@@ -53,6 +53,6 @@ Hali ikki yil ichidagi brauzerni qo'llashni to'xtatish buzuvchi o'zgarish.
 
 ## Node.js
 
-`@writeon/html`, `@writeon/markdown` va `@writeon/server` serverda DOM'siz, Node.js'ning qo'llab-quvvatlanadigan LTS versiyalarida ishlaydi: 22 va 24, ikkalasi ham har o'zgarishda testlanadi. Paketlar faqat ES modullar: ularni `import` bilan yuklang.
+`@writeon/html`, `@writeon/markdown` va `@writeon/server` serverda DOM'siz, Node.js'ning qo'llab-quvvatlanadigan LTS versiyalarida ishlaydi: 22, 24 va 26, hammasi har o'zgarishda testlanadi. Paketlar faqat ES modullar: ularni `import` bilan yuklang.
 
 Writeon'ning major relizi umri tugagan Node.js versiyasini qo'llashni to'xtatishi mumkin.
