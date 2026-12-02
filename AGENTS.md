@@ -77,6 +77,8 @@ pnpm docs:dev
   marked `@deprecated` that warns once with `console.warn('[writeon] … is renamed to …')`, and
   remove it in the next major (as `editor.enable()` → `extend()` was done in 0.x, git history).
 - Never weaken a test to make it pass; find the cause (see the WebKit menu fix in git history).
+- **Updating `@playwright/test`?** Change the e2e container image in `.github/workflows/ci.yml`
+  (`mcr.microsoft.com/playwright:v<version>-noble`) in the same PR; CI fails when they differ.
 - Pin new dependencies to versions at least ~2 weeks old (pnpm `minimumReleaseAge` rejects new ones).
 - Biome formats code; it must not touch `docs/**/*.md` or `CHANGELOG.md`.
 
