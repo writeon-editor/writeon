@@ -99,18 +99,21 @@ Done: core, advanced features, headless UI, adapters, kit, docs (3 languages, ll
 release pipeline, `isDestroyed`, framework guide (Svelte/Angular examples), `<writeon-editor>`
 with CDN build and a tested PHP sanitizer config.
 
-Now: **the road to 1.0** (agreed):
+Done: **1.0** (API reports in `api/`, stability policy and stored-document fixtures, API review,
+the `writeon-` prefix, `getText()`, `inspectHTML()`, justify, one version for all packages,
+Releases and What's new pages). Tried in two real EPA Market admins (Next.js + Tiptap HTML,
+Vue + PrimeVue/Quill HTML) before release.
 
-1. Done: API reports (`api/`).
-2. Done: stability policy, `docs/guide/stability.md` (semver scope, stored documents with
-   fixtures from real releases, deprecations, browsers, Node.js 22, 24 and 26 tested in CI).
-3. Done: API review (protocols from `link()`, `extend()`, state helpers take `Editor`,
-   `formatMessage`, `HeadingLevel`, embed `@experimental`, element properties, `locales/en`).
-4. `1.0.0-rc.0` (changesets pre mode `rc`; `.changeset/pre.json`): deprecated `enable()` and
-   `format()` removed, the `rte-` prefix renamed to `writeon-` (`docs/guide/upgrade-1.md`). Next:
-   try the rc in real projects, fix, `pnpm changeset pre exit`, release `1.0.0`. With `1.0.0`:
-   remove the release candidate notes (`docs/*/guide/getting-started.md`, `README.md`) and change
-   the CDN links from `@1.0.0-rc.0` to `@1` (`docs/*/guide/element.md`, `packages/element/README.md`).
+Next, **1.1** (agreed, each additive; design format and security first, then code):
+
+1. Image resize (UI only: `width`/`height` already mean the display size).
+2. Video node (YouTube/Vimeo; allowlist, `validate()`, PHP sanitizer, CSP), not a generic iframe.
+3. Highlight (background colour) mark from a palette, like `textColor()`.
+4. Kit toolbar: alignment and colour buttons.
+5. Moving from Quill: an adapter for Quill HTML (lists in `<ol>` with `data-list`,
+   `ql-align-*`, `ql-code-block`, `ql-video`) or a recipe.
+
+Then on demand: reading Tiptap JSON.
 
 Later or on demand: official Svelte/Angular adapters, perf benchmark, AI eval suite, code
 highlighting, testing on real phones.

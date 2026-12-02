@@ -1,5 +1,5 @@
 ---
-source: 4fad97d6
+source: d53d481f
 ---
 
 # Веб-компонент
@@ -11,8 +11,8 @@ source: 4fad97d6
 С CDN, без сборки. Зафиксируйте версию, с которой вы проверяли:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@writeon/element@1.0.0-rc.0/dist/style.css" />
-<script type="module" src="https://cdn.jsdelivr.net/npm/@writeon/element@1.0.0-rc.0/dist/cdn/writeon-editor.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@writeon/element@1/dist/style.css" />
+<script type="module" src="https://cdn.jsdelivr.net/npm/@writeon/element@1/dist/cdn/writeon-editor.js"></script>
 ```
 
 В файле для CDN есть всё (около 115 КБ в gzip). Со сборщиком (Vite, webpack) установите пакет: он делит ProseMirror и Writeon с остальным приложением:

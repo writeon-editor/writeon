@@ -1,5 +1,5 @@
 ---
-source: 4fad97d6
+source: d53d481f
 ---
 
 # Web komponent
@@ -11,8 +11,8 @@ source: 4fad97d6
 CDN'dan, build'siz. Sinab ko'rgan versiyangizni qotirib qo'ying:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@writeon/element@1.0.0-rc.0/dist/style.css" />
-<script type="module" src="https://cdn.jsdelivr.net/npm/@writeon/element@1.0.0-rc.0/dist/cdn/writeon-editor.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@writeon/element@1/dist/style.css" />
+<script type="module" src="https://cdn.jsdelivr.net/npm/@writeon/element@1/dist/cdn/writeon-editor.js"></script>
 ```
 
 CDN fayli ichida hamma narsa bor (gzip'da taxminan 115 KB). Bundler (Vite, webpack) bilan esa paketni o'rnating; u ProseMirror va Writeon'ni ilovangizning qolgan qismi bilan bo'lishadi:
