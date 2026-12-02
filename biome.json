@@ -13,7 +13,8 @@
       "!.changeset/*.md",
       "!docs/**/*.md",
       "!**/CHANGELOG.md",
-      "!api/**"
+      "!api/**",
+      "!packages/element/src/stored/**"
     ]
   },
   "formatter": {

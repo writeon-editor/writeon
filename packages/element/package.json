@@ -53,7 +53,8 @@
   "devDependencies": {
     "@types/node": "22.20.7",
     "@writeon/advanced": "workspace:^",
-    "@writeon/core": "workspace:^"
+    "@writeon/core": "workspace:^",
+    "@writeon/server": "workspace:^"
   },
   "peerDependencies": {
     "@writeon/advanced": "workspace:^",

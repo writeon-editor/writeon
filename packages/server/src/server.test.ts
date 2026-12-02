@@ -1,5 +1,7 @@
 // Plain Node: the server package must work without a DOM.
+
 import type { DocJSON, NodeJSON } from '@writeon/core'
+import { defineExtension } from '@writeon/core/extension'
 import { basic } from '@writeon/core/presets'
 import { describe, expect, it } from 'vitest'
 import { toSafeHTML, validate } from './index'
@@ -245,5 +247,65 @@ describe('toSafeHTML', () => {
   it('renders what validate() returns', () => {
     const { doc } = clean(docOf({ type: 'script', content: [t('<img src=x onerror=alert(1)>')] }))
     expect(toSafeHTML(doc, { extensions })).toBe('<p>&lt;img src=x onerror=alert(1)&gt;</p>')
+  })
+})
+
+describe('validate: list attributes (like a table cell colwidth)', () => {
+  // A node with a list attribute, checked like prosemirror-tables' colwidth.
+  const widths = defineExtension(() => ({
+    name: 'widths',
+    nodes: {
+      box: {
+        group: 'block',
+        content: 'paragraph+',
+        attrs: {
+          widths: {
+            default: null,
+            validate: (value: unknown) => {
+              const ok =
+                value === null ||
+                (Array.isArray(value) &&
+                  value.every((w) => typeof w === 'number' && Number.isInteger(w) && w > 0))
+              if (!ok) throw new RangeError('widths must be null or a list of pixel widths')
+            },
+          },
+        },
+        toDOM: () => ['div', 0],
+      },
+    },
+  }))
+  const lists = [...basic(), widths()]
+  const boxOf = (value: unknown) =>
+    docOf({ type: 'box', attrs: { widths: value }, content: [p(t('x'))] })
+  const widthsOf = (doc: DocJSON): unknown =>
+    (doc.content?.[0]?.attrs as { widths: unknown }).widths
+
+  it('keeps a valid list, such as the column widths of a resized table', () => {
+    const result = validate(boxOf([120, 80]), { extensions: lists, mode: 'strict' })
+    expect(result.ok && result.removed).toEqual([])
+    expect(result.ok && widthsOf(result.doc)).toEqual([120, 80])
+  })
+
+  it('copies the list, so nothing but its items survives', () => {
+    const list = Object.assign([120], { extra: 'x' })
+    const result = validate(boxOf(list), { extensions: lists })
+    const value = result.ok ? widthsOf(result.doc) : null
+    expect(value).toEqual([120])
+    expect(value).not.toBe(list)
+    expect(Object.keys(value as object)).toEqual(['0'])
+  })
+
+  it.each([
+    ['a value the schema refuses', [-5]],
+    ['a string', ['120']],
+    ['a nested list', [[120]]],
+    ['an object', [{ w: 120 }]],
+    // biome-ignore lint/suspicious/noSparseArray: a hole is what this checks
+    ['a hole', [, 120]],
+    ['too many items', Array.from({ length: 1001 }, () => 1)],
+  ])('falls back to the default for %s', (_, value) => {
+    const result = validate(boxOf(value), { extensions: lists })
+    expect(result.ok && widthsOf(result.doc)).toBeNull()
+    expect(result.ok && codes(result.removed)).toEqual(['invalid-attr'])
   })
 })

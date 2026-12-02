@@ -1,0 +1,58 @@
+---
+source: a3edd7ce
+---
+
+# Barqarorlik
+
+1.0'dan boshlab Writeon [semantik versiyalash](https://semver.org)ga amal qiladi: patch tuzatadi, minor qo'shadi, faqat major buzadi. Bu sahifa nima buzuvchi o'zgarish hisoblanishini aytadi.
+
+::: warning 1.0'gacha
+0.x'da minor reliz hali API'ni buzishi mumkin; uning changelog'i qanday yangilashni aytadi. Saqlangan hujjatlar bundan mustasno: quyidagi va'da 0.1.0'dan beri amal qiladi.
+:::
+
+## Saqlangan hujjatlar
+
+**Har bir 1.x reliz 0.1.0'dan beri saqlangan har bir hujjatni o'qiydi.** Writeon yangilanishi uchun bazangizni qayta yozishingiz shart emas.
+
+- Hujjat o'z format versiyasini (`schemaVersion`) saqlaydi. Format o'zgarganda reliz migratsiya bilan chiqadi, `createEditor()` va `validate()` uni yuklashda qo'llaydi. Yangilangan ko'rinishni saqlash uchun `migrateDoc()`'ni o'zingiz chaqiring.
+- Eski reliz yangi relizning hujjatini qisman yuklamaydi, aniq xato bilan rad etadi.
+- Va'dani test ushlab turadi: 0.1.0'dan beri chiqqan relizlar saqlagan, har bir node, mark va atributi bor hujjatlar har relizda yuklanishi, strict rejimda `validate()`'dan o'tishi va o'sha HTML'ga render bo'lishi shart.
+
+## Semver nimani qamraydi
+
+- **TypeScript API**: paket kirish nuqtalari (`@writeon/core`, `@writeon/advanced/schema`, …) eksport qiladigan hamma narsa. Repozitoriy uni [`api/`](https://github.com/writeon-editor/writeon/tree/main/api) ichida matn sifatida saqlaydi, uni o'zgartirgan pull request o'zgarishni o'sha yerda ko'rsatadi.
+- **Hujjat formati**: `DocJSON`, node, mark va atribut nomlari va har bir qiymatning ma'nosi.
+- **`toHTML()` va `toSafeHTML()` HTML'i**: ular hujjat uchun yozadigan elementlar, atributlar va klasslar. Minor reliz atribut qo'shishi mumkin, olib tashlamaydi va nomini o'zgartirmaydi. `fromHTML()` har bir oldingi 1.x yozganini o'qiydi.
+- **Kit'ning stil ilgaklari**: `--rte-*` CSS o'zgaruvchilari, `.rte-root`, `.rte-content` va `data-theme`.
+- **`<writeon-editor>`**: teg nomi, atributlari, xossalari va hodisalari, forma bilan nima yuborishi.
+- **`validate()` xato kodlari** (`unknown-node`, `unsafe-url`, …). Xabarlar odamlar uchun va o'zgarishi mumkin.
+
+## Nimani qamramaydi
+
+- **`editor.pm`**, ProseMirror view va state. U ProseMirror'ning o'z relizlariga ergashadi.
+- **Hujjatida `@experimental` deb belgilangan har narsa.** Minor'da o'zgarishi mumkin; changelog buni aytadi.
+- **`@internal` deb belgilangan har narsa**, va paket kirish nuqtalari o'rniga uning ichidagi fayllarni import qilish (`@writeon/core/dist/…`).
+- **Tahrirlash UI'ining markup'i**: toolbar, menyular va popover'lar, yuqoridagi stil ilgaklaridan tashqari. Ularni CSS o'zgaruvchilari orqali stillang.
+- **Bug tuzatishlar.** Xatti-harakat hujjatga mos kelmasa, patch xatti-harakatni tuzatadi, hatto qaysidir kod unga tayangan bo'lsa ham.
+
+## Eskirgan API'lar
+
+Minor reliz API'ni eskirgan (deprecated) deb belgilashi mumkin; uni eng erta keyingi major olib tashlaydi. Eskirgan API:
+
+- o'rniga nima ishlatish kerakligi bilan `@deprecated` deb belgilanadi, shuning uchun muharriringiz uni chizib ko'rsatadi;
+- birinchi ishlatilganda konsolda bir marta ogohlantiradi;
+- uni eskirgan deb belgilagan relizning changelog'ida va major'ning yangilash qo'llanmasida sanaladi.
+
+## Brauzerlar
+
+Writeon so'nggi ikki yilda chiqqan brauzerlarni qo'llab-quvvatlaydi: Chrome, Edge, Firefox va Safari, desktop, Android va iOS'da. Har bir o'zgarish end-to-end testlarni joriy Chromium, Firefox va WebKit'da, hamda emulyatsiya qilingan Android va iPhone ekranlarida o'tkazadi.
+
+`<writeon-editor>`'ga form-associated custom element'lar kerak: Chrome va Edge 77, Firefox 98, Safari 16.4 yoki undan yangi.
+
+Hali ikki yil ichidagi brauzerni qo'llashni to'xtatish buzuvchi o'zgarish.
+
+## Node.js
+
+`@writeon/html`, `@writeon/markdown` va `@writeon/server` serverda DOM'siz, Node.js'ning qo'llab-quvvatlanadigan LTS versiyalarida ishlaydi: 22 va 24, ikkalasi ham har o'zgarishda testlanadi. Paketlar faqat ES modullar: ularni `import` bilan yuklang.
+
+Writeon'ning major relizi umri tugagan Node.js versiyasini qo'llashni to'xtatishi mumkin.

@@ -57,6 +57,17 @@ jobs:
 
       - name: Packed packages in plain Node
         run: pnpm pack:smoke
+        env:
+          PACK_SMOKE_DIR: ${{ runner.temp }}/pack-smoke
+
+      # docs/guide/stability.md: Node.js 22 (.nvmrc, above) and 24.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Packed packages in Node 24
+        working-directory: ${{ runner.temp }}/pack-smoke/app
+        run: node --version && node smoke.mjs
 
   e2e:
     runs-on: ubuntu-latest

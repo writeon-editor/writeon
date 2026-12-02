@@ -1,0 +1,58 @@
+---
+description: "What a Writeon release may change: semver from 1.0, stored documents that always load, deprecations, supported browsers and Node.js."
+---
+
+# Stability
+
+From 1.0, Writeon follows [semantic versioning](https://semver.org): a patch fixes, a minor adds, and only a major breaks. This page says what counts as breaking.
+
+::: warning Before 1.0
+In 0.x a minor release may still break the API; its changelog says how to update. Stored documents are the exception: the promise below already holds since 0.1.0.
+:::
+
+## Stored documents
+
+**Every 1.x release reads every document stored since 0.1.0.** You never have to rewrite your database for a Writeon update.
+
+- A document carries its format version (`schemaVersion`). When the format changes, the release ships a migration, and `createEditor()` and `validate()` apply it on load. To store the upgraded form, run `migrateDoc()` yourself.
+- An older release refuses a document from a newer one with a clear error instead of loading it partly.
+- A test keeps the promise: documents with every node, mark and attribute, as the published releases since 0.1.0 stored them, must load, pass `validate()` in strict mode and render to the same HTML in every release.
+
+## What semver covers
+
+- **The TypeScript API**: everything the package entry points export (`@writeon/core`, `@writeon/advanced/schema`, …). The repository keeps it as text in [`api/`](https://github.com/writeon-editor/writeon/tree/main/api), and a pull request that changes it shows the change there.
+- **The document format**: `DocJSON`, the node, mark and attribute names, and what each value means.
+- **The HTML of `toHTML()` and `toSafeHTML()`**: the elements, attributes and classes they write for a document. A minor release may add an attribute, never remove or rename one. `fromHTML()` reads what every earlier 1.x wrote.
+- **The kit's styling hooks**: the `--rte-*` CSS variables, `.rte-root`, `.rte-content` and `data-theme`.
+- **`<writeon-editor>`**: the tag name, its attributes, properties and events, and what it sends with the form.
+- **Error codes** of `validate()` (`unknown-node`, `unsafe-url`, …). Messages are for people and can change.
+
+## What it does not cover
+
+- **`editor.pm`**, the ProseMirror view and state. It follows ProseMirror's own releases.
+- **Anything marked `@experimental`** in its docs. It can change in a minor; the changelog says so.
+- **Anything marked `@internal`**, and imports of files inside a package (`@writeon/core/dist/…`) instead of its entry points.
+- **The markup of the editing UI**: toolbar, menus and popovers, except the styling hooks above. Style them through the CSS variables.
+- **Bug fixes.** When behaviour does not match the docs, a patch fixes the behaviour, even if some code relied on it.
+
+## Deprecations
+
+A minor release can deprecate an API; the next major removes it at the earliest. A deprecated API:
+
+- is marked `@deprecated` with what to use instead, so your editor shows it crossed out;
+- warns once in the console when it is first used;
+- is listed in the changelog of the release that deprecates it and in the upgrade guide of the major.
+
+## Browsers
+
+Writeon supports browsers released in the last two years: Chrome, Edge, Firefox and Safari, on desktop, Android and iOS. Every change runs the end-to-end tests in current Chromium, Firefox and WebKit, and on emulated Android and iPhone screens.
+
+`<writeon-editor>` needs form-associated custom elements: Chrome and Edge 77, Firefox 98, Safari 16.4 or later.
+
+Dropping a browser that is still within the two years is a breaking change.
+
+## Node.js
+
+`@writeon/html`, `@writeon/markdown` and `@writeon/server` run on the server without a DOM, on the maintained LTS versions of Node.js: 22 and 24, both tested on every change. The packages are ES modules only: load them with `import`.
+
+A major release of Writeon may drop a Node.js version that has reached its end of life.
