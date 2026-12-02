@@ -2,7 +2,8 @@
 //
 // For each entry point in "exports" it lists every export with its
 // declaration as published (from the built .d.ts, without comments), sorted
-// by name. A pull request that changes the API therefore changes these files,
+// by name. Exports marked @internal are left out: semver does not cover them
+// (docs/guide/stability.md). A pull request that changes the API therefore changes these files,
 // and the diff shows exactly what changed. CI fails when they are out of date.
 //
 //   pnpm build && node scripts/api-report.mjs          write api/*.d.ts
@@ -19,6 +20,7 @@ const ts = createRequire(join(repo, 'docs', 'package.json'))('typescript')
 const check = process.argv.includes('--check')
 const out = join(repo, 'api')
 const printer = ts.createPrinter({ removeComments: true, newLine: ts.NewLineKind.LineFeed })
+const hasTag = (node, name) => ts.getJSDocTags(node).some((tag) => tag.tagName.text === name)
 
 /** Entry points of a package: [subpath, absolute .d.ts path]. */
 function entries(dir, pkg) {
@@ -47,6 +49,26 @@ function resolveAlias(checker, symbol) {
   return current
 }
 
+/** Whether a declaration is marked @internal (on itself or, for a variable, its statement). */
+function isInternal(node) {
+  return hasTag(node, 'internal')
+}
+
+/** Mark deprecated members of an interface or class, since comments are removed. */
+function markDeprecatedMembers(node, text) {
+  if (!ts.isInterfaceDeclaration(node) && !ts.isClassDeclaration(node)) return text
+  let out = text
+  for (const member of node.members) {
+    const name = member.name && ts.isIdentifier(member.name) ? member.name.text : null
+    if (!name || !hasTag(member, 'deprecated')) continue
+    out = out.replace(
+      new RegExp(`^(\\s+)((?:readonly |get |set |static )*${name}\\b)`, 'm'),
+      '$1/** @deprecated */\n$1$2',
+    )
+  }
+  return out
+}
+
 function print(node) {
   const text = printer
     .printNode(ts.EmitHint.Unspecified, node, node.getSourceFile())
@@ -54,12 +76,16 @@ function print(node) {
     .replace(/^declare /, '')
     // The .d.ts bundler renames clashing imports (Extension$1): not part of the API.
     .replace(/\b([A-Za-z_]\w*)\$\d+\b/g, '$1')
+  const marked = markDeprecatedMembers(node, text)
+  // Comments are removed, so keep the tags that change what semver promises.
+  const tags = ['deprecated', 'experimental'].filter((tag) => hasTag(node, tag))
+  const deprecated = tags.length ? `/** ${tags.map((tag) => `@${tag}`).join(' ')} */\n` : ''
   if (ts.isVariableDeclaration(node)) {
     const list = node.parent
     const keyword = list && list.flags & ts.NodeFlags.Const ? 'const' : 'let'
-    return `${keyword} ${text}`
+    return `${deprecated}${keyword} ${marked}`
   }
-  return text
+  return `${deprecated}${marked}`
 }
 
 function report(pkg, list) {
@@ -84,6 +110,7 @@ function report(pkg, list) {
     for (const symbol of [...exports].sort((a, b) => a.name.localeCompare(b.name))) {
       const target = resolveAlias(checker, symbol)
       const declarations = target.declarations ?? []
+      if (declarations.length > 0 && declarations.every(isInternal)) continue
       const printed = declarations
         .filter((node) => !ts.isSourceFile(node))
         .map((node) => {

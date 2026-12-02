@@ -99,12 +99,10 @@ export function mergeProps(...all: ReactProps[]): ReactProps {
   return out
 }
 
-/** Returned by `useToolbar()`. */
-export interface UseToolbarResult {
+/** Returned by `useToolbar()`: the controller state as fields, plus the items and prop getters. */
+export interface UseToolbarResult extends ToolbarState {
   /** The items passed in `options`. */
   readonly items: readonly ToolbarItem[]
-  /** The toolbar state; the component re-renders when it changes. */
-  readonly state: ToolbarState
   /**
    * Props for the toolbar element: role, aria-label, aria-orientation. Arrow keys, Home and End
    * move focus between enabled items.
@@ -135,8 +133,8 @@ export function useToolbar(editor: Editor, options: ToolbarOptions): UseToolbarR
   const [toolbar] = useState(() => createToolbar(editor, options))
   const state = useSyncExternalStore(toolbar.subscribe, toolbar.getState, toolbar.getState)
   return {
+    ...state,
     items: toolbar.items,
-    state,
     getRootProps: () => toReactProps(toolbar.getRootProps()),
     getItemProps: (id) => toReactProps(toolbar.getItemProps(id)),
     getCustomItemProps: (id, props) => {

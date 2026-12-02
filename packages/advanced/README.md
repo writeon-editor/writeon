@@ -15,7 +15,7 @@ export const extensions = [...basic(), advancedSchema()]
 const editor = createEditor({ element, extensions, label: 'Notes' })
 
 // Later, in a separate chunk. Document, undo history and selection are kept.
-await editor.enable(() => import('@writeon/advanced'))
+await editor.extend(() => import('@writeon/advanced'))
 ```
 
 Uploads: `imageUpload({ upload })` with `fetchUploader({ url })` or `presignedUploader({ … })`.

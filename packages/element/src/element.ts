@@ -109,6 +109,41 @@ export class WriteonEditor extends Base {
     return this.getAttribute('name')
   }
 
+  /** Read-only and left out of the form, like `disabled` on a textarea. Reflects the attribute. */
+  get disabled(): boolean {
+    return this.hasAttribute('disabled')
+  }
+
+  /** Sets or removes the `disabled` attribute. */
+  set disabled(value: boolean) {
+    this.toggleAttribute('disabled', Boolean(value))
+  }
+
+  /** Not editable, but still sent with the form. Reflects the `readonly` attribute. */
+  get readOnly(): boolean {
+    return this.hasAttribute('readonly')
+  }
+
+  /** Sets or removes the `readonly` attribute. */
+  set readOnly(value: boolean) {
+    this.toggleAttribute('readonly', Boolean(value))
+  }
+
+  /** An empty editor blocks the submit. Reflects the attribute. */
+  get required(): boolean {
+    return this.hasAttribute('required')
+  }
+
+  /** Sets or removes the `required` attribute. */
+  set required(value: boolean) {
+    this.toggleAttribute('required', Boolean(value))
+  }
+
+  /** The `<label>` elements of the field, as on a built-in field. */
+  get labels(): NodeList {
+    return this.#internals?.labels ?? document.createDocumentFragment().childNodes
+  }
+
   /** The form the element belongs to. */
   get form(): HTMLFormElement | null {
     return this.#internals?.form ?? null

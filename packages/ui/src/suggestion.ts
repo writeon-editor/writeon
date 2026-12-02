@@ -2,7 +2,7 @@ import type { Command, Editor } from '@writeon/core'
 import type { VirtualReference } from './bubble-menu'
 import { type Messages, resolveMessages } from './messages'
 import type { ElementProps } from './props'
-import { format } from './toolbar'
+import { formatMessage } from './toolbar'
 
 /** One option in a suggestion menu. */
 export interface SuggestionItem {
@@ -145,7 +145,7 @@ export function createSuggestionMenu(
       items,
       activeId: open ? (items[activeIndex]?.id ?? null) : null,
       loading,
-      status: open ? format(messages.suggestionCount, { count: items.length }) : '',
+      status: open ? formatMessage(messages.suggestionCount, { count: items.length }) : '',
     }
   }
 

@@ -10,7 +10,7 @@ function basicBlockTypeItems(options?: BasicBlockTypeItemsOptions): MenuItem[];
 
 interface BasicBlockTypeItemsOptions {
     messages?: Partial<Messages>;
-    levels?: readonly number[];
+    levels?: readonly HeadingLevel[];
 }
 
 type BasicToolbarItemId = "undo" | "redo" | "heading1" | "heading2" | "heading3" | "bold" | "italic" | "underline" | "strike" | "code" | "bulletList" | "orderedList" | "blockquote" | "clearFormatting";
@@ -66,7 +66,10 @@ const en: Messages
 
 function filterSuggestions(items: readonly SuggestionItem[], query: string, limit?: number): SuggestionItem[];
 
+/** @deprecated */
 function format(message: string, values: Record<string, string | number>): string;
+
+function formatMessage(message: string, values: Record<string, string | number>): string;
 
 interface ImageDialog {
     getState(): ImageDialogState;
@@ -362,6 +365,11 @@ interface VirtualReference {
     getBoundingClientRect(): DOMRect;
     readonly contextElement?: Element;
 }
+
+// @writeon/ui/locales/en
+
+// exported as default
+const en: Messages
 
 // @writeon/ui/locales/uz
 

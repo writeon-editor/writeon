@@ -265,7 +265,20 @@ function sameRecord(
   return keys.length === Object.keys(b).length && keys.every((k) => a[k] === b[k])
 }
 
-/** Fill `{name}` placeholders in a message. */
-export function format(message: string, values: Record<string, string | number>): string {
+/** Fill `{name}` placeholders in a message, e.g. `formatMessage(m.heading, { level: 2 })`. */
+export function formatMessage(message: string, values: Record<string, string | number>): string {
   return message.replace(/\{(\w+)\}/g, (_, key: string) => String(values[key] ?? `{${key}}`))
+}
+
+let warnedFormat = false
+
+/** @deprecated Renamed to `formatMessage()`, which this calls. Removed in 1.0. */
+export function format(message: string, values: Record<string, string | number>): string {
+  if (!warnedFormat) {
+    warnedFormat = true
+    console.warn(
+      '[writeon] format() from @writeon/ui is renamed to formatMessage(). format() is removed in 1.0.',
+    )
+  }
+  return formatMessage(message, values)
 }

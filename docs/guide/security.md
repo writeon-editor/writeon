@@ -17,7 +17,7 @@ description: "Never trust editor output: validate documents on the server and re
 - checks the JSON shape and refuses `__proto__`, `constructor` and `prototype` keys;
 - enforces limits: size (1 MB), depth (32) and node count (50 000) by default;
 - removes unknown nodes, marks and attributes, invalid attribute values and content the schema does not allow;
-- removes links and images whose address is not allowed (`javascript:`, `data:` and so on);
+- removes links and images whose address is not allowed (`javascript:`, `data:` and so on). The allowed protocols are those of `link()` in the extensions you pass (`basic({ link: { protocols } })`), so the server accepts exactly what the editor does; `urls: { protocols }` overrides them;
 - in `'strip'` mode (default) returns the cleaned document and what was removed; in `'strict'` mode refuses the whole document instead.
 
 `toSafeHTML()` renders only what the schema knows, escapes all text and checks every URL again.

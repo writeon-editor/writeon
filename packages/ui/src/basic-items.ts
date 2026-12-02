@@ -14,7 +14,7 @@ import {
   undo,
 } from '@writeon/core/commands'
 import { type Messages, resolveMessages } from './messages'
-import { format, type ToolbarItem } from './toolbar'
+import { formatMessage, type ToolbarItem } from './toolbar'
 
 /** Ids of the items `basicToolbarItems()` returns. */
 export type BasicToolbarItemId =
@@ -80,10 +80,10 @@ export function basicToolbarItems(options: BasicToolbarItemsOptions = {}): Toolb
     group: 'blocks',
     isActive: (editor: Editor) => editor.isActive(id),
   })
-  const headings = [1, 2, 3].map(
+  const headings = ([1, 2, 3] as const).map(
     (level): ToolbarItem => ({
       id: `heading${level}`,
-      label: format(m.heading, { level }),
+      label: formatMessage(m.heading, { level }),
       shortcut: `Mod-Alt-${level}`,
       command: () => toggleHeading(level),
       group: 'headings',

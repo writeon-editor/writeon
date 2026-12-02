@@ -30,7 +30,7 @@ In 0.x a minor release may still break the API; its changelog says how to update
 ## What it does not cover
 
 - **`editor.pm`**, the ProseMirror view and state. It follows ProseMirror's own releases.
-- **Anything marked `@experimental`** in its docs. It can change in a minor; the changelog says so.
+- **Anything marked `@experimental`** in its docs, now `@writeon/advanced/embed`. It can change in a minor; the changelog says so. Stored documents are still covered.
 - **Anything marked `@internal`**, and imports of files inside a package (`@writeon/core/dist/…`) instead of its entry points.
 - **The markup of the editing UI**: toolbar, menus and popovers, except the styling hooks above. Style them through the CSS variables.
 - **Bug fixes.** When behaviour does not match the docs, a patch fixes the behaviour, even if some code relied on it.

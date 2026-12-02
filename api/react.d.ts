@@ -89,9 +89,8 @@ interface UseSuggestionMenuResult extends SuggestionMenuState {
 
 function useToolbar(editor: Editor, options: ToolbarOptions): UseToolbarResult;
 
-interface UseToolbarResult {
+interface UseToolbarResult extends ToolbarState {
     readonly items: readonly ToolbarItem[];
-    readonly state: ToolbarState;
     getRootProps(): ReactProps;
     getItemProps(id: string): ReactProps;
     getCustomItemProps(id: string, props: ReactProps): ReactProps;

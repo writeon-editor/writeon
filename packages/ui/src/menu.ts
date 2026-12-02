@@ -1,8 +1,8 @@
-import type { Command, Editor } from '@writeon/core'
+import type { Command, Editor, HeadingLevel } from '@writeon/core'
 import { setHeading, setParagraph } from '@writeon/core/commands'
 import { type Messages, resolveMessages } from './messages'
 import type { ElementProps, UIEvent } from './props'
-import { format } from './toolbar'
+import { formatMessage } from './toolbar'
 
 /** One entry in a menu. */
 export interface MenuItem {
@@ -304,7 +304,7 @@ export interface BasicBlockTypeItemsOptions {
   /** Labels to override; English by default. */
   messages?: Partial<Messages>
   /** Heading levels to offer. Default `[1, 2, 3]`; match `basic({ heading: { levels } })`. */
-  levels?: readonly number[]
+  levels?: readonly HeadingLevel[]
 }
 
 /** "Normal text" plus one entry per heading level, for `createMenu()`. */
@@ -321,7 +321,7 @@ export function basicBlockTypeItems(options: BasicBlockTypeItemsOptions = {}): M
     ...levels.map(
       (level): MenuItem => ({
         id: `heading${level}`,
-        label: format(m.heading, { level }),
+        label: formatMessage(m.heading, { level }),
         command: () => setHeading(level),
         isActive: (editor) => editor.isActive('heading', { level }),
       }),

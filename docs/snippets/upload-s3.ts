@@ -24,7 +24,7 @@ async function signUpload(
 }
 
 export async function enableUploads(editor: Editor): Promise<void> {
-  await editor.enable([
+  await editor.extend([
     imageUpload({
       upload: presignedUploader({ getTarget: signUpload }),
       // 5 MB

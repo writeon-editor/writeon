@@ -12,5 +12,5 @@ const editor = createEditor({ extensions, label: 'Notes' })
 // and the rest come in a separate chunk.
 // The document, undo history and selection are kept.
 export async function turnOnAdvanced(): Promise<void> {
-  await editor.enable(() => import('@writeon/advanced'))
+  await editor.extend(() => import('@writeon/advanced'))
 }

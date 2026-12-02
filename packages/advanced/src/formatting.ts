@@ -9,7 +9,7 @@
  * @module @writeon/advanced/formatting
  */
 
-import type { Command } from '@writeon/core'
+import type { Command, Editor } from '@writeon/core'
 import { defineExtension, type Extension } from '@writeon/core/extension'
 import type { Attrs, MarkType, Node as PMNode } from 'prosemirror-model'
 import type { EditorState } from 'prosemirror-state'
@@ -112,8 +112,8 @@ export function setFontFamily(id: string | null): Command {
 }
 
 /** The font at the selection: its id, or null for none or a mix. */
-export function activeFontFamily(state: EditorState): string | null {
-  return activeMarkAttr(state, 'fontFamily', 'font')
+export function activeFontFamily(editor: Editor): string | null {
+  return activeMarkAttr(editor.pm.state, 'fontFamily', 'font')
 }
 
 // --- text colour ------------------------------------------------------------
@@ -219,8 +219,8 @@ export function setTextColor(id: string | null): Command {
 }
 
 /** The colour at the selection: its id, or null for none or a mix. */
-export function activeTextColor(state: EditorState): string | null {
-  return activeMarkAttr(state, 'textColor', 'color')
+export function activeTextColor(editor: Editor): string | null {
+  return activeMarkAttr(editor.pm.state, 'textColor', 'color')
 }
 
 // --- text alignment ---------------------------------------------------------
@@ -287,9 +287,12 @@ export function setTextAlign(alignment: TextAlignment): Command {
   }
 }
 
-/** The alignment of the block that holds the selection (`'left'` when unset). */
-export function textAlignmentAt(state: EditorState): TextAlignment | null {
-  const block = state.selection.$from.parent
+/**
+ * The alignment of the block that holds the selection (`'left'` when unset),
+ * or null when that block cannot be aligned.
+ */
+export function activeTextAlign(editor: Editor): TextAlignment | null {
+  const block = editor.pm.state.selection.$from.parent
   if (!block.type.spec.attrs?.align) return null
   return (block.attrs.align as TextAlignment | null) ?? 'left'
 }

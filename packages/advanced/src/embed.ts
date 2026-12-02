@@ -5,16 +5,23 @@
  * kinds and their props are configured, so the server (`validate()`) drops
  * anything else. Small and eager: add `embed()` to the editor from the start.
  *
+ * Experimental: the API can change in a minor release (see the stability
+ * page). Stored embeds keep loading.
+ *
  * @packageDocumentation
  * @module @writeon/advanced/embed
  */
 
-import type { Command } from '@writeon/core'
+import type { Command, Editor } from '@writeon/core'
 import { defineExtension, type Extension } from '@writeon/core/extension'
 import type { NodeType, Node as PMNode } from 'prosemirror-model'
 import { type EditorState, NodeSelection, TextSelection } from 'prosemirror-state'
 
-/** A text field of an embed. */
+/**
+ * A text field of an embed.
+ *
+ * @experimental
+ */
 export interface EmbedStringProp {
   /** A text field. */
   type: 'string'
@@ -28,7 +35,11 @@ export interface EmbedStringProp {
   maxLength?: number
 }
 
-/** A number field of an embed. */
+/**
+ * A number field of an embed.
+ *
+ * @experimental
+ */
 export interface EmbedNumberProp {
   /** A number field. */
   type: 'number'
@@ -46,7 +57,11 @@ export interface EmbedNumberProp {
   integer?: boolean
 }
 
-/** A yes/no field of an embed. */
+/**
+ * A yes/no field of an embed.
+ *
+ * @experimental
+ */
 export interface EmbedBooleanProp {
   /** A yes/no field. */
   type: 'boolean'
@@ -56,7 +71,11 @@ export interface EmbedBooleanProp {
   default?: boolean
 }
 
-/** One choice of an `enum` field. */
+/**
+ * One choice of an `enum` field.
+ *
+ * @experimental
+ */
 export interface EmbedOption {
   /** Stored in the document. */
   value: string
@@ -64,7 +83,11 @@ export interface EmbedOption {
   label: string
 }
 
-/** A choice from fixed options. */
+/**
+ * A choice from fixed options.
+ *
+ * @experimental
+ */
 export interface EmbedEnumProp {
   /** A choice from fixed options. */
   type: 'enum'
@@ -78,16 +101,32 @@ export interface EmbedEnumProp {
   default?: string
 }
 
-/** One field of an embed's settings. */
+/**
+ * One field of an embed's settings.
+ *
+ * @experimental
+ */
 export type EmbedPropSpec = EmbedStringProp | EmbedNumberProp | EmbedBooleanProp | EmbedEnumProp
 
-/** A stored prop value. */
+/**
+ * A stored prop value.
+ *
+ * @experimental
+ */
 export type EmbedPropValue = string | number | boolean
 
-/** An embed's settings, by field name. */
+/**
+ * An embed's settings, by field name.
+ *
+ * @experimental
+ */
 export type EmbedProps = Readonly<Record<string, EmbedPropValue>>
 
-/** A kind of block the user can insert. */
+/**
+ * A kind of block the user can insert.
+ *
+ * @experimental
+ */
 export interface EmbedKind {
   /** Stored in the document, e.g. `'pickup-branches'`. Letters, digits, `-` and `_`. */
   id: string
@@ -99,7 +138,11 @@ export interface EmbedKind {
   props?: Readonly<Record<string, EmbedPropSpec>>
 }
 
-/** Options for `embed()`. */
+/**
+ * Options for `embed()`.
+ *
+ * @experimental
+ */
 export interface EmbedOptions {
   /** The blocks the user can insert. */
   kinds: readonly EmbedKind[]
@@ -128,6 +171,8 @@ function isFlatProps(value: unknown): boolean {
  * Why `props` are not valid for `kind`, or null when they are. Missing
  * optional fields are fine; unknown fields, wrong types and values out of
  * range are not.
+ *
+ * @experimental
  */
 export function embedPropsError(kind: EmbedKind, props: unknown): string | null {
   const specs = kind.props ?? {}
@@ -166,7 +211,11 @@ export function embedPropsError(kind: EmbedKind, props: unknown): string | null 
   return null
 }
 
-/** The props of a new embed: the defaults, overridden by `props`, empty values dropped. */
+/**
+ * The props of a new embed: the defaults, overridden by `props`, empty values dropped.
+ *
+ * @experimental
+ */
 export function embedDefaults(kind: EmbedKind, props: EmbedProps = {}): EmbedProps {
   const out: Record<string, EmbedPropValue> = {}
   for (const [key, spec] of Object.entries(kind.props ?? {})) {
@@ -198,6 +247,8 @@ export function embedDefaults(kind: EmbedKind, props: EmbedProps = {}): EmbedPro
  *   ],
  * })
  * ```
+ *
+ * @experimental
  */
 export const embed: (options: EmbedOptions) => Extension = /* @__PURE__ */ defineExtension(
   (options: EmbedOptions) => {
@@ -284,12 +335,24 @@ export const embed: (options: EmbedOptions) => Extension = /* @__PURE__ */ defin
   },
 )
 
-/** The kinds configured with `embed()` in this editor's schema, or none. */
-export function embedKinds(state: EditorState): readonly EmbedKind[] {
+/**
+ * The kinds configured with `embed()` in this editor's schema, or none.
+ *
+ * @experimental
+ */
+export function embedKinds(editor: Editor): readonly EmbedKind[] {
+  return kindsOf(editor.pm.state)
+}
+
+function kindsOf(state: EditorState): readonly EmbedKind[] {
   return (state.schema.nodes.embed?.spec.kinds as readonly EmbedKind[] | undefined) ?? []
 }
 
-/** The selected embed, from `selectedEmbed()`. */
+/**
+ * The selected embed, from `selectedEmbed()`.
+ *
+ * @experimental
+ */
 export interface SelectedEmbed {
   /** Its kind, as configured. */
   kind: EmbedKind
@@ -299,11 +362,19 @@ export interface SelectedEmbed {
   pos: number
 }
 
-/** The selected embed (its kind, props and position), or null. */
-export function selectedEmbed(state: EditorState): SelectedEmbed | null {
+/**
+ * The selected embed (its kind, props and position), or null.
+ *
+ * @experimental
+ */
+export function selectedEmbed(editor: Editor): SelectedEmbed | null {
+  return selectedIn(editor.pm.state)
+}
+
+function selectedIn(state: EditorState): SelectedEmbed | null {
   const { selection } = state
   if (!(selection instanceof NodeSelection) || selection.node.type.name !== 'embed') return null
-  const kind = embedKinds(state).find((k) => k.id === selection.node.attrs.kind)
+  const kind = kindsOf(state).find((k) => k.id === selection.node.attrs.kind)
   return kind
     ? { kind, props: selection.node.attrs.props as EmbedProps, pos: selection.from }
     : null
@@ -311,7 +382,7 @@ export function selectedEmbed(state: EditorState): SelectedEmbed | null {
 
 function check(type: NodeType | undefined, kindId: string, props: EmbedProps, state: EditorState) {
   if (!type) return null
-  const kind = embedKinds(state).find((k) => k.id === kindId)
+  const kind = kindsOf(state).find((k) => k.id === kindId)
   if (!kind) return null
   // A field the kind does not have is a mistake, not something to drop quietly.
   if (Object.keys(props).some((key) => !(key in (kind.props ?? {})))) return null
@@ -325,6 +396,8 @@ function check(type: NodeType | undefined, kindId: string, props: EmbedProps, st
  * split) or after a selected node. The cursor ends in the paragraph below.
  * Fails (returns false) for an unknown kind, an unknown field or a value
  * that is not valid, e.g. a required field left out: ask for them first.
+ *
+ * @experimental
  */
 export function insertEmbed(kind: string, props: EmbedProps = {}): Command {
   return (state, dispatch) => {
@@ -367,10 +440,14 @@ export function insertEmbed(kind: string, props: EmbedProps = {}): Command {
   }
 }
 
-/** Replace the props of the selected embed. Fails when they are not valid. */
+/**
+ * Replace the props of the selected embed. Fails when they are not valid.
+ *
+ * @experimental
+ */
 export function updateEmbed(props: EmbedProps): Command {
   return (state, dispatch) => {
-    const selected = selectedEmbed(state)
+    const selected = selectedIn(state)
     const type = state.schema.nodes.embed
     if (!selected || !type) return false
     const valid = check(type, selected.kind.id, props, state)

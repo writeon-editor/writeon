@@ -1,5 +1,5 @@
 ---
-source: e9c2278e
+source: 6e2fc4e6
 ---
 
 # Xavfsizlik
@@ -17,7 +17,7 @@ source: e9c2278e
 - JSON tuzilishini tekshiradi va `__proto__`, `constructor` hamda `prototype` kalitlarini rad etadi;
 - cheklovlarni qo'llaydi: sukut bo'yicha hajm (1 MB), chuqurlik (32) va node'lar soni (50 000);
 - noma'lum node, mark va atributlarni, noto'g'ri atribut qiymatlarini va schema ruxsat bermagan kontentni olib tashlaydi;
-- manzili ruxsat etilmagan havola va rasmlarni (`javascript:`, `data:` va hokazo) olib tashlaydi;
+- manzili ruxsat etilmagan havola va rasmlarni (`javascript:`, `data:` va hokazo) olib tashlaydi. Ruxsat etilgan protokollar siz bergan extension'lardagi `link()`'dan olinadi (`basic({ link: { protocols } })`), shuning uchun server aynan muharrir qabul qilganini qabul qiladi; `urls: { protocols }` ularni almashtiradi;
 - `'strip'` rejimida (sukut bo'yicha) tozalangan hujjatni va nima olib tashlanganini qaytaradi; `'strict'` rejimida esa buning o'rniga butun hujjatni rad etadi.
 
 `toSafeHTML()` faqat schema biladigan narsani chiqaradi, barcha matnni escape qiladi va har bir URL'ni qaytadan tekshiradi.

@@ -1,8 +1,7 @@
 /**
  * Advanced editing behaviour: task lists, code blocks, image uploads, tables
  * and mentions. Load it lazily and turn it on with
- * `editor.enable(advanced())`; the node types come from `@mfsv-
- * rte/advanced/schema`.
+ * `editor.extend(advanced())`; the node types come from `@writeon/advanced/schema`.
  *
  * @packageDocumentation
  * @module @writeon/advanced
@@ -58,13 +57,13 @@ export { fetchUploader, presignedUploader } from './uploaders'
  * createEditor({ extensions: [...basic(), advancedSchema(), ...advanced()], label })
  * // or on demand, keeping the document, undo history and selection
  * createEditor({ extensions: [...basic(), advancedSchema()], label })
- * await editor.enable(() => import('@writeon/advanced'))
+ * await editor.extend(() => import('@writeon/advanced'))
  * ```
  */
 export function advanced(): Extension[] {
   return [taskList(), codeBlock(), table()]
 }
 
-/** The default export, so `editor.enable(() => import('@writeon/advanced'))` works. */
+/** The default export, so `editor.extend(() => import('@writeon/advanced'))` works. */
 const extensions: Extension[] = /* @__PURE__ */ advanced()
 export default extensions

@@ -8,12 +8,12 @@ import { validate } from '@writeon/server'
 import { TextSelection } from 'prosemirror-state'
 import { describe, expect, it, vi } from 'vitest'
 import {
+  activeTextAlign,
   fontFamily,
   setFontFamily,
   setTextAlign,
   setTextColor,
   textAlign,
-  textAlignmentAt,
   textColor,
 } from './formatting'
 
@@ -173,11 +173,11 @@ describe('textAlign', () => {
         { type: 'paragraph', content: [text('Body')] },
       ),
     )
-    expect(textAlignmentAt(editor.pm.state)).toBe('left')
+    expect(activeTextAlign(editor)).toBe('left')
     selectAll(editor)
     expect(editor.run(setTextAlign('center'))).toBe(true)
     expect(editor.getJSON().content.map((node) => node.attrs?.align)).toEqual(['center', 'center'])
-    expect(textAlignmentAt(editor.pm.state)).toBe('center')
+    expect(activeTextAlign(editor)).toBe('center')
     editor.run(setTextAlign('left'))
     expect(editor.getJSON().content.map((node) => node.attrs?.align)).toEqual([null, null])
   })
@@ -266,9 +266,9 @@ describe('active font and colour', () => {
       }),
     )
     selectAll(editor, 1, 5)
-    expect(activeFontFamily(editor.pm.state)).toBe('serif')
-    expect(activeTextColor(editor.pm.state)).toBe(null)
+    expect(activeFontFamily(editor)).toBe('serif')
+    expect(activeTextColor(editor)).toBe(null)
     selectAll(editor, 3, 5)
-    expect(activeTextColor(editor.pm.state)).toBe('brand')
+    expect(activeTextColor(editor)).toBe('brand')
   })
 })

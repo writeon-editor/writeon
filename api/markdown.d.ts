@@ -45,5 +45,3 @@ const markdownPaste: (options?: MarkdownPasteOptions) => Extension
 interface MarkdownPasteOptions {
     preload?: "focus" | "now" | false;
 }
-
-function whenLoaded(): Promise<unknown>;

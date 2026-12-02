@@ -193,6 +193,14 @@ describe('headings', () => {
     expect(editor.getSnapshot().block.type).toBe('paragraph')
   })
 
+  it('levels are 1 to 6 in the types too', () => {
+    const { editor } = setup(docOf(p('x')))
+    // @ts-expect-error There is no <h7>.
+    expect(editor.can(setHeading(7))).toBe(false)
+    // @ts-expect-error A level is a number, not a string.
+    expect(() => basic({ heading: { levels: ['1'] } })).not.toThrow()
+  })
+
   it('only allows configured levels', () => {
     const { editor } = setup(docOf(p('x')), { heading: { levels: [2, 3] } })
     expect(editor.can(setHeading(1))).toBe(false)

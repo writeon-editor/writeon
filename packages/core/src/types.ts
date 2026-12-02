@@ -58,7 +58,7 @@ export interface EditorOptions {
   /** Element to mount into. Omit to create the editor first and call `mount()` later. */
   element?: HTMLElement
   /** Extensions that make up the editor, usually a preset such as `basic()`. */
-  extensions: Extension[]
+  extensions: readonly Extension[]
   /** Initial document. Omit for an empty document. */
   content?: DocJSON | null
   /** Accessible name: an `aria-label` string or the id of a labelling element. */
@@ -162,10 +162,14 @@ export interface Editor {
    *
    * @example
    * ```ts
-   * await editor.enable(() => import('@writeon/advanced'))
+   * await editor.extend(() => import('@writeon/advanced'))
    * ```
    */
-  enable(source: EditorEnableSource): Promise<void>
+  extend(source: EditorExtendSource): Promise<void>
+  /**
+   * @deprecated Renamed to `extend()`, which this calls. Removed in 1.0.
+   */
+  enable(source: EditorExtendSource): Promise<void>
   /**
    * Attach to a DOM element. Document and history are kept across mount/unmount.
    * Throws if already mounted.
@@ -195,8 +199,8 @@ export interface ExtensionContext {
   readonly schema: Schema
 }
 
-/** Extensions to enable, or a loader for them (a module whose default export is the list works too). */
-export type EditorEnableSource =
+/** Extensions to add, or a loader for them (a module whose default export is the list works too). */
+export type EditorExtendSource =
   | readonly Extension[]
   | (() => Promise<
       | readonly Extension[]
@@ -255,3 +259,6 @@ export interface Extension {
   /** @internal Use `defineExtension()` instead of building this by hand. */
   readonly spec: ExtensionSpec
 }
+
+/** A heading level, `1` (`<h1>`) to `6` (`<h6>`). */
+export type HeadingLevel = 1 | 2 | 3 | 4 | 5 | 6

@@ -4,7 +4,7 @@ import { toggleBold, toggleBulletList, undo } from '@writeon/core/commands'
 import { defineExtension } from '@writeon/core/extension'
 import { basic } from '@writeon/core/presets'
 import { TextSelection } from 'prosemirror-state'
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import advancedDefault, {
   advanced,
   advancedSchema,
@@ -75,7 +75,7 @@ function cursorAt(editor: Editor, pos: number): void {
 
 const endOf = (editor: Editor): number => editor.pm.state.doc.content.size - 1
 
-describe('editor.enable()', () => {
+describe('editor.extend()', () => {
   it('adds behaviour while keeping the document, undo history and selection', async () => {
     const editor = setup(docOf(p('hello')))
     cursorAt(editor, 6)
@@ -83,7 +83,7 @@ describe('editor.enable()', () => {
     type(editor, '!')
     const before = editor.getJSON()
 
-    await editor.enable(() => Promise.resolve({ default: advancedDefault }))
+    await editor.extend(() => Promise.resolve({ default: advancedDefault }))
 
     expect(editor.getJSON()).toEqual(before)
     expect(editor.pm.state.selection.from).toBe(7)
@@ -99,21 +99,21 @@ describe('editor.enable()', () => {
   it('accepts a plain list and skips extensions already added', async () => {
     const editor = setup(docOf(p('x')), true)
     const plugins = editor.pm.state.plugins.length
-    await editor.enable(advanced())
+    await editor.extend(advanced())
     expect(editor.pm.state.plugins.length).toBe(plugins)
   })
 
   it('refuses extensions that bring nodes or miss requirements', async () => {
     const editor = setup(docOf(p('x')))
     const withNodes = defineExtension(() => ({ name: 'n', nodes: { foo: { group: 'block' } } }))()
-    await expect(editor.enable([withNodes])).rejects.toThrow(/cannot be added to a running editor/)
+    await expect(editor.extend([withNodes])).rejects.toThrow(/cannot be added to a running editor/)
     const needy = defineExtension(() => ({ name: 'needy', requires: ['missing'] }))()
-    await expect(editor.enable([needy])).rejects.toThrow(/requires "missing"/)
+    await expect(editor.extend([needy])).rejects.toThrow(/requires "missing"/)
   })
 
   it('does nothing after destroy while loading', async () => {
     const editor = setup(docOf(p('x')))
-    const pending = editor.enable(() => Promise.resolve(advanced()))
+    const pending = editor.extend(() => Promise.resolve(advanced()))
     editor.destroy()
     await expect(pending).resolves.toBeUndefined()
   })
@@ -231,5 +231,25 @@ describe('code block', () => {
     expect(editor.run(setCodeBlockLanguage('python'))).toBe(true)
     expect(editor.run(setCodeBlockLanguage('x" onclick="y'))).toBe(false)
     expect(editor.pm.state.doc.firstChild?.attrs.language).toBe('python')
+  })
+})
+
+describe('editor.enable() (deprecated)', () => {
+  it('calls extend() and warns once', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    const make = () => {
+      const editor = createEditor({ extensions: [...basic(), advancedSchema()], label: 'Text' })
+      editors.push(editor)
+      return editor
+    }
+    const first = make()
+    const second = make()
+    const extend = vi.spyOn(first, 'extend')
+    const list = advanced()
+    await first.enable(list)
+    await second.enable(list)
+    expect(extend).toHaveBeenCalledWith(list)
+    expect(warn.mock.calls.filter(([m]) => String(m).includes('editor.enable()'))).toHaveLength(1)
+    warn.mockRestore()
   })
 })

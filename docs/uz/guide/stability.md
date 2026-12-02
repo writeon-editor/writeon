@@ -1,5 +1,5 @@
 ---
-source: 47e2ad4a
+source: 929c40fe
 ---
 
 # Barqarorlik
@@ -30,7 +30,7 @@ source: 47e2ad4a
 ## Nimani qamramaydi
 
 - **`editor.pm`**, ProseMirror view va state. U ProseMirror'ning o'z relizlariga ergashadi.
-- **Hujjatida `@experimental` deb belgilangan har narsa.** Minor'da o'zgarishi mumkin; changelog buni aytadi.
+- **Hujjatida `@experimental` deb belgilangan har narsa**, hozir `@writeon/advanced/embed`. Minor'da o'zgarishi mumkin; changelog buni aytadi. Saqlangan hujjatlar baribir qamrab olinadi.
 - **`@internal` deb belgilangan har narsa**, va paket kirish nuqtalari o'rniga uning ichidagi fayllarni import qilish (`@writeon/core/dist/…`).
 - **Tahrirlash UI'ining markup'i**: toolbar, menyular va popover'lar, yuqoridagi stil ilgaklaridan tashqari. Ularni CSS o'zgaruvchilari orqali stillang.
 - **Bug tuzatishlar.** Xatti-harakat hujjatga mos kelmasa, patch xatti-harakatni tuzatadi, hatto qaysidir kod unga tayangan bo'lsa ham.

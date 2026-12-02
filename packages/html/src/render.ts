@@ -1,13 +1,16 @@
-import { DEFAULT_PROTOCOLS, type DocJSON, isAllowedUrl } from '@writeon/core'
+import { type DocJSON, isAllowedUrl } from '@writeon/core'
 import { docFromJSON, type Extension } from '@writeon/core/extension'
 import type { DOMOutputSpec, Fragment, Mark, Node as PMNode } from 'prosemirror-model'
-import { schemaFor } from './schema'
+import { linkProtocols, schemaFor } from './schema'
 
 /** Options for `toHTML()`. */
 export interface ToHTMLOptions {
   /** The same extensions the editor uses. */
   extensions: readonly Extension[]
-  /** Allowed protocols for `href`/`src`. Default: http, https, mailto, tel. */
+  /**
+   * Allowed protocols for `href`/`src`. Default: those of the `link()` extension in
+   * `extensions` (`link({ protocols })`), or http, https, mailto and tel.
+   */
   urls?: {
     /** Allowed URL protocols, without the colon. */
     protocols?: readonly string[]
@@ -59,7 +62,7 @@ function safeStyle(style: string): string {
  */
 export function toHTML(doc: DocJSON, options: ToHTMLOptions): string {
   const schema = schemaFor(options.extensions)
-  const protocols = options.urls?.protocols ?? DEFAULT_PROTOCOLS
+  const protocols = options.urls?.protocols ?? linkProtocols(schema)
   const node = docFromJSON(schema, doc)
 
   const renderSpec = (spec: DOMOutputSpec): [string] | [string, string] => {

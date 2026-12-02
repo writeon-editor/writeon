@@ -9,7 +9,7 @@ import type {
   Command,
   DocJSON,
   Editor,
-  EditorEnableSource,
+  EditorExtendSource,
   EditorLabel,
   EditorOptions,
   EditorSnapshot,
@@ -286,7 +286,16 @@ export function createEditor(options: EditorOptions): Editor {
       view?.setProps({})
       changed()
     },
-    async enable(source) {
+    enable(source) {
+      if (!warnedEnable) {
+        warnedEnable = true
+        console.warn(
+          '[writeon] editor.enable() is renamed to editor.extend(). enable() is removed in 1.0.',
+        )
+      }
+      return editor.extend(source)
+    },
+    async extend(source) {
       assertAlive()
       const added = await loadExtensions(source)
       if (destroyed) return
@@ -298,7 +307,7 @@ export function createEditor(options: EditorOptions): Editor {
         if (spec.nodes || spec.marks) {
           throw new Error(
             `[writeon] Extension "${ext.name}" defines nodes or marks, which cannot be added to a running editor. ` +
-              'Pass its schema extension to createEditor() and enable only the behaviour.',
+              'Pass its schema extension to createEditor() and add only the behaviour with editor.extend().',
           )
         }
         const missing = (spec.requires ?? []).filter(
@@ -336,7 +345,9 @@ export function createEditor(options: EditorOptions): Editor {
 
 // --- helpers --------------------------------------------------------------
 
-async function loadExtensions(source: EditorEnableSource): Promise<readonly Extension[]> {
+let warnedEnable = false
+
+async function loadExtensions(source: EditorExtendSource): Promise<readonly Extension[]> {
   const loaded = typeof source === 'function' ? await source() : source
   return 'default' in loaded ? (loaded as { default: readonly Extension[] }).default : loaded
 }

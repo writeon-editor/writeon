@@ -1,5 +1,5 @@
 ---
-source: 28152143
+source: 4fe780f1
 ---
 
 # Headless UI
@@ -21,6 +21,8 @@ source: 28152143
 Адаптеры оборачивают каждый контроллер в хук, который возвращает props для фреймворка (`useToolbar`, `useMenu`, `useLinkPopover`, `useTooltip`, `useImageDialog`, `useBubbleMenu`, `useSuggestionMenu`).
 
 <<< @/snippets/l10n/ru/headless-react.tsx
+
+Чтобы добавить свои props к результату prop getter, используйте `mergeProps()` из `@writeon/react` или собственный `mergeProps()` Vue из `vue`: оба соединяют обработчики событий, а не заменяют их.
 
 ## Позиционирование
 

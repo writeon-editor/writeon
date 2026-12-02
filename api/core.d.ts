@@ -39,7 +39,9 @@ interface Editor {
     focus(position?: "start" | "end"): void;
     blur(): void;
     setEditable(editable: boolean): void;
-    enable(source: EditorEnableSource): Promise<void>;
+    extend(source: EditorExtendSource): Promise<void>;
+    /** @deprecated */
+    enable(source: EditorExtendSource): Promise<void>;
     mount(element: HTMLElement): void;
     unmount(): void;
     destroy(): void;
@@ -50,7 +52,7 @@ interface Editor {
     };
 }
 
-type EditorEnableSource = readonly Extension[] | (() => Promise<readonly Extension[] | {
+type EditorExtendSource = readonly Extension[] | (() => Promise<readonly Extension[] | {
     default: readonly Extension[];
 }>);
 
@@ -60,7 +62,7 @@ type EditorLabel = string | {
 
 interface EditorOptions {
     element?: HTMLElement;
-    extensions: Extension[];
+    extensions: readonly Extension[];
     content?: DocJSON | null;
     label: EditorLabel;
     editable?: boolean;
@@ -93,6 +95,8 @@ interface Extension {
     readonly name: string;
     readonly spec: ExtensionSpec;
 }
+
+type HeadingLevel = 1 | 2 | 3 | 4 | 5 | 6;
 
 function isAllowedUrl(href: string, protocols?: readonly string[]): boolean;
 
@@ -172,7 +176,7 @@ const hardBreak: () => Extension
 const heading: (options?: HeadingOptions) => Extension
 
 interface HeadingOptions {
-    levels?: readonly number[];
+    levels?: readonly HeadingLevel[];
 }
 
 const history: (options?: HistoryOptions) => Extension
@@ -200,6 +204,8 @@ const underline: () => Extension
 
 function clearFormatting(): Command;
 
+type HeadingLevel = 1 | 2 | 3 | 4 | 5 | 6;
+
 function insertHardBreak(): Command;
 
 function liftListItem(): Command;
@@ -211,7 +217,7 @@ interface LinkAttrs {
 
 function redo(): Command;
 
-function setHeading(level: number): Command;
+function setHeading(level: HeadingLevel): Command;
 
 function setLink(attrs: LinkAttrs): Command;
 
@@ -227,7 +233,7 @@ const toggleBulletList: () => Command
 
 const toggleCode: () => Command
 
-function toggleHeading(level: number): Command;
+function toggleHeading(level: HeadingLevel): Command;
 
 const toggleItalic: () => Command
 

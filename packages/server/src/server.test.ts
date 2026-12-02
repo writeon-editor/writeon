@@ -309,3 +309,30 @@ describe('validate: list attributes (like a table cell colwidth)', () => {
     expect(result.ok && codes(result.removed)).toEqual(['invalid-attr'])
   })
 })
+
+describe('URL protocols come from link() by default', () => {
+  const sms = [...basic({ link: { protocols: ['https', 'sms'] } })]
+  const doc = docOf(
+    p(t('text me', [{ type: 'link', attrs: { href: 'sms:+998901234567', title: null } }])),
+  )
+
+  it('validate() keeps a link the editor allows', () => {
+    const result = validate(doc, { extensions: sms, mode: 'strict' })
+    expect(result.ok && result.removed).toEqual([])
+  })
+
+  it('validate() still refuses what link() does not allow', () => {
+    const tel = docOf(p(t('call', [{ type: 'link', attrs: { href: 'tel:1', title: null } }])))
+    const result = validate(tel, { extensions: sms, mode: 'strict' })
+    expect(result.ok).toBe(false)
+  })
+
+  it('toSafeHTML() renders it', () => {
+    expect(toSafeHTML(doc, { extensions: sms })).toContain('href="sms:+998901234567"')
+  })
+
+  it('urls.protocols still overrides', () => {
+    const result = validate(doc, { extensions: sms, urls: { protocols: ['https'] } })
+    expect(result.ok && codes(result.removed)).toEqual(['unsafe-url'])
+  })
+})

@@ -1,5 +1,5 @@
 ---
-source: e1361f59
+source: 70350f5e
 ---
 
 # Собственный extension
@@ -24,4 +24,4 @@ Extension (расширение) — это фабрика, созданная �
 
 - **Подключите его и на сервере**, иначе `validate()` удалит новый mark как неизвестный.
 - Command'ы — это фабрики, возвращающие command, как и встроенные, поэтому `editor.run(toggleHighlight())` и `editor.can(toggleHighlight())` читаются одинаково.
-- Extension с node'ами или mark'ами нужно передать в `createEditor()`. `editor.enable()` добавляет только поведение; для этого разделите extension на часть со schema и часть с поведением, как сделано в `@writeon/advanced`.
+- Extension с node'ами или mark'ами нужно передать в `createEditor()`. `editor.extend()` добавляет только поведение; для этого разделите extension на часть со schema и часть с поведением, как сделано в `@writeon/advanced`.

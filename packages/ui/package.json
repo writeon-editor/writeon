@@ -28,6 +28,11 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
+    "./locales/en": {
+      "@writeon/source": "./src/locales/en.ts",
+      "types": "./dist/locales/en.d.ts",
+      "import": "./dist/locales/en.js"
+    },
     "./locales/uz": {
       "@writeon/source": "./src/locales/uz.ts",
       "types": "./dist/locales/uz.d.ts",
@@ -64,6 +69,10 @@
       ".": {
         "types": "./dist/index.d.ts",
         "import": "./dist/index.js"
+      },
+      "./locales/en": {
+        "types": "./dist/locales/en.d.ts",
+        "import": "./dist/locales/en.js"
       },
       "./locales/uz": {
         "types": "./dist/locales/uz.d.ts",
