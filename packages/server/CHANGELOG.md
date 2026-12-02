@@ -1,5 +1,19 @@
 # @writeon/server
 
+## 0.2.0
+
+### Minor Changes
+
+- 2c8f0d5: `toHTML()`, `toSafeHTML()` and `validate()` take the allowed URL protocols from the `link()` extension you pass (`basic({ link: { protocols } })`), like the editor and `@writeon/markdown` already did. Before, they used the defaults unless you repeated the list in `urls.protocols`, so `validate()` silently removed links the editor allowed (for example `sms:`). `urls.protocols` still overrides.
+
+### Patch Changes
+
+- 6515e73: `validate()` keeps the column widths of a resized table. It treated a list attribute (a table cell's `colwidth`, such as `[120]`) as invalid: strip mode dropped the widths, and strict mode refused the document. Lists of plain values are now copied and checked by the schema like any other attribute.
+- Updated dependencies [2c8f0d5]
+- Updated dependencies [2c8f0d5]
+  - @writeon/core@0.3.0
+  - @writeon/html@0.2.0
+
 ## 0.1.1
 
 ### Patch Changes

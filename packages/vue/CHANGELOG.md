@@ -1,5 +1,14 @@
 # @writeon/vue
 
+## 0.1.2
+
+### Patch Changes
+
+- Updated dependencies [2c8f0d5]
+- Updated dependencies [2c8f0d5]
+  - @writeon/core@0.3.0
+  - @writeon/ui@0.2.0
+
 ## 0.1.1
 
 ### Patch Changes
