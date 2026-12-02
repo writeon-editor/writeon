@@ -12,6 +12,7 @@
 //
 //   0.1.0  basic() + advancedSchema()
 //   0.2.0  also textAlign, fontFamily, textColor and embed (core 0.2.0, advanced 0.1.1)
+//   1.0.0-rc.1  align: 'justify' (core, advanced and html 1.0.0-rc.1)
 //
 // Never edit stored/*.json or stored/*.html. A new node, mark or attribute
 // gets a new fixture, made with that release from npm, next to them. Change

@@ -1,0 +1,80 @@
+{
+  "type": "doc",
+  "schemaVersion": 1,
+  "content": [
+    {
+      "type": "heading",
+      "attrs": {
+        "level": 2,
+        "align": "justify"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Justified heading"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "align": "justify"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "A justified paragraph with "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "bold"
+        },
+        {
+          "type": "text",
+          "text": " text."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "align": "center"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Centred"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "align": "right"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Right"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "align": null
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Left"
+        }
+      ]
+    }
+  ]
+}
