@@ -29,7 +29,9 @@ function englishPages(dir = root) {
       if (!skip.has(name)) pages.push(...englishPages(path))
     } else if (name.endsWith('.md')) {
       const page = relative(root, path).split(sep).join('/')
-      // The generated API reference (api/*/…) is English only.
+      // The generated API reference (api/*/…) is English only; the Releases
+      // page is generated in every language (docs/scripts/releases.mjs).
+      if (page === 'releases.md') continue
       if (!page.startsWith('api/') || page === 'api/index.md') pages.push(page)
     }
   }

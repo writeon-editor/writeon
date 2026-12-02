@@ -3,7 +3,7 @@
   "changelog": "@changesets/cli/changelog",
   "commit": false,
   "access": "public",
-  "fixed": [],
+  "fixed": [["@writeon/*"]],
   "linked": [],
   "updateInternalDependencies": "patch",
   "ignore": [],

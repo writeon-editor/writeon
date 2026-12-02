@@ -43,6 +43,13 @@ A minor release can deprecate an API; the next major removes it at the earliest.
 - warns once in the console when it is first used;
 - is listed in the changelog of the release that deprecates it and in the upgrade guide of the major.
 
+## Versions and support
+
+- **One version for all packages.** Every `@writeon/*` package is released together with the same version number; use the same version of each.
+- **What changed** in each version is on the [Releases](../releases) page (breaking changes, deprecations, new features, fixes); the highlights with examples are in [What’s new](./whats-new). Each major has an upgrade guide.
+- **The latest major gets every fix.** When a new major comes out, the previous one gets security fixes for 6 months more, then none. 0.x is no longer supported.
+- **Release candidates** (`1.0.0-rc.0`) are published under the `rc` npm tag, so `npm install` does not pick them up.
+
 ## Browsers
 
 Writeon supports browsers released in the last two years: Chrome, Edge, Firefox and Safari, on desktop, Android and iOS. Every change runs the end-to-end tests in current Chromium, Firefox and WebKit, and on emulated Android and iPhone screens.

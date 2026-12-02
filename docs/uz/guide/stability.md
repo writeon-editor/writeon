@@ -1,5 +1,5 @@
 ---
-source: ca8d27bf
+source: 73f588eb
 ---
 
 # Barqarorlik
@@ -42,6 +42,13 @@ Minor reliz API'ni eskirgan (deprecated) deb belgilashi mumkin; uni eng erta key
 - o'rniga nima ishlatish kerakligi bilan `@deprecated` deb belgilanadi, shuning uchun muharriringiz uni chizib ko'rsatadi;
 - birinchi ishlatilganda konsolda bir marta ogohlantiradi;
 - uni eskirgan deb belgilagan relizning changelog'ida va major'ning yangilash qo'llanmasida sanaladi.
+
+## Versiyalar va qo'llab-quvvatlash
+
+- **Barcha paketlar uchun bitta versiya.** Har bir `@writeon/*` paketi birga, bir xil versiya raqami bilan chiqadi; har biridan bir xil versiyani ishlating.
+- **Har bir versiyada nima o'zgargani** [Relizlar](../releases) sahifasida (buzuvchi o'zgarishlar, eskirganlar, yangi imkoniyatlar, tuzatishlar); misollar bilan asosiylari [Nima yangi](./whats-new) sahifasida. Har bir major'ning o'tish qo'llanmasi bor.
+- **Oxirgi major barcha tuzatishlarni oladi.** Yangi major chiqqanda, oldingisi yana 6 oy faqat xavfsizlik tuzatishlarini oladi, keyin hech narsa olmaydi. 0.x endi qo'llab-quvvatlanmaydi.
+- **Reliz nomzodlari** (`1.0.0-rc.0`) npm'da `rc` tegi bilan chiqadi, shuning uchun `npm install` ularni o'rnatmaydi.
 
 ## Brauzerlar
 

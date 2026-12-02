@@ -20,6 +20,7 @@ const text = {
     guide: 'Guide',
     recipes: 'Recipes',
     api: 'API',
+    releases: 'Releases',
     packages: 'Packages',
     pages: {
       'getting-started': 'Getting started',
@@ -34,6 +35,7 @@ const text = {
       kit: 'Default kit',
       'headless-ui': 'Headless UI',
       ai: 'Working with AI',
+      'whats-new': 'What’s new',
       stability: 'Stability',
       'upgrade-1': 'Upgrading to 1.0',
       'upload-s3': 'Image uploads to S3',
@@ -48,6 +50,7 @@ const text = {
     guide: "Qo'llanma",
     recipes: 'Retseptlar',
     api: 'API',
+    releases: 'Relizlar',
     packages: 'Paketlar',
     pages: {
       'getting-started': 'Boshlash',
@@ -62,6 +65,7 @@ const text = {
       kit: 'Standart kit',
       'headless-ui': 'Headless UI',
       ai: 'AI bilan ishlash',
+      'whats-new': 'Nima yangi',
       stability: 'Barqarorlik',
       'upgrade-1': "1.0 ga o'tish",
       'upload-s3': "Rasmlarni S3'ga yuklash",
@@ -76,6 +80,7 @@ const text = {
     guide: 'Руководство',
     recipes: 'Рецепты',
     api: 'API',
+    releases: 'Релизы',
     packages: 'Пакеты',
     pages: {
       'getting-started': 'Начало работы',
@@ -90,6 +95,7 @@ const text = {
       kit: 'Kit по умолчанию',
       'headless-ui': 'Headless UI',
       ai: 'Работа с AI',
+      'whats-new': 'Что нового',
       stability: 'Стабильность',
       'upgrade-1': 'Переход на 1.0',
       'upload-s3': 'Загрузка изображений в S3',
@@ -129,6 +135,7 @@ function themeFor(lang: Lang): DefaultTheme.Config {
       { text: t.guide, link: `${base}/guide/getting-started` },
       { text: t.recipes, link: `${base}/recipes/upload-s3` },
       { text: t.api, link: `${base}/api/` },
+      { text: t.releases, link: `${base}/releases` },
     ],
     sidebar: withApi(lang, [
       {
