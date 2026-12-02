@@ -167,10 +167,6 @@ export interface Editor {
    */
   extend(source: EditorExtendSource): Promise<void>
   /**
-   * @deprecated Renamed to `extend()`, which this calls. Removed in 1.0.
-   */
-  enable(source: EditorExtendSource): Promise<void>
-  /**
    * Attach to a DOM element. Document and history are kept across mount/unmount.
    * Throws if already mounted.
    */

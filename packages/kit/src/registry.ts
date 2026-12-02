@@ -6,7 +6,7 @@ export interface ToolbarSlot {
   id: string
   /** Tooltip text. */
   tip: string
-  /** The `.rte-item` wrapper; the tooltip is placed inside it. */
+  /** The `.writeon-item` wrapper; the tooltip is placed inside it. */
   wrap: HTMLElement
 }
 

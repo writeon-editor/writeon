@@ -28,9 +28,9 @@ const upload = fetchUploader({ url: '/api/upload' })
       <code>@writeon/kit/style.css</code>, <code>&lt;Toolbar /&gt;</code> va
       <code>&lt;Advanced /&gt;</code> — o‘z stilingiz kerak emas.
     </p>
-    <div class="rte-root">
+    <div class="writeon-root">
       <Toolbar :editor="editor" :messages="uz" />
-      <EditorContent :editor="editor" class="rte-content" />
+      <EditorContent :editor="editor" class="writeon-content" />
       <Advanced :editor="editor" :messages="uz" :upload="upload" :mentions="searchPeople" />
     </div>
   </section>

@@ -139,19 +139,19 @@ interface Placeholder {
 
 type Meta = { add: Placeholder; element: HTMLElement } | { remove: number }
 
-const uploadKey = new PluginKey<DecorationSet>('mfsvImageUpload')
+const uploadKey = new PluginKey<DecorationSet>('writeonImageUpload')
 
 let nextId = 0
 
 function placeholderElement(doc: Document, label: string): HTMLElement {
   const element = doc.createElement('div')
-  element.setAttribute('data-rte-upload', '')
+  element.setAttribute('data-writeon-upload', '')
   element.setAttribute('role', 'progressbar')
   element.setAttribute('aria-label', label)
   element.setAttribute('aria-valuemin', '0')
   element.setAttribute('aria-valuemax', '100')
   element.setAttribute('aria-valuenow', '0')
-  element.style.setProperty('--rte-upload-progress', '0')
+  element.style.setProperty('--writeon-upload-progress', '0')
   return element
 }
 
@@ -219,7 +219,7 @@ function startUploads(
     const onProgress = (fraction: number): void => {
       const value = Math.max(0, Math.min(1, fraction))
       element.setAttribute('aria-valuenow', String(Math.round(value * 100)))
-      element.style.setProperty('--rte-upload-progress', String(value))
+      element.style.setProperty('--writeon-upload-progress', String(value))
     }
 
     // Measured alongside the upload; used if ready by then, never waited for.
@@ -265,8 +265,8 @@ const imageFiles = (list: FileList | null | undefined): File[] =>
 /**
  * Upload images that are pasted, dropped or chosen with a file picker
  * (`uploadImages(editor, files)`), showing an accessible progress
- * placeholder (`[data-rte-upload]`, `role="progressbar"`, CSS variable
- * `--rte-upload-progress`) where each will appear. Requires `advancedSchema()`.
+ * placeholder (`[data-writeon-upload]`, `role="progressbar"`, CSS variable
+ * `--writeon-upload-progress`) where each will appear. Requires `advancedSchema()`.
  *
  * @example
  * ```ts

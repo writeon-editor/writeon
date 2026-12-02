@@ -56,14 +56,17 @@ pnpm docs:dev
   After it is published, add a document with it to `packages/element/src/stored/`, made with the
   npm release (see `stored.test.ts`).
 - **Stored documents are forever** (`docs/guide/stability.md`). Never edit
-  `packages/element/src/stored/*`; a change to the format needs a `schemaVersion` bump and a
+  `packages/element/src/stored/*.{json,html}` (`stored/1.x/` is what 1.x renders; see `stored.test.ts`); a change to the format needs a `schemaVersion` bump and a
   migration in `packages/core/src/migrate.ts`, and those fixtures must keep passing.
 - **Bundle budgets** are in `.size-limit.json` (core + basic is close to its 75 KB limit).
 - Accessibility is a feature: every UI change keeps keyboard support and ARIA; e2e runs axe.
 - Errors start with `[writeon]` and say how to fix the mistake.
+- **One prefix, `writeon-`,** for CSS classes and variables (`.writeon-root`, `--writeon-*`), data
+  attributes, element ids and globals. `node scripts/rebrand.mjs --check` (in `check`) fails on the
+  old `rte-`/`mfsv` names; `brand.json` lists them.
 - **Renaming or removing a public API** (from 1.0, in a minor): keep the old name as a wrapper
   marked `@deprecated` that warns once with `console.warn('[writeon] … is renamed to …')`, and
-  remove it in the next major. See `editor.enable()` in `packages/core/src/editor.ts`.
+  remove it in the next major (as `editor.enable()` → `extend()` was done in 0.x, git history).
 - Never weaken a test to make it pass; find the cause (see the WebKit menu fix in git history).
 - Pin new dependencies to versions at least ~2 weeks old (pnpm `minimumReleaseAge` rejects new ones).
 - Biome formats code; it must not touch `docs/**/*.md` or `CHANGELOG.md`.
@@ -90,8 +93,9 @@ Now: **the road to 1.0** (agreed):
    fixtures from real releases, deprecations, browsers, Node.js 22, 24 and 26 tested in CI).
 3. Done: API review (protocols from `link()`, `extend()`, state helpers take `Editor`,
    `formatMessage`, `HeadingLevel`, embed `@experimental`, element properties, `locales/en`).
-4. `1.0.0-rc.0` (changesets pre mode), tried in real projects, then `1.0.0`. First remove the
-   deprecated `editor.enable()` and `format()` from `@writeon/ui` (they say "removed in 1.0").
+4. `1.0.0-rc.0` (changesets pre mode `rc`; `.changeset/pre.json`): deprecated `enable()` and
+   `format()` removed, the `rte-` prefix renamed to `writeon-` (`docs/guide/upgrade-1.md`). Next:
+   try the rc in real projects, fix, `pnpm changeset pre exit`, release `1.0.0`.
 
 Later or on demand: official Svelte/Angular adapters, perf benchmark, AI eval suite, code
 highlighting, testing on real phones.

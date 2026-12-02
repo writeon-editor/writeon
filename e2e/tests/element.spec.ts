@@ -405,7 +405,7 @@ test('a copy of the page (Turbo cache, back button) starts with the edited text'
     live.innerHTML = snapshot
   })
   await expect(page.getByRole('textbox', { name: 'Text' })).toHaveText('start edited')
-  await expect(page.locator('writeon-editor .rte-root')).toHaveCount(1)
+  await expect(page.locator('writeon-editor .writeon-root')).toHaveCount(1)
   expect(await submitted(page)).toBe('<p>start edited</p>')
 })
 

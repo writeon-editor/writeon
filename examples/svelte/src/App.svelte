@@ -20,9 +20,9 @@ const bold = $derived(state.current.marks.has('bold'))
 
 <main>
   <h1>Writeon · Svelte</h1>
-  <div class="rte-root">
+  <div class="writeon-root">
     <div use:kitToolbar={editor}></div>
-    <div use:editorContent={editor} class="rte-content"></div>
+    <div use:editorContent={editor} class="writeon-content"></div>
   </div>
   <p data-testid="status">
     Block: {state.current.block.type} ·

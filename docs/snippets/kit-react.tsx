@@ -20,9 +20,9 @@ export function Editor() {
   const editor = useEditor({ extensions, label: 'Message' })
 
   return (
-    <div className="rte-root">
+    <div className="writeon-root">
       <Toolbar editor={editor} />
-      <EditorContent editor={editor} className="rte-content" />
+      <EditorContent editor={editor} className="writeon-content" />
 
       {/* Loaded on demand, after mount. */}
       <Advanced

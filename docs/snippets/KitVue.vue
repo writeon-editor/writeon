@@ -13,10 +13,10 @@ const editor = useEditor({
 </script>
 
 <template>
-  <div class="rte-root">
+  <div class="writeon-root">
     <!-- Buttons, menus and announcements in Uzbek. -->
     <Toolbar :editor="editor" :messages="uz" />
-    <EditorContent :editor="editor" class="rte-content" />
+    <EditorContent :editor="editor" class="writeon-content" />
     <Advanced :editor="editor" :messages="uz" />
   </div>
 </template>

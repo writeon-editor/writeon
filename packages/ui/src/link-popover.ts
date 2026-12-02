@@ -74,7 +74,7 @@ let counter = 0
 export function createLinkPopover(editor: Editor, options: LinkPopoverOptions = {}): LinkPopover {
   const messages = resolveMessages(options.messages)
   const shortcut = options.shortcut === undefined ? 'Mod-k' : options.shortcut
-  const prefix = options.idPrefix ?? `rte-link-${++counter}`
+  const prefix = options.idPrefix ?? `writeon-link-${++counter}`
   const ids = {
     trigger: `${prefix}-trigger`,
     form: `${prefix}-form`,

@@ -20,7 +20,7 @@ description: "The ready-made UI: one CSS file, a toolbar and the advanced UI, wi
 
 :::
 
-- `.rte-root` is the frame; `.rte-content` styles the document (headings, lists, code, tables, task lists, images, mentions) without Tailwind Typography.
+- `.writeon-root` is the frame; `.writeon-content` styles the document (headings, lists, code, tables, task lists, images, mentions) without Tailwind Typography.
 - `<Toolbar>` / `mountToolbar()`: undo/redo, text style menu, marks, lists, quote, clear formatting, link, tooltips. Options: `messages`, `blockTypes`, `headingLevels`, `link`, `exclude`, `mobile`.
 - `<Advanced>` / `mountAdvanced()` needs `advancedSchema()` in the editor. It turns on the advanced behaviour and adds:
   - image, table, task list and code block buttons to the toolbar;
@@ -31,19 +31,19 @@ Its code is a separate chunk, loaded after mount.
 
 ## Theme
 
-Every colour, radius and font is a CSS variable on `.rte-root`:
+Every colour, radius and font is a CSS variable on `.writeon-root`:
 
 ```css
-.rte-root {
-  --rte-color-accent: #0d9488;
-  --rte-color-accent-soft: #ccfbf1;
-  --rte-color-accent-text: #115e59;
-  --rte-radius: 4px;
-  --rte-font: "Inter", sans-serif;
+.writeon-root {
+  --writeon-color-accent: #0d9488;
+  --writeon-color-accent-soft: #ccfbf1;
+  --writeon-color-accent-text: #115e59;
+  --writeon-radius: 4px;
+  --writeon-font: "Inter", sans-serif;
 }
 ```
 
-Dark mode follows the system. To choose explicitly, set `data-theme="dark"` or `data-theme="light"` on `.rte-root` or any ancestor.
+Dark mode follows the system. To choose explicitly, set `data-theme="dark"` or `data-theme="light"` on `.writeon-root` or any ancestor.
 
 Each kit rule has the specificity of one class, so CSS resets such as Tailwind's preflight do not undo it, and any rule of yours with one class overrides it.
 

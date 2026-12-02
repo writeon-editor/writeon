@@ -17,9 +17,9 @@ import { editorState } from './writeon'
   template: `
     <main>
       <h1>Writeon · Angular</h1>
-      <div class="rte-root">
+      <div class="writeon-root">
         <div #toolbar></div>
-        <div #content class="rte-content"></div>
+        <div #content class="writeon-content"></div>
       </div>
       <p data-testid="status">
         Block: {{ state().block.type }} ·

@@ -84,7 +84,7 @@ let counter = 0
 export function createMenu(editor: Editor, options: MenuOptions): Menu {
   const items = options.items
   const byId = new Map(items.map((item) => [item.id, item]))
-  const prefix = options.idPrefix ?? `rte-menu-${++counter}`
+  const prefix = options.idPrefix ?? `writeon-menu-${++counter}`
   const ids = { trigger: `${prefix}-trigger`, menu: `${prefix}-menu` }
   const itemId = (id: string): string => `${prefix}-item-${id}`
 

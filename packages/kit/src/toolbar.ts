@@ -65,7 +65,7 @@ export function mountToolbar(
 ): KitToolbar {
   const doc = target.ownerDocument
   const messages = resolveMessages(options.messages)
-  const prefix = options.idPrefix ?? `rte-kit-${++counter}`
+  const prefix = options.idPrefix ?? `writeon-kit-${++counter}`
   const exclude = new Set<string>(options.exclude ?? [])
   const items = basicToolbarItems({ messages }).filter(
     (item) => !item.id.startsWith('heading') && !exclude.has(item.id),
@@ -89,15 +89,15 @@ export function mountToolbar(
       : createLinkPopover(editor, { messages, title: false, idPrefix: `${prefix}-link` })
 
   // --- DOM ------------------------------------------------------------------
-  const root = el(doc, 'div', 'rte-kit-toolbar')
-  const bar = el(doc, 'div', 'rte-toolbar')
-  const tip = el(doc, 'span', 'rte-tooltip')
+  const root = el(doc, 'div', 'writeon-kit-toolbar')
+  const bar = el(doc, 'div', 'writeon-toolbar')
+  const tip = el(doc, 'span', 'writeon-tooltip')
   const renders: (() => void)[] = []
   const wraps = new Map<string, HTMLElement>()
   const tipText = new Map<string, string>()
 
   const separator = (): HTMLElement => {
-    const span = el(doc, 'span', 'rte-separator')
+    const span = el(doc, 'span', 'writeon-separator')
     span.setAttribute('aria-hidden', 'true')
     return span
   }
@@ -108,9 +108,9 @@ export function mountToolbar(
     shortcut: string | undefined,
     props: () => ElementProps,
   ): HTMLButtonElement {
-    const button = el(doc, 'button', 'rte-button')
+    const button = el(doc, 'button', 'writeon-button')
     if (hasIcon(id)) button.append(icon(doc, id))
-    const wrap = el(doc, 'span', 'rte-item', [button])
+    const wrap = el(doc, 'span', 'writeon-item', [button])
     wraps.set(id, wrap)
     tipText.set(id, shortcut ? `${label}  ${displayShortcut(shortcut)}` : label)
     bar.append(wrap)
@@ -123,8 +123,8 @@ export function mountToolbar(
   const placeBlockMenu = (): void => {
     if (!blockMenu || blockMenuPlaced) return
     blockMenuPlaced = true
-    const text = el(doc, 'span', 'rte-select-label')
-    const view = menuView(doc, blockMenu, 'rte-select', [text, icon(doc, 'chevronDown')])
+    const text = el(doc, 'span', 'writeon-select-label')
+    const view = menuView(doc, blockMenu, 'writeon-select', [text, icon(doc, 'chevronDown')])
     wraps.set('blockType', view.wrap)
     tipText.set('blockType', messages.blockType)
     bar.append(view.wrap)
@@ -161,12 +161,12 @@ export function mountToolbar(
     addButton('link', messages.link, 'Mod-k', () =>
       toolbar.getCustomItemProps('link', link.getTriggerProps()),
     )
-    form = el(doc, 'form', 'rte-link-form')
-    const input = el(doc, 'input', 'rte-input')
-    const apply = el(doc, 'button', 'rte-primary', [messages.linkApply])
+    form = el(doc, 'form', 'writeon-link-form')
+    const input = el(doc, 'input', 'writeon-input')
+    const apply = el(doc, 'button', 'writeon-primary', [messages.linkApply])
     apply.type = 'submit'
-    const remove = el(doc, 'button', 'rte-secondary', [messages.linkRemove])
-    const error = el(doc, 'p', 'rte-error')
+    const remove = el(doc, 'button', 'writeon-secondary', [messages.linkRemove])
+    const error = el(doc, 'p', 'writeon-error')
     form.append(input, apply, remove, error)
     const linkForm = form
     renders.push(() => {
@@ -250,7 +250,7 @@ export function mountToolbar(
 /**
  * On touch screens, keep the toolbar above the on-screen keyboard while the
  * editor (or the toolbar itself) has focus: `data-docked` plus
- * `--rte-keyboard`, the keyboard's height read from `visualViewport`.
+ * `--writeon-keyboard`, the keyboard's height read from `visualViewport`.
  */
 function dockOnTouch(root: HTMLElement, editor: Editor): () => void {
   const win = root.ownerDocument.defaultView
@@ -262,7 +262,7 @@ function dockOnTouch(root: HTMLElement, editor: Editor): () => void {
     const keyboard = viewport
       ? Math.max(0, win.innerHeight - viewport.height - viewport.offsetTop)
       : 0
-    root.style.setProperty('--rte-keyboard', `${keyboard}px`)
+    root.style.setProperty('--writeon-keyboard', `${keyboard}px`)
   }
   const update = (): void => {
     const want =

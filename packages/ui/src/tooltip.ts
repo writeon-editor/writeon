@@ -60,7 +60,7 @@ export function createTooltip(options: TooltipOptions = {}): Tooltip {
   const delay = options.delay ?? 500
   const closeDelay = options.closeDelay ?? 150
   const skipWindow = options.skipDelayWindow ?? 300
-  const prefix = options.idPrefix ?? `rte-tooltip-${++counter}`
+  const prefix = options.idPrefix ?? `writeon-tooltip-${++counter}`
   const tooltipId = (id: string): string => `${prefix}-${id}`
 
   let activeId: string | null = null

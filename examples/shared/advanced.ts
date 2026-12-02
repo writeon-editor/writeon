@@ -13,7 +13,7 @@ export async function enableAdvanced(
   onUploadError: (message: string) => void = () => {},
 ): Promise<void> {
   advanced ??= await import('@writeon/advanced')
-  await editor.enable([
+  await editor.extend([
     ...advanced.advanced(),
     advanced.imageUpload({
       // The examples' dev server answers POST /api/upload (see vite-upload.mjs).
@@ -113,9 +113,9 @@ export const advancedContentClass =
   // Images, the upload placeholder, and a hint on images that still need alt text.
   '[&_img]:rounded-lg [&_img.ProseMirror-selectednode]:outline-2 [&_img.ProseMirror-selectednode]:outline-indigo-500 ' +
   '[&_img[data-alt-missing]]:outline-dashed [&_img[data-alt-missing]]:outline-2 [&_img[data-alt-missing]]:outline-amber-500 ' +
-  '[&_[data-rte-upload]]:my-4 [&_[data-rte-upload]]:h-24 [&_[data-rte-upload]]:rounded-lg [&_[data-rte-upload]]:bg-zinc-100 dark:[&_[data-rte-upload]]:bg-zinc-800 ' +
-  '[&_[data-rte-upload]]:bg-gradient-to-r [&_[data-rte-upload]]:from-indigo-200 [&_[data-rte-upload]]:to-transparent [&_[data-rte-upload]]:bg-no-repeat ' +
-  '[&_[data-rte-upload]]:[background-size:calc(var(--rte-upload-progress)*100%)_100%] [&_[data-rte-upload]]:animate-pulse ' +
+  '[&_[data-writeon-upload]]:my-4 [&_[data-writeon-upload]]:h-24 [&_[data-writeon-upload]]:rounded-lg [&_[data-writeon-upload]]:bg-zinc-100 dark:[&_[data-writeon-upload]]:bg-zinc-800 ' +
+  '[&_[data-writeon-upload]]:bg-gradient-to-r [&_[data-writeon-upload]]:from-indigo-200 [&_[data-writeon-upload]]:to-transparent [&_[data-writeon-upload]]:bg-no-repeat ' +
+  '[&_[data-writeon-upload]]:[background-size:calc(var(--writeon-upload-progress)*100%)_100%] [&_[data-writeon-upload]]:animate-pulse ' +
   // Tables: borders, compact cells, and the cell selection prosemirror-tables marks with .selectedCell.
   '[&_table]:w-full [&_table]:border-collapse [&_td]:border [&_th]:border [&_td]:border-zinc-300 [&_th]:border-zinc-300 dark:[&_td]:border-zinc-700 dark:[&_th]:border-zinc-700 ' +
   '[&_td]:px-2 [&_th]:px-2 [&_td]:align-top [&_th]:bg-zinc-50 dark:[&_th]:bg-zinc-800/60 [&_td>p]:my-1 [&_th>p]:my-1 ' +

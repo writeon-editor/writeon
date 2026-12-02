@@ -5,8 +5,8 @@ import type { DocJSON } from '@writeon/core'
 export async function open(page: Page, doc?: DocJSON): Promise<Locator> {
   const query = doc ? `?doc=${encodeURIComponent(JSON.stringify(doc))}` : ''
   await page.goto(`/${query}`)
-  await page.waitForFunction(() => window.rte !== undefined)
-  await page.evaluate(() => window.rte.ready)
+  await page.waitForFunction(() => window.writeon !== undefined)
+  await page.evaluate(() => window.writeon.ready)
   const editor = page.getByRole('textbox', { name: 'Fixture text' })
   await expect(editor).toBeVisible()
   return editor
@@ -14,7 +14,7 @@ export async function open(page: Page, doc?: DocJSON): Promise<Locator> {
 
 /** The stored document, as the app would save it. */
 export function json(page: Page): Promise<DocJSON> {
-  return page.evaluate(() => window.rte.editor.getJSON())
+  return page.evaluate(() => window.writeon.editor.getJSON())
 }
 
 /** Text of each top-level block, with its type: ['heading:Title', …]. */
@@ -36,7 +36,7 @@ export const paragraph = (text: string) => ({
 /** Put the caret at the end of the document (and focus the editor). */
 export async function caretAtEnd(page: Page): Promise<void> {
   await page.evaluate(() => {
-    const { editor } = window.rte
+    const { editor } = window.writeon
     const view = editor.pm.view
     if (!view) throw new Error('not mounted')
     const { state } = view
@@ -51,7 +51,7 @@ export async function caretAtEnd(page: Page): Promise<void> {
 /** Select the text `text` inside the editor (first match). */
 export async function selectText(page: Page, text: string): Promise<void> {
   await page.evaluate((needle) => {
-    const view = window.rte.editor.pm.view
+    const view = window.writeon.editor.pm.view
     if (!view) throw new Error('not mounted')
     let from = -1
     view.state.doc.descendants((node, pos) => {
@@ -75,7 +75,7 @@ export async function selectText(page: Page, text: string): Promise<void> {
 /** Dispatch a paste with the given clipboard data on the editor. */
 export async function paste(page: Page, data: Record<string, string>): Promise<void> {
   await page.evaluate((items) => {
-    const target = window.rte.editor.pm.view?.dom
+    const target = window.writeon.editor.pm.view?.dom
     if (!target) throw new Error('not mounted')
     const transfer = new DataTransfer()
     for (const [type, value] of Object.entries(items)) transfer.setData(type, value)
@@ -90,7 +90,7 @@ export async function paste(page: Page, data: Record<string, string>): Promise<v
     }
     // Firefox leaves clipboardData of synthetic events empty: use ProseMirror's own
     // paste path, which runs the same paste handlers and transforms.
-    const view = window.rte.editor.pm.view as unknown as {
+    const view = window.writeon.editor.pm.view as unknown as {
       pasteHTML(html: string): boolean
       pasteText(text: string): boolean
     }

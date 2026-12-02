@@ -19,7 +19,7 @@ export function el<K extends keyof HTMLElementTagNameMap>(
 /** A decorative Lucide icon (hidden from screen readers; the button carries the name). */
 export function icon(doc: Document, name: IconName): SVGSVGElement {
   const svg = doc.createElementNS(SVG, 'svg')
-  svg.setAttribute('class', 'rte-icon')
+  svg.setAttribute('class', 'writeon-icon')
   svg.setAttribute('viewBox', '0 0 24 24')
   svg.setAttribute('fill', 'none')
   svg.setAttribute('stroke', 'currentColor')
@@ -36,7 +36,7 @@ export function icon(doc: Document, name: IconName): SVGSVGElement {
 export const hasIcon = (name: string): name is IconName => name in icons
 
 export interface MenuView {
-  /** The `.rte-item` wrapper holding the trigger and the menu. */
+  /** The `.writeon-item` wrapper holding the trigger and the menu. */
   wrap: HTMLElement
   trigger: HTMLButtonElement
   /** Apply state; `triggerProps` are the (merged) props of the trigger button. */
@@ -50,22 +50,22 @@ export function menuView(
   triggerClass: string,
   triggerChildren: readonly (Node | string)[],
 ): MenuView {
-  const trigger = el(doc, 'button', `rte-button ${triggerClass}`, triggerChildren)
-  const list = el(doc, 'div', 'rte-menu')
+  const trigger = el(doc, 'button', `writeon-button ${triggerClass}`, triggerChildren)
+  const list = el(doc, 'div', 'writeon-menu')
   const options = menu.items.map((item) => {
     // Choices show a check mark; actions show their icon, if there is one.
     const lead = item.isActive
-      ? el(doc, 'span', 'rte-menu-check', [icon(doc, 'check')])
+      ? el(doc, 'span', 'writeon-menu-check', [icon(doc, 'check')])
       : hasIcon(item.id)
         ? icon(doc, item.id)
-        : el(doc, 'span', 'rte-menu-check')
-    const option = el(doc, 'div', 'rte-menu-item', [lead, el(doc, 'span', '', [item.label])])
+        : el(doc, 'span', 'writeon-menu-check')
+    const option = el(doc, 'div', 'writeon-menu-item', [lead, el(doc, 'span', '', [item.label])])
     option.setAttribute('data-item', item.id)
     list.append(option)
     return { item, option }
   })
   return {
-    wrap: el(doc, 'span', 'rte-item rte-menu-wrap', [trigger, list]),
+    wrap: el(doc, 'span', 'writeon-item writeon-menu-wrap', [trigger, list]),
     trigger,
     render(triggerProps) {
       applyProps(trigger, triggerProps)

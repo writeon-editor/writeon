@@ -26,7 +26,7 @@ for (const theme of ['light', 'dark']) {
   test(`empty editor (${theme})`, async ({ page }) => {
     await open(page)
     if (theme === 'dark') await page.goto('/?theme=dark')
-    await page.waitForFunction(() => window.rte !== undefined)
+    await page.waitForFunction(() => window.writeon !== undefined)
     await audit(page)
   })
 }

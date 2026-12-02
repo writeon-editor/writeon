@@ -94,7 +94,7 @@ class TaskItemView implements NodeView {
     this.checkbox.contentEditable = 'false'
     this.contentDOM = doc.createElement('div')
     // The item's text is the checkbox's accessible name.
-    this.contentDOM.id = `rte-task-${++idCounter}`
+    this.contentDOM.id = `writeon-task-${++idCounter}`
     this.checkbox.setAttribute('aria-labelledby', this.contentDOM.id)
     this.checkbox.addEventListener('mousedown', (event) => event.preventDefault())
     this.checkbox.addEventListener('change', () => {

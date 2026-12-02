@@ -286,15 +286,6 @@ export function createEditor(options: EditorOptions): Editor {
       view?.setProps({})
       changed()
     },
-    enable(source) {
-      if (!warnedEnable) {
-        warnedEnable = true
-        console.warn(
-          '[writeon] editor.enable() is renamed to editor.extend(). enable() is removed in 1.0.',
-        )
-      }
-      return editor.extend(source)
-    },
     async extend(source) {
       assertAlive()
       const added = await loadExtensions(source)
@@ -344,8 +335,6 @@ export function createEditor(options: EditorOptions): Editor {
 }
 
 // --- helpers --------------------------------------------------------------
-
-let warnedEnable = false
 
 async function loadExtensions(source: EditorExtendSource): Promise<readonly Extension[]> {
   const loaded = typeof source === 'function' ? await source() : source

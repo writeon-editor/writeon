@@ -1,5 +1,5 @@
 // The page the browser tests drive: the default kit with every feature, in
-// plain JavaScript. `window.rte` gives the tests the editor and a few hooks.
+// plain JavaScript. `window.writeon` gives the tests the editor and a few hooks.
 import {
   fontFamily,
   setFontFamily,
@@ -67,7 +67,7 @@ const advanced = mountAdvanced(root, editor, {
 
 declare global {
   interface Window {
-    rte: {
+    writeon: {
       editor: Editor
       uploads: string[]
       ready: Promise<void>
@@ -81,7 +81,7 @@ declare global {
     }
   }
 }
-window.rte = {
+window.writeon = {
   editor,
   uploads,
   ready: advanced.ready,

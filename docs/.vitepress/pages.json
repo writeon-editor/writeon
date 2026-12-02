@@ -12,7 +12,8 @@
     "kit",
     "headless-ui",
     "ai",
-    "stability"
+    "stability",
+    "upgrade-1"
   ],
   "recipes": ["upload-s3", "mentions", "custom-blocks", "custom-extension", "custom-toolbar"]
 }

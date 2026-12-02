@@ -4,7 +4,7 @@ import { toggleBold, toggleBulletList, undo } from '@writeon/core/commands'
 import { defineExtension } from '@writeon/core/extension'
 import { basic } from '@writeon/core/presets'
 import { TextSelection } from 'prosemirror-state'
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it } from 'vitest'
 import advancedDefault, {
   advanced,
   advancedSchema,
@@ -231,25 +231,5 @@ describe('code block', () => {
     expect(editor.run(setCodeBlockLanguage('python'))).toBe(true)
     expect(editor.run(setCodeBlockLanguage('x" onclick="y'))).toBe(false)
     expect(editor.pm.state.doc.firstChild?.attrs.language).toBe('python')
-  })
-})
-
-describe('editor.enable() (deprecated)', () => {
-  it('calls extend() and warns once', async () => {
-    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
-    const make = () => {
-      const editor = createEditor({ extensions: [...basic(), advancedSchema()], label: 'Text' })
-      editors.push(editor)
-      return editor
-    }
-    const first = make()
-    const second = make()
-    const extend = vi.spyOn(first, 'extend')
-    const list = advanced()
-    await first.enable(list)
-    await second.enable(list)
-    expect(extend).toHaveBeenCalledWith(list)
-    expect(warn.mock.calls.filter(([m]) => String(m).includes('editor.enable()'))).toHaveLength(1)
-    warn.mockRestore()
   })
 })

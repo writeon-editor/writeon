@@ -16,9 +16,9 @@ const extensions = [...basic(), advancedSchema()]
 export function Editor() {
   const editor = useEditor({ extensions, label: 'Message' })
   return (
-    <div className="rte-root">
+    <div className="writeon-root">
       <Toolbar editor={editor} />
-      <EditorContent editor={editor} className="rte-content" />
+      <EditorContent editor={editor} className="writeon-content" />
       <Advanced editor={editor} />
     </div>
   )

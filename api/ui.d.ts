@@ -66,9 +66,6 @@ const en: Messages
 
 function filterSuggestions(items: readonly SuggestionItem[], query: string, limit?: number): SuggestionItem[];
 
-/** @deprecated */
-function format(message: string, values: Record<string, string | number>): string;
-
 function formatMessage(message: string, values: Record<string, string | number>): string;
 
 interface ImageDialog {
