@@ -1,11 +1,11 @@
 ---
-source: 4c5296e6
+source: 388ac8d1
 ---
 
 # Boshlash
 
-::: warning Reliz nomzodi
-Bu sahifalar 1.0'ni tasvirlaydi, u hozir reliz nomzodi (release candidate). Uni `rc` tegi bilan o'rnating (`npm install @writeon/core@rc`); tegsiz 0.x o'rnatiladi. 0.x'dan o'tayotgan bo'lsangiz: [1.0 ga o'tish](./upgrade-1).
+::: tip 0.x'dan o'tyapsizmi?
+[1.0 ga o'tish](./upgrade-1) sahifasiga qarang. Versiya nimani o'zgartira olishi [Barqarorlik](./stability) sahifasida.
 :::
 
 ## O'rnatish

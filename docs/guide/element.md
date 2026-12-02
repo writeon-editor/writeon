@@ -11,8 +11,8 @@ description: "<writeon-editor>: the editor as a form field for plain HTML, Larav
 From a CDN, with no build step. Pin the version you tested with:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@writeon/element@1.0.0-rc.0/dist/style.css" />
-<script type="module" src="https://cdn.jsdelivr.net/npm/@writeon/element@1.0.0-rc.0/dist/cdn/writeon-editor.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@writeon/element@1/dist/style.css" />
+<script type="module" src="https://cdn.jsdelivr.net/npm/@writeon/element@1/dist/cdn/writeon-editor.js"></script>
 ```
 
 The CDN file has everything in it (about 115 KB gzipped). With a bundler (Vite, webpack), install the package instead; it shares ProseMirror and Writeon with the rest of your app:

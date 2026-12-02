@@ -48,7 +48,7 @@ A minor release can deprecate an API; the next major removes it at the earliest.
 - **One version for all packages.** Every `@writeon/*` package is released together with the same version number; use the same version of each.
 - **What changed** in each version is on the [Releases](../releases) page (breaking changes, deprecations, new features, fixes); the highlights with examples are in [What’s new](./whats-new). Each major has an upgrade guide.
 - **The latest major gets every fix.** When a new major comes out, the previous one gets security fixes for 6 months more, then none. 0.x is no longer supported.
-- **Release candidates** (`1.0.0-rc.0`) are published under the `rc` npm tag, so `npm install` does not pick them up.
+- **Release candidates** (such as `2.0.0-rc.0`) are published under the `rc` npm tag, so `npm install` does not pick them up.
 
 ## Browsers
 

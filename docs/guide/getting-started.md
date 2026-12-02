@@ -4,8 +4,8 @@ description: "Install the packages and create your first editor in plain JavaScr
 
 # Getting started
 
-::: warning Release candidate
-These pages describe 1.0, now a release candidate. Install it with the `rc` tag (`npm install @writeon/core@rc`); without it you get 0.x. Coming from 0.x: [Upgrading to 1.0](./upgrade-1).
+::: tip Coming from 0.x?
+See [Upgrading to 1.0](./upgrade-1). What a version may change is on the [Stability](./stability) page.
 :::
 
 ## Install
