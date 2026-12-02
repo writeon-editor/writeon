@@ -62,7 +62,10 @@ export interface ValidateOptions {
   mode?: 'strip' | 'strict'
   /** Size limits. Defaults are listed on `ValidateLimits`. */
   limits?: ValidateLimits
-  /** Allowed protocols for every `href`/`src` attribute. Default: http, https, mailto, tel. */
+  /**
+   * Allowed protocols for every `href`/`src` attribute. Default: those of the `link()`
+   * extension in `extensions` (`link({ protocols })`), or http, https, mailto and tel.
+   */
   urls?: {
     /** Allowed URL protocols, without the colon. */
     protocols?: readonly string[]
@@ -102,6 +105,12 @@ export function schemaFor(extensions: readonly Extension[]): Schema {
   return schema
 }
 
+/** The URL protocols of the `link()` extension (`link({ protocols })`), or the defaults. */
+function linkProtocols(schema: Schema): readonly string[] {
+  const spec = schema.marks.link?.spec as { protocols?: readonly string[] } | undefined
+  return spec?.protocols ?? DEFAULT_PROTOCOLS
+}
+
 class LimitError extends Error {}
 
 /**
@@ -123,8 +132,8 @@ export function validate(input: unknown, options: ValidateOptions): ValidateResu
   const maxBytes = options.limits?.maxBytes ?? 1_000_000
   const maxDepth = options.limits?.maxDepth ?? 32
   const maxNodes = options.limits?.maxNodes ?? 50_000
-  const protocols = options.urls?.protocols ?? DEFAULT_PROTOCOLS
   const schema = schemaFor(options.extensions)
+  const protocols = options.urls?.protocols ?? linkProtocols(schema)
   const issues: Issue[] = []
   const fail = (code: IssueCode, path: string, message: string): ValidateResult => ({
     ok: false,

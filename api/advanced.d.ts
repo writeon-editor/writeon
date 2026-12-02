@@ -154,9 +154,11 @@ function isAllowedImageSrc(src: unknown, options?: ImageSourceOptions): boolean;
 
 // @writeon/advanced/formatting
 
-function activeFontFamily(state: EditorState): string | null;
+function activeFontFamily(editor: Editor): string | null;
 
-function activeTextColor(state: EditorState): string | null;
+function activeTextAlign(editor: Editor): TextAlignment | null;
+
+function activeTextColor(editor: Editor): string | null;
 
 interface ColorOption {
     id: string;
@@ -186,8 +188,6 @@ const textAlign: (options?: TextAlignOptions) => Extension
 
 type TextAlignment = "left" | "center" | "right";
 
-function textAlignmentAt(state: EditorState): TextAlignment | null;
-
 interface TextAlignOptions {
     types?: readonly string[];
 }
@@ -201,16 +201,20 @@ interface TextColorOptions {
 
 // @writeon/advanced/embed
 
+/** @experimental */
 const embed: (options: EmbedOptions) => Extension
 
+/** @experimental */
 interface EmbedBooleanProp {
     type: "boolean";
     label: string;
     default?: boolean;
 }
 
+/** @experimental */
 function embedDefaults(kind: EmbedKind, props?: EmbedProps): EmbedProps;
 
+/** @experimental */
 interface EmbedEnumProp {
     type: "enum";
     label: string;
@@ -219,6 +223,7 @@ interface EmbedEnumProp {
     default?: string;
 }
 
+/** @experimental */
 interface EmbedKind {
     id: string;
     label: string;
@@ -226,8 +231,10 @@ interface EmbedKind {
     props?: Readonly<Record<string, EmbedPropSpec>>;
 }
 
-function embedKinds(state: EditorState): readonly EmbedKind[];
+/** @experimental */
+function embedKinds(editor: Editor): readonly EmbedKind[];
 
+/** @experimental */
 interface EmbedNumberProp {
     type: "number";
     label: string;
@@ -238,23 +245,30 @@ interface EmbedNumberProp {
     integer?: boolean;
 }
 
+/** @experimental */
 interface EmbedOption {
     value: string;
     label: string;
 }
 
+/** @experimental */
 interface EmbedOptions {
     kinds: readonly EmbedKind[];
 }
 
+/** @experimental */
 type EmbedProps = Readonly<Record<string, EmbedPropValue>>;
 
+/** @experimental */
 function embedPropsError(kind: EmbedKind, props: unknown): string | null;
 
+/** @experimental */
 type EmbedPropSpec = EmbedStringProp | EmbedNumberProp | EmbedBooleanProp | EmbedEnumProp;
 
+/** @experimental */
 type EmbedPropValue = string | number | boolean;
 
+/** @experimental */
 interface EmbedStringProp {
     type: "string";
     label: string;
@@ -263,14 +277,18 @@ interface EmbedStringProp {
     maxLength?: number;
 }
 
+/** @experimental */
 function insertEmbed(kind: string, props?: EmbedProps): Command;
 
-function selectedEmbed(state: EditorState): SelectedEmbed | null;
+/** @experimental */
+function selectedEmbed(editor: Editor): SelectedEmbed | null;
 
+/** @experimental */
 interface SelectedEmbed {
     kind: EmbedKind;
     props: EmbedProps;
     pos: number;
 }
 
+/** @experimental */
 function updateEmbed(props: EmbedProps): Command;

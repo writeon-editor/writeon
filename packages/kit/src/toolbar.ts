@@ -1,6 +1,7 @@
-import type { Editor } from '@writeon/core'
+import type { Editor, HeadingLevel } from '@writeon/core'
 import {
   applyProps,
+  type BasicToolbarItemId,
   basicBlockTypeItems,
   basicToolbarItems,
   createLinkPopover,
@@ -23,11 +24,11 @@ export interface KitToolbarOptions {
   /** Show the "Text style" menu (paragraph, headings). Default true. */
   blockTypes?: boolean
   /** Heading levels in that menu. Match `basic({ heading: { levels } })`. Default [1, 2, 3]. */
-  headingLevels?: readonly number[]
+  headingLevels?: readonly HeadingLevel[]
   /** Show the link button and form. Default true. Set `false` for the `Mod-k` shortcut too. */
   link?: boolean
   /** Buttons to leave out, by id (e.g. `['underline', 'code']`). */
-  exclude?: readonly string[]
+  exclude?: readonly BasicToolbarItemId[]
   /** Prefix for element ids, needed when several editors share a page. Default: generated. */
   idPrefix?: string
   /**
@@ -65,7 +66,7 @@ export function mountToolbar(
   const doc = target.ownerDocument
   const messages = resolveMessages(options.messages)
   const prefix = options.idPrefix ?? `rte-kit-${++counter}`
-  const exclude = new Set(options.exclude ?? [])
+  const exclude = new Set<string>(options.exclude ?? [])
   const items = basicToolbarItems({ messages }).filter(
     (item) => !item.id.startsWith('heading') && !exclude.has(item.id),
   )

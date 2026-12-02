@@ -48,7 +48,7 @@ import {
   displayShortcut,
   type ElementProps,
   filterSuggestions,
-  format,
+  formatMessage,
   type MenuItem,
   type Messages,
   mergeElementProps,
@@ -158,7 +158,7 @@ function follow(
  * Mount the default kit's advanced UI: image dialog and uploads, table
  * actions, task list and code block buttons in the kit toolbar, the `/`
  * command menu, `@` mentions and the selection bubble. Also turns on the
- * advanced behaviour (`editor.enable()`), keeping the document and undo
+ * advanced behaviour (`editor.extend()`), keeping the document and undo
  * history. The editor must have `advancedSchema()`. Load this module on
  * demand, so none of it is in your main bundle.
  *
@@ -204,7 +204,7 @@ export function mountAdvanced(
   const onError = (error: ImageUploadError): void => {
     const message =
       error.code === 'type' ? m.uploadType : error.code === 'size' ? m.uploadSize : m.uploadFailed
-    alert.textContent = format(message, { name: error.file.name })
+    alert.textContent = formatMessage(message, { name: error.file.name })
     alert.hidden = false
     clearTimeout(alertTimer)
     alertTimer = setTimeout(() => {
@@ -215,7 +215,7 @@ export function mountAdvanced(
   offs.push(() => clearTimeout(alertTimer))
 
   const ready = editor
-    .enable([
+    .extend([
       ...advanced(),
       ...(upload
         ? [
@@ -345,9 +345,9 @@ export function mountAdvanced(
 
   if (options.slash !== false) {
     const defaults: SuggestionItem[] = [
-      ...[1, 2, 3].map((level) => ({
+      ...([1, 2, 3] as const).map((level) => ({
         id: `heading${level}`,
-        label: format(m.heading, { level }),
+        label: formatMessage(m.heading, { level }),
         keywords: [`h${level}`, 'heading', 'title'],
         command: () => setHeading(level),
       })),

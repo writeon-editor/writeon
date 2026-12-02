@@ -51,10 +51,7 @@ function editorWith(content: DocJSON = doc(paragraph('a'))): Editor {
 describe('embed commands', () => {
   it('insert a block with its defaults', () => {
     const editor = editorWith()
-    expect(embedKinds(editor.pm.state).map((k) => k.id)).toEqual([
-      'pickup-branches',
-      'product-list',
-    ])
+    expect(embedKinds(editor).map((k) => k.id)).toEqual(['pickup-branches', 'product-list'])
     expect(editor.run(insertEmbed('pickup-branches'))).toBe(true)
     expect(editor.run(insertEmbed('product-list', { category: 'drills' }))).toBe(true)
     const blocks = editor.getJSON().content.filter((node) => node.type === 'embed')
@@ -88,7 +85,7 @@ describe('embed commands', () => {
       dispatch?.(state.tr.setSelection(NodeSelection.create(state.doc, 0)))
       return true
     })
-    expect(selectedEmbed(editor.pm.state)?.props).toEqual({ category: 'a' })
+    expect(selectedEmbed(editor)?.props).toEqual({ category: 'a' })
     expect(editor.run(updateEmbed({ category: 'b', compact: true }))).toBe(true)
     expect(editor.getJSON().content[0]?.attrs?.props).toEqual({
       category: 'b',

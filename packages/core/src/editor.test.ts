@@ -98,6 +98,14 @@ describe('createEditor: options', () => {
 })
 
 describe('extensions', () => {
+  it('accepts a readonly (frozen) list and never changes it', async () => {
+    const list: readonly Extension[] = Object.freeze([bold()])
+    const editor = createEditor({ extensions: list, label: 'Text' })
+    await editor.extend([defineExtension(() => ({ name: 'later' }))()])
+    expect(list).toHaveLength(1)
+    editor.destroy()
+  })
+
   it('rejects duplicate names', () => {
     expect(() => make({}, [bold(), bold()])).toThrow(/Duplicate extension "bold"/)
   })

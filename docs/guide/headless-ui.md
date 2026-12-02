@@ -22,6 +22,8 @@ The adapters wrap each controller in a hook that returns framework props (`useTo
 
 <<< @/snippets/headless-react.tsx
 
+To add your own props to a prop getter's output, use `mergeProps()` from `@writeon/react`, or Vue's own `mergeProps()` from `vue`: both chain event handlers instead of replacing them.
+
 ## Positioning
 
 Controllers never position anything. Popups that follow the text (bubble, suggestion lists) expose a `reference` compatible with [Floating UI](https://floating-ui.com)'s virtual elements:

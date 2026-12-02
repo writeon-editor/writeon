@@ -23,7 +23,7 @@ Rules:
 - Commands are factories: `editor.run(toggleBold())`, `editor.can(toggleBold())`;
   several in one undo step with `editor.transaction((tx) => { … })`.
 - Advanced features: include `advancedSchema()` in the extensions from the start;
-  load the behaviour later with `editor.enable(() => import('@writeon/advanced'))`,
+  load the behaviour later with `editor.extend(() => import('@writeon/advanced'))`,
   or use the kit's `<Advanced>` / `mountAdvanced()`.
 - `editor.pm` (raw ProseMirror) is not a stable API; prefer commands, snapshots
   (`getSnapshot()`, `subscribe()`) and extensions (`defineExtension`).

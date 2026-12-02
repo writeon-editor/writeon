@@ -55,6 +55,7 @@ export {
 export {
   createToolbar,
   format,
+  formatMessage,
   type Toolbar,
   type ToolbarItem,
   type ToolbarOptions,

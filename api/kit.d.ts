@@ -37,9 +37,9 @@ interface KitToolbar {
 interface KitToolbarOptions {
     messages?: Partial<Messages>;
     blockTypes?: boolean;
-    headingLevels?: readonly number[];
+    headingLevels?: readonly HeadingLevel[];
     link?: boolean;
-    exclude?: readonly string[];
+    exclude?: readonly BasicToolbarItemId[];
     idPrefix?: string;
     mobile?: boolean;
 }

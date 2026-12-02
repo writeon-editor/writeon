@@ -17,7 +17,7 @@ Because the schema is always there, every document opens and displays correctly,
 
 <<< @/snippets/advanced.ts
 
-`editor.enable()` adds behaviour to the running editor and keeps the document, undo history and selection. Extensions already added are skipped, so calling it twice is harmless.
+`editor.extend()` adds behaviour to the running editor and keeps the document, undo history and selection. Extensions already added are skipped, so calling it twice is harmless.
 
 If you do not need lazy loading, pass everything up front:
 
@@ -53,7 +53,7 @@ createEditor({ extensions: [...basic(), advancedSchema(), ...advanced()], label:
 - **Pasted text keeps** a font when its `font-family` starts with one of yours, a colour when it is exactly one of yours, and alignment.
 - **Contrast:** `textColor()` warns while you develop when a colour is under 4.5:1 on the background (`background`, default white).
 - **Markdown** has no fonts or colours: `toMarkdown()` keeps the text without them.
-- For menus, `activeFontFamily(state)` and `activeTextColor(state)` give the current id, and `textAlignmentAt(state)` the alignment.
+- For menus, `activeFontFamily(editor)` and `activeTextColor(editor)` give the current id, and `activeTextAlign(editor)` the alignment.
 
 ### Image addresses
 

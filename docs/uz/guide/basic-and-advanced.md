@@ -1,5 +1,5 @@
 ---
-source: 74ad1f38
+source: 7340c5c8
 ---
 
 # Oddiy va kengaytirilgan
@@ -17,7 +17,7 @@ Schema doim mavjud bo'lgani uchun har bir hujjat, hatto jadvalli hujjat ham, xat
 
 <<< @/snippets/l10n/uz/advanced.ts
 
-`editor.enable()` ishlab turgan muharrirga xatti-harakat qo'shadi va hujjat, undo tarixi hamda belgilangan joyni saqlab qoladi. Allaqachon qo'shilgan extension'lar (kengaytmalar) o'tkazib yuboriladi, shuning uchun uni ikki marta chaqirish zarar qilmaydi.
+`editor.extend()` ishlab turgan muharrirga xatti-harakat qo'shadi va hujjat, undo tarixi hamda belgilangan joyni saqlab qoladi. Allaqachon qo'shilgan extension'lar (kengaytmalar) o'tkazib yuboriladi, shuning uchun uni ikki marta chaqirish zarar qilmaydi.
 
 Kechiktirib yuklash (lazy loading) kerak bo'lmasa, hammasini oldindan bering:
 
@@ -53,7 +53,7 @@ createEditor({ extensions: [...basic(), advancedSchema(), ...advanced()], label:
 - **Joylashtirilgan matnda** `font-family` sizning shriftlaringizdan biri bilan boshlansa shrift, rang aynan sizniki bo'lsa rang, tekislash esa doim saqlanadi.
 - **Kontrast:** rang fonda (`background`, sukut bo'yicha oq) 4.5:1 dan past bo'lsa, `textColor()` ishlab chiqish paytida ogohlantiradi.
 - **Markdown**'da shrift va rang yo'q: `toMarkdown()` matnni ularsiz saqlaydi.
-- Menyular uchun `activeFontFamily(state)` va `activeTextColor(state)` joriy id'ni, `textAlignmentAt(state)` esa tekislashni beradi.
+- Menyular uchun `activeFontFamily(editor)` va `activeTextColor(editor)` joriy id'ni, `activeTextAlign(editor)` esa tekislashni beradi.
 
 ### Rasm manzillari
 

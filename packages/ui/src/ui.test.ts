@@ -2,12 +2,15 @@
 import { createEditor, type DocJSON, type Editor } from '@writeon/core'
 import { basic } from '@writeon/core/presets'
 import { TextSelection } from 'prosemirror-state'
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import {
   applyProps,
   basicToolbarItems,
   createLinkPopover,
   createToolbar,
+  en,
+  format,
+  formatMessage,
   type Toolbar,
 } from './index'
 import ru from './locales/ru'
@@ -394,5 +397,34 @@ describe('stable snapshots', () => {
     expect(toolbar.getState()).toBe(toolbar.getState())
     link.setHref('x')
     expect(link.getState().href).toBe('x')
+  })
+})
+
+describe('formatMessage()', () => {
+  it('fills placeholders and keeps unknown ones', () => {
+    expect(formatMessage('Heading {level} of {max}', { level: 2 })).toBe('Heading 2 of {max}')
+  })
+
+  it('format() is the deprecated name: same result, one warning', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    expect(format('{n} items', { n: 3 })).toBe('3 items')
+    expect(format('{n} items', { n: 4 })).toBe('4 items')
+    expect(warn).toHaveBeenCalledTimes(1)
+    warn.mockRestore()
+  })
+})
+
+describe('locales', () => {
+  it('every language loads the same way, English too', async () => {
+    const load = {
+      en: () => import('./locales/en'),
+      uz: () => import('./locales/uz'),
+      ru: () => import('./locales/ru'),
+    }
+    for (const lang of ['en', 'uz', 'ru'] as const) {
+      const messages = (await load[lang]()).default
+      expect(Object.keys(messages).sort()).toEqual(Object.keys(en).sort())
+    }
+    expect((await load.en()).default).toBe(en)
   })
 })

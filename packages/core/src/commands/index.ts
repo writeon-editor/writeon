@@ -15,7 +15,10 @@ import {
   wrapInList,
 } from 'prosemirror-schema-list'
 import type { EditorState } from 'prosemirror-state'
-import type { Command } from '../types'
+import type { Command, HeadingLevel } from '../types'
+
+export type { HeadingLevel } from '../types'
+
 import { DEFAULT_PROTOCOLS, isAllowedUrl } from '../url'
 
 // Every command looks its node or mark up by name and returns `false` when the
@@ -74,7 +77,7 @@ export function setParagraph(): Command {
 }
 
 /** Turn the selected blocks into headings of `level`. Requires the `heading` extension. */
-export function setHeading(level: number): Command {
+export function setHeading(level: HeadingLevel): Command {
   return (state, dispatch, view) => {
     const type = state.schema.nodes.heading
     if (!type || !allowedLevels(type.spec).includes(level)) return false
@@ -83,7 +86,7 @@ export function setHeading(level: number): Command {
 }
 
 /** Heading of `level` if the block is not one already, otherwise back to a paragraph. */
-export function toggleHeading(level: number): Command {
+export function toggleHeading(level: HeadingLevel): Command {
   return (state, dispatch, view) => {
     const parent = state.selection.$from.parent
     if (parent.type.name === 'heading' && parent.attrs.level === level) {

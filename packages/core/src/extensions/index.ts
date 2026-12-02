@@ -29,7 +29,7 @@ import {
 } from '../commands'
 import { defineExtension } from '../extension'
 import { markInputRule } from '../input-rules'
-import type { Command, Extension } from '../types'
+import type { Command, Extension, HeadingLevel } from '../types'
 import { DEFAULT_PROTOCOLS, isAllowedUrl } from '../url'
 
 // Patterns for markdown-style shortcuts. Group 1 is the delimited part, group 2
@@ -202,7 +202,7 @@ export const link: (options?: LinkOptions) => Extension = defineExtension(
 /** Options for the `heading` extension. */
 export interface HeadingOptions {
   /** Heading levels the user can create. Default `[1, 2, 3]`. */
-  levels?: readonly number[]
+  levels?: readonly HeadingLevel[]
 }
 
 /** Headings. `Mod-Alt-1…6`, `# ` … `###### `; `Mod-Alt-0` back to paragraph. */
@@ -218,7 +218,7 @@ export const heading: (options?: HeadingOptions) => Extension = defineExtension(
             level: {
               default: first,
               validate: (value: unknown) => {
-                if (!levels.includes(value as number)) {
+                if (!levels.includes(value as HeadingLevel)) {
                   throw new RangeError(
                     `[writeon] heading level must be one of ${levels.join(', ')}`,
                   )

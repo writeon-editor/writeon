@@ -163,6 +163,78 @@ test('a disabled fieldset makes it read-only and leaves it out of the form', asy
   expect(await submitted(page)).toBeNull()
 })
 
+test('disabled, readOnly and required properties work like a textarea', async ({ page }) => {
+  await mount(
+    page,
+    form(`<label for="body">Body</label>
+    <writeon-editor><textarea id="body" name="body">&lt;p&gt;x&lt;/p&gt;</textarea></writeon-editor>`),
+  )
+  const editor = page.getByRole('textbox', { name: 'Body' })
+  type Field = HTMLElement & {
+    disabled: boolean
+    readOnly: boolean
+    required: boolean
+    labels: NodeList
+  }
+  const set = (prop: 'disabled' | 'readOnly' | 'required', value: boolean) =>
+    page.evaluate(
+      ([p, v]) => {
+        ;(document.querySelector('writeon-editor') as unknown as Record<string, unknown>)[
+          p as string
+        ] = v
+      },
+      [prop, value] as const,
+    )
+  const read = () =>
+    page.evaluate(() => {
+      const field = document.querySelector('writeon-editor') as Field
+      return {
+        disabled: field.disabled,
+        readOnly: field.readOnly,
+        required: field.required,
+        labels: [...field.labels].map((label) => (label as HTMLElement).textContent),
+        attrs: ['disabled', 'readonly', 'required'].filter((a) => field.hasAttribute(a)),
+      }
+    })
+
+  expect(await read()).toEqual({
+    disabled: false,
+    readOnly: false,
+    required: false,
+    labels: ['Body'],
+    attrs: [],
+  })
+
+  await set('readOnly', true)
+  await expect(editor).toHaveAttribute('contenteditable', 'false')
+  expect(await submitted(page)).toBe('<p>x</p>')
+  await set('readOnly', false)
+  await expect(editor).toHaveAttribute('contenteditable', 'true')
+
+  await set('disabled', true)
+  expect((await read()).attrs).toEqual(['disabled'])
+  await expect(editor).toHaveAttribute('contenteditable', 'false')
+  expect(await submitted(page)).toBeNull()
+  await set('disabled', false)
+  await expect(editor).toHaveAttribute('contenteditable', 'true')
+  expect(await submitted(page)).toBe('<p>x</p>')
+
+  await set('required', true)
+  expect((await read()).required).toBe(true)
+  await editor.click()
+  await page.keyboard.press('ControlOrMeta+a')
+  await page.keyboard.press('Backspace')
+  expect(
+    await page.evaluate(() =>
+      (
+        document.querySelector('writeon-editor') as Field & {
+          checkValidity(): boolean
+        }
+      ).checkValidity(),
+    ),
+  ).toBe(false)
+})
+
 test('<label for> names the editor and focuses it', async ({ page }) => {
   await mount(
     page,

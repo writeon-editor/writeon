@@ -14,6 +14,13 @@ class WriteonEditor extends Base {
     get value(): string;
     set value(value: string);
     get name(): string | null;
+    get disabled(): boolean;
+    set disabled(value: boolean);
+    get readOnly(): boolean;
+    set readOnly(value: boolean);
+    get required(): boolean;
+    set required(value: boolean);
+    get labels(): NodeList;
     get form(): HTMLFormElement | null;
     get validity(): ValidityState | undefined;
     get validationMessage(): string;

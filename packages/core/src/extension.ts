@@ -78,7 +78,7 @@ export function resolveExtensions(extensions: readonly Extension[]): ResolvedExt
 }
 
 // One set of plugin instances per extension and schema, so rebuilding the
-// plugin list (editor.enable) keeps existing plugins and their state.
+// plugin list (editor.extend) keeps existing plugins and their state.
 const pluginCache = new WeakMap<Extension, { schema: Schema; plugins: Plugin[] }>()
 
 /** @internal Plugins for extensions whose nodes and marks are already in `schema`, in priority order. */

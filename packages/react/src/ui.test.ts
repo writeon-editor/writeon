@@ -9,6 +9,7 @@ import {
   EditorContent,
   toReactProps,
   type UseMenuResult,
+  type UseToolbarResult,
   useEditor,
   useLinkPopover,
   useMenu,
@@ -19,6 +20,7 @@ import {
 const extensions = basic()
 const items = basicToolbarItems({ exclude: ['undo', 'redo'] })
 afterEach(cleanup)
+let seen: UseToolbarResult | undefined
 
 function App() {
   const editor = useEditor({
@@ -31,6 +33,7 @@ function App() {
     },
   })
   const toolbar = useToolbar(editor, { items })
+  seen = toolbar
   const link = useLinkPopover(editor, { shortcut: false })
   return createElement(
     'div',
@@ -80,6 +83,10 @@ describe('React UI hooks', () => {
     )
     expect(tabStops).toHaveLength(1)
     expect(getByText('bold').getAttribute('aria-pressed')).toBe('false')
+    // The state is spread into the result, like the other hooks.
+    expect(seen?.active.bold).toBe(false)
+    expect(seen?.enabled.bold).toBe(true)
+    expect(seen).not.toHaveProperty('state')
 
     await act(async () => {
       fireEvent.click(getByTestId('link'))
