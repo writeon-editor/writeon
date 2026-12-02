@@ -30,6 +30,34 @@ const task = (checked: boolean, text: string): NodeJSON => ({
 })
 const docOf = (...content: NodeJSON[]): DocJSON => ({ type: 'doc', schemaVersion: 1, content })
 
+describe('getText with advanced nodes', () => {
+  it('writes mentions as @label, and table cells and tasks as blocks', () => {
+    const editor = setup(
+      docOf(
+        {
+          type: 'paragraph',
+          content: [t('Hi '), { type: 'mention', attrs: { id: 'u1', label: 'Aziza' } }, t('!')],
+        },
+        { type: 'image', attrs: { src: 'https://example.com/a.png', alt: 'A cat' } },
+        { type: 'taskList', content: [task(false, 'todo')] },
+        {
+          type: 'table',
+          content: [
+            {
+              type: 'tableRow',
+              content: [
+                { type: 'tableCell', content: [p('a')] },
+                { type: 'tableCell', content: [p('b')] },
+              ],
+            },
+          ],
+        },
+      ),
+    )
+    expect(editor.getText()).toBe('Hi @Aziza!\n\ntodo\n\na\n\nb')
+  })
+})
+
 function setup(content: DocJSON, eager = false): Editor {
   const element = document.createElement('div')
   document.body.append(element)

@@ -11,8 +11,8 @@ description: "<writeon-editor>: the editor as a form field for plain HTML, Larav
 From a CDN, with no build step. Pin the version you tested with:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@writeon/element@0.1/dist/style.css" />
-<script type="module" src="https://cdn.jsdelivr.net/npm/@writeon/element@0.1/dist/cdn/writeon-editor.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@writeon/element@1.0.0-rc.0/dist/style.css" />
+<script type="module" src="https://cdn.jsdelivr.net/npm/@writeon/element@1.0.0-rc.0/dist/cdn/writeon-editor.js"></script>
 ```
 
 The CDN file has everything in it (about 115 KB gzipped). With a bundler (Vite, webpack), install the package instead; it shares ProseMirror and Writeon with the rest of your app:
@@ -63,6 +63,8 @@ Put a `<textarea>` inside, with the name and the current value:
 :::
 
 Print the value **escaped** (`{{ }}`, not `{!! !!}` or `|raw`). A textarea shows text, never runs it, so stored HTML cannot run while the page loads.
+
+There is no `value` attribute (the element warns in the console if it finds one): the textarea is what keeps the field working before and without JavaScript. From JavaScript, set the `value` property.
 
 What the element does with the textarea:
 

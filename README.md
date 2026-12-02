@@ -9,7 +9,7 @@ Framework-agnostic, headless, accessible rich text editor built on ProseMirror.
 
 [Documentation](https://writeon.kamgapir.uz) · [npm](https://www.npmjs.com/org/writeon)
 
-> **Status:** early development (0.x). The API may still change before 1.0.
+> **Status:** 1.0 release candidate. Install with `@rc` (`npm install @writeon/core@rc`); see [Upgrading to 1.0](https://writeon.kamgapir.uz/guide/upgrade-1).
 
 - **Headless** — no styles imposed; bring your own UI or use a kit.
 - **Framework-agnostic** — plain TypeScript core with thin React and Vue adapters; [Svelte, Angular and others](https://writeon.kamgapir.uz/guide/frameworks) need no adapter; [`<writeon-editor>`](https://writeon.kamgapir.uz/guide/element) is a form-ready web component for Blade, Twig and plain HTML.

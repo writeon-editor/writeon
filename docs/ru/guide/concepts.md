@@ -1,5 +1,5 @@
 ---
-source: 669bd992
+source: b623ff91
 ---
 
 # Основные понятия
@@ -52,6 +52,15 @@ Command'ы (команды) — это **фабрики**: `toggleBold()` воз
 `editor.getSnapshot()` возвращает неизменяемый объект (snapshot, снимок состояния) с тем, что обычно нужно интерфейсу: активные mark'и, текущий блок, выделение, `canUndo`, `focused`, `editable`, `empty`. `editor.subscribe()` вызывает ваш обработчик при изменениях (с группировкой по микрозадачам).
 
 В React `useEditorState(editor, selector)` перерисовывает компонент, только когда меняется выбранное значение; во Vue он возвращает ref.
+
+`editor.getText()` возвращает документ как обычный текст, с пустой строкой между блоками, например чтобы посчитать слова:
+
+```ts
+const words = useEditorState(
+  editor,
+  () => editor.getText().split(/\s+/).filter(Boolean).length,
+)
+```
 
 ## Жизненный цикл
 

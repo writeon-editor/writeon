@@ -136,6 +136,18 @@ export interface Editor {
 
   /** The document in the JSON format, stamped with the current `schemaVersion`. */
   getJSON(): DocJSON
+  /**
+   * The document as plain text, e.g. to count words or characters. Blocks are
+   * separated by `blockSeparator` (default a blank line, `"\n\n"`), a line
+   * break is `"\n"`, and a mention is `"@"` and its label. Images and other
+   * nodes without text add nothing.
+   *
+   * @example
+   * ```ts
+   * const words = editor.getText().split(/\s+/).filter(Boolean).length
+   * ```
+   */
+  getText(options?: { blockSeparator?: string }): string
   /** Replace the document. Not added to undo history unless `addToHistory` is `true`. */
   setContent(doc: DocJSON, options?: { addToHistory?: boolean }): void
   /** Whether the document is a single empty text block. */

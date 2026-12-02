@@ -1,5 +1,5 @@
 ---
-source: dbea4f07
+source: 4fad97d6
 ---
 
 # Веб-компонент
@@ -11,8 +11,8 @@ source: dbea4f07
 С CDN, без сборки. Зафиксируйте версию, с которой вы проверяли:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@writeon/element@0.1/dist/style.css" />
-<script type="module" src="https://cdn.jsdelivr.net/npm/@writeon/element@0.1/dist/cdn/writeon-editor.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@writeon/element@1.0.0-rc.0/dist/style.css" />
+<script type="module" src="https://cdn.jsdelivr.net/npm/@writeon/element@1.0.0-rc.0/dist/cdn/writeon-editor.js"></script>
 ```
 
 В файле для CDN есть всё (около 115 КБ в gzip). Со сборщиком (Vite, webpack) установите пакет: он делит ProseMirror и Writeon с остальным приложением:
@@ -63,6 +63,8 @@ import '@writeon/element' // регистрирует <writeon-editor>
 :::
 
 Выводите значение **с экранированием** (`{{ }}`, а не `{!! !!}` или `|raw`). Textarea показывает текст и никогда его не выполняет, поэтому сохранённый HTML не может сработать при загрузке страницы.
+
+Атрибута `value` нет (если он есть, элемент предупреждает в консоли): поле работает благодаря textarea до запуска JavaScript и без него. Из JavaScript задавайте свойство `value`.
 
 Что элемент делает с textarea:
 

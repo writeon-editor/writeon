@@ -1,11 +1,11 @@
 ---
-source: 8525310b
+source: 4c5296e6
 ---
 
 # Boshlash
 
-::: warning Dastlabki ishlab chiqish bosqichi
-Writeon erta bosqichda (0.x). 1.0 versiyagacha API o'zgarishi mumkin.
+::: warning Reliz nomzodi
+Bu sahifalar 1.0'ni tasvirlaydi, u hozir reliz nomzodi (release candidate). Uni `rc` tegi bilan o'rnating (`npm install @writeon/core@rc`); tegsiz 0.x o'rnatiladi. 0.x'dan o'tayotgan bo'lsangiz: [1.0 ga o'tish](./upgrade-1).
 :::
 
 ## O'rnatish

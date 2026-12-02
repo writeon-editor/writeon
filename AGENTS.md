@@ -99,7 +99,9 @@ Now: **the road to 1.0** (agreed):
    `formatMessage`, `HeadingLevel`, embed `@experimental`, element properties, `locales/en`).
 4. `1.0.0-rc.0` (changesets pre mode `rc`; `.changeset/pre.json`): deprecated `enable()` and
    `format()` removed, the `rte-` prefix renamed to `writeon-` (`docs/guide/upgrade-1.md`). Next:
-   try the rc in real projects, fix, `pnpm changeset pre exit`, release `1.0.0`.
+   try the rc in real projects, fix, `pnpm changeset pre exit`, release `1.0.0`. With `1.0.0`:
+   remove the release candidate notes (`docs/*/guide/getting-started.md`, `README.md`) and change
+   the CDN links from `@1.0.0-rc.0` to `@1` (`docs/*/guide/element.md`, `packages/element/README.md`).
 
 Later or on demand: official Svelte/Angular adapters, perf benchmark, AI eval suite, code
 highlighting, testing on real phones.

@@ -271,6 +271,22 @@ test('without a name for screen readers it stays a textarea and reports why', as
   await expect(page.locator('writeon-editor textarea')).toBeVisible()
 })
 
+test('a value attribute is not read, and says where the value goes', async ({ page }) => {
+  const warnings: string[] = []
+  page.on('console', (message) => {
+    if (message.type() === 'warning') warnings.push(message.text())
+  })
+  await mount(
+    page,
+    form(
+      `<writeon-editor label="Text" value="&lt;p&gt;lost&lt;/p&gt;"><textarea name="body">&lt;p&gt;kept&lt;/p&gt;</textarea></writeon-editor>`,
+    ),
+  )
+  await expect(page.locator('writeon-editor .ProseMirror')).toHaveText('kept')
+  expect(warnings).toEqual([expect.stringContaining('ignores the value attribute')])
+  expect(warnings[0]).toContain('<textarea>')
+})
+
 test('an unreadable JSON value keeps the textarea', async ({ page }) => {
   await mount(
     page,

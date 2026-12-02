@@ -358,6 +358,8 @@ export const hardBreak: () => Extension = defineExtension(() => ({
       selectable: false,
       parseDOM: [{ tag: 'br' }],
       toDOM: () => ['br'],
+      // A new line in getText() and in text copied to the clipboard.
+      leafText: () => '\n',
     },
   },
   keymap: () => ({ 'Shift-Enter': insertHardBreak(), 'Mod-Enter': insertHardBreak() }),

@@ -1,5 +1,5 @@
 ---
-source: 669bd992
+source: b623ff91
 ---
 
 # Asosiy tushunchalar
@@ -52,6 +52,15 @@ Command'lar (buyruqlar) **fabrika** funksiyalardir: `toggleBold()` command qayta
 `editor.getSnapshot()` UI'ga odatda kerak bo'ladigan narsalarni o'z ichiga olgan o'zgarmas obyekt qaytaradi: faol mark'lar, joriy blok, belgilangan joy (selection), `canUndo`, `focused`, `editable`, `empty`. Bu o'zgarganda `editor.subscribe()` sizni chaqiradi (har bir microtask uchun bir marta, guruhlab).
 
 React'da `useEditorState(editor, selector)` faqat tanlangan qiymat o'zgarganda qayta render qiladi; Vue'da u ref qaytaradi.
+
+`editor.getText()` hujjatni oddiy matn sifatida qaytaradi, bloklar orasida bo'sh qator bilan. Masalan, so'zlarni sanash uchun:
+
+```ts
+const words = useEditorState(
+  editor,
+  () => editor.getText().split(/\s+/).filter(Boolean).length,
+)
+```
 
 ## Hayot sikli
 

@@ -31,6 +31,9 @@ interface Editor {
     getSnapshot(): EditorSnapshot;
     subscribe(listener: () => void): () => void;
     getJSON(): DocJSON;
+    getText(options?: {
+        blockSeparator?: string;
+    }): string;
     setContent(doc: DocJSON, options?: {
         addToHistory?: boolean;
     }): void;
