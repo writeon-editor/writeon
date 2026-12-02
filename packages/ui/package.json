@@ -1,6 +1,6 @@
 {
   "name": "@writeon/ui",
-  "version": "1.0.0-rc.0",
+  "version": "1.0.0",
   "description": "Headless, accessible UI controllers (toolbar, link popover) for the Writeon editor",
   "license": "MIT",
   "author": "Ma'ruf Sheraliyev (https://github.com/mfs1011)",
