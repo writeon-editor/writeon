@@ -9,6 +9,10 @@ docs/.vitepress/cache/
 # generated API reference (docs/scripts/api.mjs); index.md is hand-written
 docs/api/*
 !docs/api/index.md
+# the Releases page, from the changelogs (docs/scripts/releases.mjs)
+docs/releases.md
+docs/uz/releases.md
+docs/ru/releases.md
 # snippet copies with translated comments (docs/scripts/snippets.mjs)
 docs/snippets/l10n/
 # docs for AI assistants, copied into the package by docs/scripts/llms.mjs

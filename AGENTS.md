@@ -42,8 +42,13 @@ pnpm docs:dev
 
 ## Rules
 
-- **Every change to a published package needs a changeset** (`pnpm changeset`). 0.x: a new API
-  is `minor`, a fix is `patch`.
+- **Every change to a published package needs a changeset** (`pnpm changeset`). All `@writeon/*`
+  packages share one version (`fixed` in `.changeset/config.json`). The bump is the category on
+  the Releases page: `major` = breaking (say how to update), `minor` = new, `patch` = fix. A
+  deprecation is a separate changeset whose text starts with `Deprecated:`.
+- **A minor or major release gets a section in `docs/*/guide/whats-new.md`** (highlights with
+  examples, en/uz/ru), in a PR before its Version PR is merged. The Releases page
+  (`docs/scripts/releases.mjs`) is generated from the changelogs at docs build time.
 - **Changed the public API?** `pnpm build && pnpm api`, read the diff of `api/` (is every change
   intended?), and commit it with the change. CI fails when `api/` is out of date.
 - **Changed `exports` in a package.json?** Run `node scripts/publish-exports.mjs` (CI checks it).
@@ -77,7 +82,7 @@ pnpm docs:dev
 
 ## Releases
 
-`changesets/action` opens a "Version Packages" PR. Merging it publishes to npm with **trusted
+`changesets/action` opens a "Version Packages" PR (all `@writeon/*` at one version). Merging it publishes to npm with **trusted
 publishing (OIDC)**, no token. A bot-made PR does not trigger CI: push an empty commit to
 `changeset-release/main`. A **new package** cannot be published by OIDC until it exists on npm:
 publish a `0.0.0` placeholder by hand, `npm trust github @writeon/<name> --repo

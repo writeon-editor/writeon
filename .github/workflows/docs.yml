@@ -22,6 +22,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # with the tags: the dates on the Releases page
 
       - uses: pnpm/action-setup@v4
 
