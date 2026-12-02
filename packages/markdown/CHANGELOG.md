@@ -1,5 +1,12 @@
 # @writeon/markdown
 
+## 0.1.2
+
+### Patch Changes
+
+- Updated dependencies [2c8f0d5]
+  - @writeon/core@0.3.0
+
 ## 0.1.1
 
 ### Patch Changes

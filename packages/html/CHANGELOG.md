@@ -1,5 +1,16 @@
 # @writeon/html
 
+## 0.2.0
+
+### Minor Changes
+
+- 2c8f0d5: `toHTML()`, `toSafeHTML()` and `validate()` take the allowed URL protocols from the `link()` extension you pass (`basic({ link: { protocols } })`), like the editor and `@writeon/markdown` already did. Before, they used the defaults unless you repeated the list in `urls.protocols`, so `validate()` silently removed links the editor allowed (for example `sms:`). `urls.protocols` still overrides.
+
+### Patch Changes
+
+- Updated dependencies [2c8f0d5]
+  - @writeon/core@0.3.0
+
 ## 0.1.1
 
 ### Patch Changes
