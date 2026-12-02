@@ -78,7 +78,11 @@ publishing (OIDC)**, no token. A bot-made PR does not trigger CI: push an empty 
 `changeset-release/main`. A **new package** cannot be published by OIDC until it exists on npm:
 publish a `0.0.0` placeholder by hand, `npm trust github @writeon/<name> --repo
 writeon-editor/writeon --file release.yml --allow-publish -y`, then deprecate the placeholder.
-New versions can take ~5 minutes to show on the registry.
+New versions can take ~5 minutes to show on the registry. The workflow uses `changesets/action@v2`
+(v1 does not work with Changesets CLI v3).
+
+`main` is protected by the ruleset "Protect main" (no direct push, no force-push, no deletion;
+changes go through a pull request with the `check` and `e2e` checks passing).
 
 ## Roadmap
 
