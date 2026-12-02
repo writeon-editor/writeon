@@ -1,6 +1,6 @@
 {
   "name": "@writeon/markdown",
-  "version": "1.0.0-rc.0",
+  "version": "1.0.0",
   "description": "Convert Writeon documents to and from Markdown, without a DOM",
   "license": "MIT",
   "author": "Ma'ruf Sheraliyev (https://github.com/mfs1011)",
