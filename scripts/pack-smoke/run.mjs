@@ -5,9 +5,13 @@
 // "workspace:" range ships, and the core works without a browser.
 //
 //   pnpm build && node scripts/pack-smoke/run.mjs
+//
+// PACK_SMOKE_DIR=<dir> keeps the app there, so CI can run <dir>/app/smoke.mjs
+// again with another Node version.
 import { execFileSync } from 'node:child_process'
 import {
   copyFileSync,
+  mkdirSync,
   mkdtempSync,
   readdirSync,
   readFileSync,
@@ -19,10 +23,15 @@ import { join, resolve } from 'node:path'
 
 const repo = resolve(import.meta.dirname, '..', '..')
 const packages = join(repo, 'packages')
-const work = mkdtempSync(join(tmpdir(), 'writeon-pack-'))
+const fixed = process.env.PACK_SMOKE_DIR
+const work = fixed ? resolve(fixed) : mkdtempSync(join(tmpdir(), 'writeon-pack-'))
+if (fixed) {
+  rmSync(work, { recursive: true, force: true })
+  mkdirSync(work, { recursive: true })
+}
 const tarballs = join(work, 'tarballs')
 const app = join(work, 'app')
-const keep = process.argv.includes('--keep')
+const keep = Boolean(fixed) || process.argv.includes('--keep')
 
 const run = (command, args, cwd) =>
   execFileSync(command, args, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] })

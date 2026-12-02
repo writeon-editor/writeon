@@ -242,11 +242,23 @@ export function validate(input: unknown, options: ValidateOptions): ValidateResu
           continue
         }
         value = flat
+      } else if (Array.isArray(value)) {
+        // A flat list of plain values (e.g. a table cell's colwidth), copied.
+        const list = flatArray(value)
+        if (!list) {
+          report(
+            'invalid-attr',
+            attrPath,
+            'List attributes may only hold strings, numbers, booleans or null, at most 1000 items.',
+          )
+          continue
+        }
+        value = list
       } else if (value !== null && !['string', 'number', 'boolean'].includes(typeof value)) {
         report(
           'invalid-attr',
           attrPath,
-          'Attribute values must be strings, numbers, booleans, null or a flat object of those.',
+          'Attribute values must be strings, numbers, booleans, null, or a flat object or list of those.',
         )
         continue
       }
@@ -451,6 +463,19 @@ function flatObject(value: Record<string, unknown>): Record<string, unknown> | n
     const item = value[key]
     if (item !== null && !['string', 'number', 'boolean'].includes(typeof item)) return null
     out[key] = item
+  }
+  return out
+}
+
+function flatArray(value: unknown[]): unknown[] | null {
+  if (value.length > 1000) return null
+  const out: unknown[] = []
+  for (let i = 0; i < value.length; i++) {
+    // Holes and extra keys on the array are not copied; holes are rejected.
+    if (!Object.prototype.hasOwnProperty.call(value, i)) return null
+    const item = value[i]
+    if (item !== null && !['string', 'number', 'boolean'].includes(typeof item)) return null
+    out.push(item)
   }
   return out
 }

@@ -20,7 +20,8 @@ published as `@writeon/*` on npm, docs at https://writeon.kamgapir.uz (VitePress
 | `examples/`                           | react, vue, svelte, angular apps (built in CI; svelte/angular are on the docs pages)                        |
 | `e2e/`                                | Playwright: `fixture/` pages on :5190, examples on :5184/:5185                                              |
 | `docs/`                               | VitePress; `snippets/` (type-checked code shown on pages), `uz/`, `ru/`                                     |
-| `scripts/`                            | repo checks: `publish-exports`, `pack-smoke`, `rebrand`, `docs-i18n`, `css-size`                            |
+| `scripts/`                            | repo checks: `publish-exports`, `pack-smoke`, `api-report`, `rebrand`, `docs-i18n`, `css-size`              |
+| `api/`                                | generated public API of each package (`.d.ts` text); CI fails when it drifts from the build                 |
 
 The workspace resolves `@writeon/*` to TypeScript sources through the `@writeon/source` export
 condition (tsconfig `customConditions`, Vite `resolve.conditions`, Vitest aliases). Published
@@ -30,9 +31,10 @@ packages do not have it (see `publishConfig.exports`).
 
 ```sh
 pnpm install
-pnpm check        # lint, publish-exports, rebrand, docs i18n, typecheck, unit tests, build, size
+pnpm check        # lint, publish-exports, rebrand, docs i18n, typecheck, unit tests, build, API reports, size
 pnpm e2e          # Playwright, all browsers (needs `pnpm build` of packages for the Angular example)
 pnpm pack:smoke   # pack every package, install into a temp app, run in plain Node
+pnpm api          # rewrite api/*.d.ts after `pnpm build`
 pnpm docs:dev
 ```
 
@@ -42,6 +44,8 @@ pnpm docs:dev
 
 - **Every change to a published package needs a changeset** (`pnpm changeset`). 0.x: a new API
   is `minor`, a fix is `patch`.
+- **Changed the public API?** `pnpm build && pnpm api`, read the diff of `api/` (is every change
+  intended?), and commit it with the change. CI fails when `api/` is out of date.
 - **Changed `exports` in a package.json?** Run `node scripts/publish-exports.mjs` (CI checks it).
 - **Changed an English docs page?** Update `docs/uz/…` and `docs/ru/…`, then
   `node scripts/docs-i18n.mjs --stamp <translated files>`.
@@ -49,6 +53,11 @@ pnpm docs:dev
   `docs/snippets/i18n/{uz,ru}.json` (the docs build fails on a missing one).
 - **New schema node or mark?** Add it to `packages/element/src/everything.fixture.ts` (round-trip
   and PHP sanitizer tests fail otherwise) and to `docs/snippets/sanitizer.php` if it adds tags.
+  After it is published, add a document with it to `packages/element/src/stored/`, made with the
+  npm release (see `stored.test.ts`).
+- **Stored documents are forever** (`docs/guide/stability.md`). Never edit
+  `packages/element/src/stored/*`; a change to the format needs a `schemaVersion` bump and a
+  migration in `packages/core/src/migrate.ts`, and those fixtures must keep passing.
 - **Bundle budgets** are in `.size-limit.json` (core + basic is close to its 75 KB limit).
 - Accessibility is a feature: every UI change keeps keyboard support and ARIA; e2e runs axe.
 - Errors start with `[writeon]` and say how to fix the mistake.
@@ -73,11 +82,9 @@ with CDN build and a tested PHP sanitizer config.
 
 Now: **the road to 1.0** (agreed):
 
-1. API reports: each package's public `.d.ts` committed under `api/`, CI fails when they drift.
-2. Stability policy page: what semver covers (TS API, `DocJSON`, `toHTML` output, kit CSS
-   variables and classes, element attributes), what not (`editor.pm`, `@experimental`); every
-   1.x reads every stored document since 0.1.0; deprecate in a minor, remove in a major;
-   supported browsers and Node.
+1. Done: API reports (`api/`).
+2. Done: stability policy, `docs/guide/stability.md` (semver scope, stored documents with
+   fixtures from real releases, deprecations, browsers, Node.js 22, 24 and 26 tested in CI).
 3. API review of all exports: list proposals first, the maintainer chooses, then change.
 4. `1.0.0-rc.0` (changesets pre mode), tried in real projects, then `1.0.0`.
 
