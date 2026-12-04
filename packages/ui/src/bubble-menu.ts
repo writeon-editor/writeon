@@ -21,6 +21,11 @@ export interface BubbleMenuOptions {
    * not inside a code block.
    */
   shouldShow?: (editor: Editor) => boolean
+  /**
+   * Show the bubble for a selected node of this type (such as `'image'`),
+   * next to the node, instead of for selected text. Default: text.
+   */
+  node?: string
   /** Moves keyboard focus from the editor into the bubble. Default `Alt-F10`; `false` turns it off. */
   focusShortcut?: string | false
   /** Prefix for element ids. Default: generated. */
@@ -60,7 +65,8 @@ const FOCUSABLE =
 const EMPTY_RECT = { x: 0, y: 0, top: 0, left: 0, right: 0, bottom: 0, width: 0, height: 0 }
 
 /**
- * Behaviour for a "bubble" toolbar that appears next to selected text.
+ * Behaviour for a "bubble" toolbar that appears next to selected text, or
+ * next to a selected node with `node` (such as an image toolbar).
  * Shows only for a real text selection in a focused, editable editor and
  * not while the pointer is still selecting. Keyboard users reach it with
  * `Alt-F10` and leave with Escape, which returns focus (and the selection)
@@ -70,8 +76,10 @@ const EMPTY_RECT = { x: 0, y: 0, top: 0, left: 0, right: 0, bottom: 0, width: 0,
 export function createBubbleMenu(editor: Editor, options: BubbleMenuOptions = {}): BubbleMenu {
   const id = `${options.idPrefix ?? `writeon-bubble-${++counter}`}`
   const shortcut = options.focusShortcut === undefined ? 'Alt-F10' : options.focusShortcut
+  const nodeType = options.node
   const shouldShow =
-    options.shouldShow ?? ((ed: Editor) => ed.getSnapshot().block.type !== 'codeBlock')
+    options.shouldShow ??
+    (nodeType ? () => true : (ed: Editor) => ed.getSnapshot().block.type !== 'codeBlock')
 
   let selecting = false
   let focusInside = false
@@ -100,9 +108,13 @@ export function createBubbleMenu(editor: Editor, options: BubbleMenuOptions = {}
       if (dismissedAt === selectionKey()) return false
       dismissedAt = null
     }
-    // Only text selections: a selected image or cell block is not "text to format".
-    const selection = editor.pm.state.selection as { node?: unknown }
-    if (selection.node) return false
+    const selection = editor.pm.state.selection as { node?: { type: { name: string } } }
+    if (nodeType) {
+      if (selection.node?.type.name !== nodeType) return false
+    } else if (selection.node) {
+      // Only text selections: a selected image or cell block is not "text to format".
+      return false
+    }
     return shouldShow(editor)
   }
 
@@ -138,6 +150,9 @@ export function createBubbleMenu(editor: Editor, options: BubbleMenuOptions = {}
     const dom = editor.pm.view?.dom
     if (dom && event.target instanceof Node && dom.contains(event.target)) {
       selecting = true
+      // A new press in the editor undoes Escape, even on the same selection
+      // (clicking the image again shows its toolbar again).
+      dismissedAt = null
       emit()
     }
   }
@@ -162,6 +177,10 @@ export function createBubbleMenu(editor: Editor, options: BubbleMenuOptions = {}
       const view = editor.pm.view
       if (!view) return EMPTY_RECT as DOMRect
       const { from, to } = view.state.selection
+      if (nodeType) {
+        const dom = view.nodeDOM(from)
+        if (dom && dom.nodeType === 1) return (dom as Element).getBoundingClientRect()
+      }
       try {
         const start = view.domAtPos(from)
         const end = view.domAtPos(to)

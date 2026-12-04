@@ -62,6 +62,7 @@ const ru: Messages = {
   imageOptions: 'Параметры изображения',
   imageOriginalSize: 'Исходный размер',
   imageScale: '{percent} %',
+  imageDelete: 'Удалить изображение',
   uploadType: '«{name}»: этот тип файла не разрешён',
   uploadSize: '«{name}» слишком большой',
   uploadFailed: '«{name}» не удалось загрузить',

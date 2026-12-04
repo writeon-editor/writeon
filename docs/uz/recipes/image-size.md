@@ -1,5 +1,5 @@
 ---
-source: 4e813b5c
+source: abd016a4
 ---
 
 # Rasm o'lchami
@@ -21,13 +21,20 @@ Hech narsa qo'shish shart emas: `<Advanced>` / `mountAdvanced()` tutqichlarni yo
 
 Tugmaning accessible nomi joriy o'lchamni aytadi ("Rasm sozlamalari: 50%"). Rasm tanlanmagan bo'lsa, tugma avvalgidek rasm qo'shadi.
 
+**Rasm toolbar'i.** Tanlangan rasm tepasida kichik toolbar ham chiqadi (tepada joy bo'lmasa, pastida): **Rasmni tahrirlash…** (qalam), **Asl o'lcham**, **75%**, **50%**, **25%** (joriysi bosilgan) va **Rasmni o'chirish** (savat).
+
+- Tutqich tortilayotganda yashirinadi, qo'yib yuborilganda yangi o'lchamga moslab qaytadi.
+- **Klaviatura:** `Alt-F10` fokusni unga o'tkazadi, strelkalar tugmalar orasida yuradi, `Escape` muharrirga qaytaradi, rasm tanlangan holda qoladi. Screen reader'lar uni "Rasm sozlamalari" nomli toolbar deb eshitadi.
+- Sensorli ekranlarda ham chiqadi (matn bubble'i chiqmaydi: telefonlarda belgilangan matn uchun o'z menyusi bor).
+- `imageToolbar: false` uni olib tashlaydi.
+
 Menyuni qoldirib, tutqichlarni o'chirish uchun (masalan, o'lchamlar faqat tayyor variantlardan tanlansin desangiz) `imageResize: false` bering:
 
 ```tsx
 <Advanced editor={editor} imageResize={false} />
 ```
 
-Matnlar `Messages`'da (`imageOptions`, `imageOriginalSize`, `{percent}` bilan `imageScale`), `uz` va `ru`'ga tarjima qilingan.
+Matnlar `Messages`'da (`imageOptions`, `imageOriginalSize`, `{percent}` bilan `imageScale`, `imageDelete`), `uz` va `ru`'ga tarjima qilingan.
 
 ## Tutqichlarni tortish
 
@@ -58,6 +65,8 @@ Kit menyusidagidek klaviatura va ARIA bilan menyu:
 <<< @/snippets/l10n/uz/ImageSizeMenu.vue [Vue]
 
 :::
+
+Kit'dagidek rasm yonidagi toolbar — bu rasm node'i uchun bubble: `createBubbleMenu(editor, { node: 'image' })` (React va Vue'da `useBubbleMenu(editor, { node: 'image' })`). U rasm tanlanganda ochiladi, `reference`'i joylashtirish kodingiz uchun rasmning chegarasi, `Alt-F10` va `Escape` esa matn bubble'idagidek ishlaydi. Ichiga `resizeImage()` elementlari bilan `createToolbar()` qo'ying.
 
 ### Tutqichlar stili
 
