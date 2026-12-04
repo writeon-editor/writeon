@@ -33,7 +33,7 @@ createEditor({ extensions: [...basic(), advancedSchema(), ...advanced()], label:
 | ----------- | -------------------------------------------------- | ---------------------------------------------- |
 | Task lists  | `toggleTaskList()`, `toggleTaskChecked()`          | `Mod-Shift-9`, `[ ] ` input rule               |
 | Code blocks | `toggleCodeBlock()`, `setCodeBlockLanguage()`      | `Mod-Alt-c`, ` ``` ` input rule                |
-| Images      | `insertImage()`, `updateImage()`, `uploadImages()` | `imageUpload()` for drop, paste and progress   |
+| Images      | `insertImage()`, `updateImage()`, `uploadImages()`, `resizeImage()` | `imageUpload()` for drop, paste and progress; `imageResize()` for a drag handle ([Image sizes](../recipes/image-size)) |
 | Tables      | `insertTable()`, `addRowAfter()`, `mergeCells()`…  | Header row by default; Tab moves between cells |
 | Mentions    | `insertMention({ id, label })`                     | Use with a suggestion menu                     |
 

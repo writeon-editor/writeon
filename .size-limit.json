@@ -43,7 +43,7 @@
   {
     "name": "@writeon/ui/locales/uz",
     "path": "packages/ui/dist/locales/uz.js",
-    "limit": "1 KB",
+    "limit": "1.2 KB",
     "gzip": true
   },
   {

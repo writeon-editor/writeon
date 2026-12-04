@@ -61,5 +61,9 @@
   "Re-renders when the colour at the selection changes.": "Belgilangan joydagi rang o'zgarganda qayta render qiladi.",
   "Each extension you add gets its menu in the toolbar. Leave one out, and its menu is not there.": "Qo'shgan har bir extension'ingiz toolbar'da o'z menyusini oladi. Birini qo'shmasangiz, uning menyusi bo'lmaydi.",
   "Labels are read out by screen readers: use words, not hex codes.": "Nomlarni ekran o'quvchilar o'qib beradi: hex kod emas, so'z ishlating.",
-  "Adds the font, colour and alignment menus to the toolbar above.": "Yuqoridagi toolbar'ga shrift, rang va tekislash menyularini qo'shadi."
+  "Adds the font, colour and alignment menus to the toolbar above.": "Yuqoridagi toolbar'ga shrift, rang va tekislash menyularini qo'shadi.",
+  "The checked choice is the current size; none after a free drag.": "Belgilangan variant joriy o'lcham; erkin tortishdan keyin hech biri belgilanmaydi.",
+  "Shown while an image is selected (and loaded: its natural size is known).": "Rasm tanlangan (va yuklangan: asl o'lchami ma'lum) paytda ko'rinadi.",
+  "A handle at the corner of the selected image. Drag it to resize; the proportions are kept.": "Tanlangan rasm burchagidagi tutqich. O'lchamni o'zgartirish uchun torting; nisbatlar saqlanadi.",
+  "Sizes for keyboard users: a part of the image's natural size. false while no image is selected or the image is still loading.": "Klaviatura foydalanuvchilari uchun o'lchamlar: rasm asl o'lchamining bir qismi. Rasm tanlanmagan yoki hali yuklanayotgan bo'lsa, false."
 }

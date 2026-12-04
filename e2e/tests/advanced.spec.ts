@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, type Locator, type Page, test } from '@playwright/test'
 import { caretAtEnd, doc, json, open, paragraph, selectText } from './helpers'
 
 test('slash menu filters and inserts a heading', async ({ page }) => {
@@ -104,6 +104,77 @@ test('uploading a file inserts the returned image', async ({ page }) => {
   })
   await expect.poll(async () => JSON.stringify(await json(page))).toContain('/pixel.png')
   expect(await page.evaluate(() => window.writeon.uploads)).toEqual(['photo.png'])
+})
+
+// photo.png is 400 × 300.
+const image = (attrs: Record<string, unknown> = {}) => ({
+  type: 'image',
+  attrs: { src: '/photo.png', alt: 'A photo', title: null, width: null, height: null, ...attrs },
+})
+const imageAttrs = async (page: Page) =>
+  (await json(page)).content.find((node) => node.type === 'image')?.attrs
+
+async function openWithImage(page: Page, attrs: Record<string, unknown>) {
+  const editor = await open(page, doc(paragraph('before'), image(attrs), paragraph('after')))
+  const img = editor.locator('img')
+  await expect.poll(() => img.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBe(400)
+  await img.click() // selects the image
+  const handle = editor.locator('.writeon-image-handle')
+  await expect(handle).toBeVisible()
+  return { editor, img, handle }
+}
+
+async function dragBy(page: Page, handle: Locator, dx: number, release = true) {
+  const box = await handle.boundingBox()
+  if (!box) throw new Error('handle not shown')
+  const x = box.x + box.width / 2
+  const y = box.y + box.height / 2
+  await page.mouse.move(x, y)
+  await page.mouse.down()
+  await page.mouse.move(x + dx, y + dx * 0.25, { steps: 5 })
+  if (release) await page.mouse.up()
+}
+
+test('image: drag the handle to resize, in one undo step', async ({ page }) => {
+  const { editor, img, handle } = await openWithImage(page, { width: 300, height: 225 })
+  await dragBy(page, handle, -100, false)
+  // A live preview while dragging; the document changes on release.
+  await expect.poll(async () => Math.round((await img.boundingBox())?.width ?? 0)).toBe(200)
+  expect(await imageAttrs(page)).toMatchObject({ width: 300, height: 225 })
+  await page.mouse.up()
+  expect(await imageAttrs(page)).toMatchObject({ width: 200, height: 150, alt: 'A photo' })
+  await expect(editor).toBeFocused()
+  await page.keyboard.press('ControlOrMeta+z')
+  expect(await imageAttrs(page)).toMatchObject({ width: 300, height: 225 })
+})
+
+test('image: the handle stops at the natural width, Escape cancels', async ({ page }) => {
+  const { img, handle } = await openWithImage(page, { width: 200, height: 150 })
+  await dragBy(page, handle, 500)
+  expect(await imageAttrs(page)).toMatchObject({ width: 400, height: 300 })
+  await dragBy(page, handle, -150, false)
+  await expect.poll(async () => Math.round((await img.boundingBox())?.width ?? 0)).toBe(250)
+  await page.keyboard.press('Escape')
+  await page.mouse.up()
+  await expect.poll(async () => Math.round((await img.boundingBox())?.width ?? 0)).toBe(400)
+  expect(await imageAttrs(page)).toMatchObject({ width: 400, height: 300 })
+})
+
+test('image: sizes from the toolbar menu, by keyboard', async ({ page }) => {
+  await openWithImage(page, {})
+  const trigger = page
+    .getByRole('toolbar', { name: 'Formatting' })
+    .getByRole('button', { name: /^Image options/ })
+  await trigger.focus()
+  await page.keyboard.press('Enter')
+  await expect(page.getByRole('menuitemradio', { name: '50%' })).toBeVisible()
+  await page.keyboard.press('End') // 25%
+  await page.keyboard.press('Enter')
+  expect(await imageAttrs(page)).toMatchObject({ width: 100, height: 75 })
+  await expect(trigger).toHaveAccessibleName('Image options: 25%')
+  await trigger.click()
+  await page.getByRole('menuitemradio', { name: 'Original size' }).click()
+  expect(await imageAttrs(page)).toMatchObject({ width: 400, height: 300 })
 })
 
 test('table: insert, then add a row from the table menu', async ({ page }) => {

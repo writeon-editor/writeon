@@ -91,6 +91,24 @@ test('image dialog open', async ({ page }) => {
   await audit(page)
 })
 
+test('selected image with its menu open', async ({ page }) => {
+  const editor = await open(
+    page,
+    doc(paragraph('before'), {
+      type: 'image',
+      attrs: { src: '/photo.png', alt: 'A photo', title: null, width: 200, height: 150 },
+    }),
+  )
+  await editor.locator('img').click()
+  await expect(editor.locator('.writeon-image-handle')).toBeVisible()
+  await page
+    .getByRole('toolbar', { name: 'Formatting' })
+    .getByRole('button', { name: /^Image options/ })
+    .click()
+  await expect(page.getByRole('menuitemradio', { name: 'Original size' })).toBeVisible()
+  await audit(page)
+})
+
 test('slash menu open', async ({ page }) => {
   const editor = await open(page)
   await editor.click()

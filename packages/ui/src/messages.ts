@@ -100,6 +100,12 @@ export interface Messages {
   imageFromUrl: string
   /** Accessible label of the placeholder shown while an image uploads. */
   imageUploading: string
+  /** Label of the toolbar's Image button and menu while an image is selected. */
+  imageOptions: string
+  /** Image menu item that sizes the selected image to its natural size. */
+  imageOriginalSize: string
+  /** Image menu item that sizes the image to a part of its natural size. `{percent}` is the number, such as 50. */
+  imageScale: string
   /** `{name}` is replaced with the file name. */
   uploadType: string
   /** Error when a file is too large. `{name}` is replaced with the file name. */
@@ -184,6 +190,9 @@ export const en: Messages = {
   imageUpload: 'Upload from device',
   imageFromUrl: 'Add by address',
   imageUploading: 'Uploading image',
+  imageOptions: 'Image options',
+  imageOriginalSize: 'Original size',
+  imageScale: '{percent}%',
   uploadType: '“{name}”: this file type is not allowed',
   uploadSize: '“{name}” is too large',
   uploadFailed: '“{name}” could not be uploaded',

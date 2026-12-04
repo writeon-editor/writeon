@@ -64,6 +64,10 @@ To leave the menus out but keep the extensions (for example, colours only set by
 
 The menus are styled like the other kit menus. A swatch is a `.writeon-swatch` with its colour in `--writeon-swatch`, set through the DOM, not a `style` attribute, so it works under a Content Security Policy without `'unsafe-inline'`. For a menu of your own, see [Your own toolbar](../recipes/custom-toolbar#a-colour-menu-of-your-own).
 
+## Image sizes
+
+While an image is selected, the toolbar's Image button opens a menu: **Edit image…**, **Original size**, **75%**, **50%** and **25%** of the image's natural size, with the current size checked. A handle at the image's corner resizes it by dragging, keeping its proportions; one undo step reverts it. Pass `imageResize: false` to leave the handle out and keep the menu. See [Image sizes](../recipes/image-size).
+
 ## Theme
 
 Every colour, radius and font is a CSS variable on `.writeon-root`:

@@ -1,5 +1,5 @@
 ---
-source: 1c5275e9
+source: 0f476e5c
 ---
 
 # Базовые и расширенные возможности
@@ -33,7 +33,7 @@ createEditor({ extensions: [...basic(), advancedSchema(), ...advanced()], label:
 | ------------- | -------------------------------------------------- | ------------------------------------------------------- |
 | Списки задач  | `toggleTaskList()`, `toggleTaskChecked()`          | `Mod-Shift-9`, правило ввода `[ ] `                     |
 | Блоки кода    | `toggleCodeBlock()`, `setCodeBlockLanguage()`      | `Mod-Alt-c`, правило ввода ` ``` `                      |
-| Изображения   | `insertImage()`, `updateImage()`, `uploadImages()` | `imageUpload()` для перетаскивания, вставки и прогресса |
+| Изображения   | `insertImage()`, `updateImage()`, `uploadImages()`, `resizeImage()` | `imageUpload()` для перетаскивания, вставки и прогресса; `imageResize()` для ручки изменения размера ([Размер изображений](../recipes/image-size)) |
 | Таблицы       | `insertTable()`, `addRowAfter()`, `mergeCells()`…  | Строка заголовка по умолчанию; Tab переключает ячейки   |
 | Mention'ы     | `insertMention({ id, label })`                     | Используйте вместе с меню подсказок                     |
 

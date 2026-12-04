@@ -9,6 +9,7 @@
 
 import { autoUpdate, computePosition, flip, offset, type Placement, shift } from '@floating-ui/dom'
 import {
+  activeImageScale,
   addColumnAfter,
   addColumnBefore,
   addRowAfter,
@@ -18,10 +19,12 @@ import {
   deleteRow,
   deleteTable,
   type ImageUploadError,
+  imageResize,
   imageUpload,
   insertMention,
   insertTable,
   mergeCells,
+  resizeImage,
   splitCell,
   toggleCodeBlock,
   toggleHeaderRow,
@@ -69,7 +72,7 @@ import {
   type SuggestionMenu,
   type VirtualReference,
 } from '@writeon/ui'
-import { el, hasIcon, icon, menuView } from './dom'
+import { el, hasIcon, icon, menuList, menuView } from './dom'
 import type { IconName } from './icons'
 import { extendToolbars, type ToolbarSlot } from './registry'
 
@@ -116,6 +119,11 @@ export interface KitAdvancedOptions {
    * Default true.
    */
   formatting?: boolean
+  /**
+   * A handle to resize the selected image by dragging (`imageResize()`).
+   * The toolbar's image menu offers sizes either way. Default true.
+   */
+  imageResize?: boolean
   /** Prefix for element ids, needed when several editors share a page. Default: generated. */
   idPrefix?: string
 }
@@ -235,6 +243,7 @@ export function mountAdvanced(
   const ready = editor
     .extend([
       ...advanced(),
+      ...(options.imageResize !== false ? [imageResize()] : []),
       ...(upload
         ? [
             imageUpload({
@@ -601,34 +610,71 @@ export function mountAdvanced(
         }
 
         if (editor.pm.schema.nodes.image) {
-          if (upload) {
-            const { controller, view } = menu('image', m.image, [
-              { id: 'upload', label: m.imageUpload, command: () => action(pickFiles) },
+          // Without an image selected the button adds one (a menu with upload, or the dialog);
+          // with one selected it opens the image menu: edit, and sizes for keyboard users.
+          const add = upload
+            ? menu('image', m.image, [
+                { id: 'upload', label: m.imageUpload, command: () => action(pickFiles) },
+                {
+                  id: 'image',
+                  label: m.imageFromUrl,
+                  command: () => action(() => dialog.openDialog()),
+                },
+              ])
+            : null
+          const trigger =
+            add?.view.trigger ?? el(host.doc, 'button', 'writeon-button', [icon(host.doc, 'image')])
+          if (!add) item('image', m.image, el(host.doc, 'span', 'writeon-item', [trigger]))
+          const size = (scale: number, label: string): MenuItem => ({
+            id: `image-size-${scale * 100}`,
+            label,
+            command: () => resizeImage(scale),
+            isActive: (e) => activeImageScale(e) === scale,
+          })
+          const options = createMenu(editor, {
+            label: m.imageOptions,
+            idPrefix: `${host.prefix}-image-options`,
+            items: [
               {
-                id: 'image',
-                label: m.imageFromUrl,
+                id: 'image-edit',
+                label: `${m.imageEdit}…`,
                 command: () => action(() => dialog.openDialog()),
               },
-            ])
-            // With an image selected, the button edits it; otherwise it offers both ways to add one.
-            renders.push(() =>
-              view.render(
-                withToolbar(
-                  'image',
-                  dialog.getState().imageSelected
-                    ? dialog.getTriggerProps()
-                    : mergeElementProps(controller.getTriggerProps(), {
-                        attrs: { 'aria-label': m.image },
-                        on: {},
-                      }),
-                ),
+              size(1, m.imageOriginalSize),
+              ...[0.75, 0.5, 0.25].map((scale) =>
+                size(scale, formatMessage(m.imageScale, { percent: scale * 100 })),
               ),
-            )
-          } else {
-            const button = el(host.doc, 'button', 'writeon-button', [icon(host.doc, 'image')])
-            item('image', m.image, button)
-            renders.push(() => applyProps(button, withToolbar('image', dialog.getTriggerProps())))
-          }
+            ],
+          })
+          subs.push(options.subscribe(host.render))
+          const optionsList = menuList(host.doc, options)
+          trigger.parentElement?.classList.add('writeon-menu-wrap')
+          trigger.parentElement?.append(optionsList.list)
+          renders.push(() => {
+            const props = dialog.getState().imageSelected
+              ? options.getTriggerProps()
+              : add
+                ? mergeElementProps(add.controller.getTriggerProps(), {
+                    attrs: { 'aria-label': m.image },
+                    on: {},
+                  })
+                : mergeElementProps(
+                    // Left over from the image menu.
+                    {
+                      attrs: {
+                        id: undefined,
+                        'aria-controls': undefined,
+                        'aria-expanded': undefined,
+                        'data-state': undefined,
+                      },
+                      on: {},
+                    },
+                    dialog.getTriggerProps(),
+                  )
+            if (add) add.view.render(withToolbar('image', props))
+            else applyProps(trigger, withToolbar('image', props))
+            optionsList.render()
+          })
         }
 
         const tableItems = (Object.keys(TABLE_ACTIONS) as (keyof typeof TABLE_ACTIONS)[]).map(

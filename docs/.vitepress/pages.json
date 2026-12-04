@@ -18,6 +18,7 @@
   ],
   "recipes": [
     "upload-s3",
+    "image-size",
     "mentions",
     "custom-blocks",
     "custom-extension",

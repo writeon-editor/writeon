@@ -1,14 +1,14 @@
 // @vitest-environment jsdom
 
 import { act, render } from '@testing-library/react'
-import type { UploadFn } from '@writeon/advanced'
+import { insertImage, type UploadFn } from '@writeon/advanced'
 import { fontFamily, textAlign, textColor } from '@writeon/advanced/formatting'
 import { advancedSchema } from '@writeon/advanced/schema'
 import { createEditor, type DocJSON, type Editor } from '@writeon/core'
 import type { Extension } from '@writeon/core/extension'
 import { basic } from '@writeon/core/presets'
 import uz from '@writeon/ui/locales/uz'
-import { TextSelection } from 'prosemirror-state'
+import { NodeSelection, TextSelection } from 'prosemirror-state'
 import { createElement } from 'react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { createApp, h, nextTick } from 'vue'
@@ -361,6 +361,107 @@ describe('formatting menus', () => {
     await adv(on.root, on.editor, { messages: uz }).ready
     expect(trigger(on.host, 'Tekislash')).not.toBeNull()
     expect(trigger(on.host, 'Matn rangi')).not.toBeNull()
+  })
+})
+
+describe('image menu', () => {
+  // jsdom loads no images: every <img> is 800 × 600.
+  const natural = (): void => {
+    vi.spyOn(HTMLImageElement.prototype, 'naturalWidth', 'get').mockReturnValue(800)
+    vi.spyOn(HTMLImageElement.prototype, 'naturalHeight', 'get').mockReturnValue(600)
+  }
+  const IMAGE = 7 // after the paragraph "hello"
+  async function withImage(options: Parameters<typeof mountAdvanced>[2] = {}) {
+    natural()
+    const { editor, root, host } = setup()
+    mountToolbar(host, editor)
+    await adv(root, editor, options).ready
+    editor.focus()
+    const { state } = editor.pm
+    editor.pm.view?.dispatch(state.tr.setSelection(TextSelection.create(state.doc, 6)))
+    editor.run(
+      insertImage({ src: 'https://example.com/a.png', alt: 'A cat', width: 400, height: 300 }),
+    )
+    await tick()
+    return { editor, root, host }
+  }
+  const select = async (editor: Editor): Promise<void> => {
+    const { state } = editor.pm
+    editor.pm.view?.dispatch(state.tr.setSelection(NodeSelection.create(state.doc, IMAGE)))
+    await tick()
+  }
+  const imageAttrs = (editor: Editor) => editor.pm.state.doc.nodeAt(IMAGE)?.attrs
+  const trigger = (host: HTMLElement): HTMLButtonElement =>
+    host.querySelector('[role=toolbar] [aria-label^="Image"]') as HTMLButtonElement
+
+  it('adds an image while none is selected', async () => {
+    const { editor, host } = await withImage()
+    editor.pm.view?.dispatch(
+      editor.pm.state.tr.setSelection(TextSelection.create(editor.pm.state.doc, 1)),
+    )
+    await tick()
+    expect(trigger(host).getAttribute('aria-label')).toBe('Image')
+    expect(trigger(host).getAttribute('aria-haspopup')).toBe('dialog')
+  })
+
+  it('sizes the selected image, and shows the current size', async () => {
+    const { editor, root, host } = await withImage()
+    await select(editor)
+    expect(trigger(host).getAttribute('aria-label')).toBe('Image options: 50%')
+    expect(trigger(host).getAttribute('aria-haspopup')).toBe('menu')
+    trigger(host).click()
+    await frames()
+    const menu = trigger(host).parentElement?.querySelector(
+      '[role=menu]:not([hidden])',
+    ) as HTMLElement
+    const items = Array.from(menu.querySelectorAll<HTMLElement>('[role^=menuitem]'))
+    expect(
+      items.map((i) => [i.textContent, i.getAttribute('role'), i.getAttribute('aria-checked')]),
+    ).toEqual([
+      ['Edit image…', 'menuitem', null],
+      ['Original size', 'menuitemradio', 'false'],
+      ['75%', 'menuitemradio', 'false'],
+      ['50%', 'menuitemradio', 'true'],
+      ['25%', 'menuitemradio', 'false'],
+    ])
+    items[4]?.click()
+    await tick()
+    expect(imageAttrs(editor)).toMatchObject({ width: 200, height: 150, alt: 'A cat' })
+    expect(trigger(host).getAttribute('aria-label')).toBe('Image options: 25%')
+    // "Edit image…" opens the dialog for the selected image.
+    trigger(host).click()
+    await frames()
+    ;(trigger(host).parentElement?.querySelector('[data-item=image-edit]') as HTMLElement).click()
+    await tick()
+    const dialog = root.querySelector('[role=dialog]') as HTMLElement
+    expect(dialog.hidden).toBe(false)
+    expect(dialog.textContent).toContain('Edit image')
+  })
+
+  it('uses the messages', async () => {
+    const { editor, host } = await withImage({ messages: uz })
+    await select(editor)
+    expect(trigger(host)).toBeNull() // the label is in Uzbek now
+    const button = host.querySelector('[role=toolbar] [aria-label^="Rasm sozlamalari"]')
+    expect(button?.getAttribute('aria-label')).toBe('Rasm sozlamalari: 50%')
+  })
+
+  it('works with an uploader too', async () => {
+    const upload: UploadFn = async () => 'https://example.com/x.png'
+    const { editor, host } = await withImage({ upload })
+    expect(trigger(host).getAttribute('aria-haspopup')).toBe('menu') // upload or address
+    await select(editor)
+    expect(trigger(host).getAttribute('aria-label')).toBe('Image options: 50%')
+  })
+
+  it('turns on the resize handle unless imageResize is false', async () => {
+    const on = await withImage()
+    expect(
+      on.editor.pm.view?.dom.querySelector('.writeon-image > .writeon-image-handle'),
+    ).not.toBeNull()
+    const off = await withImage({ imageResize: false })
+    expect(off.editor.pm.view?.dom.querySelector('.writeon-image')).toBeNull()
+    expect(off.editor.pm.view?.dom.querySelector('img')).not.toBeNull()
   })
 })
 
