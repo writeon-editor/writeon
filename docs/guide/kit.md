@@ -66,7 +66,7 @@ The menus are styled like the other kit menus. A swatch is a `.writeon-swatch` w
 
 ## Image sizes
 
-While an image is selected, the toolbar's Image button opens a menu: **Edit image…**, **Original size**, **75%**, **50%** and **25%** of the image's natural size, with the current size checked. Handles at the corners and sides resize it by dragging, keeping its proportions, with the size shown and snapping to those sizes; one undo step reverts it. Pass `imageResize: false` to leave the handles out and keep the menu. See [Image sizes](../recipes/image-size).
+While an image is selected, the toolbar's Image button opens a menu: **Edit image…**, **Original size**, **75%**, **50%** and **25%** of the image's natural size, with the current size checked. Handles at the corners and sides resize it by dragging, keeping its proportions, with the size shown and snapping to those sizes; one undo step reverts it. A toolbar above the selected image offers the same (and Delete image); `Alt-F10` reaches it from the keyboard. Pass `imageResize: false` to leave the handles out, `imageToolbar: false` to leave that toolbar out. See [Image sizes](../recipes/image-size).
 
 ## Theme
 

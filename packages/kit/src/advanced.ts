@@ -70,6 +70,7 @@ import {
   resolveMessages,
   type SuggestionItem,
   type SuggestionMenu,
+  type ToolbarItem,
   type VirtualReference,
 } from '@writeon/ui'
 import { el, hasIcon, icon, menuList, menuView } from './dom'
@@ -124,6 +125,11 @@ export interface KitAdvancedOptions {
    * The toolbar's image menu offers sizes either way. Default true.
    */
   imageResize?: boolean
+  /**
+   * A toolbar next to the selected image: edit (address and alternative
+   * text), sizes and delete. Also on touch screens. Default true.
+   */
+  imageToolbar?: boolean
   /** Prefix for element ids, needed when several editors share a page. Default: generated. */
   idPrefix?: string
 }
@@ -468,6 +474,72 @@ export function mountAdvanced(
       }
     }
     offs.push(bubble.subscribe(render), bar.subscribe(render), () => stop?.())
+    render()
+  }
+  // --- image toolbar: next to the selected image ------------------------------
+  if (options.imageToolbar !== false && editor.pm.schema.nodes.image) {
+    // Also on touch screens: an image has no native menu to compete with.
+    const imageBubble = createBubbleMenu(editor, { node: 'image', idPrefix: `${prefix}-image-bar` })
+    const deleteImage: Command = (state, dispatch) => {
+      if ((state.selection as { node?: { type: { name: string } } }).node?.type.name !== 'image')
+        return false
+      if (dispatch) {
+        dispatch(state.tr.deleteSelection().scrollIntoView())
+        // The toolbar goes away with the image: keep the keyboard in the editor.
+        editor.focus()
+      }
+      return true
+    }
+    const size = (scale: number, label: string): ToolbarItem => ({
+      id: `image-size-${scale * 100}`,
+      label,
+      group: 'size',
+      command: () => resizeImage(scale),
+      isActive: (e) => activeImageScale(e) === scale,
+    })
+    const items: ToolbarItem[] = [
+      {
+        id: 'pencil',
+        label: `${m.imageEdit}…`,
+        group: 'edit',
+        command: () => action(() => dialog.openDialog()),
+      },
+      size(1, m.imageOriginalSize),
+      ...[0.75, 0.5, 0.25].map((scale) =>
+        size(scale, formatMessage(m.imageScale, { percent: scale * 100 })),
+      ),
+      { id: 'trash', label: m.imageDelete, group: 'delete', command: () => deleteImage },
+    ]
+    const bar = createToolbar(editor, { items, messages: m, label: m.imageOptions })
+    const row = el(doc, 'div', 'writeon-toolbar')
+    let group: string | undefined
+    const buttons = items.map((item) => {
+      if (group !== undefined && item.group !== group) {
+        const separator = el(doc, 'span', 'writeon-separator')
+        separator.setAttribute('aria-hidden', 'true')
+        row.append(separator)
+      }
+      group = item.group
+      // Sizes are words ("Original size", "50%"); edit and delete are icons named by aria-label.
+      const button = el(doc, 'button', 'writeon-button', [
+        hasIcon(item.id) ? icon(doc, item.id) : item.label,
+      ])
+      row.append(button)
+      return [item.id, button] as const
+    })
+    const box = add(el(doc, 'div', 'writeon-popup writeon-bubble writeon-image-bar', [row]))
+    let stop: (() => void) | undefined
+    const render = (): void => {
+      const { open } = imageBubble.getState()
+      box.hidden = !open
+      applyProps(box, imageBubble.getBubbleProps())
+      applyProps(row, bar.getRootProps())
+      for (const [id, button] of buttons) applyProps(button, bar.getItemProps(id))
+      // Placed again on every change: a resize moves the image's top edge.
+      stop?.()
+      stop = open ? follow(imageBubble.reference, box, 'top') : undefined
+    }
+    offs.push(imageBubble.subscribe(render), bar.subscribe(render), () => stop?.())
     render()
   }
 

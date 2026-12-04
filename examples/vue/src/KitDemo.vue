@@ -6,13 +6,15 @@ import '@writeon/kit/style.css'
 import { Advanced, Toolbar } from '@writeon/kit/vue'
 import uz from '@writeon/ui/locales/uz'
 import { EditorContent, useEditor } from '@writeon/vue'
+import { kitFormatting } from 'example-shared/kit-formatting'
 import { sampleDoc } from 'example-shared/sample-doc'
 import { searchPeople } from 'example-shared/suggestions'
 
 // The same editor with the default kit: one CSS file, <Toolbar /> and
 // <Advanced /> (loaded on demand), no styling of your own.
 const editor = useEditor({
-  extensions: [...basic(), advancedSchema()],
+  // Font, colour and alignment menus come with their extensions.
+  extensions: [...basic(), advancedSchema(), ...kitFormatting],
   content: sampleDoc,
   label: 'Kit namunasi',
   placeholder: 'Yozishni boshlang… ( / — buyruqlar, @ — odamlar)',
