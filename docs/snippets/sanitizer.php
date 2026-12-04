@@ -8,7 +8,13 @@ use Symfony\Component\HtmlSanitizer\HtmlSanitizerConfig;
 // else (scripts, event handlers, style, iframes, forms) is removed.
 function writeon_sanitizer(): HtmlSanitizer
 {
-    $config = (new HtmlSanitizerConfig())
+    return new HtmlSanitizer(writeon_sanitizer_config());
+}
+
+// The configuration, to extend (for example with videos) before use.
+function writeon_sanitizer_config(): HtmlSanitizerConfig
+{
+    return (new HtmlSanitizerConfig())
         ->allowElement('p')
         ->allowElement('h1')
         ->allowElement('h2')
@@ -39,6 +45,4 @@ function writeon_sanitizer(): HtmlSanitizer
         ->allowMediaSchemes(['http', 'https'])
         ->allowRelativeMedias()
         ->withMaxInputLength(1_000_000);
-
-    return new HtmlSanitizer($config);
 }

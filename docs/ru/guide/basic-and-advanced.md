@@ -1,5 +1,5 @@
 ---
-source: b2e5deeb
+source: 94203eef
 ---
 
 # Базовые и расширенные возможности
@@ -36,6 +36,7 @@ createEditor({ extensions: [...basic(), advancedSchema(), ...advanced()], label:
 | Изображения   | `insertImage()`, `updateImage()`, `uploadImages()`, `resizeImage()` | `imageUpload()` для перетаскивания, вставки и прогресса; `imageResize()` для ручек изменения размера ([Размер изображений](../recipes/image-size)) |
 | Таблицы       | `insertTable()`, `addRowAfter()`, `mergeCells()`…  | Строка заголовка по умолчанию; Tab переключает ячейки   |
 | Mention'ы     | `insertMention({ id, label })`                     | Используйте вместе с меню подсказок                     |
+| Видео         | `insertVideo()`, `insertVideoFromUrl()`, `updateVideo()` | `video()` из `@writeon/advanced/video`: YouTube, Vimeo и ваши провайдеры ([Видео](../recipes/video)) |
 
 ## Шрифт, цвет и выравнивание
 

@@ -36,6 +36,7 @@ createEditor({ extensions: [...basic(), advancedSchema(), ...advanced()], label:
 | Images      | `insertImage()`, `updateImage()`, `uploadImages()`, `resizeImage()` | `imageUpload()` for drop, paste and progress; `imageResize()` for resize handles ([Image sizes](../recipes/image-size)) |
 | Tables      | `insertTable()`, `addRowAfter()`, `mergeCells()`…  | Header row by default; Tab moves between cells |
 | Mentions    | `insertMention({ id, label })`                     | Use with a suggestion menu                     |
+| Videos      | `insertVideo()`, `insertVideoFromUrl()`, `updateVideo()` | `video()` from `@writeon/advanced/video`: YouTube, Vimeo and your own providers ([Videos](../recipes/video)) |
 
 ## Fonts, colours and alignment
 

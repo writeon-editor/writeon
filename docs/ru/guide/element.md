@@ -1,5 +1,5 @@
 ---
-source: d53d481f
+source: 0a9dd9b8
 ---
 
 # Веб-компонент
@@ -115,7 +115,7 @@ field.addEventListener('change', () => {}) // при уходе из поля п
 
 <<< @/snippets/l10n/ru/sanitizer.php
 
-Перед сохранением поля вызовите `writeon_sanitizer()->sanitize($request->input('body'))`.
+Перед сохранением поля вызовите `writeon_sanitizer()->sanitize($request->input('body'))`. `writeon_sanitizer_config()` возвращает конфигурацию, чтобы её расширить: [Видео](../recipes/video#php-санитаизер) так добавляет плееры YouTube и Vimeo.
 
 Эта конфигурация проверена тестами на выводе редактора и на распространённых атаках.
 

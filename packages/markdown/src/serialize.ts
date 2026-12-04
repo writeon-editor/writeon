@@ -112,6 +112,15 @@ export function toMarkdown(doc: DocJSON, options: ToMarkdownOptions): string {
           : ''
         return `![${alt}](${linkDestination(src)}${title})`
       }
+      case 'video': {
+        // A link to the video's page: Markdown has no players.
+        const link = (
+          node.type.spec.markdownLink as
+            | ((n: PMNode) => { text: string; href: string } | null)
+            | undefined
+        )?.(node)
+        return link ? `[${escapeText(link.text, false)}](${linkDestination(link.href)})` : ''
+      }
       case 'embed': {
         // A custom block: [[kind]] or [[kind {"key":"value"}]].
         const props = node.attrs.props as Record<string, unknown> | null

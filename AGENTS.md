@@ -119,7 +119,9 @@ Next, **1.1** (agreed, each additive; design format and security first, then cod
    the display size).
 2. Done: highlight (background colour) mark from a palette (`highlight()`, `<mark data-highlight>`,
    `Mod-Shift-h`, kit menu).
-3. Video node (YouTube/Vimeo; allowlist, `validate()`, PHP sanitizer, CSP), not a generic iframe.
+3. Video node: `@writeon/advanced/video` (`video()`, `defineVideoProvider()`, YouTube/Vimeo built
+   in; stores provider + id, never an address; `validate()`, PHP sanitizer, CSP), not a generic
+   iframe. Then the kit's Video button, dialog, `/` item and video toolbar.
 4. Moving from Quill: an adapter for Quill HTML (lists in `<ol>` with `data-list`,
    `ql-align-*`, `ql-code-block`, `ql-video`) or a recipe.
 
