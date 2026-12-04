@@ -33,6 +33,7 @@ interface BubbleMenu {
 
 interface BubbleMenuOptions {
     shouldShow?: (editor: Editor) => boolean;
+    node?: string;
     focusShortcut?: string | false;
     idPrefix?: string;
 }
@@ -237,6 +238,7 @@ interface Messages {
     imageOptions: string;
     imageOriginalSize: string;
     imageScale: string;
+    imageDelete: string;
     uploadType: string;
     uploadSize: string;
     uploadFailed: string;

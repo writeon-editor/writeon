@@ -208,6 +208,45 @@ test('image: clicking a selected image keeps it selected, with its handles', asy
   await expect(handle('se')).toBeVisible()
 })
 
+test('image toolbar: above the selected image, sizes, keyboard, delete', async ({ page }) => {
+  const { editor, img, handle } = await openWithImage(page, { width: 200, height: 150 })
+  const bar = page.getByRole('toolbar', { name: 'Image options' })
+  await expect(bar).toBeVisible()
+  const barBox = await bar.boundingBox()
+  const imgBox = await img.boundingBox()
+  expect((barBox?.y ?? 0) + (barBox?.height ?? 0)).toBeLessThanOrEqual(imgBox?.y ?? 0)
+  await expect(bar.getByRole('button', { name: '50%' })).toHaveAttribute('aria-pressed', 'true')
+
+  await bar.getByRole('button', { name: '25%' }).click()
+  expect(await imageAttrs(page)).toMatchObject({ width: 100, height: 75 })
+  await expect(bar.getByRole('button', { name: '25%' })).toHaveAttribute('aria-pressed', 'true')
+  await expect(editor).toBeFocused()
+
+  // Hidden while a handle is dragged, back on release.
+  await dragBy(page, handle('se'), 100, 0, false)
+  await expect(bar).toBeHidden()
+  await page.mouse.up()
+  await expect(bar).toBeVisible()
+  expect(await imageAttrs(page)).toMatchObject({ width: 200, height: 150 })
+
+  // Keyboard: Alt+F10 moves in, arrows move, Escape goes back with the image selected.
+  await page.keyboard.press('Alt+F10')
+  await expect(bar.getByRole('button', { name: 'Edit image…' })).toBeFocused()
+  await page.keyboard.press('ArrowRight')
+  await expect(bar.getByRole('button', { name: 'Original size' })).toBeFocused()
+  await page.keyboard.press('Enter')
+  expect(await imageAttrs(page)).toMatchObject({ width: 400, height: 300 })
+  await page.keyboard.press('Escape')
+  await expect(editor).toBeFocused()
+  await expect(bar).toBeHidden()
+
+  await img.click()
+  await bar.getByRole('button', { name: 'Delete image' }).click()
+  expect((await json(page)).content.some((node) => node.type === 'image')).toBe(false)
+  await expect(bar).toBeHidden()
+  await expect(editor).toBeFocused()
+})
+
 test('image: sizes from the toolbar menu, by keyboard', async ({ page }) => {
   await openWithImage(page, {})
   const trigger = page

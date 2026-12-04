@@ -106,6 +106,8 @@ export interface Messages {
   imageOriginalSize: string
   /** Image menu item that sizes the image to a part of its natural size. `{percent}` is the number, such as 50. */
   imageScale: string
+  /** Button in the image toolbar that removes the selected image. */
+  imageDelete: string
   /** `{name}` is replaced with the file name. */
   uploadType: string
   /** Error when a file is too large. `{name}` is replaced with the file name. */
@@ -193,6 +195,7 @@ export const en: Messages = {
   imageOptions: 'Image options',
   imageOriginalSize: 'Original size',
   imageScale: '{percent}%',
+  imageDelete: 'Delete image',
   uploadType: '“{name}”: this file type is not allowed',
   uploadSize: '“{name}” is too large',
   uploadFailed: '“{name}” could not be uploaded',

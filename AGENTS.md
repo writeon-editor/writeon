@@ -115,7 +115,8 @@ Vue + PrimeVue/Quill HTML) before release.
 Next, **1.1** (agreed, each additive; design format and security first, then code):
 
 1. Done: kit toolbar font, colour and alignment menus; image resize (`imageResize()` handle,
-   `resizeImage()` sizes in the kit's Image menu; `width`/`height` already meant the display size).
+   `resizeImage()` sizes in the kit's Image menu and image toolbar; `width`/`height` already meant
+   the display size).
 2. Highlight (background colour) mark from a palette, like `textColor()`.
 3. Video node (YouTube/Vimeo; allowlist, `validate()`, PHP sanitizer, CSP), not a generic iframe.
 4. Moving from Quill: an adapter for Quill HTML (lists in `<ol>` with `data-list`,

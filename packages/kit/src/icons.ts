@@ -33,6 +33,8 @@ export type IconName =
   | 'alignJustify'
   | 'textColor'
   | 'fontFamily'
+  | 'pencil'
+  | 'trash'
 
 /** Built-in icons (Lucide): the inner SVG markup of each 24×24 stroke icon, by name. */
 export const icons: Readonly<Record<IconName, string>> = {
@@ -79,4 +81,8 @@ export const icons: Readonly<Record<IconName, string>> = {
   textColor: '<path d="M4 20h16"/><path d="m6 16 6-12 6 12"/><path d="M8 12h8"/>',
   fontFamily:
     '<path d="M12 4v16"/><path d="M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2"/><path d="M9 20h6"/>',
+  pencil:
+    '<path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/>',
+  trash:
+    '<path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
 }

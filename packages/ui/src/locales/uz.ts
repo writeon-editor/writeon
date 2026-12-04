@@ -62,6 +62,7 @@ const uz: Messages = {
   imageOptions: 'Rasm sozlamalari',
   imageOriginalSize: 'Asl o‘lcham',
   imageScale: '{percent}%',
+  imageDelete: 'Rasmni o‘chirish',
   uploadType: '“{name}”: bu turdagi faylga ruxsat yo‘q',
   uploadSize: '“{name}” juda katta',
   uploadFailed: '“{name}” yuklanmadi',

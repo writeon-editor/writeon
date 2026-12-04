@@ -155,3 +155,77 @@ describe('createBubbleMenu', () => {
     expect(bubble.reference.contextElement).toBe(editor.pm.view?.dom)
   })
 })
+
+describe('createBubbleMenu({ node })', () => {
+  const image: NodeJSON = {
+    type: 'image',
+    attrs: { src: '/a.png', alt: 'A cat', title: null, width: 200, height: 150 },
+  }
+  const selectNode = (editor: Editor, pos: number): void => {
+    const view = editor.pm.view
+    if (!view) throw new Error('not mounted')
+    view.dispatch(view.state.tr.setSelection(NodeSelection.create(view.state.doc, pos)))
+  }
+
+  it('opens for a selected node of that type, not for text', async () => {
+    const { editor, bubble } = setup(docOf(p('hello'), image, p('after')), { node: 'image' })
+    editor.focus()
+    select(editor, 1, 4)
+    await settle()
+    expect(isOpen(bubble)).toBe(false)
+    selectNode(editor, 7)
+    await settle()
+    expect(isOpen(bubble)).toBe(true)
+    select(editor, 10, 10)
+    await settle()
+    expect(isOpen(bubble)).toBe(false)
+  })
+
+  it('is placed at the node', async () => {
+    const { editor, bubble } = setup(docOf(p('hello'), image), { node: 'image' })
+    editor.focus()
+    selectNode(editor, 7)
+    await settle()
+    const dom = editor.pm.view?.nodeDOM(7) as HTMLElement
+    dom.getBoundingClientRect = () =>
+      ({
+        x: 10,
+        y: 20,
+        top: 20,
+        left: 10,
+        right: 210,
+        bottom: 170,
+        width: 200,
+        height: 150,
+      }) as DOMRect
+    expect(bubble.reference.getBoundingClientRect()).toMatchObject({
+      top: 20,
+      left: 10,
+      width: 200,
+    })
+  })
+
+  it('shows again when the node is pressed after Escape', async () => {
+    const { editor, bubble } = setup(docOf(p('hello'), image), { node: 'image' })
+    editor.focus()
+    selectNode(editor, 7)
+    await settle()
+    bubble.dismiss()
+    await settle()
+    expect(isOpen(bubble)).toBe(false)
+    const dom = editor.pm.view?.nodeDOM(7) as HTMLElement
+    dom.dispatchEvent(new Event('pointerdown', { bubbles: true }))
+    document.dispatchEvent(new Event('pointerup', { bubbles: true }))
+    await settle()
+    expect(isOpen(bubble)).toBe(true)
+  })
+
+  it('stays closed while read-only', async () => {
+    const { editor, bubble } = setup(docOf(p('hello'), image), { node: 'image' })
+    editor.focus()
+    selectNode(editor, 7)
+    editor.setEditable(false)
+    await settle()
+    expect(isOpen(bubble)).toBe(false)
+  })
+})

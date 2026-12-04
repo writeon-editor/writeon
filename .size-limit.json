@@ -195,7 +195,7 @@
     "path": "packages/kit/dist/advanced.js",
     "import": "{ mountAdvanced }",
     "ignore": ["@writeon/core", "@writeon/core/commands", "@writeon/ui", "@writeon/advanced"],
-    "limit": "12 KB",
+    "limit": "13 KB",
     "gzip": true
   },
   {

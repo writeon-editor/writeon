@@ -21,13 +21,20 @@ Nothing to add: `<Advanced>` / `mountAdvanced()` turns on the handles, and the t
 
 The button's accessible name says the current size ("Image options: 50%"). With no image selected, the button adds one, as before.
 
+**The image toolbar.** A small toolbar also appears above the selected image (below it when there is no room above): **Edit image…** (pencil), **Original size**, **75%**, **50%**, **25%** (the current one pressed) and **Delete image** (bin).
+
+- It hides while you drag a handle and comes back on release, placed at the new size.
+- **Keyboard:** `Alt-F10` moves focus into it, arrow keys move between buttons, `Escape` goes back to the editor with the image still selected. Screen readers hear a toolbar named "Image options".
+- It shows on touch screens too (the text bubble does not: phones have their own menu for selected text).
+- `imageToolbar: false` leaves it out.
+
 To keep the menu but turn the handles off (for example, sizes chosen only from your presets), pass `imageResize: false`:
 
 ```tsx
 <Advanced editor={editor} imageResize={false} />
 ```
 
-The texts are in `Messages` (`imageOptions`, `imageOriginalSize`, `imageScale` with `{percent}`), translated in `uz` and `ru`.
+The texts are in `Messages` (`imageOptions`, `imageOriginalSize`, `imageScale` with `{percent}`, `imageDelete`), translated in `uz` and `ru`.
 
 ## Dragging the handles
 
@@ -58,6 +65,8 @@ A menu with the same keyboard support and ARIA as the kit's:
 <<< @/snippets/ImageSizeMenu.vue [Vue]
 
 :::
+
+A toolbar next to the image, like the kit's, is a bubble for the image node: `createBubbleMenu(editor, { node: 'image' })` (`useBubbleMenu(editor, { node: 'image' })` in React and Vue). It opens while an image is selected, its `reference` is the image's box for your positioning code, and it has the same `Alt-F10` and `Escape` handling as the text bubble. Put a `createToolbar()` with `resizeImage()` items inside it.
 
 ### Styling the handles
 

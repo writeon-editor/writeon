@@ -255,9 +255,12 @@ describe('mountAdvanced', () => {
     touchScreen()
     const { editor, root } = setup()
     await adv(root, editor).ready
-    expect(root.querySelector('.writeon-bubble')).toBeNull()
+    const textBubble = '.writeon-bubble:not(.writeon-image-bar)'
+    expect(root.querySelector(textBubble)).toBeNull()
+    // The image toolbar stays: an image has no native menu to compete with.
+    expect(root.querySelector('.writeon-image-bar')).not.toBeNull()
     await adv(root, editor, { bubble: true }).ready
-    expect(root.querySelector('.writeon-bubble')).not.toBeNull()
+    expect(root.querySelector(textBubble)).not.toBeNull()
   })
 })
 
@@ -452,6 +455,45 @@ describe('image menu', () => {
     expect(trigger(host).getAttribute('aria-haspopup')).toBe('menu') // upload or address
     await select(editor)
     expect(trigger(host).getAttribute('aria-label')).toBe('Image options: 50%')
+  })
+
+  it('shows a toolbar next to the selected image: edit, sizes, delete', async () => {
+    const { editor, root } = await withImage()
+    const bar = root.querySelector('.writeon-image-bar') as HTMLElement
+    editor.pm.view?.dispatch(
+      editor.pm.state.tr.setSelection(TextSelection.create(editor.pm.state.doc, 1)),
+    )
+    await tick()
+    expect(bar.hidden).toBe(true) // text selected, not the image
+    await select(editor)
+    expect(bar.hidden).toBe(false)
+    const toolbar = bar.querySelector('[role=toolbar]') as HTMLElement
+    expect(toolbar.getAttribute('aria-label')).toBe('Image options')
+    const buttons = Array.from(bar.querySelectorAll<HTMLButtonElement>('button'))
+    expect(
+      buttons.map((b) => [b.getAttribute('aria-label'), b.getAttribute('aria-pressed')]),
+    ).toEqual([
+      ['Edit image…', null],
+      ['Original size', 'false'],
+      ['75%', 'false'],
+      ['50%', 'true'],
+      ['25%', 'false'],
+      ['Delete image', null],
+    ])
+    buttons[2]?.click()
+    await tick()
+    expect(imageAttrs(editor)).toMatchObject({ width: 600, height: 450 })
+    expect(buttons[2]?.getAttribute('aria-pressed')).toBe('true')
+    buttons[5]?.click()
+    await tick()
+    expect(JSON.stringify(editor.getJSON())).not.toContain('"image"')
+    expect(bar.hidden).toBe(true)
+  })
+
+  it('leaves the image toolbar out with imageToolbar: false', async () => {
+    const { editor, root } = await withImage({ imageToolbar: false })
+    await select(editor)
+    expect(root.querySelector('.writeon-image-bar')).toBeNull()
   })
 
   it('turns on the resize handle unless imageResize is false', async () => {
