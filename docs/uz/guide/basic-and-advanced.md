@@ -1,5 +1,5 @@
 ---
-source: b2e5deeb
+source: 94203eef
 ---
 
 # Oddiy va kengaytirilgan
@@ -36,6 +36,7 @@ createEditor({ extensions: [...basic(), advancedSchema(), ...advanced()], label:
 | Rasmlar            | `insertImage()`, `updateImage()`, `uploadImages()`, `resizeImage()` | drop, paste va progress uchun `imageUpload()`; o'lcham tutqichlari uchun `imageResize()` ([Rasm o'lchami](../recipes/image-size)) |
 | Jadvallar          | `insertTable()`, `addRowAfter()`, `mergeCells()`…  | Sukut bo'yicha sarlavha qatori bor; Tab kataklar orasida yuradi |
 | Mention'lar        | `insertMention({ id, label })`                     | Taklif menyusi bilan birga ishlating                    |
+| Videolar           | `insertVideo()`, `insertVideoFromUrl()`, `updateVideo()` | `@writeon/advanced/video`'dan `video()`: YouTube, Vimeo va o'z provayderlaringiz ([Video](../recipes/video)) |
 
 ## Shrift, rang va tekislash
 

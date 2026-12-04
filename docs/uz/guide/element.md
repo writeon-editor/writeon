@@ -1,5 +1,5 @@
 ---
-source: d53d481f
+source: 0a9dd9b8
 ---
 
 # Web komponent
@@ -115,7 +115,7 @@ PHP'da, [symfony/html-sanitizer](https://symfony.com/doc/current/html_sanitizer.
 
 <<< @/snippets/l10n/uz/sanitizer.php
 
-Maydonni saqlashdan oldin `writeon_sanitizer()->sanitize($request->input('body'))`'ni chaqiring.
+Maydonni saqlashdan oldin `writeon_sanitizer()->sanitize($request->input('body'))`'ni chaqiring. `writeon_sanitizer_config()` sozlamani qaytaradi, uni kengaytirish mumkin: [Video](../recipes/video#php-sanitizer) YouTube va Vimeo pleyerlarini shu yo'l bilan qo'shadi.
 
 Bu sozlama muharrir chiqishiga va keng tarqalgan hujumlarga qarshi testdan o'tkazilgan.
 

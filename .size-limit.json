@@ -164,6 +164,24 @@
     "gzip": true
   },
   {
+    "name": "@writeon/advanced/video (video blocks, YouTube and Vimeo)",
+    "path": "packages/advanced/dist/video.js",
+    "import": "*",
+    "ignore": [
+      "@writeon/core",
+      "@writeon/core/extension",
+      "prosemirror-model",
+      "prosemirror-state",
+      "prosemirror-view",
+      "prosemirror-history",
+      "prosemirror-commands",
+      "prosemirror-inputrules",
+      "prosemirror-schema-list"
+    ],
+    "limit": "4.5 KB",
+    "gzip": true
+  },
+  {
     "name": "@writeon/advanced (loaded on demand)",
     "path": "packages/advanced/dist/index.js",
     "import": "*",

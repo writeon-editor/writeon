@@ -44,6 +44,11 @@
       "types": "./dist/embed.d.ts",
       "import": "./dist/embed.js"
     },
+    "./video": {
+      "@writeon/source": "./src/video.ts",
+      "types": "./dist/video.d.ts",
+      "import": "./dist/video.js"
+    },
     "./package.json": "./package.json"
   },
   "files": [
@@ -62,6 +67,7 @@
     "@writeon/markdown": "workspace:^",
     "@writeon/server": "workspace:^",
     "prosemirror-commands": "^1.7.2",
+    "prosemirror-history": "^1.5.2",
     "prosemirror-inputrules": "^1.7.0",
     "prosemirror-keymap": "^1.2.3",
     "prosemirror-model": "^1.25.13",
@@ -73,6 +79,7 @@
   "peerDependencies": {
     "@writeon/core": "workspace:^",
     "prosemirror-commands": "^1.7.2",
+    "prosemirror-history": "^1.5.2",
     "prosemirror-inputrules": "^1.7.0",
     "prosemirror-keymap": "^1.2.3",
     "prosemirror-model": "^1.25.13",
@@ -100,6 +107,10 @@
       "./embed": {
         "types": "./dist/embed.d.ts",
         "import": "./dist/embed.js"
+      },
+      "./video": {
+        "types": "./dist/video.d.ts",
+        "import": "./dist/video.js"
       },
       "./package.json": "./package.json"
     }

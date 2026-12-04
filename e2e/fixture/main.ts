@@ -11,6 +11,7 @@ import {
   textColor,
 } from '@writeon/advanced/formatting'
 import { advancedSchema } from '@writeon/advanced/schema'
+import { video } from '@writeon/advanced/video'
 import { createEditor, type DocJSON, type Editor } from '@writeon/core'
 import { basic } from '@writeon/core/presets'
 import { officePaste } from '@writeon/html'
@@ -49,6 +50,7 @@ const editor: Editor = createEditor({
     textColor({ colors: [{ id: 'brand', label: 'Red', value: '#C00414' }] }),
     highlight(),
     textAlign(),
+    video(),
     officePaste(),
     markdownPaste(),
   ],

@@ -456,6 +456,24 @@
 .writeon-content :where(img.ProseMirror-selectednode, .ProseMirror-selectednode > img) {
   outline: 2px solid var(--writeon-color-accent);
 }
+/* video(): the player fills the width at 16:9; a selected video is outlined. */
+.writeon-content :where(.writeon-video) {
+  margin: 1em 0;
+}
+.writeon-content :where(.writeon-video > iframe, .writeon-video > video) {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: var(--writeon-radius);
+  background: #000;
+}
+.writeon-content :where(.writeon-video.ProseMirror-selectednode) {
+  outline: 2px solid var(--writeon-color-accent);
+  outline-offset: 2px;
+  border-radius: var(--writeon-radius);
+}
 /* imageResize(): handles at the corners and sides, shown while the image is selected. */
 .writeon-content :where(.writeon-image) {
   position: relative;

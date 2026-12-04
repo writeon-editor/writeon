@@ -115,7 +115,7 @@ In PHP, with [symfony/html-sanitizer](https://symfony.com/doc/current/html_sanit
 
 <<< @/snippets/sanitizer.php
 
-Call `writeon_sanitizer()->sanitize($request->input('body'))` before you store the field.
+Call `writeon_sanitizer()->sanitize($request->input('body'))` before you store the field. `writeon_sanitizer_config()` returns the configuration, to extend it: [Videos](../recipes/video#php-sanitizer) adds YouTube and Vimeo players this way.
 
 This configuration is tested against the editor's output and against common attacks.
 

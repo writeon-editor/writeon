@@ -6,6 +6,7 @@ export default defineConfig({
     schema: 'src/schema.ts',
     formatting: 'src/formatting.ts',
     embed: 'src/embed.ts',
+    video: 'src/video.ts',
   },
   format: 'esm',
   platform: 'neutral',

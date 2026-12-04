@@ -537,6 +537,9 @@ importers:
       prosemirror-commands:
         specifier: ^1.7.2
         version: 1.7.2
+      prosemirror-history:
+        specifier: ^1.5.2
+        version: 1.5.2
       prosemirror-inputrules:
         specifier: ^1.7.0
         version: 1.7.0
