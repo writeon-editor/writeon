@@ -2,7 +2,7 @@
 
 // @writeon/kit
 
-type IconName = "undo" | "redo" | "bold" | "italic" | "underline" | "strike" | "code" | "bulletList" | "orderedList" | "blockquote" | "clearFormatting" | "link" | "unlink" | "chevronDown" | "check" | "image" | "table" | "taskList" | "codeBlock" | "heading1" | "heading2" | "heading3" | "paragraph" | "upload" | "alignLeft" | "alignCenter" | "alignRight" | "alignJustify" | "textColor" | "fontFamily" | "pencil" | "trash";
+type IconName = "undo" | "redo" | "bold" | "italic" | "underline" | "strike" | "code" | "bulletList" | "orderedList" | "blockquote" | "clearFormatting" | "link" | "unlink" | "chevronDown" | "check" | "image" | "table" | "taskList" | "codeBlock" | "heading1" | "heading2" | "heading3" | "paragraph" | "upload" | "alignLeft" | "alignCenter" | "alignRight" | "alignJustify" | "textColor" | "highlight" | "fontFamily" | "pencil" | "trash";
 
 const icons: Readonly<Record<IconName, string>>
 

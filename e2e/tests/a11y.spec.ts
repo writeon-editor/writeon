@@ -71,6 +71,35 @@ test('text colour menu open', async ({ page }) => {
   await audit(page)
 })
 
+test('highlight menu open', async ({ page }) => {
+  await open(page, sample)
+  await selectText(page, 'words')
+  await page.getByRole('button', { name: /^Highlight/ }).click()
+  await expect(page.getByRole('menu', { name: 'Highlight' })).toBeVisible()
+  await audit(page)
+})
+
+for (const theme of ['light', 'dark']) {
+  test(`highlighted text in every colour (${theme})`, async ({ page }) => {
+    const colors = ['yellow', 'green', 'blue', 'pink']
+    const highlighted = doc({
+      type: 'paragraph',
+      content: colors.map((color) => ({
+        type: 'text',
+        text: `${color} `,
+        marks: [{ type: 'highlight', attrs: { color } }],
+      })),
+    })
+    await open(page, highlighted)
+    if (theme === 'dark') {
+      await page.goto(`/?theme=dark&doc=${encodeURIComponent(JSON.stringify(highlighted))}`)
+      await page.waitForFunction(() => window.writeon !== undefined)
+    }
+    await expect(page.locator('.ProseMirror mark')).toHaveCount(4)
+    await audit(page)
+  })
+}
+
 test('link form open', async ({ page }) => {
   await open(page, sample)
   await selectText(page, 'words')

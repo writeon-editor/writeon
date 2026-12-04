@@ -34,11 +34,15 @@ import {
 } from '@writeon/advanced'
 import {
   activeFontFamily,
+  activeHighlight,
   activeTextAlign,
   activeTextColor,
+  type ColorOption,
   canAlignText,
   fontFamilies,
+  highlightColors,
   setFontFamily,
+  setHighlight,
   setTextAlign,
   setTextColor,
   type TextAlignment,
@@ -115,9 +119,9 @@ export interface KitAdvancedOptions {
   /** Add image, table, task list and code block buttons to the kit toolbar. Default true. */
   toolbar?: boolean
   /**
-   * Add font, text colour and alignment menus to the kit toolbar, each when its
-   * extension (`fontFamily()`, `textColor()`, `textAlign()`) is in the editor.
-   * Default true.
+   * Add font, text colour, highlight and alignment menus to the kit toolbar,
+   * each when its extension (`fontFamily()`, `textColor()`, `highlight()`,
+   * `textAlign()`) is in the editor. Default true.
    */
   formatting?: boolean
   /**
@@ -606,9 +610,20 @@ export function mountAdvanced(
             )
           }
 
-          const colors = textColors(editor)
-          if (colors.length > 0) {
-            const swatchOf = new Map(colors.map((c) => [`color-${c.id}`, c.value]))
+          // A colour menu: "default" first, then each colour with its swatch. The
+          // button shows the colour at the selection through --writeon-swatch.
+          const colorMenu = (
+            id: 'textColor' | 'highlight',
+            label: string,
+            none: string,
+            colors: readonly ColorOption[],
+            set: (color: string | null) => Command,
+            active: (e: Editor) => string | null,
+          ): void => {
+            if (colors.length === 0) return
+            // Item ids as in 1.0 for the text colour: color-default, color-<id>.
+            const prefix = id === 'textColor' ? 'color' : id
+            const swatchOf = new Map(colors.map((c) => [`${prefix}-${c.id}`, c.value]))
             const swatch = (value: string | undefined): HTMLElement => {
               const span = el(host.doc, 'span', 'writeon-swatch')
               span.setAttribute('aria-hidden', 'true')
@@ -618,36 +633,53 @@ export function mountAdvanced(
               return span
             }
             const color = menu(
-              'textColor',
-              m.textColor,
+              id,
+              label,
               [
                 {
-                  id: 'color-default',
-                  label: m.defaultColor,
-                  command: () => setTextColor(null),
-                  isActive: (e) => activeTextColor(e) === null,
+                  id: `${prefix}-default`,
+                  label: none,
+                  command: () => set(null),
+                  isActive: (e) => active(e) === null,
                 },
                 ...colors.map(
                   (c): MenuItem => ({
-                    id: `color-${c.id}`,
+                    id: `${prefix}-${c.id}`,
                     label: c.label,
-                    command: () => setTextColor(c.id),
-                    isActive: (e) => activeTextColor(e) === c.id,
+                    command: () => set(c.id),
+                    isActive: (e) => active(e) === c.id,
                   }),
                 ),
               ],
               (entry) => swatch(swatchOf.get(entry.id)),
             )
-            color.view.trigger.classList.add('writeon-color-trigger')
+            color.view.trigger.classList.add(
+              id === 'textColor' ? 'writeon-color-trigger' : 'writeon-highlight-trigger',
+            )
             renders.push(() => {
-              const active = activeTextColor(editor)
-              const value = colors.find((c) => c.id === active)?.value
-              // The bar under the letter shows the colour at the selection.
+              const current = active(editor)
+              const value = colors.find((c) => c.id === current)?.value
               if (value) color.view.trigger.style.setProperty('--writeon-swatch', value)
               else color.view.trigger.style.removeProperty('--writeon-swatch')
-              color.view.render(withToolbar('textColor', color.controller.getTriggerProps()))
+              color.view.render(withToolbar(id, color.controller.getTriggerProps()))
             })
           }
+          colorMenu(
+            'textColor',
+            m.textColor,
+            m.defaultColor,
+            textColors(editor),
+            setTextColor,
+            activeTextColor,
+          )
+          colorMenu(
+            'highlight',
+            m.highlight,
+            m.defaultHighlight,
+            highlightColors(editor),
+            setHighlight,
+            activeHighlight,
+          )
 
           if (canAlignText(editor)) {
             const ALIGN: Record<TextAlignment, { icon: IconName; label: string }> = {

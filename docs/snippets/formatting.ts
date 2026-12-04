@@ -1,6 +1,8 @@
 import {
   fontFamily,
+  highlight,
   setFontFamily,
+  setHighlight,
   setTextAlign,
   setTextColor,
   textAlign,
@@ -24,6 +26,8 @@ export const extensions = [
       { id: 'muted', label: 'Gray', value: '#475467' },
     ],
   }),
+  // Yellow, green, blue and pink; or highlight({ colors }) with your own.
+  highlight(),
   textAlign(),
 ]
 
@@ -32,9 +36,10 @@ const editor = createEditor({ extensions, label: 'Post' })
 // On the selection, or on what is typed next.
 editor.run(setFontFamily('serif'))
 editor.run(setTextColor('brand'))
+editor.run(setHighlight('yellow'))
 
 // On the selected paragraphs and headings.
 editor.run(setTextAlign('center'))
 
-// null removes the font or the colour.
+// null removes the font, the colour or the highlight.
 editor.run(setFontFamily(null))

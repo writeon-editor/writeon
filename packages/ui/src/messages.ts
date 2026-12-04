@@ -128,6 +128,10 @@ export interface Messages {
   textColor: string
   /** The menu choice that removes the colour. */
   defaultColor: string
+  /** Highlight (background colour) menu. */
+  highlight: string
+  /** The menu choice that removes the highlight. */
+  defaultHighlight: string
   /** Align left button. */
   alignLeft: string
   /** Center button. */
@@ -206,6 +210,8 @@ export const en: Messages = {
   defaultFont: 'Default font',
   textColor: 'Text color',
   defaultColor: 'Default color',
+  highlight: 'Highlight',
+  defaultHighlight: 'No highlight',
   alignLeft: 'Align left',
   alignCenter: 'Center',
   alignRight: 'Align right',

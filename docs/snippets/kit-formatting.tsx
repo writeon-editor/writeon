@@ -1,5 +1,6 @@
 import {
   fontFamily,
+  highlight,
   textAlign,
   textColor,
 } from '@writeon/advanced/formatting'
@@ -29,6 +30,13 @@ const extensions = [
       { id: 'success', label: 'Yashil', value: '#067647' },
     ],
   }),
+  // The default palette's labels are in English: name them in your language.
+  highlight({
+    colors: [
+      { id: 'yellow', label: 'Sariq', value: '#FEF08A' },
+      { id: 'green', label: 'Yashil', value: '#BBF7D0' },
+    ],
+  }),
   textAlign(),
 ]
 
@@ -39,7 +47,7 @@ export function ArticleEditor() {
     <div className="writeon-root">
       <Toolbar editor={editor} messages={uz} />
       <EditorContent editor={editor} className="writeon-content" />
-      {/* Adds the font, colour and alignment menus to the toolbar above. */}
+      {/* Adds the font, colour, highlight and alignment menus to the toolbar above. */}
       <Advanced editor={editor} messages={uz} />
     </div>
   )

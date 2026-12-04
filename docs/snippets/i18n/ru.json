@@ -37,7 +37,6 @@
   "The values your design allows. Documents store only the ids.": "Значения, которые разрешает ваш дизайн. В документах хранятся только id.",
   "On the selection, or on what is typed next.": "К выделению или к тексту, который будет набран дальше.",
   "On the selected paragraphs and headings.": "К выделенным абзацам и заголовкам.",
-  "null removes the font or the colour.": "null убирает шрифт или цвет.",
   "The blocks your front end knows how to render.": "Блоки, которые умеет рисовать ваш фронтенд.",
   "Fails (returns false) while a required field is missing.": "Не сработает (вернёт false), пока не заполнено обязательное поле.",
   "With the block selected: change its settings.": "Когда блок выделен: изменить его настройки.",
@@ -61,9 +60,12 @@
   "Re-renders when the colour at the selection changes.": "Перерисовывается, когда меняется цвет в выделении.",
   "Each extension you add gets its menu in the toolbar. Leave one out, and its menu is not there.": "Каждый добавленный extension получает своё меню в тулбаре. Не добавите — меню не будет.",
   "Labels are read out by screen readers: use words, not hex codes.": "Названия зачитывают скринридеры: используйте слова, а не hex-коды.",
-  "Adds the font, colour and alignment menus to the toolbar above.": "Добавляет меню шрифта, цвета и выравнивания в тулбар выше.",
   "The checked choice is the current size; none after a free drag.": "Отмечен текущий размер; после свободного перетаскивания — ни один.",
   "Shown while an image is selected (and loaded: its natural size is known).": "Показывается, пока изображение выбрано (и загружено: его исходный размер известен).",
   "Sizes for keyboard users: a part of the image's natural size. false while no image is selected or the image is still loading.": "Размеры для пользователей клавиатуры: доля исходного размера изображения. false, пока изображение не выбрано или ещё загружается.",
-  "Handles at the corners and sides of the selected image. Drag one to resize; the proportions are kept.": "Ручки в углах и по бокам выбранного изображения. Потяните любую, чтобы изменить размер; пропорции сохраняются."
+  "Handles at the corners and sides of the selected image. Drag one to resize; the proportions are kept.": "Ручки в углах и по бокам выбранного изображения. Потяните любую, чтобы изменить размер; пропорции сохраняются.",
+  "null removes the font, the colour or the highlight.": "null убирает шрифт, цвет или выделение.",
+  "Yellow, green, blue and pink; or highlight({ colors }) with your own.": "Жёлтый, зелёный, синий и розовый; или highlight({ colors }) со своими.",
+  "The default palette's labels are in English: name them in your language.": "Названия стандартных цветов на английском: назовите их на своём языке.",
+  "Adds the font, colour, highlight and alignment menus to the toolbar above.": "Добавляет меню шрифта, цвета, выделения и выравнивания в тулбар выше."
 }

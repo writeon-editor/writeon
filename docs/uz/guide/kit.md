@@ -1,5 +1,5 @@
 ---
-source: 96b86aea
+source: 77c69b48
 ---
 
 # Standart kit
@@ -24,7 +24,7 @@ source: 96b86aea
 - `<Toolbar>` / `mountToolbar()`: undo/redo, matn uslubi menyusi, mark'lar, ro'yxatlar, iqtibos, formatlashni tozalash, havola, maslahat oynalari (tooltip). Parametrlar: `messages`, `blockTypes`, `headingLevels`, `link`, `exclude`, `mobile`.
 - `<Advanced>` / `mountAdvanced()` uchun muharrirda `advancedSchema()` bo'lishi kerak. U kengaytirilgan xatti-harakatni yoqadi va quyidagilarni qo'shadi:
   - toolbar'ga rasm, jadval, vazifalar ro'yxati va kod bloki tugmalari;
-  - muharrirda tegishli extension'lar bo'lsa, shrift, matn rangi va tekislash menyulari ([pastga](#shrift-rang-va-tekislash-menyulari) qarang);
+  - muharrirda tegishli extension'lar bo'lsa, shrift, matn rangi, fon rangi va tekislash menyulari ([pastga](#shrift-rang-va-tekislash-menyulari) qarang);
   - rasm dialogi, `upload` berilsa esa qurilmadan, sudrab tashlash (drop) va joylashtirish (paste) orqali yuklash;
   - `/` buyruqlar menyusi (`slash`), `@` mention'lar (`mentions`) va belgilangan matn ustidagi bubble menyu (`bubble`).
 
@@ -38,6 +38,7 @@ Muharrirga [`@writeon/advanced/formatting`](./basic-and-advanced#shrift-rang-va-
 | --- | --- | --- |
 | Shrift | `fontFamily({ fonts })` | belgilangan joydagi shrift, accessible nomida ("Shrift: Serif") |
 | Matn rangi | `textColor({ colors })` | harf tagidagi chiziq, belgilangan joydagi rangda |
+| Fon rangi | `highlight()` | marker ikonkasi, belgilangan joydagi fon rangi ustida |
 | Tekislash | `textAlign()` | belgilangan joydagi tekislash ikonkasi |
 
 ::: code-group
@@ -50,7 +51,8 @@ Muharrirga [`@writeon/advanced/formatting`](./basic-and-advanced#shrift-rang-va-
 
 Foydalanuvchi nima oladi:
 
-- **Shrift va Matn rangi** belgilangan matnga yoki keyin yoziladiganiga qo'llanadi. Birinchi tanlov, "Standart shrift" / "Standart rang", uni olib tashlaydi. Har bir rang nomi yonida namunasi (swatch) bor.
+- **Shrift, Matn rangi va Fon rangi** belgilangan matnga yoki keyin yoziladiganiga qo'llanadi. Birinchi tanlov, "Standart shrift" / "Standart rang" / "Fonsiz", uni olib tashlaydi. Har bir rang nomi yonida namunasi (swatch) bor. `Mod-Shift-h` menyusiz birinchi fon rangini qo'yadi, yana bosilsa olib tashlaydi.
+- **Fon rangi nomlari:** `colors`'siz `highlight()`'da sariq, yashil, moviy va pushti bor, nomlari inglizcha. Tarjima qilingan kit bilan `colors`'ni o'z tilingizdagi nomlar bilan bering, yuqoridagi misoldagidek.
 - **Tekislash** belgilangan paragraf va sarlavhalarga qo'llanadi: chapga, markazga, o'ngga yoki ikki tomonga. `Mod-Shift-l`, `Mod-Shift-e`, `Mod-Shift-r` va `Mod-Shift-j` tez tugmalari menyusiz shuni qiladi.
 - **Belgilangan tanlov — joriy holat.** Aralash belgilashda (ikki xil rang) standart tanlov belgilanadi; rang tanlansa, hammasi shu rangga bo'yaladi.
 - **Klaviatura:** menyular toolbar'ning strelka bilan navigatsiyasiga kiradi. `Enter`, `Space` yoki `ArrowDown` menyuni belgilangan tanlovda ochadi, strelkalar yuradi, harf nomga sakraydi, `Enter` qo'llaydi, `Escape` tugmaga qaytib yopadi.

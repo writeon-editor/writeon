@@ -1,7 +1,7 @@
-import { fontFamily, textAlign, textColor } from '@writeon/advanced/formatting'
+import { fontFamily, highlight, textAlign, textColor } from '@writeon/advanced/formatting'
 
 /**
- * Font, text colour and alignment for the kit demo. With these in the editor,
+ * Font, text colour, highlight and alignment for the kit demo. With these in the editor,
  * <Advanced /> adds their menus to the toolbar; the palettes are what the
  * documents may contain.
  */
@@ -18,6 +18,14 @@ export const kitFormatting = [
       { id: 'blue', label: 'Ko‘k', value: '#1D4ED8' },
       { id: 'green', label: 'Yashil', value: '#15803D' },
       { id: 'gray', label: 'Kulrang', value: '#475467' },
+    ],
+  }),
+  highlight({
+    colors: [
+      { id: 'yellow', label: 'Sariq', value: '#FEF08A' },
+      { id: 'green', label: 'Yashil', value: '#BBF7D0' },
+      { id: 'blue', label: 'Moviy', value: '#BFDBFE' },
+      { id: 'pink', label: 'Pushti', value: '#FBCFE8' },
     ],
   }),
   textAlign(),

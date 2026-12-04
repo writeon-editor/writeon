@@ -1,5 +1,5 @@
 ---
-source: 335bb802
+source: b2e5deeb
 ---
 
 # Базовые и расширенные возможности
@@ -39,22 +39,24 @@ createEditor({ extensions: [...basic(), advancedSchema(), ...advanced()], label:
 
 ## Шрифт, цвет и выравнивание
 
-`@writeon/advanced/formatting` (около 2 КБ, загружается сразу, как и schema) добавляет три extension, которые настраиваются значениями, разрешёнными вашим дизайном:
+`@writeon/advanced/formatting` (около 3 КБ, загружается сразу, как и schema) добавляет четыре extension, которые настраиваются значениями, разрешёнными вашим дизайном:
 
 | Extension | Что хранится | В HTML |
 | --- | --- | --- |
 | `fontFamily({ fonts })` | mark `{ font: 'inter' }`, поэтому в одном абзаце могут быть разные шрифты | `<span data-font style="font-family: …">` |
 | `textColor({ colors })` | mark `{ color: 'brand' }` | `<span data-color style="color: …">` |
+| `highlight({ colors? })` | mark `{ color: 'yellow' }` (цвет фона) | `<mark data-highlight style="background-color: …">`; `Mod-Shift-h` |
 | `textAlign()` | `align` у абзацев и заголовков (`null` — по левому краю) | `style="text-align: …"`; `Mod-Shift-l/e/r/j` |
 
 <<< @/snippets/l10n/ru/formatting.ts
 
-- **Хранятся только id.** Ненастроенный id не подходит к schema, поэтому `validate()` его удаляет, а `toHTML()` пишет только `text-align`, `font-family` и `color` со строго проверенными значениями.
-- **Во вставленном тексте** сохраняются шрифт, если его `font-family` начинается с одного из ваших, цвет, если он в точности один из ваших, и выравнивание.
-- **Контраст:** при разработке `textColor()` предупреждает, если у цвета контраст ниже 4.5:1 на фоне (`background`, по умолчанию белый).
-- **В Markdown** нет шрифтов и цветов: `toMarkdown()` сохраняет текст без них.
+- **Хранятся только id.** Ненастроенный id не подходит к schema, поэтому `validate()` его удаляет, а `toHTML()` пишет только `text-align`, `font-family`, `color` и `background-color` со строго проверенными значениями.
+- **Во вставленном тексте** сохраняются шрифт, если его `font-family` начинается с одного из ваших, цвет или выделение, если они в точности ваши, и выравнивание. Простой `<mark>` (из Tiptap, Google Docs или с сайта) становится первым цветом выделения.
+- **Контраст:** при разработке `textColor()` предупреждает, если у цвета контраст ниже 4.5:1 на фоне (`background`, по умолчанию белый), а `highlight()` — если у текста (`foreground`, по умолчанию чёрный) контраст на выделении ниже 4.5:1.
+- **Выделенный текст читается и в тёмной теме:** браузеры рисуют `<mark>` чёрным текстом. Если CSS вашего сайта задаёт `mark { color: … }`, оставьте его тёмным на цветах выделения.
+- **В Markdown** нет шрифтов, цветов и выделения: `toMarkdown()` сохраняет текст без них.
 - **Стандартный kit показывает для них меню** в тулбаре: см. [Меню шрифта, цвета и выравнивания](./kit#меню-шрифта-цвета-и-выравнивания).
-- Для своих меню: `fontFamilies(editor)` и `textColors(editor)` перечисляют настроенные шрифты и цвета по порядку, `activeFontFamily(editor)` и `activeTextColor(editor)` дают текущий id, `activeTextAlign(editor)` — выравнивание, а `canAlignText(editor)` — есть ли `textAlign()`.
+- Для своих меню: `fontFamilies(editor)`, `textColors(editor)` и `highlightColors(editor)` перечисляют настроенные шрифты и цвета по порядку, `activeFontFamily(editor)`, `activeTextColor(editor)` и `activeHighlight(editor)` дают текущий id, `activeTextAlign(editor)` — выравнивание, а `canAlignText(editor)` — есть ли `textAlign()`.
 
 ### Адреса изображений
 

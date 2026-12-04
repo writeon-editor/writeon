@@ -73,6 +73,8 @@ const uz: Messages = {
   defaultFont: 'Standart shrift',
   textColor: 'Matn rangi',
   defaultColor: 'Standart rang',
+  highlight: 'Fon rangi',
+  defaultHighlight: 'Fonsiz',
   alignLeft: 'Chapga tekislash',
   alignCenter: 'Markazga',
   alignRight: 'O‘ngga tekislash',

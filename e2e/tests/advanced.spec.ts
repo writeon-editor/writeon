@@ -314,6 +314,37 @@ test('alignment menu: keyboard only, the button shows the alignment', async ({ p
   await expect(align).toHaveAccessibleName('Text alignment: Justify')
 })
 
+test('highlight menu: keyboard only, the button shows the highlight', async ({ page }) => {
+  await open(page, doc(paragraph('Some words to highlight.')))
+  await selectText(page, 'words')
+  const button = page.getByRole('button', { name: /^Highlight/ })
+  await expect(button).toHaveAccessibleName('Highlight: No highlight')
+  await button.focus()
+  await page.keyboard.press('Enter')
+  const menu = page.getByRole('menu', { name: 'Highlight' })
+  await expect(menu.getByRole('menuitemradio')).toHaveText([
+    'No highlight',
+    'Yellow',
+    'Green',
+    'Blue',
+    'Pink',
+  ])
+  await expect(menu.locator(':focus')).toHaveText('No highlight')
+  await page.keyboard.press('ArrowDown')
+  await page.keyboard.press('ArrowDown')
+  await page.keyboard.press('Enter')
+  await expect(menu).toBeHidden()
+  await expect(page.locator('.ProseMirror mark[data-highlight="green"]')).toHaveText('words')
+  await expect(button).toHaveAccessibleName('Highlight: Green')
+  // The icon sits on the highlight at the selection.
+  await expect(button.locator('svg')).toHaveCSS('background-color', 'rgb(187, 247, 208)')
+
+  await button.click()
+  await menu.getByRole('menuitemradio', { name: 'No highlight' }).click()
+  await expect(page.locator('.ProseMirror mark')).toHaveCount(0)
+  await expect(button).toHaveAccessibleName('Highlight: No highlight')
+})
+
 test('text colour menu: palette with swatches, then back to default', async ({ page }) => {
   await open(page, doc(paragraph('Some words in colour.')))
   await selectText(page, 'words')

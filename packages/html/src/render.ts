@@ -24,14 +24,16 @@ const URL_ATTRS = new Set(['href', 'src', 'action', 'formaction', 'poster', 'cit
 const BLOCKED_ATTRS = new Set(['srcdoc', 'srcset'])
 
 /**
- * The only CSS a document can carry: alignment, a font family and a colour,
- * each with a strict value pattern. Extensions such as `textAlign()`,
- * `fontFamily()` and `textColor()` render these; anything else is dropped.
+ * The only CSS a document can carry: alignment, a font family, a colour and a
+ * background colour, each with a strict value pattern. Extensions such as
+ * `textAlign()`, `fontFamily()`, `textColor()` and `highlight()` render these;
+ * anything else is dropped.
  */
 const SAFE_STYLES: Readonly<Record<string, RegExp>> = {
   'text-align': /^(left|center|right|justify)$/,
   'font-family': /^[\w\s,'"-]{1,200}$/,
   color: /^(#[0-9a-f]{3,8}|var\(--[\w-]{1,64}\))$/i,
+  'background-color': /^(#[0-9a-f]{3,8}|var\(--[\w-]{1,64}\))$/i,
 }
 
 function safeStyle(style: string): string {
@@ -50,8 +52,8 @@ function safeStyle(style: string): string {
  * Render a document to an HTML string without a DOM, in the browser, in Node
  * or during SSR. Safe by construction: only tags produced by the schema are
  * emitted, all text and attribute values are escaped, event handlers are
- * never written, `style` keeps only alignment, font family and colour
- * declarations with strict values, and URLs are checked again. A
+ * never written, `style` keeps only alignment, font family, colour and
+ * background colour declarations with strict values, and URLs are checked again. A
  * document that does not fit the schema throws; on a server, run untrusted
  * input through `validate()` from `@writeon/server` first.
  *
