@@ -22,6 +22,7 @@ interface KitAdvancedOptions {
     bubble?: boolean;
     toolbar?: boolean;
     formatting?: boolean;
+    imageResize?: boolean;
     idPrefix?: string;
 }
 
@@ -65,6 +66,7 @@ interface KitAdvancedOptions {
     bubble?: boolean;
     toolbar?: boolean;
     formatting?: boolean;
+    imageResize?: boolean;
     idPrefix?: string;
 }
 

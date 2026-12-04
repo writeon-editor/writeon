@@ -234,6 +234,9 @@ interface Messages {
     imageUpload: string;
     imageFromUrl: string;
     imageUploading: string;
+    imageOptions: string;
+    imageOriginalSize: string;
+    imageScale: string;
     uploadType: string;
     uploadSize: string;
     uploadFailed: string;

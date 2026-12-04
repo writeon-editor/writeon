@@ -1,5 +1,5 @@
 ---
-source: bbc4bd69
+source: 567f65ad
 ---
 
 # Standart kit
@@ -63,6 +63,10 @@ Extension'larni qoldirib, menyularni chiqarmaslik uchun (masalan, ranglarni faqa
 ```
 
 Menyular kit'ning boshqa menyulari kabi bezalgan. Namuna — `.writeon-swatch`, rangi `--writeon-swatch`'da, `style` atributi bilan emas, DOM orqali o'rnatiladi, shuning uchun `'unsafe-inline'`'siz Content Security Policy ostida ham ishlaydi. O'z menyuingiz uchun [O'z toolbar'ingiz](../recipes/custom-toolbar#o-z-rang-menyuingiz) sahifasiga qarang.
+
+## Rasm o'lchami
+
+Rasm tanlanganda toolbar'dagi Rasm tugmasi menyu ochadi: **Rasmni tahrirlash…**, rasm asl o'lchamining **Asl o'lcham**, **75%**, **50%** va **25%**'i, joriy o'lcham belgilangan holda. Burchak va yonlardagi tutqichlar tortib o'lchamni o'zgartiradi: nisbat saqlanadi, o'lcham ko'rinib turadi va shu o'lchamlarga yopishadi; bitta undo qadami qaytaradi. Tutqichlarni olib tashlab, menyuni qoldirish uchun `imageResize: false` bering. Batafsil: [Rasm o'lchami](../recipes/image-size).
 
 ## Tema {#theme}
 

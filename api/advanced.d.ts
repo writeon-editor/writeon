@@ -2,6 +2,8 @@
 
 // @writeon/advanced
 
+function activeImageScale(editor: Editor): number | null;
+
 const addColumnAfter: () => Command
 
 const addColumnBefore: () => Command
@@ -45,6 +47,12 @@ interface ImageAttrs {
     title?: string | null;
     width?: number | null;
     height?: number | null;
+}
+
+const imageResize: (options?: ImageResizeOptions) => Extension
+
+interface ImageResizeOptions {
+    minWidth?: number;
 }
 
 interface ImageSourceOptions {
@@ -104,6 +112,8 @@ function presignedUploader(options: PresignedUploaderOptions): UploadFn;
 interface PresignedUploaderOptions {
     getTarget: (file: File, signal: AbortSignal) => Promise<PresignedTarget>;
 }
+
+function resizeImage(scale: number): Command;
 
 function setCodeBlockLanguage(language: string | null): Command;
 

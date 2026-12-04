@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, type Locator, type Page, test } from '@playwright/test'
 import { caretAtEnd, doc, json, open, paragraph, selectText } from './helpers'
 
 test('slash menu filters and inserts a heading', async ({ page }) => {
@@ -104,6 +104,127 @@ test('uploading a file inserts the returned image', async ({ page }) => {
   })
   await expect.poll(async () => JSON.stringify(await json(page))).toContain('/pixel.png')
   expect(await page.evaluate(() => window.writeon.uploads)).toEqual(['photo.png'])
+})
+
+// photo.png is 400 × 300.
+const image = (attrs: Record<string, unknown> = {}) => ({
+  type: 'image',
+  attrs: { src: '/photo.png', alt: 'A photo', title: null, width: null, height: null, ...attrs },
+})
+const imageAttrs = async (page: Page) =>
+  (await json(page)).content.find((node) => node.type === 'image')?.attrs
+
+async function openWithImage(page: Page, attrs: Record<string, unknown>) {
+  const editor = await open(page, doc(paragraph('before'), image(attrs), paragraph('after')))
+  const img = editor.locator('img')
+  await expect.poll(() => img.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBe(400)
+  await img.click() // selects the image
+  const handle = (name: string) => editor.locator(`.writeon-image-handle[data-handle="${name}"]`)
+  for (const name of ['nw', 'ne', 'sw', 'se', 'w', 'e']) await expect(handle(name)).toBeVisible()
+  return { editor, img, handle, label: editor.locator('.writeon-image-size') }
+}
+
+async function dragBy(page: Page, handle: Locator, dx: number, dy: number, release = true) {
+  const box = await handle.boundingBox()
+  if (!box) throw new Error('handle not shown')
+  const x = box.x + box.width / 2
+  const y = box.y + box.height / 2
+  await page.mouse.move(x, y)
+  await page.mouse.down()
+  await page.mouse.move(x + dx, y + dy, { steps: 5 })
+  if (release) await page.mouse.up()
+}
+
+const shownWidth = async (img: Locator) => Math.round((await img.boundingBox())?.width ?? 0)
+
+test('image: drag a corner to resize, with the size shown, in one undo step', async ({ page }) => {
+  const { editor, img, handle, label } = await openWithImage(page, { width: 300, height: 225 })
+  await expect(label).toBeHidden()
+  await dragBy(page, handle('se'), -100, -10, false)
+  // A live preview while dragging; the document changes on release.
+  await expect.poll(() => shownWidth(img)).toBe(200)
+  await expect(label).toHaveText('200 × 150 · 50%')
+  expect(await imageAttrs(page)).toMatchObject({ width: 300, height: 225 })
+  await page.mouse.up()
+  await expect(label).toBeHidden()
+  expect(await imageAttrs(page)).toMatchObject({ width: 200, height: 150, alt: 'A photo' })
+  await expect(editor).toBeFocused()
+  await page.keyboard.press('ControlOrMeta+z')
+  expect(await imageAttrs(page)).toMatchObject({ width: 300, height: 225 })
+})
+
+test('image: every corner and side resizes, outwards is wider', async ({ page }) => {
+  const { handle } = await openWithImage(page, { width: 200, height: 150 })
+  // Top-left corner, up and to the left: the larger of the two moves counts.
+  await dragBy(page, handle('nw'), -20, -45)
+  expect(await imageAttrs(page)).toMatchObject({ width: 260, height: 195 })
+  await dragBy(page, handle('ne'), 30, 0)
+  expect(await imageAttrs(page)).toMatchObject({ width: 290, height: 218 })
+  await dragBy(page, handle('sw'), 40, 0) // inwards: narrower
+  expect(await imageAttrs(page)).toMatchObject({ width: 250, height: 188 })
+  await dragBy(page, handle('w'), -20, 0)
+  expect(await imageAttrs(page)).toMatchObject({ width: 270, height: 203 })
+  await dragBy(page, handle('e'), -30, 0)
+  expect(await imageAttrs(page)).toMatchObject({ width: 240, height: 180 })
+})
+
+test('image: snaps to 100/75/50/25%, Alt drags freely', async ({ page }) => {
+  const { handle, label } = await openWithImage(page, { width: 300, height: 225 })
+  await dragBy(page, handle('e'), -95, 0) // 205: near 50%
+  expect(await imageAttrs(page)).toMatchObject({ width: 200, height: 150 })
+  await page.keyboard.down('Alt')
+  await dragBy(page, handle('e'), 5, 0, false)
+  await expect(label).toHaveText('205 × 154 · 51%')
+  await page.mouse.up()
+  await page.keyboard.up('Alt')
+  expect(await imageAttrs(page)).toMatchObject({ width: 205, height: 154 })
+})
+
+test('image: stops at the natural width, Escape cancels, double-click restores', async ({
+  page,
+}) => {
+  const { img, handle } = await openWithImage(page, { width: 200, height: 150 })
+  await dragBy(page, handle('se'), 500, 0)
+  expect(await imageAttrs(page)).toMatchObject({ width: 400, height: 300 })
+  await dragBy(page, handle('se'), -150, 0, false)
+  await expect.poll(() => shownWidth(img)).toBe(250)
+  await page.keyboard.press('Escape')
+  await page.mouse.up()
+  await expect.poll(() => shownWidth(img)).toBe(400)
+  expect(await imageAttrs(page)).toMatchObject({ width: 400, height: 300 })
+  await dragBy(page, handle('se'), -280, 0)
+  expect(await imageAttrs(page)).toMatchObject({ width: 120, height: 90 })
+  await handle('se').dblclick()
+  expect(await imageAttrs(page)).toMatchObject({ width: 400, height: 300 })
+})
+
+test('image: clicking a selected image keeps it selected, with its handles', async ({ page }) => {
+  const { img, handle } = await openWithImage(page, { width: 200, height: 150 })
+  for (let i = 0; i < 3; i++) {
+    await img.click()
+    await expect(handle('se')).toBeVisible()
+  }
+  await img.dblclick()
+  await expect(handle('se')).toBeVisible()
+})
+
+test('image: sizes from the toolbar menu, by keyboard', async ({ page }) => {
+  await openWithImage(page, {})
+  const trigger = page
+    .getByRole('toolbar', { name: 'Formatting' })
+    .getByRole('button', { name: /^Image options/ })
+  await trigger.focus()
+  await page.keyboard.press('Enter')
+  const menu = page.getByRole('menu', { name: /^Image options/ })
+  // The menu moves focus to an item on the next frame; wait for it before the keys.
+  await expect(menu.locator(':focus')).toHaveCount(1)
+  await page.keyboard.press('End') // 25%
+  await page.keyboard.press('Enter')
+  expect(await imageAttrs(page)).toMatchObject({ width: 100, height: 75 })
+  await expect(trigger).toHaveAccessibleName('Image options: 25%')
+  await trigger.click()
+  await page.getByRole('menuitemradio', { name: 'Original size' }).click()
+  expect(await imageAttrs(page)).toMatchObject({ width: 400, height: 300 })
 })
 
 test('table: insert, then add a row from the table menu', async ({ page }) => {

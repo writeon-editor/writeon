@@ -448,8 +448,93 @@
   height: auto;
   border-radius: var(--writeon-radius-sm);
 }
-.writeon-content :where(img.ProseMirror-selectednode) {
+.writeon-content :where(img.ProseMirror-selectednode, .ProseMirror-selectednode > img) {
   outline: 2px solid var(--writeon-color-accent);
+}
+/* imageResize(): handles at the corners and sides, shown while the image is selected. */
+.writeon-content :where(.writeon-image) {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+}
+.writeon-content :where(.writeon-image-handle) {
+  display: none;
+  position: absolute;
+  z-index: 1;
+  width: 14px;
+  height: 14px;
+  box-sizing: border-box;
+  border: 2px solid var(--writeon-color-bg);
+  border-radius: 50%;
+  background: var(--writeon-color-accent);
+  touch-action: none;
+}
+.writeon-content :where(.writeon-image-handle)::before {
+  /* A bigger target than the dot, for fingers. */
+  content: "";
+  position: absolute;
+  inset: -10px;
+}
+.writeon-content :where(.writeon-image-handle[data-handle="nw"]) {
+  top: -7px;
+  left: -7px;
+  cursor: nwse-resize;
+}
+.writeon-content :where(.writeon-image-handle[data-handle="ne"]) {
+  top: -7px;
+  right: -7px;
+  cursor: nesw-resize;
+}
+.writeon-content :where(.writeon-image-handle[data-handle="sw"]) {
+  bottom: -7px;
+  left: -7px;
+  cursor: nesw-resize;
+}
+.writeon-content :where(.writeon-image-handle[data-handle="se"]) {
+  right: -7px;
+  bottom: -7px;
+  cursor: nwse-resize;
+}
+.writeon-content
+  :where(.writeon-image-handle[data-handle="w"], .writeon-image-handle[data-handle="e"]) {
+  top: 50%;
+  width: 8px;
+  height: 32px;
+  max-height: 50%;
+  transform: translateY(-50%);
+  border-radius: 4px;
+  cursor: ew-resize;
+}
+.writeon-content :where(.writeon-image-handle[data-handle="w"]) {
+  left: -4px;
+}
+.writeon-content :where(.writeon-image-handle[data-handle="e"]) {
+  right: -4px;
+}
+.writeon-content:where([contenteditable="true"])
+  :where(.ProseMirror-selectednode > .writeon-image-handle),
+.writeon-content :where([contenteditable="true"] .ProseMirror-selectednode > .writeon-image-handle),
+.writeon-content :where(.writeon-image[data-resizing] > .writeon-image-handle) {
+  display: block;
+}
+/* The size during a drag: "320 × 240 · 80%". */
+.writeon-content :where(.writeon-image-size) {
+  display: none;
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 2px 8px;
+  border-radius: var(--writeon-radius-sm);
+  background: rgb(0 0 0 / 0.75);
+  color: #fff;
+  font-size: 12px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.writeon-content :where(.writeon-image[data-resizing] > .writeon-image-size) {
+  display: block;
 }
 .writeon-content :where(img[data-alt-missing]) {
   outline: 2px dashed #d97706;

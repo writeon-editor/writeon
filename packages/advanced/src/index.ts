@@ -22,6 +22,12 @@ export type {
   UploadResult,
 } from './image'
 export { ImageUploadError, imageUpload, insertImage, updateImage, uploadImages } from './image'
+export {
+  activeImageScale,
+  type ImageResizeOptions,
+  imageResize,
+  resizeImage,
+} from './image-resize'
 export { insertMention, type MentionAttrs } from './mention'
 export type { AdvancedSchemaOptions, ImageSourceOptions } from './schema'
 export { advancedSchema, isAllowedImageSrc } from './schema'

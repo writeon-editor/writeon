@@ -43,16 +43,13 @@ export interface MenuView {
   render(triggerProps: ElementProps): void
 }
 
-/** DOM for a `createMenu()` controller: a trigger button and its menu below it. */
-export function menuView(
+/** The list of a `createMenu()` controller, for a trigger made elsewhere. */
+export function menuList(
   doc: Document,
   menu: Menu,
-  triggerClass: string,
-  triggerChildren: readonly (Node | string)[],
   // Extra content before an item's label, such as a colour swatch.
   decorate?: (item: Menu['items'][number]) => Node | null,
-): MenuView {
-  const trigger = el(doc, 'button', `writeon-button ${triggerClass}`, triggerChildren)
+): { list: HTMLElement; render(): void } {
   const list = el(doc, 'div', 'writeon-menu')
   const options = menu.items.map((item) => {
     // Choices show a check mark; actions show their icon, if there is one.
@@ -72,13 +69,31 @@ export function menuView(
     return { item, option }
   })
   return {
+    list,
+    render() {
+      list.hidden = !menu.getState().open
+      applyProps(list, menu.getMenuProps())
+      for (const { item, option } of options) applyProps(option, menu.getItemProps(item.id))
+    },
+  }
+}
+
+/** DOM for a `createMenu()` controller: a trigger button and its menu below it. */
+export function menuView(
+  doc: Document,
+  menu: Menu,
+  triggerClass: string,
+  triggerChildren: readonly (Node | string)[],
+  decorate?: (item: Menu['items'][number]) => Node | null,
+): MenuView {
+  const trigger = el(doc, 'button', `writeon-button ${triggerClass}`, triggerChildren)
+  const { list, render } = menuList(doc, menu, decorate)
+  return {
     wrap: el(doc, 'span', 'writeon-item writeon-menu-wrap', [trigger, list]),
     trigger,
     render(triggerProps) {
       applyProps(trigger, triggerProps)
-      list.hidden = !menu.getState().open
-      applyProps(list, menu.getMenuProps())
-      for (const { item, option } of options) applyProps(option, menu.getItemProps(item.id))
+      render()
     },
   }
 }
