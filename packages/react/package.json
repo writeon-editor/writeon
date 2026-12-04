@@ -1,6 +1,6 @@
 {
   "name": "@writeon/react",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "React bindings for the Writeon editor",
   "license": "MIT",
   "author": "Ma'ruf Sheraliyev (https://github.com/mfs1011)",

@@ -1,5 +1,26 @@
 # @writeon/ui
 
+## 1.1.0
+
+### Minor Changes
+
+- 415df30: Highlight (background colour) from a palette: `highlight({ colors? })` in `@writeon/advanced/formatting` stores `{ color: id }` and renders `<mark data-highlight="id" style="background-color: …">`. Without `colors` it offers yellow, green, blue and pink. `Mod-Shift-h` toggles the first colour; `setHighlight()`, `toggleHighlight()`, `activeHighlight()` and `highlightColors()` are for your own UI. Pasted text keeps a highlight when its background is one of yours, and a plain `<mark>` becomes the first colour. `toHTML()` now keeps a strict `background-color` declaration. The kit toolbar shows a Highlight menu next to Text color when the extension is in the editor; new messages `highlight` and `defaultHighlight` (en, uz, ru).
+- c63f54a: Resize images. `imageResize()` adds handles at the corners and sides of the selected image: drag one to resize, keeping the proportions, up to the image's natural width and the editor's width. The size is shown while dragging ("320 × 240 · 80%"), it snaps to 100/75/50/25% of the natural width (Alt drags freely), and a double-click on a handle restores the natural size. The document changes once, on release (one undo step), and Escape cancels. `resizeImage(scale)` sizes the selected image to a part of its natural size (`1` original, `0.5` half), and `activeImageScale(editor)` returns the current one, for menus that keyboard users can reach. Only `width` and `height` change, so stored documents and the HTML output stay the same.
+  
+  - `@writeon/kit`: `<Advanced>` / `mountAdvanced()` turns on the handle (`imageResize: false` leaves it out), and while an image is selected the toolbar's Image button opens a menu: Edit image…, Original size, 75%, 50%, 25%.
+  - `@writeon/ui`: new messages `imageOptions`, `imageOriginalSize` and `imageScale` (en, uz, ru).
+- 0aa2644: An image toolbar. In the default kit, a toolbar appears above the selected image (below it when there is no room): Edit image…, Original size, 75%, 50%, 25% (the current one pressed) and Delete image. It hides while a handle is dragged, works from the keyboard (`Alt-F10` in, arrows, `Escape` back to the editor) and also shows on touch screens; `imageToolbar: false` leaves it out.
+  
+  - `@writeon/ui`: `createBubbleMenu(editor, { node: 'image' })` (and `useBubbleMenu` in React and Vue) opens for a selected node of that type, placed at the node, instead of for selected text. A press in the editor after Escape shows a bubble again, even on the same selection. New message `imageDelete` (en, uz, ru).
+- 1b4a256: Font, text colour and alignment menus in the default kit. With `fontFamily()`, `textColor()` or `textAlign()` in the editor, `<Advanced>` / `mountAdvanced()` adds its menu to the toolbar: colours with swatches, the alignment button showing the current alignment, all keyboard-accessible like the other kit menus. `formatting: false` leaves them out.
+  
+  - `@writeon/advanced/formatting`: `fontFamilies(editor)` and `textColors(editor)` list the configured fonts and colours, and `canAlignText(editor)` tells whether `textAlign()` is there, for menus of your own.
+  - `@writeon/ui`: new messages `alignJustify` and `textAlign` (en, uz, ru).
+
+### Patch Changes
+
+- @writeon/core@1.1.0
+
 ## 1.0.0
 
 ### Major Changes
