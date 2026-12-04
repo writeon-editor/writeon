@@ -1,5 +1,19 @@
 # @writeon/element
 
+## 1.1.0
+
+### Patch Changes
+
+- Updated dependencies [415df30]
+- Updated dependencies [c63f54a]
+- Updated dependencies [0aa2644]
+- Updated dependencies [1b4a256]
+  - @writeon/advanced@1.1.0
+  - @writeon/html@1.1.0
+  - @writeon/kit@1.1.0
+  - @writeon/ui@1.1.0
+  - @writeon/core@1.1.0
+
 ## 1.0.0
 
 ### Major Changes
