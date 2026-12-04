@@ -198,6 +198,16 @@ test('image: stops at the natural width, Escape cancels, double-click restores',
   expect(await imageAttrs(page)).toMatchObject({ width: 400, height: 300 })
 })
 
+test('image: clicking a selected image keeps it selected, with its handles', async ({ page }) => {
+  const { img, handle } = await openWithImage(page, { width: 200, height: 150 })
+  for (let i = 0; i < 3; i++) {
+    await img.click()
+    await expect(handle('se')).toBeVisible()
+  }
+  await img.dblclick()
+  await expect(handle('se')).toBeVisible()
+})
+
 test('image: sizes from the toolbar menu, by keyboard', async ({ page }) => {
   await openWithImage(page, {})
   const trigger = page

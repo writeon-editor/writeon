@@ -134,6 +134,10 @@ class ImageView implements NodeView {
     this.dom = doc.createElement('div')
     this.dom.className = 'writeon-image'
     this.dom.setAttribute('contenteditable', 'false')
+    // Draggable all the time, like a bare <img>. ProseMirror otherwise makes it
+    // draggable only during a press on the selected image, and removing that on
+    // release lets the browser move the caret out: the image would be deselected.
+    this.dom.draggable = true
     this.image = doc.createElement('img')
     this.label = doc.createElement('span')
     this.label.className = 'writeon-image-size'
@@ -306,6 +310,19 @@ class ImageView implements NodeView {
 
 const prevent = (event: Event): void => event.preventDefault()
 
+function keepImageSelected(
+  view: EditorView,
+  _pos: number,
+  node: PMNode,
+  nodePos: number,
+  _event: MouseEvent,
+  direct: boolean,
+): boolean {
+  if (!direct || node.type.name !== 'image') return false
+  view.dispatch(view.state.tr.setSelection(NodeSelection.create(view.state.doc, nodePos)))
+  return true
+}
+
 /**
  * Resize images by dragging handles at the corners and sides of the selected
  * image (`.writeon-image-handle[data-handle="nw|ne|sw|se|w|e"]` inside
@@ -335,6 +352,10 @@ export const imageResize: (options?: ImageResizeOptions) => Extension =
             nodeViews: {
               image: (node, view, getPos) => new ImageView(node, view, getPos, minWidth),
             },
+            // A double or triple click on an image keeps it selected (with its
+            // handles) instead of selecting the text next to it.
+            handleDoubleClickOn: keepImageSelected,
+            handleTripleClickOn: keepImageSelected,
           },
         }),
       ],

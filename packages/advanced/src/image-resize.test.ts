@@ -128,6 +128,8 @@ describe('imageResize() view', () => {
     for (const h of handles) expect(h.getAttribute('aria-hidden')).toBe('true')
     expect(wrap.querySelector('.writeon-image-size')!.getAttribute('aria-hidden')).toBe('true')
     expect(wrap.getAttribute('contenteditable')).toBe('false')
+    // Draggable like a bare <img>, so a click on the selected image keeps it selected.
+    expect((wrap as HTMLElement).draggable).toBe(true)
   })
 
   it('updates the same <img> when attributes change', () => {
