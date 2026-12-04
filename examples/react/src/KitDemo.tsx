@@ -5,10 +5,12 @@ import '@writeon/kit/style.css'
 import { Advanced, Toolbar } from '@writeon/kit/react'
 import { EditorContent, useEditor } from '@writeon/react'
 import uz from '@writeon/ui/locales/uz'
+import { kitFormatting } from 'example-shared/kit-formatting'
 import { sampleDoc } from 'example-shared/sample-doc'
 import { searchPeople } from 'example-shared/suggestions'
 
-const extensions = [...basic(), advancedSchema()]
+// Font, colour and alignment menus come with their extensions.
+const extensions = [...basic(), advancedSchema(), ...kitFormatting]
 // The examples' dev server answers POST /api/upload (see vite-upload.mjs).
 const upload = fetchUploader({ url: '/api/upload' })
 
