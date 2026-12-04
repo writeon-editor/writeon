@@ -1,5 +1,5 @@
 ---
-source: e5b03b37
+source: 567f65ad
 ---
 
 # Standart kit
@@ -66,7 +66,7 @@ Menyular kit'ning boshqa menyulari kabi bezalgan. Namuna — `.writeon-swatch`, 
 
 ## Rasm o'lchami
 
-Rasm tanlanganda toolbar'dagi Rasm tugmasi menyu ochadi: **Rasmni tahrirlash…**, rasm asl o'lchamining **Asl o'lcham**, **75%**, **50%** va **25%**'i, joriy o'lcham belgilangan holda. Rasm burchagidagi tutqich uni tortib o'lchamini o'zgartiradi, nisbatlari saqlanadi; bitta undo qadami uni qaytaradi. Tutqichni olib tashlab, menyuni qoldirish uchun `imageResize: false` bering. Batafsil: [Rasm o'lchami](../recipes/image-size).
+Rasm tanlanganda toolbar'dagi Rasm tugmasi menyu ochadi: **Rasmni tahrirlash…**, rasm asl o'lchamining **Asl o'lcham**, **75%**, **50%** va **25%**'i, joriy o'lcham belgilangan holda. Burchak va yonlardagi tutqichlar tortib o'lchamni o'zgartiradi: nisbat saqlanadi, o'lcham ko'rinib turadi va shu o'lchamlarga yopishadi; bitta undo qadami qaytaradi. Tutqichlarni olib tashlab, menyuni qoldirish uchun `imageResize: false` bering. Batafsil: [Rasm o'lchami](../recipes/image-size).
 
 ## Tema {#theme}
 

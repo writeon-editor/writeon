@@ -1,5 +1,5 @@
 ---
-source: 0f476e5c
+source: 335bb802
 ---
 
 # Oddiy va kengaytirilgan
@@ -33,7 +33,7 @@ createEditor({ extensions: [...basic(), advancedSchema(), ...advanced()], label:
 | ------------------ | -------------------------------------------------- | ------------------------------------------------------- |
 | Vazifalar ro'yxati | `toggleTaskList()`, `toggleTaskChecked()`          | `Mod-Shift-9`, `[ ] ` input rule                        |
 | Kod bloklari       | `toggleCodeBlock()`, `setCodeBlockLanguage()`      | `Mod-Alt-c`, ` ``` ` input rule                         |
-| Rasmlar            | `insertImage()`, `updateImage()`, `uploadImages()`, `resizeImage()` | drop, paste va progress uchun `imageUpload()`; tortish tutqichi uchun `imageResize()` ([Rasm o'lchami](../recipes/image-size)) |
+| Rasmlar            | `insertImage()`, `updateImage()`, `uploadImages()`, `resizeImage()` | drop, paste va progress uchun `imageUpload()`; o'lcham tutqichlari uchun `imageResize()` ([Rasm o'lchami](../recipes/image-size)) |
 | Jadvallar          | `insertTable()`, `addRowAfter()`, `mergeCells()`…  | Sukut bo'yicha sarlavha qatori bor; Tab kataklar orasida yuradi |
 | Mention'lar        | `insertMention({ id, label })`                     | Taklif menyusi bilan birga ishlating                    |
 

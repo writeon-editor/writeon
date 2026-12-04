@@ -1,0 +1,82 @@
+/* imageResize(): handles at the corners and sides of the selected image.
+   Scoped to the Tailwind demo; the kit demo uses @writeon/kit/style.css. */
+.example-advanced .writeon-image {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+}
+.example-advanced .writeon-image-handle {
+  display: none;
+  position: absolute;
+  z-index: 1;
+  width: 14px;
+  height: 14px;
+  box-sizing: border-box;
+  border: 2px solid #fff;
+  border-radius: 9999px;
+  background: #6366f1;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.3);
+  touch-action: none;
+}
+.example-advanced .writeon-image-handle::before {
+  content: "";
+  position: absolute;
+  inset: -10px;
+}
+.example-advanced .writeon-image-handle[data-handle="nw"] {
+  top: -7px;
+  left: -7px;
+  cursor: nwse-resize;
+}
+.example-advanced .writeon-image-handle[data-handle="ne"] {
+  top: -7px;
+  right: -7px;
+  cursor: nesw-resize;
+}
+.example-advanced .writeon-image-handle[data-handle="sw"] {
+  bottom: -7px;
+  left: -7px;
+  cursor: nesw-resize;
+}
+.example-advanced .writeon-image-handle[data-handle="se"] {
+  bottom: -7px;
+  right: -7px;
+  cursor: nwse-resize;
+}
+.example-advanced .writeon-image-handle[data-handle="w"],
+.example-advanced .writeon-image-handle[data-handle="e"] {
+  top: 50%;
+  width: 8px;
+  height: 32px;
+  max-height: 50%;
+  transform: translateY(-50%);
+  cursor: ew-resize;
+}
+.example-advanced .writeon-image-handle[data-handle="w"] {
+  left: -4px;
+}
+.example-advanced .writeon-image-handle[data-handle="e"] {
+  right: -4px;
+}
+.example-advanced [contenteditable="true"] .ProseMirror-selectednode > .writeon-image-handle,
+.example-advanced .writeon-image[data-resizing] > .writeon-image-handle {
+  display: block;
+}
+.example-advanced .writeon-image-size {
+  display: none;
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgb(0 0 0 / 0.75);
+  color: #fff;
+  font-size: 12px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.example-advanced .writeon-image[data-resizing] > .writeon-image-size {
+  display: block;
+}

@@ -451,7 +451,7 @@
 .writeon-content :where(img.ProseMirror-selectednode, .ProseMirror-selectednode > img) {
   outline: 2px solid var(--writeon-color-accent);
 }
-/* imageResize(): the image with a handle at its inline-end corner, shown while selected. */
+/* imageResize(): handles at the corners and sides, shown while the image is selected. */
 .writeon-content :where(.writeon-image) {
   position: relative;
   width: fit-content;
@@ -460,15 +460,13 @@
 .writeon-content :where(.writeon-image-handle) {
   display: none;
   position: absolute;
-  inset-inline-end: -7px;
-  bottom: -7px;
+  z-index: 1;
   width: 14px;
   height: 14px;
   box-sizing: border-box;
   border: 2px solid var(--writeon-color-bg);
   border-radius: 50%;
   background: var(--writeon-color-accent);
-  cursor: nwse-resize;
   touch-action: none;
 }
 .writeon-content :where(.writeon-image-handle)::before {
@@ -477,13 +475,65 @@
   position: absolute;
   inset: -10px;
 }
-.writeon-content :where([dir="rtl"] .writeon-image-handle, .writeon-image-handle:dir(rtl)) {
+.writeon-content :where(.writeon-image-handle[data-handle="nw"]) {
+  top: -7px;
+  left: -7px;
+  cursor: nwse-resize;
+}
+.writeon-content :where(.writeon-image-handle[data-handle="ne"]) {
+  top: -7px;
+  right: -7px;
   cursor: nesw-resize;
+}
+.writeon-content :where(.writeon-image-handle[data-handle="sw"]) {
+  bottom: -7px;
+  left: -7px;
+  cursor: nesw-resize;
+}
+.writeon-content :where(.writeon-image-handle[data-handle="se"]) {
+  right: -7px;
+  bottom: -7px;
+  cursor: nwse-resize;
+}
+.writeon-content
+  :where(.writeon-image-handle[data-handle="w"], .writeon-image-handle[data-handle="e"]) {
+  top: 50%;
+  width: 8px;
+  height: 32px;
+  max-height: 50%;
+  transform: translateY(-50%);
+  border-radius: 4px;
+  cursor: ew-resize;
+}
+.writeon-content :where(.writeon-image-handle[data-handle="w"]) {
+  left: -4px;
+}
+.writeon-content :where(.writeon-image-handle[data-handle="e"]) {
+  right: -4px;
 }
 .writeon-content:where([contenteditable="true"])
   :where(.ProseMirror-selectednode > .writeon-image-handle),
 .writeon-content :where([contenteditable="true"] .ProseMirror-selectednode > .writeon-image-handle),
 .writeon-content :where(.writeon-image[data-resizing] > .writeon-image-handle) {
+  display: block;
+}
+/* The size during a drag: "320 × 240 · 80%". */
+.writeon-content :where(.writeon-image-size) {
+  display: none;
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 2px 8px;
+  border-radius: var(--writeon-radius-sm);
+  background: rgb(0 0 0 / 0.75);
+  color: #fff;
+  font-size: 12px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.writeon-content :where(.writeon-image[data-resizing] > .writeon-image-size) {
   display: block;
 }
 .writeon-content :where(img[data-alt-missing]) {

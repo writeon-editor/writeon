@@ -10,8 +10,8 @@ const editor = createEditor({
   extensions: [
     ...basic(),
     advancedSchema(),
-    // A handle at the corner of the selected image. Drag it to
-    // resize; the proportions are kept.
+    // Handles at the corners and sides of the selected image. Drag
+    // one to resize; the proportions are kept.
     imageResize({ minWidth: 48 }),
   ],
   label: 'Article',

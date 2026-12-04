@@ -119,44 +119,82 @@ async function openWithImage(page: Page, attrs: Record<string, unknown>) {
   const img = editor.locator('img')
   await expect.poll(() => img.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBe(400)
   await img.click() // selects the image
-  const handle = editor.locator('.writeon-image-handle')
-  await expect(handle).toBeVisible()
-  return { editor, img, handle }
+  const handle = (name: string) => editor.locator(`.writeon-image-handle[data-handle="${name}"]`)
+  for (const name of ['nw', 'ne', 'sw', 'se', 'w', 'e']) await expect(handle(name)).toBeVisible()
+  return { editor, img, handle, label: editor.locator('.writeon-image-size') }
 }
 
-async function dragBy(page: Page, handle: Locator, dx: number, release = true) {
+async function dragBy(page: Page, handle: Locator, dx: number, dy: number, release = true) {
   const box = await handle.boundingBox()
   if (!box) throw new Error('handle not shown')
   const x = box.x + box.width / 2
   const y = box.y + box.height / 2
   await page.mouse.move(x, y)
   await page.mouse.down()
-  await page.mouse.move(x + dx, y + dx * 0.25, { steps: 5 })
+  await page.mouse.move(x + dx, y + dy, { steps: 5 })
   if (release) await page.mouse.up()
 }
 
-test('image: drag the handle to resize, in one undo step', async ({ page }) => {
-  const { editor, img, handle } = await openWithImage(page, { width: 300, height: 225 })
-  await dragBy(page, handle, -100, false)
+const shownWidth = async (img: Locator) => Math.round((await img.boundingBox())?.width ?? 0)
+
+test('image: drag a corner to resize, with the size shown, in one undo step', async ({ page }) => {
+  const { editor, img, handle, label } = await openWithImage(page, { width: 300, height: 225 })
+  await expect(label).toBeHidden()
+  await dragBy(page, handle('se'), -100, -10, false)
   // A live preview while dragging; the document changes on release.
-  await expect.poll(async () => Math.round((await img.boundingBox())?.width ?? 0)).toBe(200)
+  await expect.poll(() => shownWidth(img)).toBe(200)
+  await expect(label).toHaveText('200 × 150 · 50%')
   expect(await imageAttrs(page)).toMatchObject({ width: 300, height: 225 })
   await page.mouse.up()
+  await expect(label).toBeHidden()
   expect(await imageAttrs(page)).toMatchObject({ width: 200, height: 150, alt: 'A photo' })
   await expect(editor).toBeFocused()
   await page.keyboard.press('ControlOrMeta+z')
   expect(await imageAttrs(page)).toMatchObject({ width: 300, height: 225 })
 })
 
-test('image: the handle stops at the natural width, Escape cancels', async ({ page }) => {
+test('image: every corner and side resizes, outwards is wider', async ({ page }) => {
+  const { handle } = await openWithImage(page, { width: 200, height: 150 })
+  // Top-left corner, up and to the left: the larger of the two moves counts.
+  await dragBy(page, handle('nw'), -20, -45)
+  expect(await imageAttrs(page)).toMatchObject({ width: 260, height: 195 })
+  await dragBy(page, handle('ne'), 30, 0)
+  expect(await imageAttrs(page)).toMatchObject({ width: 290, height: 218 })
+  await dragBy(page, handle('sw'), 40, 0) // inwards: narrower
+  expect(await imageAttrs(page)).toMatchObject({ width: 250, height: 188 })
+  await dragBy(page, handle('w'), -20, 0)
+  expect(await imageAttrs(page)).toMatchObject({ width: 270, height: 203 })
+  await dragBy(page, handle('e'), -30, 0)
+  expect(await imageAttrs(page)).toMatchObject({ width: 240, height: 180 })
+})
+
+test('image: snaps to 100/75/50/25%, Alt drags freely', async ({ page }) => {
+  const { handle, label } = await openWithImage(page, { width: 300, height: 225 })
+  await dragBy(page, handle('e'), -95, 0) // 205: near 50%
+  expect(await imageAttrs(page)).toMatchObject({ width: 200, height: 150 })
+  await page.keyboard.down('Alt')
+  await dragBy(page, handle('e'), 5, 0, false)
+  await expect(label).toHaveText('205 × 154 · 51%')
+  await page.mouse.up()
+  await page.keyboard.up('Alt')
+  expect(await imageAttrs(page)).toMatchObject({ width: 205, height: 154 })
+})
+
+test('image: stops at the natural width, Escape cancels, double-click restores', async ({
+  page,
+}) => {
   const { img, handle } = await openWithImage(page, { width: 200, height: 150 })
-  await dragBy(page, handle, 500)
+  await dragBy(page, handle('se'), 500, 0)
   expect(await imageAttrs(page)).toMatchObject({ width: 400, height: 300 })
-  await dragBy(page, handle, -150, false)
-  await expect.poll(async () => Math.round((await img.boundingBox())?.width ?? 0)).toBe(250)
+  await dragBy(page, handle('se'), -150, 0, false)
+  await expect.poll(() => shownWidth(img)).toBe(250)
   await page.keyboard.press('Escape')
   await page.mouse.up()
-  await expect.poll(async () => Math.round((await img.boundingBox())?.width ?? 0)).toBe(400)
+  await expect.poll(() => shownWidth(img)).toBe(400)
+  expect(await imageAttrs(page)).toMatchObject({ width: 400, height: 300 })
+  await dragBy(page, handle('se'), -280, 0)
+  expect(await imageAttrs(page)).toMatchObject({ width: 120, height: 90 })
+  await handle('se').dblclick()
   expect(await imageAttrs(page)).toMatchObject({ width: 400, height: 300 })
 })
 
@@ -167,7 +205,9 @@ test('image: sizes from the toolbar menu, by keyboard', async ({ page }) => {
     .getByRole('button', { name: /^Image options/ })
   await trigger.focus()
   await page.keyboard.press('Enter')
-  await expect(page.getByRole('menuitemradio', { name: '50%' })).toBeVisible()
+  const menu = page.getByRole('menu', { name: /^Image options/ })
+  // The menu moves focus to an item on the next frame; wait for it before the keys.
+  await expect(menu.locator(':focus')).toHaveCount(1)
   await page.keyboard.press('End') // 25%
   await page.keyboard.press('Enter')
   expect(await imageAttrs(page)).toMatchObject({ width: 100, height: 75 })

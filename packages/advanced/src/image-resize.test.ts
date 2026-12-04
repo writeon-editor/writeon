@@ -116,7 +116,17 @@ describe('imageResize() view', () => {
     expect(image.getAttribute('src')).toBe('/a.png')
     expect(image.getAttribute('width')).toBe('400')
     expect(image.getAttribute('data-alt-missing')).toBe('true')
-    expect(wrap.querySelector('.writeon-image-handle')!.getAttribute('aria-hidden')).toBe('true')
+    const handles = Array.from(wrap.querySelectorAll('.writeon-image-handle'))
+    expect(handles.map((h) => h.getAttribute('data-handle'))).toEqual([
+      'nw',
+      'ne',
+      'sw',
+      'se',
+      'w',
+      'e',
+    ])
+    for (const h of handles) expect(h.getAttribute('aria-hidden')).toBe('true')
+    expect(wrap.querySelector('.writeon-image-size')!.getAttribute('aria-hidden')).toBe('true')
     expect(wrap.getAttribute('contenteditable')).toBe('false')
   })
 
@@ -129,6 +139,24 @@ describe('imageResize() view', () => {
     expect(image.getAttribute('width')).toBe('400')
     expect(image.getAttribute('height')).toBe('300')
     expect(image.hasAttribute('data-alt-missing')).toBe(true)
+  })
+
+  it('restores the natural size on a double-click on a handle, in one undo step', () => {
+    const editor = setup(docOf(p('x'), img({ width: 200, height: 150 }), p('after')))
+    const handle = editor.pm.view!.dom.querySelector('[data-handle="nw"]')!
+    handle.dispatchEvent(new MouseEvent('dblclick', { bubbles: true, cancelable: true }))
+    expect(imageAttrs(editor)).toMatchObject({ width: 800, height: 600 })
+    expect(editor.pm.state.selection).toBeInstanceOf(NodeSelection)
+    editor.run(undo())
+    expect(imageAttrs(editor)).toMatchObject({ width: 200, height: 150 })
+  })
+
+  it('does nothing on a double-click while read-only', () => {
+    const editor = setup(docOf(p('x'), img({ width: 200, height: 150 }), p('after')))
+    editor.setEditable(false)
+    const handle = editor.pm.view!.dom.querySelector('[data-handle="se"]')!
+    handle.dispatchEvent(new MouseEvent('dblclick', { bubbles: true, cancelable: true }))
+    expect(imageAttrs(editor)).toMatchObject({ width: 200, height: 150 })
   })
 
   it('leaves the HTML output unchanged', () => {

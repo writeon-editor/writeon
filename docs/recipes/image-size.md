@@ -1,5 +1,5 @@
 ---
-description: "Let people resize images: a drag handle, sizes in a menu for the keyboard, and the same size on your site."
+description: "Let people resize images: handles at the corners and sides, sizes in a menu for the keyboard, and the same size on your site."
 ---
 
 # Image sizes
@@ -8,20 +8,20 @@ An image node stores `width` and `height` in pixels. They are the size the image
 
 | How | For | What it does |
 | --- | --- | --- |
-| Drag handle (`imageResize()`) | mouse, touch, pen | Drag the dot at the corner of the selected image |
+| Handles (`imageResize()`) | mouse, touch, pen | Drag a corner or a side of the selected image |
 | `resizeImage(scale)` in a menu | keyboard, and anyone | Original size, 75%, 50%, 25% of the natural size |
 | `updateImage({ width, height })` | your own UI | Any size you compute |
 
 ## With the kit
 
-Nothing to add: `<Advanced>` / `mountAdvanced()` turns on the drag handle, and the toolbar's Image button becomes a menu while an image is selected:
+Nothing to add: `<Advanced>` / `mountAdvanced()` turns on the handles, and the toolbar's Image button becomes a menu while an image is selected:
 
 - **Edit image…** opens the dialog (address and alternative text).
 - **Original size**, **75%**, **50%**, **25%** size the image to that part of its natural size. The current size is checked; after a free drag, none is.
 
 The button's accessible name says the current size ("Image options: 50%"). With no image selected, the button adds one, as before.
 
-To keep the menu but turn the handle off (for example, sizes chosen only from your presets), pass `imageResize: false`:
+To keep the menu but turn the handles off (for example, sizes chosen only from your presets), pass `imageResize: false`:
 
 ```tsx
 <Advanced editor={editor} imageResize={false} />
@@ -29,12 +29,16 @@ To keep the menu but turn the handle off (for example, sizes chosen only from yo
 
 The texts are in `Messages` (`imageOptions`, `imageOriginalSize`, `imageScale` with `{percent}`), translated in `uz` and `ru`.
 
-## Dragging the handle
+## Dragging the handles
 
-- Select the image (click it), then drag the dot at its bottom corner (bottom left in right-to-left text). The proportions are kept.
-- The image follows the pointer; the document changes once, on release. One `Mod-z` undoes the whole resize.
+Select the image (click it): a handle appears at each corner and on the left and right sides.
+
+- **Any handle resizes, keeping the proportions.** Dragging outwards makes the image wider, inwards narrower. A corner follows whichever direction you moved further, across or up and down; a side follows the pointer across.
+- **The size is shown while you drag:** "320 × 240 · 80%" (pixels, and the part of the image's natural width).
+- **It snaps** to the original size and to 75%, 50% and 25% of it, and to the editor's width, when you come within 8 pixels. Hold `Alt` (`Option` on a Mac) to drag freely.
+- **Double-click a handle** to go back to the original size.
+- The image follows the pointer; the document changes once, on release. One `Mod-z` undoes the whole resize. `Escape` during a drag cancels it.
 - The width stays between `minWidth` (default 32 pixels) and the smaller of the image's natural width and the editor's width, so an image is never stretched past its pixels.
-- `Escape` during a drag cancels it.
 - Nothing shows while the editor is read-only.
 
 ## Without the kit
@@ -55,34 +59,52 @@ A menu with the same keyboard support and ARIA as the kit's:
 
 :::
 
-### Styling the handle
+### Styling the handles
 
 `imageResize()` renders the selected image as:
 
 ```html
 <div class="writeon-image ProseMirror-selectednode" contenteditable="false">
   <img src="…" alt="…" width="400" height="300">
-  <span class="writeon-image-handle" aria-hidden="true"></span>
+  <span class="writeon-image-size" aria-hidden="true">320 × 240 · 80%</span>
+  <span class="writeon-image-handle" data-handle="nw" aria-hidden="true"></span>
+  <!-- ne, sw, se (corners), w, e (sides) -->
 </div>
 ```
 
-`data-resizing` is on the wrapper during a drag. The kit's `style.css` has these rules; without it, write your own:
+`data-resizing` is on the wrapper during a drag (its value is the handle: `se`, `w`…). The kit's `style.css` has these rules; without it, write your own:
 
 ```css
 .writeon-image { position: relative; width: fit-content; max-width: 100%; }
 .writeon-image img { display: block; max-width: 100%; height: auto; }
 .writeon-image-handle {
   display: none;
-  position: absolute; inset-inline-end: -7px; bottom: -7px;
-  width: 14px; height: 14px; border-radius: 50%;
-  background: royalblue; cursor: nwse-resize;
+  position: absolute; width: 14px; height: 14px; border-radius: 50%;
+  background: royalblue;
   touch-action: none; /* a drag, not a scroll, on touch screens */
 }
+.writeon-image-handle[data-handle="nw"] { top: -7px; left: -7px; cursor: nwse-resize; }
+.writeon-image-handle[data-handle="ne"] { top: -7px; right: -7px; cursor: nesw-resize; }
+.writeon-image-handle[data-handle="sw"] { bottom: -7px; left: -7px; cursor: nesw-resize; }
+.writeon-image-handle[data-handle="se"] { bottom: -7px; right: -7px; cursor: nwse-resize; }
+.writeon-image-handle:is([data-handle="w"], [data-handle="e"]) {
+  top: 50%; width: 8px; height: 32px; transform: translateY(-50%); cursor: ew-resize;
+}
+.writeon-image-handle[data-handle="w"] { left: -4px; }
+.writeon-image-handle[data-handle="e"] { right: -4px; }
 [contenteditable="true"] .ProseMirror-selectednode > .writeon-image-handle,
 .writeon-image[data-resizing] > .writeon-image-handle { display: block; }
+
+.writeon-image-size {
+  display: none;
+  position: absolute; top: 8px; right: 8px; padding: 2px 8px;
+  background: rgb(0 0 0 / 0.75); color: #fff; font-size: 12px;
+  pointer-events: none;
+}
+.writeon-image[data-resizing] > .writeon-image-size { display: block; }
 ```
 
-The handle is hidden from screen readers (`aria-hidden`) and is not a Tab stop: focus stays in the editor. That is why keyboard users need the sizes in a menu.
+The handles and the size are hidden from screen readers (`aria-hidden`) and are not Tab stops: focus stays in the editor. That is why keyboard users need the sizes in a menu.
 
 ## The same size on your site
 

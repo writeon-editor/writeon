@@ -15,6 +15,8 @@ export async function enableAdvanced(
   advanced ??= await import('@writeon/advanced')
   await editor.extend([
     ...advanced.advanced(),
+    // A handle at the corner of the selected image: drag it to resize.
+    advanced.imageResize(),
     advanced.imageUpload({
       // The examples' dev server answers POST /api/upload (see vite-upload.mjs).
       upload: advanced.fetchUploader({ url: '/api/upload' }),
@@ -103,7 +105,7 @@ export const tableMenuItems: MenuItem[] = [
 
 /** Styles for advanced nodes; the library ships none. */
 export const advancedContentClass =
-  '[&_ul[data-type=taskList]]:list-none [&_ul[data-type=taskList]]:pl-0 ' +
+  'example-advanced [&_ul[data-type=taskList]]:list-none [&_ul[data-type=taskList]]:pl-0 ' +
   '[&_li[data-type=taskItem]]:flex [&_li[data-type=taskItem]]:items-start [&_li[data-type=taskItem]]:gap-2 ' +
   '[&_li[data-type=taskItem]>input]:mt-[0.45em] [&_li[data-type=taskItem]>input]:size-4 [&_li[data-type=taskItem]>input]:accent-current ' +
   '[&_li[data-type=taskItem]>div]:flex-1 [&_li[data-type=taskItem]>div>p]:my-0 ' +
@@ -113,6 +115,7 @@ export const advancedContentClass =
   // Images, the upload placeholder, and a hint on images that still need alt text.
   '[&_img]:rounded-lg [&_img.ProseMirror-selectednode]:outline-2 [&_img.ProseMirror-selectednode]:outline-indigo-500 ' +
   '[&_img[data-alt-missing]]:outline-dashed [&_img[data-alt-missing]]:outline-2 [&_img[data-alt-missing]]:outline-amber-500 ' +
+  '[&_.ProseMirror-selectednode>img]:outline-2 [&_.ProseMirror-selectednode>img]:outline-indigo-500 ' +
   '[&_[data-writeon-upload]]:my-4 [&_[data-writeon-upload]]:h-24 [&_[data-writeon-upload]]:rounded-lg [&_[data-writeon-upload]]:bg-zinc-100 dark:[&_[data-writeon-upload]]:bg-zinc-800 ' +
   '[&_[data-writeon-upload]]:bg-gradient-to-r [&_[data-writeon-upload]]:from-indigo-200 [&_[data-writeon-upload]]:to-transparent [&_[data-writeon-upload]]:bg-no-repeat ' +
   '[&_[data-writeon-upload]]:[background-size:calc(var(--writeon-upload-progress)*100%)_100%] [&_[data-writeon-upload]]:animate-pulse ' +

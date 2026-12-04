@@ -84,21 +84,45 @@ export function activeImageScale(editor: Editor): number | null {
   return Math.round((width / natural.width) * 100) / 100
 }
 
-/** The editor's view of an image: the `<img>` plus a resize handle shown while it is selected. */
+/** Where a handle sits, and which way dragging it makes the image wider (x) or taller (y). */
+const HANDLES = {
+  nw: { x: -1, y: -1 },
+  ne: { x: 1, y: -1 },
+  sw: { x: -1, y: 1 },
+  se: { x: 1, y: 1 },
+  w: { x: -1, y: 0 },
+  e: { x: 1, y: 0 },
+} as const
+type HandleName = keyof typeof HANDLES
+
+/** Parts of the natural width a drag snaps to (within SNAP pixels), unless Alt is held. */
+const SNAP_SCALES = [1, 0.75, 0.5, 0.25]
+const SNAP = 8
+
+interface Drag {
+  handle: HTMLElement
+  pointer: number
+  startX: number
+  startY: number
+  startWidth: number
+  natural: { width: number; height: number }
+  min: number
+  max: number
+  x: number
+  y: number
+  width: number
+}
+
+/**
+ * The editor's view of an image: the `<img>`, resize handles at the corners
+ * and sides, and a size label shown during a drag.
+ */
 class ImageView implements NodeView {
   dom: HTMLElement
   private image: HTMLImageElement
-  private handle: HTMLElement
-  private drag: {
-    pointer: number
-    startX: number
-    startWidth: number
-    ratio: number
-    min: number
-    max: number
-    sign: number
-    width: number
-  } | null = null
+  private label: HTMLElement
+  private handles: HTMLElement[]
+  private drag: Drag | null = null
 
   constructor(
     private node: PMNode,
@@ -111,15 +135,23 @@ class ImageView implements NodeView {
     this.dom.className = 'writeon-image'
     this.dom.setAttribute('contenteditable', 'false')
     this.image = doc.createElement('img')
-    this.handle = doc.createElement('span')
-    this.handle.className = 'writeon-image-handle'
-    // Pointer only: keyboard users size images with resizeImage() (the kit's Image menu).
-    this.handle.setAttribute('aria-hidden', 'true')
-    this.handle.addEventListener('pointerdown', this.start)
-    // The image node is draggable; the handle is not a place to start dragging it.
-    this.handle.addEventListener('dragstart', (event) => event.preventDefault())
-    this.handle.addEventListener('mousedown', (event) => event.preventDefault())
-    this.dom.append(this.image, this.handle)
+    this.label = doc.createElement('span')
+    this.label.className = 'writeon-image-size'
+    this.label.setAttribute('aria-hidden', 'true')
+    this.handles = (Object.keys(HANDLES) as HandleName[]).map((name) => {
+      const handle = doc.createElement('span')
+      handle.className = 'writeon-image-handle'
+      handle.setAttribute('data-handle', name)
+      // Pointer only: keyboard users size images with resizeImage() (the kit's Image menu).
+      handle.setAttribute('aria-hidden', 'true')
+      handle.addEventListener('pointerdown', this.start)
+      handle.addEventListener('dblclick', this.original)
+      // The image node is draggable; a handle is not a place to start dragging it.
+      handle.addEventListener('dragstart', prevent)
+      handle.addEventListener('mousedown', prevent)
+      return handle
+    })
+    this.dom.append(this.image, this.label, ...this.handles)
     this.render()
   }
 
@@ -139,55 +171,88 @@ class ImageView implements NodeView {
   }
 
   private start = (event: PointerEvent): void => {
-    if (event.button !== 0 || !this.view.editable) return
+    const handle = event.currentTarget as HTMLElement
+    const direction = HANDLES[handle.getAttribute('data-handle') as HandleName]
+    if (event.button !== 0 || !this.view.editable || !direction) return
     const natural = naturalSize(this.image)
     const box = this.image.getBoundingClientRect()
     if (!natural || box.width === 0) return
     event.preventDefault()
     const parent = this.dom.parentElement
     const available = parent ? parent.clientWidth : natural.width
-    const rtl = getComputedStyle(this.dom).direction === 'rtl'
     const max = Math.max(this.minWidth, Math.min(natural.width, available))
     this.drag = {
+      handle,
       pointer: event.pointerId,
       startX: event.clientX,
+      startY: event.clientY,
       startWidth: box.width,
-      ratio: natural.height / natural.width,
+      natural,
       min: Math.min(this.minWidth, max),
       max,
-      // The handle is at the inline end: dragging it outwards makes the image wider.
-      sign: rtl ? -1 : 1,
+      x: direction.x,
+      y: direction.y,
       width: box.width,
     }
-    this.handle.setPointerCapture?.(event.pointerId)
-    this.handle.addEventListener('pointermove', this.move)
-    this.handle.addEventListener('pointerup', this.end)
-    this.handle.addEventListener('pointercancel', this.cancel)
+    handle.setPointerCapture?.(event.pointerId)
+    handle.addEventListener('pointermove', this.move)
+    handle.addEventListener('pointerup', this.end)
+    handle.addEventListener('pointercancel', this.cancel)
     this.view.dom.ownerDocument.addEventListener('keydown', this.escape, true)
-    this.dom.setAttribute('data-resizing', '')
+    this.dom.setAttribute('data-resizing', handle.getAttribute('data-handle') ?? '')
+    this.show(box.width)
   }
 
   private move = (event: PointerEvent): void => {
     const drag = this.drag
     if (!drag || event.pointerId !== drag.pointer) return
-    const width = drag.startWidth + (event.clientX - drag.startX) * drag.sign
-    drag.width = Math.round(Math.max(drag.min, Math.min(drag.max, width)))
+    // Outwards from the handle is wider. A corner follows whichever of the two
+    // directions moved further (height converted to width by the proportions).
+    const byX = (event.clientX - drag.startX) * drag.x
+    const byY = ((event.clientY - drag.startY) * drag.y * drag.natural.width) / drag.natural.height
+    const delta = drag.y !== 0 && Math.abs(byY) > Math.abs(byX) ? byY : byX
+    let width = Math.max(drag.min, Math.min(drag.max, drag.startWidth + delta))
+    if (!event.altKey) {
+      const targets = [...SNAP_SCALES.map((scale) => drag.natural.width * scale), drag.max]
+      const near = targets.find((target) => Math.abs(target - width) <= SNAP)
+      if (near !== undefined && near >= drag.min && near <= drag.max) width = near
+    }
+    drag.width = Math.round(width)
     // A live preview only; the document changes once, on release (one undo step).
     this.image.style.width = `${drag.width}px`
     this.image.style.height = 'auto'
+    this.show(drag.width)
+  }
+
+  /** The size label: "320 × 240 · 80%" (of the natural width). */
+  private show(width: number): void {
+    const natural = this.drag?.natural
+    if (!natural) return
+    const height = Math.round((width * natural.height) / natural.width)
+    const percent = Math.round((width / natural.width) * 100)
+    this.label.textContent = `${Math.round(width)} × ${height} · ${percent}%`
   }
 
   private end = (event: PointerEvent): void => {
     const drag = this.drag
     if (!drag || event.pointerId !== drag.pointer) return
     this.stop()
+    if (Math.abs(drag.width - drag.startWidth) < 1) return
+    this.apply(drag.width, (drag.width * drag.natural.height) / drag.natural.width)
+  }
+
+  /** Double-click on a handle: back to the natural size. */
+  private original = (event: MouseEvent): void => {
+    event.preventDefault()
+    const natural = naturalSize(this.image)
+    if (!natural || !this.view.editable) return
+    this.apply(natural.width, natural.height)
+  }
+
+  private apply(width: number, height: number): void {
     const pos = this.getPos()
-    if (pos === undefined || Math.abs(drag.width - drag.startWidth) < 1) return
-    const attrs = {
-      ...this.node.attrs,
-      width: clampPixels(drag.width),
-      height: clampPixels(drag.width * drag.ratio),
-    }
+    if (pos === undefined) return
+    const attrs = { ...this.node.attrs, width: clampPixels(width), height: clampPixels(height) }
     const { tr } = this.view.state
     tr.setNodeMarkup(pos, undefined, attrs)
     tr.setSelection(NodeSelection.create(tr.doc, pos))
@@ -204,11 +269,14 @@ class ImageView implements NodeView {
   }
 
   private stop(): void {
-    if (this.drag) this.handle.releasePointerCapture?.(this.drag.pointer)
+    const drag = this.drag
     this.drag = null
-    this.handle.removeEventListener('pointermove', this.move)
-    this.handle.removeEventListener('pointerup', this.end)
-    this.handle.removeEventListener('pointercancel', this.cancel)
+    if (drag) {
+      drag.handle.releasePointerCapture?.(drag.pointer)
+      drag.handle.removeEventListener('pointermove', this.move)
+      drag.handle.removeEventListener('pointerup', this.end)
+      drag.handle.removeEventListener('pointercancel', this.cancel)
+    }
     this.view.dom.ownerDocument.removeEventListener('keydown', this.escape, true)
     this.dom.removeAttribute('data-resizing')
     this.image.style.removeProperty('width')
@@ -223,8 +291,8 @@ class ImageView implements NodeView {
   }
 
   stopEvent(event: Event): boolean {
-    // The handle's pointer events are a resize, not a drag of the image node.
-    return event.target === this.handle
+    // A handle's pointer events are a resize, not a drag of the image node.
+    return this.handles.includes(event.target as HTMLElement)
   }
 
   ignoreMutation(): boolean {
@@ -233,17 +301,22 @@ class ImageView implements NodeView {
 
   destroy(): void {
     this.stop()
-    this.handle.removeEventListener('pointerdown', this.start)
   }
 }
 
+const prevent = (event: Event): void => event.preventDefault()
+
 /**
- * Resize images by dragging a handle at the corner of the selected image
- * (`.writeon-image-handle` inside `.writeon-image`; style it, or use the kit's
- * CSS). The width follows the pointer with the proportions kept, up to the
- * image's natural width and the editor's width; the document changes once,
- * on release, so one undo step reverts it. Escape cancels a drag. Keyboard
- * users need another way: offer `resizeImage()` in a menu. Requires `advancedSchema()`.
+ * Resize images by dragging handles at the corners and sides of the selected
+ * image (`.writeon-image-handle[data-handle="nw|ne|sw|se|w|e"]` inside
+ * `.writeon-image`; style them, or use the kit's CSS). The proportions are
+ * kept; the width stays between `minWidth` and the smaller of the image's
+ * natural width and the editor's width, and snaps to 100/75/50/25% of the
+ * natural width (hold Alt to drag freely). `.writeon-image-size` shows the size
+ * during a drag ("320 × 240 · 80%"). The document changes once, on release, so
+ * one undo step reverts it; Escape cancels; a double-click on a handle returns
+ * to the natural size. Keyboard users need another way: offer
+ * `resizeImage()` in a menu. Requires `advancedSchema()`.
  *
  * @example
  * ```ts

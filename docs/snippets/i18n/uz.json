@@ -64,6 +64,6 @@
   "Adds the font, colour and alignment menus to the toolbar above.": "Yuqoridagi toolbar'ga shrift, rang va tekislash menyularini qo'shadi.",
   "The checked choice is the current size; none after a free drag.": "Belgilangan variant joriy o'lcham; erkin tortishdan keyin hech biri belgilanmaydi.",
   "Shown while an image is selected (and loaded: its natural size is known).": "Rasm tanlangan (va yuklangan: asl o'lchami ma'lum) paytda ko'rinadi.",
-  "A handle at the corner of the selected image. Drag it to resize; the proportions are kept.": "Tanlangan rasm burchagidagi tutqich. O'lchamni o'zgartirish uchun torting; nisbatlar saqlanadi.",
-  "Sizes for keyboard users: a part of the image's natural size. false while no image is selected or the image is still loading.": "Klaviatura foydalanuvchilari uchun o'lchamlar: rasm asl o'lchamining bir qismi. Rasm tanlanmagan yoki hali yuklanayotgan bo'lsa, false."
+  "Sizes for keyboard users: a part of the image's natural size. false while no image is selected or the image is still loading.": "Klaviatura foydalanuvchilari uchun o'lchamlar: rasm asl o'lchamining bir qismi. Rasm tanlanmagan yoki hali yuklanayotgan bo'lsa, false.",
+  "Handles at the corners and sides of the selected image. Drag one to resize; the proportions are kept.": "Tanlangan rasm burchaklari va yonlaridagi tutqichlar. O'lchamni o'zgartirish uchun birini torting; nisbatlar saqlanadi."
 }

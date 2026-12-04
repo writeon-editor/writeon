@@ -100,7 +100,7 @@ test('selected image with its menu open', async ({ page }) => {
     }),
   )
   await editor.locator('img').click()
-  await expect(editor.locator('.writeon-image-handle')).toBeVisible()
+  await expect(editor.locator('.writeon-image-handle')).toHaveCount(6)
   await page
     .getByRole('toolbar', { name: 'Formatting' })
     .getByRole('button', { name: /^Image options/ })

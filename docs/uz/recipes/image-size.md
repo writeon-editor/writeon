@@ -1,5 +1,5 @@
 ---
-source: c0cb9985
+source: 4e813b5c
 ---
 
 # Rasm o'lchami
@@ -8,20 +8,20 @@ Rasm node'i `width` va `height`'ni pikselda saqlaydi. Bu rasm ko'rsatiladigan o'
 
 | Qanday | Kim uchun | Nima qiladi |
 | --- | --- | --- |
-| Tortish tutqichi (`imageResize()`) | sichqoncha, sensorli ekran, qalam | Tanlangan rasm burchagidagi nuqtani torting |
+| Tutqichlar (`imageResize()`) | sichqoncha, sensorli ekran, qalam | Tanlangan rasmning burchagi yoki yonini torting |
 | Menyuda `resizeImage(scale)` | klaviatura va hamma uchun | Asl o'lcham, asl o'lchamning 75%, 50%, 25%'i |
 | `updateImage({ width, height })` | o'z UI'ingiz | O'zingiz hisoblagan istalgan o'lcham |
 
 ## Kit bilan
 
-Hech narsa qo'shish shart emas: `<Advanced>` / `mountAdvanced()` tortish tutqichini yoqadi, rasm tanlanganda esa toolbar'dagi Rasm tugmasi menyuga aylanadi:
+Hech narsa qo'shish shart emas: `<Advanced>` / `mountAdvanced()` tutqichlarni yoqadi, rasm tanlanganda esa toolbar'dagi Rasm tugmasi menyuga aylanadi:
 
 - **Rasmni tahrirlash…** dialogni ochadi (manzil va alternativ matn).
 - **Asl o'lcham**, **75%**, **50%**, **25%** rasmni asl o'lchamining shu qismiga keltiradi. Joriy o'lcham belgilangan bo'ladi; erkin tortishdan keyin hech biri belgilanmaydi.
 
 Tugmaning accessible nomi joriy o'lchamni aytadi ("Rasm sozlamalari: 50%"). Rasm tanlanmagan bo'lsa, tugma avvalgidek rasm qo'shadi.
 
-Menyuni qoldirib, tutqichni o'chirish uchun (masalan, o'lchamlar faqat tayyor variantlardan tanlansin desangiz) `imageResize: false` bering:
+Menyuni qoldirib, tutqichlarni o'chirish uchun (masalan, o'lchamlar faqat tayyor variantlardan tanlansin desangiz) `imageResize: false` bering:
 
 ```tsx
 <Advanced editor={editor} imageResize={false} />
@@ -29,13 +29,17 @@ Menyuni qoldirib, tutqichni o'chirish uchun (masalan, o'lchamlar faqat tayyor va
 
 Matnlar `Messages`'da (`imageOptions`, `imageOriginalSize`, `{percent}` bilan `imageScale`), `uz` va `ru`'ga tarjima qilingan.
 
-## Tutqichni tortish
+## Tutqichlarni tortish
 
-- Rasmni tanlang (ustiga bosing), keyin pastki burchagidagi nuqtani torting (o'ngdan chapga yoziladigan matnda pastki chap burchak). Nisbatlar saqlanadi.
-- Rasm ko'rsatkich ortidan boradi; hujjat esa bir marta, qo'yib yuborilganda o'zgaradi. Bitta `Mod-z` butun o'zgarishni bekor qiladi.
+Rasmni tanlang (ustiga bosing): har bir burchakda va chap/o'ng yonida tutqich chiqadi.
+
+- **Istalgan tutqich nisbatni saqlab o'lchamni o'zgartiradi.** Tashqariga tortsangiz rasm kengayadi, ichkariga tortsangiz torayadi. Burchak ko'rsatkich qaysi yo'nalishda (gorizontal yoki vertikal) ko'proq siljigan bo'lsa, o'shanga ergashadi; yon tutqich gorizontal siljishga ergashadi.
+- **Tortayotganda o'lcham ko'rinadi:** "320 × 240 · 80%" (piksel va rasm asl kengligining qismi).
+- **Magnit:** asl o'lchamga, uning 75%, 50%, 25%'iga va muharrir kengligiga 8 pikselgacha yaqinlashganda yopishadi. Erkin tortish uchun `Alt`'ni (Mac'da `Option`) bosib turing.
+- **Tutqichni ikki marta bosish** asl o'lchamga qaytaradi.
+- Rasm ko'rsatkich ortidan boradi; hujjat esa bir marta, qo'yib yuborilganda o'zgaradi. Bitta `Mod-z` butun o'zgarishni bekor qiladi. Tortish paytida `Escape` uni bekor qiladi.
 - Kenglik `minWidth` (standart 32 piksel) bilan rasmning asl kengligi va muharrir kengligidan kichigi orasida qoladi, shuning uchun rasm hech qachon o'z pikselidan kattaroq cho'zilmaydi.
-- Tortish paytida `Escape` uni bekor qiladi.
-- Muharrir faqat o'qish uchun bo'lsa, tutqich ko'rinmaydi.
+- Muharrir faqat o'qish uchun bo'lsa, tutqichlar ko'rinmaydi.
 
 ## Kit'siz
 
@@ -55,34 +59,52 @@ Kit menyusidagidek klaviatura va ARIA bilan menyu:
 
 :::
 
-### Tutqich stili
+### Tutqichlar stili
 
 `imageResize()` tanlangan rasmni shunday chiqaradi:
 
 ```html
 <div class="writeon-image ProseMirror-selectednode" contenteditable="false">
   <img src="…" alt="…" width="400" height="300">
-  <span class="writeon-image-handle" aria-hidden="true"></span>
+  <span class="writeon-image-size" aria-hidden="true">320 × 240 · 80%</span>
+  <span class="writeon-image-handle" data-handle="nw" aria-hidden="true"></span>
+  <!-- ne, sw, se (burchaklar), w, e (yonlar) -->
 </div>
 ```
 
-Tortish paytida o'rovchida `data-resizing` bo'ladi. Kit'ning `style.css`'ida shu qoidalar bor; usiz o'zingiz yozing:
+Tortish paytida o'rovchida `data-resizing` bo'ladi (qiymati tutqich nomi: `se`, `w`…). Kit'ning `style.css`'ida shu qoidalar bor; usiz o'zingiz yozing:
 
 ```css
 .writeon-image { position: relative; width: fit-content; max-width: 100%; }
 .writeon-image img { display: block; max-width: 100%; height: auto; }
 .writeon-image-handle {
   display: none;
-  position: absolute; inset-inline-end: -7px; bottom: -7px;
-  width: 14px; height: 14px; border-radius: 50%;
-  background: royalblue; cursor: nwse-resize;
+  position: absolute; width: 14px; height: 14px; border-radius: 50%;
+  background: royalblue;
   touch-action: none; /* sensorli ekranda scroll emas, tortish */
 }
+.writeon-image-handle[data-handle="nw"] { top: -7px; left: -7px; cursor: nwse-resize; }
+.writeon-image-handle[data-handle="ne"] { top: -7px; right: -7px; cursor: nesw-resize; }
+.writeon-image-handle[data-handle="sw"] { bottom: -7px; left: -7px; cursor: nesw-resize; }
+.writeon-image-handle[data-handle="se"] { bottom: -7px; right: -7px; cursor: nwse-resize; }
+.writeon-image-handle:is([data-handle="w"], [data-handle="e"]) {
+  top: 50%; width: 8px; height: 32px; transform: translateY(-50%); cursor: ew-resize;
+}
+.writeon-image-handle[data-handle="w"] { left: -4px; }
+.writeon-image-handle[data-handle="e"] { right: -4px; }
 [contenteditable="true"] .ProseMirror-selectednode > .writeon-image-handle,
 .writeon-image[data-resizing] > .writeon-image-handle { display: block; }
+
+.writeon-image-size {
+  display: none;
+  position: absolute; top: 8px; right: 8px; padding: 2px 8px;
+  background: rgb(0 0 0 / 0.75); color: #fff; font-size: 12px;
+  pointer-events: none;
+}
+.writeon-image[data-resizing] > .writeon-image-size { display: block; }
 ```
 
-Tutqich screen reader'lardan yashirilgan (`aria-hidden`) va Tab bilan unga o'tilmaydi: fokus muharrirda qoladi. Shuning uchun klaviatura foydalanuvchilariga o'lchamlar menyuda kerak.
+Tutqichlar va o'lcham screen reader'lardan yashirilgan (`aria-hidden`) va Tab bilan ularga o'tilmaydi: fokus muharrirda qoladi. Shuning uchun klaviatura foydalanuvchilariga o'lchamlar menyuda kerak.
 
 ## Saytingizda ham shu o'lcham
 

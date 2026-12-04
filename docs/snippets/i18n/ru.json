@@ -64,6 +64,6 @@
   "Adds the font, colour and alignment menus to the toolbar above.": "Добавляет меню шрифта, цвета и выравнивания в тулбар выше.",
   "The checked choice is the current size; none after a free drag.": "Отмечен текущий размер; после свободного перетаскивания — ни один.",
   "Shown while an image is selected (and loaded: its natural size is known).": "Показывается, пока изображение выбрано (и загружено: его исходный размер известен).",
-  "A handle at the corner of the selected image. Drag it to resize; the proportions are kept.": "Ручка в углу выбранного изображения. Потяните, чтобы изменить размер; пропорции сохраняются.",
-  "Sizes for keyboard users: a part of the image's natural size. false while no image is selected or the image is still loading.": "Размеры для пользователей клавиатуры: доля исходного размера изображения. false, пока изображение не выбрано или ещё загружается."
+  "Sizes for keyboard users: a part of the image's natural size. false while no image is selected or the image is still loading.": "Размеры для пользователей клавиатуры: доля исходного размера изображения. false, пока изображение не выбрано или ещё загружается.",
+  "Handles at the corners and sides of the selected image. Drag one to resize; the proportions are kept.": "Ручки в углах и по бокам выбранного изображения. Потяните любую, чтобы изменить размер; пропорции сохраняются."
 }
