@@ -11,14 +11,34 @@ const sample = doc(
   },
 )
 
+/**
+ * The suggestion list follows the combobox pattern: focus stays in the editor,
+ * which points at the highlighted option (aria-activedescendant) and scrolls
+ * it into view. axe exempts such a popup from scrollable-region-focusable only
+ * when its controller has role="combobox"; the editor is a multi-line textbox,
+ * so the rule is skipped for the list the editor controls, and the test
+ * "slash menu open and scrolling" checks what the rule is about instead.
+ */
+async function controlledList(page: Page): Promise<string | null> {
+  const id = await page.locator('.ProseMirror').getAttribute('aria-controls')
+  return id ? `#${id}` : null
+}
+
 /** axe on the whole page, WCAG 2.0–2.2 A and AA rules. */
 async function audit(page: Page) {
   const result = await new AxeBuilder({ page })
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
     .analyze()
-  const summary = result.violations.map(
-    (v) => `${v.id}: ${v.help} (${v.nodes.map((n) => n.target.join(' ')).join(', ')})`,
-  )
+  const list = await controlledList(page)
+  const summary = result.violations
+    .map((v) => ({
+      ...v,
+      nodes: v.nodes.filter(
+        (n) => !(v.id === 'scrollable-region-focusable' && n.target.join(' ') === list),
+      ),
+    }))
+    .filter((v) => v.nodes.length > 0)
+    .map((v) => `${v.id}: ${v.help} (${v.nodes.map((n) => n.target.join(' ')).join(', ')})`)
   expect(summary).toEqual([])
 }
 
@@ -76,6 +96,22 @@ test('slash menu open', async ({ page }) => {
   await editor.click()
   await page.keyboard.type('/')
   await expect(page.getByRole('listbox', { name: 'Commands' })).toBeVisible()
+  await audit(page)
+})
+
+test('slash menu open and scrolling', async ({ page }) => {
+  const editor = await open(page)
+  // A short list, as with a large font: the list scrolls.
+  await page.addStyleTag({ content: '.writeon-suggest { max-height: 5rem !important; }' })
+  await editor.click()
+  await page.keyboard.type('/')
+  const list = page.getByRole('listbox', { name: 'Commands' })
+  await expect(list).toBeVisible()
+  expect(await list.evaluate((el) => el.scrollHeight > el.clientHeight)).toBe(true)
+  // The keyboard reaches the last option, scrolled into view; focus stays in the editor.
+  await page.keyboard.press('ArrowUp')
+  await expect(list.getByRole('option').last()).toBeInViewport()
+  await expect(editor).toBeFocused()
   await audit(page)
 })
 
