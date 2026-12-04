@@ -1,5 +1,5 @@
 ---
-source: 6a1e62c1
+source: dd928151
 ---
 
 # Barqarorlik
@@ -26,6 +26,15 @@ source: 6a1e62c1
 - **Kit'ning stil ilgaklari**: `--writeon-*` CSS o'zgaruvchilari, `.writeon-root`, `.writeon-content` va `data-theme`.
 - **`<writeon-editor>`**: teg nomi, atributlari, xossalari va hodisalari, forma bilan nima yuborishi.
 - **`validate()` xato kodlari** (`unknown-node`, `unsafe-url`, …). Xabarlar odamlar uchun va o'zgarishi mumkin.
+
+## Minor relizdagi turlar
+
+Minor reliz TypeScript API'ga faqat qo'shadi, lekin "qo'shish"ning kodingiz sezishi mumkin bo'lgan bir necha ko'rinishi bor:
+
+- **Yangi ixtiyoriy parametrlar va yangi eksportlar.** Hech narsa qilish shart emas.
+- **Writeon beradigan obyektlardagi yangi maydonlar** (snapshot, natija, menyu holati). Hech narsa qilish shart emas.
+- **Siz beradigan turdagi yangi qiymatlar**, masalan yangi `IconName` yoki `TextAlignment`. Qiymat beradigan kod ishlashda davom etadi. Har bir qiymatni sanab chiqadigan `switch` yoki `Record<TextAlignment, …>` yangi qiymatni ko'rsatuvchi tur xatosini oladi: unga tarmoq qo'shing.
+- **`Messages`'dagi yangi UI matnlari.** To'liq `Messages` deb tiplangan tarjimada yangi matnlar yetishmay qoladi. O'rniga inglizchadan boshlang (`{ ...en, … }`, [Tarjimalar](./accessibility#tarjimalar)ga qarang), yangi matnlar tarjima qilguningizcha inglizcha ko'rinadi.
 
 ## Nimani qamramaydi
 

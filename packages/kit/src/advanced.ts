@@ -29,6 +29,18 @@ import {
   type UploadFn,
   uploadImages,
 } from '@writeon/advanced'
+import {
+  activeFontFamily,
+  activeTextAlign,
+  activeTextColor,
+  canAlignText,
+  fontFamilies,
+  setFontFamily,
+  setTextAlign,
+  setTextColor,
+  type TextAlignment,
+  textColors,
+} from '@writeon/advanced/formatting'
 import type { Command, Editor } from '@writeon/core'
 import {
   setHeading,
@@ -98,6 +110,12 @@ export interface KitAdvancedOptions {
   bubble?: boolean
   /** Add image, table, task list and code block buttons to the kit toolbar. Default true. */
   toolbar?: boolean
+  /**
+   * Add font, text colour and alignment menus to the kit toolbar, each when its
+   * extension (`fontFamily()`, `textColor()`, `textAlign()`) is in the editor.
+   * Default true.
+   */
+  formatting?: boolean
   /** Prefix for element ids, needed when several editors share a page. Default: generated. */
   idPrefix?: string
 }
@@ -465,16 +483,121 @@ export function mountAdvanced(
             host.toolbar.getCustomItemProps(id, props),
             host.tooltip.getTriggerProps(id),
           )
-        const menu = (id: IconName, label: string, items: MenuItem[]) => {
+        const menu = (
+          id: IconName,
+          label: string,
+          items: MenuItem[],
+          decorate?: (item: MenuItem) => Node | null,
+        ) => {
           const controller = createMenu(editor, {
             items,
             label,
             idPrefix: `${host.prefix}-${id}`,
           })
           subs.push(controller.subscribe(host.render))
-          const view = menuView(host.doc, controller, '', [icon(host.doc, id)])
+          const view = menuView(host.doc, controller, '', [icon(host.doc, id)], decorate)
           item(id, label, view.wrap)
           return { controller, view }
+        }
+
+        // --- formatting: font, colour, alignment (each when its extension is there)
+        if (options.formatting !== false) {
+          const fonts = fontFamilies(editor)
+          if (fonts.length > 0) {
+            const font = menu('fontFamily', m.fontFamily, [
+              {
+                id: 'font-default',
+                label: m.defaultFont,
+                command: () => setFontFamily(null),
+                isActive: (e) => activeFontFamily(e) === null,
+              },
+              ...fonts.map(
+                (f): MenuItem => ({
+                  id: `font-${f.id}`,
+                  label: f.label,
+                  command: () => setFontFamily(f.id),
+                  isActive: (e) => activeFontFamily(e) === f.id,
+                }),
+              ),
+            ])
+            renders.push(() =>
+              font.view.render(withToolbar('fontFamily', font.controller.getTriggerProps())),
+            )
+          }
+
+          const colors = textColors(editor)
+          if (colors.length > 0) {
+            const swatchOf = new Map(colors.map((c) => [`color-${c.id}`, c.value]))
+            const swatch = (value: string | undefined): HTMLElement => {
+              const span = el(host.doc, 'span', 'writeon-swatch')
+              span.setAttribute('aria-hidden', 'true')
+              // CSSOM, not a style attribute: allowed under a strict CSP.
+              if (value) span.style.setProperty('--writeon-swatch', value)
+              else span.setAttribute('data-empty', '')
+              return span
+            }
+            const color = menu(
+              'textColor',
+              m.textColor,
+              [
+                {
+                  id: 'color-default',
+                  label: m.defaultColor,
+                  command: () => setTextColor(null),
+                  isActive: (e) => activeTextColor(e) === null,
+                },
+                ...colors.map(
+                  (c): MenuItem => ({
+                    id: `color-${c.id}`,
+                    label: c.label,
+                    command: () => setTextColor(c.id),
+                    isActive: (e) => activeTextColor(e) === c.id,
+                  }),
+                ),
+              ],
+              (entry) => swatch(swatchOf.get(entry.id)),
+            )
+            color.view.trigger.classList.add('writeon-color-trigger')
+            renders.push(() => {
+              const active = activeTextColor(editor)
+              const value = colors.find((c) => c.id === active)?.value
+              // The bar under the letter shows the colour at the selection.
+              if (value) color.view.trigger.style.setProperty('--writeon-swatch', value)
+              else color.view.trigger.style.removeProperty('--writeon-swatch')
+              color.view.render(withToolbar('textColor', color.controller.getTriggerProps()))
+            })
+          }
+
+          if (canAlignText(editor)) {
+            const ALIGN: Record<TextAlignment, { icon: IconName; label: string }> = {
+              left: { icon: 'alignLeft', label: m.alignLeft },
+              center: { icon: 'alignCenter', label: m.alignCenter },
+              right: { icon: 'alignRight', label: m.alignRight },
+              justify: { icon: 'alignJustify', label: m.alignJustify },
+            }
+            const align = menu(
+              'alignLeft',
+              m.textAlign,
+              (Object.keys(ALIGN) as TextAlignment[]).map(
+                (value): MenuItem => ({
+                  id: `align-${value}`,
+                  label: ALIGN[value].label,
+                  command: () => setTextAlign(value),
+                  isActive: (e) => (activeTextAlign(e) ?? 'left') === value,
+                }),
+              ),
+            )
+            let shown: IconName = 'alignLeft'
+            renders.push(() => {
+              // The button shows the alignment at the selection.
+              const current = ALIGN[activeTextAlign(editor) ?? 'left'].icon
+              if (current !== shown) {
+                shown = current
+                align.view.trigger.querySelector('svg')?.replaceWith(icon(host.doc, current))
+              }
+              align.view.render(withToolbar('alignLeft', align.controller.getTriggerProps()))
+            })
+          }
         }
 
         if (editor.pm.schema.nodes.image) {

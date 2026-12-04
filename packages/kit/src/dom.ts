@@ -49,6 +49,8 @@ export function menuView(
   menu: Menu,
   triggerClass: string,
   triggerChildren: readonly (Node | string)[],
+  // Extra content before an item's label, such as a colour swatch.
+  decorate?: (item: Menu['items'][number]) => Node | null,
 ): MenuView {
   const trigger = el(doc, 'button', `writeon-button ${triggerClass}`, triggerChildren)
   const list = el(doc, 'div', 'writeon-menu')
@@ -59,7 +61,12 @@ export function menuView(
       : hasIcon(item.id)
         ? icon(doc, item.id)
         : el(doc, 'span', 'writeon-menu-check')
-    const option = el(doc, 'div', 'writeon-menu-item', [lead, el(doc, 'span', '', [item.label])])
+    const extra = decorate?.(item)
+    const option = el(doc, 'div', 'writeon-menu-item', [
+      lead,
+      ...(extra ? [extra] : []),
+      el(doc, 'span', '', [item.label]),
+    ])
     option.setAttribute('data-item', item.id)
     list.append(option)
     return { item, option }

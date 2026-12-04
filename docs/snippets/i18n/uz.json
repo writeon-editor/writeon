@@ -54,5 +54,12 @@
   "Once the list holds only what you accept to lose: store JSON.": "Ro'yxatda faqat yo'qotishga rozi bo'lganingiz qolganda: JSON saqlang.",
   "Keeps data-attachment-id on images, which an older editor wrote and the backend links uploaded files by.": "Rasmlardagi data-attachment-id'ni saqlaydi: uni eski editor yozgan, backend esa yuklangan fayllarni u orqali bog'laydi.",
   "validate() resets any other value to the default.": "validate() boshqa har qanday qiymatni sukut bo'yicha qiymatga qaytaradi.",
-  "undefined: the default.": "undefined: sukut bo'yicha qiymat."
+  "undefined: the default.": "undefined: sukut bo'yicha qiymat.",
+  "Colour and alignment, no font menu: fontFamily() is not added.": "Rang va tekislash, shrift menyusi yo'q: fontFamily() qo'shilmagan.",
+  "The palette comes from textColor() in the editor's extensions, so the menu and the documents always agree.": "Palitra editor extension'laridagi textColor()'dan olinadi, shuning uchun menyu va hujjatlar doim mos keladi.",
+  "Items are read once: build them from the editor you pass.": "Bandlar bir marta o'qiladi: ularni berilgan editordan yasang.",
+  "Re-renders when the colour at the selection changes.": "Belgilangan joydagi rang o'zgarganda qayta render qiladi.",
+  "Each extension you add gets its menu in the toolbar. Leave one out, and its menu is not there.": "Qo'shgan har bir extension'ingiz toolbar'da o'z menyusini oladi. Birini qo'shmasangiz, uning menyusi bo'lmaydi.",
+  "Labels are read out by screen readers: use words, not hex codes.": "Nomlarni ekran o'quvchilar o'qib beradi: hex kod emas, so'z ishlating.",
+  "Adds the font, colour and alignment menus to the toolbar above.": "Yuqoridagi toolbar'ga shrift, rang va tekislash menyularini qo'shadi."
 }

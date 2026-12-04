@@ -24,10 +24,45 @@ description: "The ready-made UI: one CSS file, a toolbar and the advanced UI, wi
 - `<Toolbar>` / `mountToolbar()`: undo/redo, text style menu, marks, lists, quote, clear formatting, link, tooltips. Options: `messages`, `blockTypes`, `headingLevels`, `link`, `exclude`, `mobile`.
 - `<Advanced>` / `mountAdvanced()` needs `advancedSchema()` in the editor. It turns on the advanced behaviour and adds:
   - image, table, task list and code block buttons to the toolbar;
+  - font, text colour and alignment menus, when their extensions are in the editor (see [below](#font-colour-and-alignment-menus));
   - the image dialog, and with `upload`, uploads from the device, drop and paste;
   - the `/` command menu (`slash`), `@` mentions (`mentions`), and the selection bubble (`bubble`).
 
 Its code is a separate chunk, loaded after mount.
+
+## Font, colour and alignment menus
+
+Add a formatting extension from [`@writeon/advanced/formatting`](./basic-and-advanced#fonts-colours-and-alignment) to the editor, and `<Advanced>` puts its menu in the toolbar. There is nothing else to wire up: the menu reads the fonts and colours from the extension, so the toolbar and the documents always agree.
+
+| Menu | Appears when the editor has | The button shows |
+| --- | --- | --- |
+| Font | `fontFamily({ fonts })` | the font at the selection, in its accessible name ("Font: Serif") |
+| Text color | `textColor({ colors })` | a bar under the letter in the colour at the selection |
+| Text alignment | `textAlign()` | the icon of the alignment at the selection |
+
+::: code-group
+
+<<< @/snippets/kit-formatting.tsx [React]
+
+<<< @/snippets/KitFormatting.vue [Vue]
+
+:::
+
+What the user gets:
+
+- **Font and Text color** apply to the selected text, or to what is typed next. The first choice, "Default font" / "Default color", removes it. Each colour has a swatch next to its label.
+- **Text alignment** applies to the selected paragraphs and headings: left, center, right or justify. The shortcuts `Mod-Shift-l`, `Mod-Shift-e`, `Mod-Shift-r` and `Mod-Shift-j` do the same without the menu.
+- **The checked choice is the current one.** With a mixed selection (two colours), the default choice is checked; choosing a colour colours all of it.
+- **Keyboard:** the menus are part of the toolbar's arrow-key navigation. `Enter`, `Space` or `ArrowDown` opens a menu on the checked choice, arrow keys move, a letter jumps to a label, `Enter` applies, `Escape` closes back to the button.
+- **Screen readers** hear the menu name and the current choice ("Text color: Red"), and each choice as checked or not. That is why colour labels should be words ("Red", "Brand gray"), not `#C00414`.
+
+To leave the menus out but keep the extensions (for example, colours only set by your own buttons), pass `formatting: false`:
+
+```tsx
+<Advanced editor={editor} formatting={false} />
+```
+
+The menus are styled like the other kit menus. A swatch is a `.writeon-swatch` with its colour in `--writeon-swatch`, set through the DOM, not a `style` attribute, so it works under a Content Security Policy without `'unsafe-inline'`. For a menu of your own, see [Your own toolbar](../recipes/custom-toolbar#a-colour-menu-of-your-own).
 
 ## Theme
 

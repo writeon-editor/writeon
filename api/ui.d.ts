@@ -247,6 +247,8 @@ interface Messages {
     alignLeft: string;
     alignCenter: string;
     alignRight: string;
+    alignJustify: string;
+    textAlign: string;
 }
 
 function resolveMessages(messages?: Partial<Messages>): Messages;

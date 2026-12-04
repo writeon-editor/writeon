@@ -132,3 +132,40 @@ test('task list: toolbar toggle and checkbox click', async ({ page }) => {
   await checkbox.click()
   await expect.poll(async () => JSON.stringify(await json(page))).toContain('"checked":true')
 })
+
+test('alignment menu: keyboard only, the button shows the alignment', async ({ page }) => {
+  const editor = await open(page, doc(paragraph('Some text to justify.')))
+  await editor.click()
+  const align = page.getByRole('button', { name: /^Text alignment/ })
+  await expect(align).toHaveAccessibleName('Text alignment: Align left')
+  // Into the toolbar and along to the alignment menu with the keyboard.
+  await align.focus()
+  await page.keyboard.press('Enter')
+  const menu = page.getByRole('menu', { name: 'Text alignment' })
+  await expect(menu).toBeVisible()
+  await expect(menu.getByRole('menuitemradio', { name: 'Align left' })).toHaveAttribute(
+    'aria-checked',
+    'true',
+  )
+  await page.keyboard.press('End')
+  await page.keyboard.press('Enter')
+  await expect(menu).toBeHidden()
+  expect((await json(page)).content[0]?.attrs?.align).toBe('justify')
+  await expect(align).toHaveAccessibleName('Text alignment: Justify')
+})
+
+test('text colour menu: palette with swatches, then back to default', async ({ page }) => {
+  await open(page, doc(paragraph('Some words in colour.')))
+  await selectText(page, 'words')
+  await page.getByRole('button', { name: /^Text color/ }).click()
+  const menu = page.getByRole('menu', { name: 'Text color' })
+  await expect(menu.getByRole('menuitemradio')).toHaveText(['Default color', 'Red'])
+  await menu.getByRole('menuitemradio', { name: 'Red' }).click()
+  const marked = (await json(page)).content[0]?.content?.find((run) => run.text === 'words')
+  expect(marked?.marks).toEqual([{ type: 'textColor', attrs: { color: 'brand' } }])
+  await expect(page.locator('.ProseMirror span[data-color="brand"]')).toHaveText('words')
+
+  await page.getByRole('button', { name: /^Text color/ }).click()
+  await menu.getByRole('menuitemradio', { name: 'Default color' }).click()
+  await expect(page.locator('.ProseMirror span[data-color]')).toHaveCount(0)
+})

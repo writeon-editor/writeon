@@ -1,5 +1,5 @@
 ---
-source: fe83fa84
+source: ef5b1a54
 ---
 
 # O'z toolbar'ingiz
@@ -13,3 +13,13 @@ Kit (tayyor to'plam) majburiy emas. `@writeon/ui` bilan klaviatura qo'llab-quvva
 Command tugmasi bo'lmagan narsani (havola tugmasi, menyu ochuvchi) strelkalar bilan navigatsiyaga qo'shish uchun `getCustomItemProps(id, props)`'dan foydalaning.
 
 Oddiy JavaScript uchun [Headless UI](../guide/headless-ui#plain-javascript) sahifasiga qarang.
+
+## O'z rang menyuingiz
+
+`useMenu()` kit'dagidek klaviatura va ARIA'ga ega menyu tugmasini beradi. Uning tanlovlarini `textColors(editor)`'dan yasang, shunda menyu aynan editor qabul qiladigan ranglarni taklif qiladi:
+
+<<< @/snippets/l10n/uz/color-menu-react.tsx
+
+- `isActive` har bir bandni tanlovga (`menuitemradio`) aylantiradi, birinchi faoli belgilanadi.
+- `useEditorState()` belgilangan joydagi rang o'zgarganda tugmani qayta render qiladi.
+- Xuddi shunday shriftlar (`fontFamilies`, `setFontFamily`, `activeFontFamily`) va tekislash (`setTextAlign`, `activeTextAlign`) uchun ham ishlaydi.

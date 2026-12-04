@@ -2,7 +2,7 @@
 
 // @writeon/kit
 
-type IconName = "undo" | "redo" | "bold" | "italic" | "underline" | "strike" | "code" | "bulletList" | "orderedList" | "blockquote" | "clearFormatting" | "link" | "unlink" | "chevronDown" | "check" | "image" | "table" | "taskList" | "codeBlock" | "heading1" | "heading2" | "heading3" | "paragraph" | "upload";
+type IconName = "undo" | "redo" | "bold" | "italic" | "underline" | "strike" | "code" | "bulletList" | "orderedList" | "blockquote" | "clearFormatting" | "link" | "unlink" | "chevronDown" | "check" | "image" | "table" | "taskList" | "codeBlock" | "heading1" | "heading2" | "heading3" | "paragraph" | "upload" | "alignLeft" | "alignCenter" | "alignRight" | "alignJustify" | "textColor" | "fontFamily";
 
 const icons: Readonly<Record<IconName, string>>
 
@@ -21,6 +21,7 @@ interface KitAdvancedOptions {
     mentions?: (query: string) => readonly KitMention[] | Promise<readonly KitMention[]>;
     bubble?: boolean;
     toolbar?: boolean;
+    formatting?: boolean;
     idPrefix?: string;
 }
 
@@ -63,6 +64,7 @@ interface KitAdvancedOptions {
     mentions?: (query: string) => readonly KitMention[] | Promise<readonly KitMention[]>;
     bubble?: boolean;
     toolbar?: boolean;
+    formatting?: boolean;
     idPrefix?: string;
 }
 

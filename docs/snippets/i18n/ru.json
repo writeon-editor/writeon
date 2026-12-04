@@ -54,5 +54,12 @@
   "Once the list holds only what you accept to lose: store JSON.": "Когда в списке осталось только то, что можно потерять: храните JSON.",
   "Keeps data-attachment-id on images, which an older editor wrote and the backend links uploaded files by.": "Сохраняет data-attachment-id у изображений: его писал старый редактор, а backend связывает по нему загруженные файлы.",
   "validate() resets any other value to the default.": "validate() сбрасывает любое другое значение в значение по умолчанию.",
-  "undefined: the default.": "undefined: значение по умолчанию."
+  "undefined: the default.": "undefined: значение по умолчанию.",
+  "Colour and alignment, no font menu: fontFamily() is not added.": "Цвет и выравнивание, без меню шрифта: fontFamily() не добавлен.",
+  "The palette comes from textColor() in the editor's extensions, so the menu and the documents always agree.": "Палитра берётся из textColor() в extension'ах редактора, поэтому меню и документы всегда совпадают.",
+  "Items are read once: build them from the editor you pass.": "Пункты читаются один раз: стройте их из переданного редактора.",
+  "Re-renders when the colour at the selection changes.": "Перерисовывается, когда меняется цвет в выделении.",
+  "Each extension you add gets its menu in the toolbar. Leave one out, and its menu is not there.": "Каждый добавленный extension получает своё меню в тулбаре. Не добавите — меню не будет.",
+  "Labels are read out by screen readers: use words, not hex codes.": "Названия зачитывают скринридеры: используйте слова, а не hex-коды.",
+  "Adds the font, colour and alignment menus to the toolbar above.": "Добавляет меню шрифта, цвета и выравнивания в тулбар выше."
 }
