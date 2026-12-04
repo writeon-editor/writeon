@@ -130,7 +130,7 @@
     "gzip": true
   },
   {
-    "name": "@writeon/advanced/formatting (fonts, colours, alignment)",
+    "name": "@writeon/advanced/formatting (fonts, colours, highlight, alignment)",
     "path": "packages/advanced/dist/formatting.js",
     "import": "*",
     "ignore": [
@@ -143,7 +143,7 @@
       "prosemirror-inputrules",
       "prosemirror-schema-list"
     ],
-    "limit": "2.5 KB",
+    "limit": "3 KB",
     "gzip": true
   },
   {

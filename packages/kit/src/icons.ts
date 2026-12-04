@@ -32,6 +32,7 @@ export type IconName =
   | 'alignRight'
   | 'alignJustify'
   | 'textColor'
+  | 'highlight'
   | 'fontFamily'
   | 'pencil'
   | 'trash'
@@ -79,6 +80,8 @@ export const icons: Readonly<Record<IconName, string>> = {
   alignRight: '<path d="M21 5H3"/><path d="M21 12H9"/><path d="M21 19H7"/>',
   alignJustify: '<path d="M3 5h18"/><path d="M3 12h18"/><path d="M3 19h18"/>',
   textColor: '<path d="M4 20h16"/><path d="m6 16 6-12 6 12"/><path d="M8 12h8"/>',
+  highlight:
+    '<path d="m9 11-6 6v3h9l3-3"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/>',
   fontFamily:
     '<path d="M12 4v16"/><path d="M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2"/><path d="M9 20h6"/>',
   pencil:

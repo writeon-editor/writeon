@@ -37,7 +37,6 @@
   "The values your design allows. Documents store only the ids.": "Dizayningiz ruxsat bergan qiymatlar. Hujjatlarda faqat id'lar saqlanadi.",
   "On the selection, or on what is typed next.": "Belgilangan matnga yoki keyin yoziladigan matnga.",
   "On the selected paragraphs and headings.": "Belgilangan paragraf va sarlavhalarga.",
-  "null removes the font or the colour.": "null shrift yoki rangni olib tashlaydi.",
   "The blocks your front end knows how to render.": "Front'ingiz chiza oladigan bloklar.",
   "Fails (returns false) while a required field is missing.": "Majburiy maydon to'ldirilmaguncha ishlamaydi (false qaytaradi).",
   "With the block selected: change its settings.": "Blok tanlangan holda: sozlamalarini o'zgartirish.",
@@ -61,9 +60,12 @@
   "Re-renders when the colour at the selection changes.": "Belgilangan joydagi rang o'zgarganda qayta render qiladi.",
   "Each extension you add gets its menu in the toolbar. Leave one out, and its menu is not there.": "Qo'shgan har bir extension'ingiz toolbar'da o'z menyusini oladi. Birini qo'shmasangiz, uning menyusi bo'lmaydi.",
   "Labels are read out by screen readers: use words, not hex codes.": "Nomlarni ekran o'quvchilar o'qib beradi: hex kod emas, so'z ishlating.",
-  "Adds the font, colour and alignment menus to the toolbar above.": "Yuqoridagi toolbar'ga shrift, rang va tekislash menyularini qo'shadi.",
   "The checked choice is the current size; none after a free drag.": "Belgilangan variant joriy o'lcham; erkin tortishdan keyin hech biri belgilanmaydi.",
   "Shown while an image is selected (and loaded: its natural size is known).": "Rasm tanlangan (va yuklangan: asl o'lchami ma'lum) paytda ko'rinadi.",
   "Sizes for keyboard users: a part of the image's natural size. false while no image is selected or the image is still loading.": "Klaviatura foydalanuvchilari uchun o'lchamlar: rasm asl o'lchamining bir qismi. Rasm tanlanmagan yoki hali yuklanayotgan bo'lsa, false.",
-  "Handles at the corners and sides of the selected image. Drag one to resize; the proportions are kept.": "Tanlangan rasm burchaklari va yonlaridagi tutqichlar. O'lchamni o'zgartirish uchun birini torting; nisbatlar saqlanadi."
+  "Handles at the corners and sides of the selected image. Drag one to resize; the proportions are kept.": "Tanlangan rasm burchaklari va yonlaridagi tutqichlar. O'lchamni o'zgartirish uchun birini torting; nisbatlar saqlanadi.",
+  "null removes the font, the colour or the highlight.": "null shrift, rang yoki fon rangini olib tashlaydi.",
+  "Yellow, green, blue and pink; or highlight({ colors }) with your own.": "Sariq, yashil, moviy va pushti; yoki o'zingiznikilari bilan highlight({ colors }).",
+  "The default palette's labels are in English: name them in your language.": "Standart ranglar nomi inglizcha: ularni o'z tilingizda nomlang.",
+  "Adds the font, colour, highlight and alignment menus to the toolbar above.": "Yuqoridagi toolbar'ga shrift, rang, fon rangi va tekislash menyularini qo'shadi."
 }

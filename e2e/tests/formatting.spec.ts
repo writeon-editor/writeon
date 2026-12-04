@@ -54,3 +54,42 @@ test('pasted styles keep known fonts, colours and alignment only', async ({ page
     ['red', { color: 'brand' }],
   ])
 })
+
+test('Mod-Shift-h highlights in the first colour as <mark>, and again removes it', async ({
+  page,
+}) => {
+  const editor = await open(page, doc(paragraph('some marked words')))
+  await selectText(page, 'marked')
+  await page.keyboard.press('ControlOrMeta+Shift+h')
+  const mark = editor.locator('mark[data-highlight="yellow"]')
+  await expect(mark).toHaveText('marked')
+  await expect(mark).toHaveCSS('background-color', 'rgb(254, 240, 138)')
+  // Browsers draw <mark> text black, also in a dark theme.
+  await expect(mark).toHaveCSS('color', 'rgb(0, 0, 0)')
+  const runs = (await json(page)).content[0]?.content ?? []
+  expect(runs[1]).toEqual({
+    type: 'text',
+    text: 'marked',
+    marks: [{ type: 'highlight', attrs: { color: 'yellow' } }],
+  })
+  await page.keyboard.press('ControlOrMeta+Shift+h')
+  await expect(editor.locator('mark')).toHaveCount(0)
+})
+
+test('pasted highlights: plain <mark> and known backgrounds only', async ({ page }) => {
+  const editor = await open(page)
+  await editor.click()
+  await paste(page, {
+    'text/html':
+      '<p><mark>plain</mark> <span style="background-color: #BFDBFE">blue</span> ' +
+      '<span style="background-color: #00ff00">lime</span></p>',
+    'text/plain': 'plain blue lime',
+  })
+  const marked = ((await json(page)).content[0]?.content ?? [])
+    .filter((run) => run.marks)
+    .map((run) => [run.text, run.marks?.[0]?.attrs])
+  expect(marked).toEqual([
+    ['plain', { color: 'yellow' }],
+    ['blue', { color: 'blue' }],
+  ])
+})

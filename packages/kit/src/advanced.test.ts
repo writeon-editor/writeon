@@ -2,7 +2,7 @@
 
 import { act, render } from '@testing-library/react'
 import { insertImage, type UploadFn } from '@writeon/advanced'
-import { fontFamily, textAlign, textColor } from '@writeon/advanced/formatting'
+import { fontFamily, highlight, textAlign, textColor } from '@writeon/advanced/formatting'
 import { advancedSchema } from '@writeon/advanced/schema'
 import { createEditor, type DocJSON, type Editor } from '@writeon/core'
 import type { Extension } from '@writeon/core/extension'
@@ -292,7 +292,7 @@ describe('formatting menus', () => {
     const { editor, root, host } = setup()
     mountToolbar(host, editor)
     await adv(root, editor).ready
-    for (const name of ['Font', 'Text color', 'Text alignment'])
+    for (const name of ['Font', 'Text color', 'Highlight', 'Text alignment'])
       expect(trigger(host, name)).toBeNull()
   })
 
@@ -340,6 +340,45 @@ describe('formatting menus', () => {
     expect(trigger(host, 'Text color').style.getPropertyValue('--writeon-swatch')).toBe('')
   })
 
+  it('highlights the selection, next to the text colour, and removes it', async () => {
+    const { editor, root, host } = setup(true, [textColor({ colors }), highlight()])
+    mountToolbar(host, editor)
+    await adv(root, editor).ready
+    editor.focus()
+    selectAll(editor)
+    const button = trigger(host, 'Highlight')
+    expect(button.classList.contains('writeon-highlight-trigger')).toBe(true)
+    // Right after the text colour menu.
+    expect(trigger(host, 'Text color').closest('.writeon-item')?.nextElementSibling).toBe(
+      button.closest('.writeon-item'),
+    )
+    expect(button.getAttribute('aria-label')).toBe('Highlight: No highlight')
+    button.click()
+    await frames()
+    const menu = button.parentElement as HTMLElement
+    const items = Array.from(menu.querySelectorAll('[role=menuitemradio]'))
+    expect(items.map((item) => item.textContent)).toEqual([
+      'No highlight',
+      'Yellow',
+      'Green',
+      'Blue',
+      'Pink',
+    ])
+    expect(items[0]?.querySelector('.writeon-swatch')?.hasAttribute('data-empty')).toBe(true)
+    const swatch = items[1]?.querySelector('.writeon-swatch') as HTMLElement
+    expect(swatch.style.getPropertyValue('--writeon-swatch')).toBe('#FEF08A')
+    ;(items[3] as HTMLElement).click()
+    await tick()
+    expect(editor.getJSON().content[0]?.content?.[0]?.marks).toEqual([
+      { type: 'highlight', attrs: { color: 'blue' } },
+    ])
+    expect(button.getAttribute('aria-label')).toBe('Highlight: Blue')
+    expect(button.style.getPropertyValue('--writeon-swatch')).toBe('#BFDBFE')
+    await choose(host, 'Highlight', 'No highlight')
+    expect(editor.getJSON().content[0]?.content?.[0]?.marks).toBeUndefined()
+    expect(button.style.getPropertyValue('--writeon-swatch')).toBe('')
+  })
+
   it('sets the font of the selection', async () => {
     const { editor, root, host } = setup(true, [fontFamily({ fonts })])
     mountToolbar(host, editor)
@@ -358,12 +397,14 @@ describe('formatting menus', () => {
     await adv(off.root, off.editor, { formatting: false }).ready
     expect(trigger(off.host, 'Text alignment')).toBeNull()
     expect(trigger(off.host, 'Text color')).toBeNull()
+    expect(trigger(off.host, 'Highlight')).toBeNull()
 
-    const on = setup(true, [textAlign(), textColor({ colors })])
+    const on = setup(true, [textAlign(), textColor({ colors }), highlight()])
     mountToolbar(on.host, on.editor, { messages: uz })
     await adv(on.root, on.editor, { messages: uz }).ready
     expect(trigger(on.host, 'Tekislash')).not.toBeNull()
     expect(trigger(on.host, 'Matn rangi')).not.toBeNull()
+    expect(trigger(on.host, 'Fon rangi')).not.toBeNull()
   })
 })
 

@@ -24,7 +24,7 @@ description: "The ready-made UI: one CSS file, a toolbar and the advanced UI, wi
 - `<Toolbar>` / `mountToolbar()`: undo/redo, text style menu, marks, lists, quote, clear formatting, link, tooltips. Options: `messages`, `blockTypes`, `headingLevels`, `link`, `exclude`, `mobile`.
 - `<Advanced>` / `mountAdvanced()` needs `advancedSchema()` in the editor. It turns on the advanced behaviour and adds:
   - image, table, task list and code block buttons to the toolbar;
-  - font, text colour and alignment menus, when their extensions are in the editor (see [below](#font-colour-and-alignment-menus));
+  - font, text colour, highlight and alignment menus, when their extensions are in the editor (see [below](#font-colour-and-alignment-menus));
   - the image dialog, and with `upload`, uploads from the device, drop and paste;
   - the `/` command menu (`slash`), `@` mentions (`mentions`), and the selection bubble (`bubble`).
 
@@ -38,6 +38,7 @@ Add a formatting extension from [`@writeon/advanced/formatting`](./basic-and-adv
 | --- | --- | --- |
 | Font | `fontFamily({ fonts })` | the font at the selection, in its accessible name ("Font: Serif") |
 | Text color | `textColor({ colors })` | a bar under the letter in the colour at the selection |
+| Highlight | `highlight()` | the highlighter icon on the highlight at the selection |
 | Text alignment | `textAlign()` | the icon of the alignment at the selection |
 
 ::: code-group
@@ -50,7 +51,8 @@ Add a formatting extension from [`@writeon/advanced/formatting`](./basic-and-adv
 
 What the user gets:
 
-- **Font and Text color** apply to the selected text, or to what is typed next. The first choice, "Default font" / "Default color", removes it. Each colour has a swatch next to its label.
+- **Font, Text color and Highlight** apply to the selected text, or to what is typed next. The first choice, "Default font" / "Default color" / "No highlight", removes it. Each colour has a swatch next to its label. `Mod-Shift-h` highlights in the first colour without the menu, and removes it again.
+- **Highlight labels:** `highlight()` without `colors` has yellow, green, blue and pink labelled in English. With a translated kit, pass `colors` with labels in your language, as in the example above.
 - **Text alignment** applies to the selected paragraphs and headings: left, center, right or justify. The shortcuts `Mod-Shift-l`, `Mod-Shift-e`, `Mod-Shift-r` and `Mod-Shift-j` do the same without the menu.
 - **The checked choice is the current one.** With a mixed selection (two colours), the default choice is checked; choosing a colour colours all of it.
 - **Keyboard:** the menus are part of the toolbar's arrow-key navigation. `Enter`, `Space` or `ArrowDown` opens a menu on the checked choice, arrow keys move, a letter jumps to a label, `Enter` applies, `Escape` closes back to the button.

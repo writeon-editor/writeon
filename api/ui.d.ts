@@ -249,6 +249,8 @@ interface Messages {
     defaultFont: string;
     textColor: string;
     defaultColor: string;
+    highlight: string;
+    defaultHighlight: string;
     alignLeft: string;
     alignCenter: string;
     alignRight: string;

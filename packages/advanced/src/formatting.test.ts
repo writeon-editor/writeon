@@ -8,16 +8,21 @@ import { validate } from '@writeon/server'
 import { TextSelection } from 'prosemirror-state'
 import { describe, expect, it, vi } from 'vitest'
 import {
+  activeHighlight,
   activeTextAlign,
   canAlignText,
   fontFamilies,
   fontFamily,
+  highlight,
+  highlightColors,
   setFontFamily,
+  setHighlight,
   setTextAlign,
   setTextColor,
   textAlign,
   textColor,
   textColors,
+  toggleHighlight,
 } from './formatting'
 
 const fonts = [
@@ -321,5 +326,169 @@ describe('palettes for menus', () => {
     expect(textColors(plain)).toEqual([])
     expect(canAlignText(plain)).toBe(false)
     plain.destroy()
+  })
+})
+
+describe('highlight', () => {
+  const marker = (color: string) => ({ type: 'highlight', attrs: { color } })
+  const withHighlight = [...extensions, highlight()]
+  const highlighted = (content: DocJSON) =>
+    createEditor({ extensions: withHighlight, label: 'Text', content })
+
+  it('sets, replaces and removes a highlight on the selection', () => {
+    const editor = highlighted(doc({ type: 'paragraph', content: [text('Hello world')] }))
+    selectAll(editor, 1, 6)
+    expect(editor.run(setHighlight('yellow'))).toBe(true)
+    expect(editor.getJSON().content[0]?.content?.[0]).toEqual(text('Hello', [marker('yellow')]))
+    editor.run(setHighlight('green'))
+    expect(editor.getJSON().content[0]?.content?.[0]).toEqual(text('Hello', [marker('green')]))
+    expect(activeHighlight(editor)).toBe('green')
+    editor.run(setHighlight(null))
+    expect(editor.getJSON().content[0]?.content).toEqual([text('Hello world')])
+    expect(activeHighlight(editor)).toBe(null)
+  })
+
+  it('works together with a text colour', () => {
+    const editor = highlighted(doc({ type: 'paragraph', content: [text('Hello')] }))
+    selectAll(editor)
+    editor.run(setTextColor('brand'))
+    editor.run(setHighlight('blue'))
+    expect(editor.getJSON().content[0]?.content?.[0]?.marks).toEqual([
+      { type: 'textColor', attrs: { color: 'brand' } },
+      marker('blue'),
+    ])
+  })
+
+  it('refuses ids that are not configured', () => {
+    const editor = highlighted(doc({ type: 'paragraph', content: [text('Hello')] }))
+    selectAll(editor)
+    expect(editor.can(setHighlight('#ff0'))).toBe(false)
+    expect(editor.can(toggleHighlight('nope'))).toBe(false)
+  })
+
+  it('toggleHighlight() and Mod-Shift-h toggle the first colour', () => {
+    const editor = highlighted(doc({ type: 'paragraph', content: [text('Hello')] }))
+    selectAll(editor)
+    editor.run(toggleHighlight())
+    expect(activeHighlight(editor)).toBe('yellow')
+    editor.run(toggleHighlight())
+    expect(activeHighlight(editor)).toBe(null)
+    // Another colour on all of it: the shortcut puts the first colour instead.
+    editor.run(setHighlight('pink'))
+    editor.run(toggleHighlight())
+    expect(activeHighlight(editor)).toBe('yellow')
+    // A given colour.
+    editor.run(toggleHighlight('green'))
+    expect(activeHighlight(editor)).toBe('green')
+    editor.run(toggleHighlight('green'))
+    expect(activeHighlight(editor)).toBe(null)
+  })
+
+  it('Mod-Shift-h highlights in the first colour', () => {
+    const element = document.createElement('div')
+    document.body.append(element)
+    const editor = createEditor({
+      element,
+      extensions: withHighlight,
+      label: 'Text',
+      content: doc({ type: 'paragraph', content: [text('Hello')] }),
+    })
+    selectAll(editor)
+    const view = editor.pm.view
+    if (!view) throw new Error('not mounted')
+    const press = () =>
+      view.someProp('handleKeyDown', (handle) =>
+        handle(
+          view,
+          new KeyboardEvent('keydown', { key: 'H', shiftKey: true, ctrlKey: true, keyCode: 72 }),
+        ),
+      )
+    press()
+    expect(activeHighlight(editor)).toBe('yellow')
+    press()
+    expect(activeHighlight(editor)).toBe(null)
+    editor.destroy()
+    element.remove()
+  })
+
+  it('highlights what is typed next when nothing is selected', () => {
+    const editor = highlighted(doc({ type: 'paragraph', content: [text('a')] }))
+    editor.run(setHighlight('pink'))
+    expect(editor.pm.state.storedMarks?.[0]?.attrs).toEqual({ color: 'pink' })
+    expect(activeHighlight(editor)).toBe('pink')
+  })
+
+  it('renders <mark> with a data attribute and a safe background colour', () => {
+    const html = toHTML(doc({ type: 'paragraph', content: [text('A', [marker('yellow')])] }), {
+      extensions: withHighlight,
+    })
+    expect(html).toBe(
+      '<p><mark data-highlight="yellow" style="background-color: #FEF08A">A</mark></p>',
+    )
+  })
+
+  it('parses pasted HTML: data attribute, plain <mark>, matching backgrounds', () => {
+    const parsed = fromHTML(
+      '<p><mark data-highlight="green">a</mark><mark>b</mark>' +
+        '<mark style="background-color: rgb(191, 219, 254)">c</mark>' +
+        '<span style="background-color: #fbcfe8">d</span>' +
+        '<span style="background-color: #123456">e</span>' +
+        '<mark data-highlight="evil">f</mark></p>',
+      { extensions: withHighlight },
+    )
+    const runs = parsed.content[0]?.content ?? []
+    expect(runs.map((run) => [run.text, run.marks?.map((m) => m.attrs)])).toEqual([
+      ['a', [{ color: 'green' }]],
+      ['b', [{ color: 'yellow' }]],
+      ['c', [{ color: 'blue' }]],
+      ['d', [{ color: 'pink' }]],
+      ['e', undefined],
+      ['f', [{ color: 'yellow' }]],
+    ])
+  })
+
+  it('validate() drops unknown highlights; Markdown keeps the text', () => {
+    const result = validate(
+      doc({
+        type: 'paragraph',
+        content: [text('x', [marker('url(evil)')]), text('y', [marker('blue')])],
+      }),
+      { extensions: withHighlight },
+    )
+    expect(result.ok).toBe(true)
+    if (!result.ok) return
+    expect(result.doc.content[0]?.content?.[1]?.marks).toEqual([marker('blue')])
+    expect(result.doc.content[0]?.content?.[0]?.marks).toBeUndefined()
+    expect(result.removed.map((issue) => issue.code)).toContain('invalid-attr')
+
+    const markdown = toMarkdown(
+      doc({ type: 'paragraph', content: [text('plain '), text('marked', [marker('yellow')])] }),
+      { extensions: withHighlight },
+    )
+    expect(markdown.trim()).toBe('plain marked')
+  })
+
+  it('takes your own colours; rejects unsafe ones and warns about low contrast', () => {
+    const own = [{ id: 'note', label: 'Note', value: 'var(--note)' }]
+    const editor = createEditor({
+      extensions: [...basic(), highlight({ colors: own })],
+      label: 'Text',
+    })
+    expect(highlightColors(editor)).toEqual(own)
+    editor.destroy()
+    const plain = createEditor({ extensions: basic(), label: 'Text' })
+    expect(highlightColors(plain)).toEqual([])
+    plain.destroy()
+
+    expect(() =>
+      highlight({ colors: [{ id: 'x', label: 'X', value: 'red; background: url(a)' }] }),
+    ).toThrow(/#hex or var/)
+    expect(() => highlight({ colors: [] })).toThrow(/at least one/)
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    highlight()
+    expect(warn).not.toHaveBeenCalled()
+    highlight({ colors: [{ id: 'dark', label: 'Dark', value: '#1D4ED8' }] })
+    expect(warn).toHaveBeenCalledWith(expect.stringMatching(/"dark".*4\.5:1/))
+    warn.mockRestore()
   })
 })

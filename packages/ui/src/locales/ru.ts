@@ -73,6 +73,8 @@ const ru: Messages = {
   defaultFont: 'Шрифт по умолчанию',
   textColor: 'Цвет текста',
   defaultColor: 'Цвет по умолчанию',
+  highlight: 'Цвет выделения',
+  defaultHighlight: 'Без выделения',
   alignLeft: 'По левому краю',
   alignCenter: 'По центру',
   alignRight: 'По правому краю',

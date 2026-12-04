@@ -1,5 +1,5 @@
 ---
-source: 335bb802
+source: b2e5deeb
 ---
 
 # Oddiy va kengaytirilgan
@@ -39,22 +39,24 @@ createEditor({ extensions: [...basic(), advancedSchema(), ...advanced()], label:
 
 ## Shrift, rang va tekislash
 
-`@writeon/advanced/formatting` (taxminan 2 KB, schema kabi oldindan yuklanadi) dizayningiz ruxsat bergan qiymatlar bilan sozlanadigan uchta extension qo'shadi:
+`@writeon/advanced/formatting` (taxminan 3 KB, schema kabi oldindan yuklanadi) dizayningiz ruxsat bergan qiymatlar bilan sozlanadigan to'rtta extension qo'shadi:
 
 | Extension | Nima saqlanadi | HTML'da |
 | --- | --- | --- |
 | `fontFamily({ fonts })` | `{ font: 'inter' }` mark'i, shuning uchun bitta paragrafda bir nechta shrift bo'lishi mumkin | `<span data-font style="font-family: …">` |
 | `textColor({ colors })` | `{ color: 'brand' }` mark'i | `<span data-color style="color: …">` |
+| `highlight({ colors? })` | `{ color: 'yellow' }` mark'i (fon rangi) | `<mark data-highlight style="background-color: …">`; `Mod-Shift-h` |
 | `textAlign()` | paragraf va sarlavhalarda `align` (`null` = chap) | `style="text-align: …"`; `Mod-Shift-l/e/r/j` |
 
 <<< @/snippets/l10n/uz/formatting.ts
 
-- **Faqat id saqlanadi.** Sozlanmagan id schema'ga mos kelmaydi, shuning uchun `validate()` uni olib tashlaydi, `toHTML()` esa faqat `text-align`, `font-family` va `color`'ni qat'iy qiymatlar bilan yozadi.
-- **Joylashtirilgan matnda** `font-family` sizning shriftlaringizdan biri bilan boshlansa shrift, rang aynan sizniki bo'lsa rang, tekislash esa doim saqlanadi.
-- **Kontrast:** rang fonda (`background`, sukut bo'yicha oq) 4.5:1 dan past bo'lsa, `textColor()` ishlab chiqish paytida ogohlantiradi.
-- **Markdown**'da shrift va rang yo'q: `toMarkdown()` matnni ularsiz saqlaydi.
+- **Faqat id saqlanadi.** Sozlanmagan id schema'ga mos kelmaydi, shuning uchun `validate()` uni olib tashlaydi, `toHTML()` esa faqat `text-align`, `font-family`, `color` va `background-color`'ni qat'iy qiymatlar bilan yozadi.
+- **Joylashtirilgan matnda** `font-family` sizning shriftlaringizdan biri bilan boshlansa shrift, rang yoki fon rangi aynan sizniki bo'lsa rang, tekislash esa doim saqlanadi. Oddiy `<mark>` (Tiptap, Google Docs yoki saytdan) birinchi fon rangiga aylanadi.
+- **Kontrast:** rang fonda (`background`, sukut bo'yicha oq) 4.5:1 dan past bo'lsa, `textColor()` ishlab chiqish paytida ogohlantiradi; `highlight()` esa matn (`foreground`, sukut bo'yicha qora) fon rangida 4.5:1 dan past bo'lsa ogohlantiradi.
+- **Fon rangidagi matn qorong'i mavzuda ham o'qiladi:** brauzerlar `<mark>`'ni qora matn bilan chizadi. Saytingiz CSS'i `mark { color: … }` bersa, fon ranglarida u to'q bo'lib qolsin.
+- **Markdown**'da shrift, rang va fon rangi yo'q: `toMarkdown()` matnni ularsiz saqlaydi.
 - **Standart kit ular uchun menyularni** toolbar'da ko'rsatadi: [Shrift, rang va tekislash menyulari](./kit#shrift-rang-va-tekislash-menyulari) sahifasiga qarang.
-- O'z menyularingiz uchun: `fontFamilies(editor)` va `textColors(editor)` sozlangan shrift va ranglarni tartib bilan beradi, `activeFontFamily(editor)` va `activeTextColor(editor)` joriy id'ni, `activeTextAlign(editor)` tekislashni beradi, `canAlignText(editor)` esa `textAlign()` bor-yo'qligini aytadi.
+- O'z menyularingiz uchun: `fontFamilies(editor)`, `textColors(editor)` va `highlightColors(editor)` sozlangan shrift va ranglarni tartib bilan beradi, `activeFontFamily(editor)`, `activeTextColor(editor)` va `activeHighlight(editor)` joriy id'ni, `activeTextAlign(editor)` tekislashni beradi, `canAlignText(editor)` esa `textAlign()` bor-yo'qligini aytadi.
 
 ### Rasm manzillari
 

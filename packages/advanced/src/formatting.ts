@@ -1,5 +1,5 @@
 /**
- * Font family, text colour and text alignment. Each is configured with the
+ * Font family, text colour, highlight and text alignment. Each is configured with the
  * values your design allows; documents store only their ids, so the server
  * (`validate()`) drops anything else and `toHTML()` writes only safe CSS.
  * Small and eager: add them to the editor from the start, like
@@ -176,37 +176,14 @@ const COLOR = /^(#[0-9a-f]{3,8}|var\(--[\w-]{1,64}\))$/i
  */
 export const textColor: (options: TextColorOptions) => Extension = /* @__PURE__ */ defineExtension(
   (options: TextColorOptions) => {
-    const background = options.background ?? '#ffffff'
-    for (const color of options.colors) {
-      if (!ID.test(color.id) || !COLOR.test(color.value)) {
-        throw new TypeError(
-          `[writeon] textColor(): colour "${color.id}" needs an id of letters, digits, - or _ and a #hex or var(--name) value.`,
-        )
-      }
-      const ratio = contrast(color.value, background)
-      if (ratio !== null && ratio < 4.5) {
-        console.warn(
-          `[writeon] textColor(): "${color.id}" (${color.value}) has a contrast of ${ratio.toFixed(2)}:1 on ${background}; WCAG AA needs 4.5:1 for text.`,
-        )
-      }
-    }
-    const byId = new Map(options.colors.map((color) => [color.id, color]))
-    const byValue = new Map(options.colors.map((color) => [color.value.toLowerCase(), color.id]))
+    const { byId, byValue } = palette('textColor', options.colors, options.background ?? '#ffffff')
     return {
       name: 'textColor',
       marks: {
         textColor: {
           // Read by textColors() for menus.
           colors: options.colors,
-          attrs: {
-            color: {
-              validate: (value: unknown) => {
-                if (typeof value !== 'string' || !byId.has(value)) {
-                  throw new RangeError(`[writeon] Unknown colour: ${JSON.stringify(value)}`)
-                }
-              },
-            },
-          },
+          attrs: { color: { validate: known(byId) } },
           parseDOM: [
             {
               tag: 'span[data-color]',
@@ -248,10 +225,127 @@ export function activeTextColor(editor: Editor): string | null {
  * it. For your own colour menu (`value` is the CSS colour for a swatch).
  */
 export function textColors(editor: Editor): readonly ColorOption[] {
-  const spec = editor.pm.state.schema.marks.textColor?.spec as
-    | { colors?: readonly ColorOption[] }
-    | undefined
-  return spec?.colors ?? []
+  return colorsOf(editor.pm.state, 'textColor')
+}
+
+// --- highlight --------------------------------------------------------------
+
+/** Options for `highlight()`. */
+export interface HighlightOptions {
+  /**
+   * The highlight colours the user can choose, in menu order; the first is
+   * the one `Mod-Shift-h` and a pasted plain `<mark>` use. Default: yellow,
+   * green, blue and pink, labelled in English (pass your own to translate the
+   * labels or match your design).
+   */
+  colors?: readonly ColorOption[]
+  /**
+   * Text colour read on the highlight, for the contrast check (hex). Default
+   * `'#000000'`. A highlight under 4.5:1 (WCAG AA) logs a warning while you
+   * develop. `var()` colours are not checked.
+   */
+  foreground?: string
+}
+
+/** The palette of `highlight()` without `colors`: light enough for dark text. */
+export const defaultHighlightColors: readonly ColorOption[] = [
+  { id: 'yellow', label: 'Yellow', value: '#FEF08A' },
+  { id: 'green', label: 'Green', value: '#BBF7D0' },
+  { id: 'blue', label: 'Blue', value: '#BFDBFE' },
+  { id: 'pink', label: 'Pink', value: '#FBCFE8' },
+]
+
+/**
+ * Highlight (background colour) as a mark, from your palette. Stores
+ * `{ color: id }`; renders `<mark data-highlight="id" style="background-color: …">`,
+ * so the highlight is also meaningful without CSS and to assistive technology
+ * that announces `<mark>`. Shortcut: `Mod-Shift-h` toggles the first colour.
+ * Pasted text keeps a highlight when its background is exactly one of yours;
+ * a plain `<mark>` becomes the first colour.
+ *
+ * @example
+ * ```ts
+ * highlight() // yellow, green, blue, pink
+ * highlight({ colors: [{ id: 'note', label: 'Note', value: '#FEF08A' }] })
+ * ```
+ */
+export const highlight: (options?: HighlightOptions) => Extension = /* @__PURE__ */ defineExtension(
+  (options: HighlightOptions = {}) => {
+    const colors = options.colors ?? defaultHighlightColors
+    if (colors.length === 0) {
+      throw new TypeError('[writeon] highlight(): pass at least one colour, or leave `colors` out.')
+    }
+    const { byId, byValue } = palette('highlight', colors, options.foreground ?? '#000000')
+    const first = (colors[0] as ColorOption).id
+    return {
+      name: 'highlight',
+      marks: {
+        highlight: {
+          // Read by highlightColors() for menus.
+          colors,
+          attrs: { color: { validate: known(byId) } },
+          parseDOM: [
+            {
+              tag: 'mark',
+              getAttrs: (element: HTMLElement) => {
+                const id = element.getAttribute('data-highlight')
+                if (id && byId.has(id)) return { color: id }
+                const own = byValue.get(toHex(element.style.backgroundColor) ?? '')
+                return { color: own ?? first }
+              },
+            },
+            {
+              style: 'background-color',
+              getAttrs: (value: string) => {
+                const id = byValue.get(toHex(value) ?? value.trim().toLowerCase())
+                return id ? { color: id } : false
+              },
+            },
+          ],
+          toDOM: (mark) => {
+            const color = byId.get(mark.attrs.color as string)
+            return [
+              'mark',
+              { 'data-highlight': mark.attrs.color, style: `background-color: ${color?.value}` },
+              0,
+            ]
+          },
+        },
+      },
+      keymap: () => ({ 'Mod-Shift-h': toggleHighlight() }),
+    }
+  },
+)
+
+/** Highlight the selection (or what is typed next) in a colour; `null` removes it. */
+export function setHighlight(id: string | null): Command {
+  return setMark('highlight', id === null ? null : { color: id })
+}
+
+/**
+ * Remove the highlight when all of the selection has `id` (default: the first
+ * colour), otherwise highlight it in `id`. Bound to `Mod-Shift-h`.
+ */
+export function toggleHighlight(id?: string): Command {
+  return (state, dispatch, view) => {
+    const color = id ?? colorsOf(state, 'highlight')[0]?.id
+    if (!color) return false
+    const on = activeMarkAttr(state, 'highlight', 'color') === color
+    return setHighlight(on ? null : color)(state, dispatch, view)
+  }
+}
+
+/** The highlight at the selection: its id, or null for none or a mix. */
+export function activeHighlight(editor: Editor): string | null {
+  return activeMarkAttr(editor.pm.state, 'highlight', 'color')
+}
+
+/**
+ * The colours of `highlight()` in this editor, in menu order; empty without
+ * it. For your own highlight menu (`value` is the CSS colour for a swatch).
+ */
+export function highlightColors(editor: Editor): readonly ColorOption[] {
+  return colorsOf(editor.pm.state, 'highlight')
 }
 
 // --- text alignment ---------------------------------------------------------
@@ -347,6 +441,47 @@ function alignable(state: EditorState): { node: PMNode; pos: number }[] {
 }
 
 // --- shared -----------------------------------------------------------------
+
+/**
+ * Check a palette (safe ids and CSS values; a warning under 4.5:1 against
+ * `other`, the background of text colours or the text on highlights) and index it.
+ */
+function palette(name: string, colors: readonly ColorOption[], other: string) {
+  for (const color of colors) {
+    if (!ID.test(color.id) || !COLOR.test(color.value)) {
+      throw new TypeError(
+        `[writeon] ${name}(): colour "${color.id}" needs an id of letters, digits, - or _ and a #hex or var(--name) value.`,
+      )
+    }
+    const ratio = contrast(color.value, other)
+    if (ratio !== null && ratio < 4.5) {
+      console.warn(
+        `[writeon] ${name}(): "${color.id}" (${color.value}) has a contrast of ${ratio.toFixed(2)}:1 with ${other}; WCAG AA needs 4.5:1 for text.`,
+      )
+    }
+  }
+  return {
+    byId: new Map(colors.map((color) => [color.id, color])),
+    byValue: new Map(colors.map((color) => [color.value.toLowerCase(), color.id])),
+  }
+}
+
+/** An attribute validator: the value must be one of the configured ids. */
+const known =
+  (ids: ReadonlyMap<string, unknown>) =>
+  (value: unknown): void => {
+    if (typeof value !== 'string' || !ids.has(value)) {
+      throw new RangeError(`[writeon] Unknown colour: ${JSON.stringify(value)}`)
+    }
+  }
+
+/** The palette a colour mark was configured with (read by the menus). */
+function colorsOf(state: EditorState, name: string): readonly ColorOption[] {
+  return (
+    (state.schema.marks[name]?.spec as { colors?: readonly ColorOption[] } | undefined)?.colors ??
+    []
+  )
+}
 
 /** The attribute of a mark shared by the whole selection (or the cursor's marks). */
 function activeMarkAttr(state: EditorState, name: string, attr: string): string | null {

@@ -2,7 +2,9 @@
 // plain JavaScript. `window.writeon` gives the tests the editor and a few hooks.
 import {
   fontFamily,
+  highlight,
   setFontFamily,
+  setHighlight,
   setTextAlign,
   setTextColor,
   textAlign,
@@ -45,6 +47,7 @@ const editor: Editor = createEditor({
       ],
     }),
     textColor({ colors: [{ id: 'brand', label: 'Red', value: '#C00414' }] }),
+    highlight(),
     textAlign(),
     officePaste(),
     markdownPaste(),
@@ -74,6 +77,7 @@ declare global {
       commands: {
         setFontFamily: typeof setFontFamily
         setTextColor: typeof setTextColor
+        setHighlight: typeof setHighlight
         setTextAlign: typeof setTextAlign
       }
       /** Resolves once the Markdown paste parser (loaded on first focus) is in. */
@@ -85,6 +89,6 @@ window.writeon = {
   editor,
   uploads,
   ready: advanced.ready,
-  commands: { setFontFamily, setTextColor, setTextAlign },
+  commands: { setFontFamily, setTextColor, setHighlight, setTextAlign },
   markdownReady: whenLoaded,
 }

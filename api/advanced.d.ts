@@ -166,6 +166,8 @@ function isAllowedImageSrc(src: unknown, options?: ImageSourceOptions): boolean;
 
 function activeFontFamily(editor: Editor): string | null;
 
+function activeHighlight(editor: Editor): string | null;
+
 function activeTextAlign(editor: Editor): TextAlignment | null;
 
 function activeTextColor(editor: Editor): string | null;
@@ -177,6 +179,8 @@ interface ColorOption {
     label: string;
     value: string;
 }
+
+const defaultHighlightColors: readonly ColorOption[]
 
 function fontFamilies(editor: Editor): readonly FontOption[];
 
@@ -192,7 +196,18 @@ interface FontOption {
     css: string;
 }
 
+const highlight: (options?: HighlightOptions) => Extension
+
+function highlightColors(editor: Editor): readonly ColorOption[];
+
+interface HighlightOptions {
+    colors?: readonly ColorOption[];
+    foreground?: string;
+}
+
 function setFontFamily(id: string | null): Command;
+
+function setHighlight(id: string | null): Command;
 
 function setTextAlign(alignment: TextAlignment): Command;
 
@@ -214,6 +229,8 @@ interface TextColorOptions {
 }
 
 function textColors(editor: Editor): readonly ColorOption[];
+
+function toggleHighlight(id?: string): Command;
 
 // @writeon/advanced/embed
 

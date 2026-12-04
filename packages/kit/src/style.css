@@ -263,6 +263,11 @@
   stroke: var(--writeon-swatch, currentColor);
   stroke-width: 3;
 }
+/* The highlighter icon sits on the highlight at the selection. */
+.writeon-highlight-trigger :where(.writeon-icon) {
+  border-radius: 3px;
+  background: var(--writeon-swatch, transparent);
+}
 .writeon-menu-item:where([data-item="heading1"]) {
   font-size: 18px;
   font-weight: 700;
