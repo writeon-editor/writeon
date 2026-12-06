@@ -1,5 +1,5 @@
 ---
-source: 6e2fc4e6
+source: cdb3a9a1
 ---
 
 # Xavfsizlik
@@ -27,6 +27,7 @@ source: 6e2fc4e6
 - Havola va rasm manzillarini schema tekshiradi, shuning uchun joylashtirilgan yoki yozilgan `javascript:` havolalar hujjatga hech qachon kirmaydi.
 - `fromHTML()` va paste HTML'ni inert `<template>` ichida parse qiladi: hech qanday skript ishlamaydi va hech qanday rasm yuklanmaydi.
 - Rasm yuklash sukut bo'yicha SVG'ni rad etadi.
+- Videolar manzilni emas, provayder va id'ni saqlaydi: pleyer manzilini provayderlaringiz kodi yasaydi, shuning uchun hujjat boshqa saytni iframe'ga qo'ya olmaydi. CSP va PHP sanitizer uchun [Video](../recipes/video) sahifasiga qarang.
 
 ## Saqlangan hujjatlarni ko'rsatish
 

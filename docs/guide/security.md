@@ -27,6 +27,7 @@ description: "Never trust editor output: validate documents on the server and re
 - Link and image addresses are checked by the schema, so pasted or typed `javascript:` links never enter the document.
 - `fromHTML()` and paste parse HTML inside an inert `<template>`: no scripts run and no images load.
 - Image uploads refuse SVG by default.
+- Videos store a provider and an id, never an address: the player's address is made by your providers' code, so a document cannot frame another site. See [Videos](../recipes/video) for the CSP and the PHP sanitizer.
 
 ## Rendering stored documents
 

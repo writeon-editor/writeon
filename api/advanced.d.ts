@@ -325,3 +325,93 @@ interface SelectedEmbed {
 
 /** @experimental */
 function updateEmbed(props: EmbedProps): Command;
+
+// @writeon/advanced/video
+
+function defineVideoProvider<P extends VideoProvider>(provider: P): P;
+
+interface FileVideoProvider extends VideoProviderBase {
+    kind: "file";
+    src: (id: string) => string;
+    poster?: (id: string) => string;
+}
+
+interface FrameVideoProvider extends VideoProviderBase {
+    kind?: "iframe";
+    embed: (id: string, time: VideoTime) => string;
+    sandbox?: string;
+    allow?: string;
+}
+
+function insertVideo(attrs: VideoAttrs): Command;
+
+function insertVideoFromUrl(url: string, options?: InsertVideoFromUrlOptions): Command;
+
+interface InsertVideoFromUrlOptions {
+    title?: string | null;
+    start?: number | null;
+}
+
+interface ParsedVideoUrl {
+    provider: string;
+    id: string;
+    start: number | null;
+}
+
+function parseVideoUrl(editor: Editor, url: string): ParsedVideoUrl | null;
+
+function selectedVideo(editor: Editor): SelectedVideo | null;
+
+interface SelectedVideo extends Required<VideoAttrs> {
+    pos: number;
+}
+
+function updateVideo(attrs: Partial<VideoAttrs>): Command;
+
+const video: (options?: VideoOptions) => Extension
+
+interface VideoAttrs {
+    provider: string;
+    id: string;
+    title?: string | null;
+    start?: number | null;
+}
+
+interface VideoMatch {
+    id: string;
+    start?: number | null;
+}
+
+interface VideoOptions {
+    providers?: readonly VideoProvider[];
+    paste?: boolean;
+}
+
+type VideoProvider = FrameVideoProvider | FileVideoProvider;
+
+interface VideoProviderBase {
+    name: string;
+    label: string;
+    id: RegExp;
+    fromUrl?: (url: string) => string | VideoMatch | null;
+    watch?: (id: string, time: VideoTime) => string;
+    insertable?: boolean;
+}
+
+function videoProviders(editor: Editor): readonly VideoProvider[];
+
+interface VideoTime {
+    start: number | null;
+}
+
+function vimeo(options?: VimeoOptions): FrameVideoProvider;
+
+interface VimeoOptions {
+    doNotTrack?: boolean;
+}
+
+function youtube(options?: YouTubeOptions): FrameVideoProvider;
+
+interface YouTubeOptions {
+    noCookie?: boolean;
+}

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { fetchUploader } from '@writeon/advanced'
 import { advancedSchema } from '@writeon/advanced/schema'
+import { video } from '@writeon/advanced/video'
 import { basic } from '@writeon/core/presets'
 import '@writeon/kit/style.css'
 import { Advanced, Toolbar } from '@writeon/kit/vue'
@@ -14,7 +15,7 @@ import { searchPeople } from 'example-shared/suggestions'
 // <Advanced /> (loaded on demand), no styling of your own.
 const editor = useEditor({
   // Font, colour and alignment menus come with their extensions.
-  extensions: [...basic(), advancedSchema(), ...kitFormatting],
+  extensions: [...basic(), advancedSchema(), ...kitFormatting, video()],
   content: sampleDoc,
   label: 'Kit namunasi',
   placeholder: 'Yozishni boshlang… ( / — buyruqlar, @ — odamlar)',
