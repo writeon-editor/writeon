@@ -1,5 +1,5 @@
 ---
-source: 96f6bc55
+source: 3f95906e
 ---
 
 # Standart kit
@@ -60,9 +60,17 @@ Foydalanuvchi nima oladi:
 
 Extension'larni qoldirib, menyularni chiqarmaslik uchun (masalan, ranglarni faqat o'z tugmalaringiz qo'yadi) `formatting: false` bering:
 
-```tsx
+::: code-group
+
+```tsx [React]
 <Advanced editor={editor} formatting={false} />
 ```
+
+```vue [Vue]
+<Advanced :editor="editor" :formatting="false" />
+```
+
+:::
 
 Menyular kit'ning boshqa menyulari kabi bezalgan. Namuna — `.writeon-swatch`, rangi `--writeon-swatch`'da, `style` atributi bilan emas, DOM orqali o'rnatiladi, shuning uchun `'unsafe-inline'`'siz Content Security Policy ostida ham ishlaydi. O'z menyuingiz uchun [O'z toolbar'ingiz](../recipes/custom-toolbar#o-z-rang-menyuingiz) sahifasiga qarang.
 

@@ -7,7 +7,15 @@ description: "Videos from YouTube, Vimeo or providers you define: stored as a pr
 `video()` from `@writeon/advanced/video` adds video blocks. A document never stores a player address, only which provider and which video:
 
 ```json
-{ "type": "video", "attrs": { "provider": "youtube", "id": "dQw4w9WgXcQ", "title": "Launch day", "start": 30 } }
+{
+  "type": "video",
+  "attrs": {
+    "provider": "youtube",
+    "id": "dQw4w9WgXcQ",
+    "title": "Launch day",
+    "start": 30
+  }
+}
 ```
 
 The address of the player is made by the provider's code, in your app. So a document, even one forged and sent to your server, cannot put another site in a frame on your page: there is no address in it to change. `validate()` checks the id against the provider's pattern, and the editor checks it again before it shows a player.
@@ -49,7 +57,7 @@ With `video()` in the editor, the kit's `mountAdvanced()` / `<Advanced>` adds ev
 - **`/video`** opens the same dialog from the keyboard.
 - **The toolbar above a selected video** has **Edit video…** and **Delete video**. `Alt-F10` moves to it from the editor, `Escape` comes back.
 - **Editing** shows the video's address (its page, from the provider's `watch()`) and its title. Change only the title, and the provider, id and start stay as they are, even for a provider that is `insertable: false`; paste another link to change the video.
-- `video: false` leaves all of it out (`mountAdvanced(root, editor, { video: false })`, `<Advanced video={false} />`); you can still paste addresses and use the commands below.
+- `video: false` leaves all of it out (`mountAdvanced(root, editor, { video: false })`, `<Advanced video={false} />` in React, `<Advanced :video="false" />` in Vue); you can still paste addresses and use the commands below.
 - **Texts** come from `messages` (`video`, `videoEdit`, `videoUrl`, `videoUrlHint`, `videoTitle`, `videoTitleHint`, `videoInvalid`, `videoInsert`, `videoSave`, `videoOptions`, `videoDelete`), in English, Uzbek and Russian.
 
 The video UI is a separate file of the kit (about 2.5 KB with its dialog), loaded only when the editor has `video()`. The `<writeon-editor>` element has no videos and does not include it.
@@ -76,7 +84,13 @@ The other commands:
 
 `createVideoDialog()` from `@writeon/ui` (`useVideoDialog()` in `@writeon/react` and `@writeon/vue`) is the kit's dialog without its look: the state, the checks and the accessibility (focus kept inside, `Escape`, the error announced, the hints read with the fields). You draw the markup and spread the prop getters on it:
 
-<<< @/snippets/video-dialog-react.tsx
+::: code-group
+
+<<< @/snippets/video-dialog-react.tsx [React]
+
+<<< @/snippets/VideoDialog.vue [Vue]
+
+:::
 
 - `providers` in the state lists the labels of the insertable providers, for the hint.
 - `apply()` (the form's submit) checks the link with your providers and inserts or updates the video; on a link it does not recognise, it sets `error` and keeps the dialog open.
@@ -99,6 +113,19 @@ The other commands:
 `defineVideoProvider()` adds another site's player, or video files on your own server:
 
 <<< @/snippets/video-providers.ts
+
+**Try it.** This editor has three providers: YouTube, Vimeo and "Our videos", files on this site. Below it is what the document stores for its videos: only `provider` and `id` (and the title), never the address.
+
+- Press the **Video** button: the dialog lists all three ("A link from YouTube, Vimeo, Our videos.").
+- Paste `/videos/1.mp4`: "Our videos" recognises it, and the document stores `{ "provider": "ours", "id": "1" }`. The player address `/videos/1.mp4` is made by `src()`, in your code.
+- Paste `https://youtu.be/aqz-KE-bpKQ`: YouTube recognises it.
+- Paste `https://example.com/clip.mp4`: no provider recognises it, so it is refused.
+
+<Demo name="video-providers">
+
+<<< @/snippets/demo-video-providers.ts
+
+</Demo>
 
 | Field | For | Notes |
 | --- | --- | --- |
@@ -164,7 +191,13 @@ A video without a title gets `data-title-missing="true"` on the `<div>` and its 
 
 **With the JSON**, render your own component. Call the provider for the address, and check the id again if the JSON may not have been through `validate()`:
 
-<<< @/snippets/video-react.tsx
+::: code-group
+
+<<< @/snippets/video-react.tsx [React]
+
+<<< @/snippets/VideoPlayer.vue [Vue]
+
+:::
 
 ## Content Security Policy
 
@@ -202,5 +235,8 @@ The editor shows the same `<div class="writeon-video">`, with `ProseMirror-selec
 .writeon-video :is(iframe, video) {
   display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0;
 }
-.writeon-video.ProseMirror-selectednode { outline: 2px solid royalblue; outline-offset: 2px; }
+.writeon-video.ProseMirror-selectednode {
+  outline: 2px solid royalblue;
+  outline-offset: 2px;
+}
 ```

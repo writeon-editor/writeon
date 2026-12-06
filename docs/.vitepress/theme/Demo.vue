@@ -215,6 +215,18 @@ async function onKeydown(event: KeyboardEvent): Promise<void> {
   margin: 8px 0;
   font-size: 14px;
 }
+.demo-stage > :deep(pre) {
+  max-height: 240px;
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  overflow: auto;
+  border-radius: 6px;
+  background: var(--vp-code-block-bg);
+  color: var(--vp-c-text-1);
+  font-family: var(--vp-font-family-mono);
+  font-size: 13px;
+  line-height: 1.5;
+}
 .demo-stage :deep(input:not([class])) {
   width: min(22rem, 100%);
 }

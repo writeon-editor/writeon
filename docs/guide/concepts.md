@@ -15,7 +15,17 @@ The editor's content is a `DocJSON` value: a tree of nodes (paragraphs, headings
   "content": [
     {
       "type": "paragraph",
-      "content": [{ "type": "text", "text": "Hello", "marks": [{ "type": "bold" }] }]
+      "content": [
+        {
+          "type": "text",
+          "text": "Hello",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

@@ -1,5 +1,5 @@
 ---
-source: 4458f5dc
+source: cbf2aaea
 ---
 
 # Видео
@@ -7,7 +7,15 @@ source: 4458f5dc
 `video()` из `@writeon/advanced/video` добавляет блоки видео. Документ никогда не хранит адрес плеера, только провайдера и видео:
 
 ```json
-{ "type": "video", "attrs": { "provider": "youtube", "id": "dQw4w9WgXcQ", "title": "День запуска", "start": 30 } }
+{
+  "type": "video",
+  "attrs": {
+    "provider": "youtube",
+    "id": "dQw4w9WgXcQ",
+    "title": "День запуска",
+    "start": 30
+  }
+}
 ```
 
 Адрес плеера строит код провайдера в вашем приложении. Поэтому документ, даже поддельный и отправленный на ваш сервер, не может вставить в iframe на вашей странице другой сайт: в нём просто нет адреса, который можно подменить. `validate()` проверяет id по шаблону провайдера, а редактор проверяет его ещё раз, прежде чем показать плеер.
@@ -49,7 +57,7 @@ createEditor({ extensions: [...basic(), advancedSchema(), video()], label: 'Post
 - **`/video`** открывает тот же диалог с клавиатуры.
 - **Панель над выбранным видео**: **Изменить видео…** и **Удалить видео**. Из редактора до неё доходят через `Alt-F10`, `Escape` возвращает обратно.
 - **При изменении** видны адрес видео (его страница из `watch()` провайдера) и заголовок. Если поменять только заголовок, провайдер, id и start остаются прежними, даже у провайдера с `insertable: false`; чтобы заменить видео, вставьте другую ссылку.
-- `video: false` убирает всё это (`mountAdvanced(root, editor, { video: false })`, `<Advanced video={false} />`); вставка адресов и команды ниже продолжают работать.
+- `video: false` убирает всё это (`mountAdvanced(root, editor, { video: false })`, `<Advanced video={false} />` в React, `<Advanced :video="false" />` в Vue); вставка адресов и команды ниже продолжают работать.
 - **Тексты** берутся из `messages` (`video`, `videoEdit`, `videoUrl`, `videoUrlHint`, `videoTitle`, `videoTitleHint`, `videoInvalid`, `videoInsert`, `videoSave`, `videoOptions`, `videoDelete`), на английском, узбекском и русском.
 
 UI для видео — отдельный файл kit (с диалогом около 2,5 КБ), он загружается, только если в редакторе есть `video()`. В элементе `<writeon-editor>` видео нет, и этот файл в него не входит.
@@ -76,7 +84,13 @@ UI для видео — отдельный файл kit (с диалогом о
 
 `createVideoDialog()` из `@writeon/ui` (`useVideoDialog()` в `@writeon/react` и `@writeon/vue`) — это диалог kit без его оформления: состояние, проверки и доступность (фокус удерживается внутри, `Escape`, ошибка объявляется, подсказки читаются вместе с полями). Разметку рисуете вы и разворачиваете на ней prop getters:
 
-<<< @/snippets/l10n/ru/video-dialog-react.tsx
+::: code-group
+
+<<< @/snippets/l10n/ru/video-dialog-react.tsx [React]
+
+<<< @/snippets/l10n/ru/VideoDialog.vue [Vue]
+
+:::
 
 - `providers` в состоянии — названия провайдеров, которые можно добавлять, для подсказки.
 - `apply()` (submit формы) проверяет ссылку вашими провайдерами и вставляет или обновляет видео; на неузнанной ссылке ставит `error` и оставляет диалог открытым.
@@ -99,6 +113,19 @@ UI для видео — отдельный файл kit (с диалогом о
 `defineVideoProvider()` добавляет плеер другого сайта или видеофайлы на вашем сервере:
 
 <<< @/snippets/l10n/ru/video-providers.ts
+
+**Попробуйте.** В этом редакторе три провайдера: YouTube, Vimeo и «Our videos» — файлы на этом сайте. Под ним видно, что документ хранит для своих видео: только `provider` и `id` (и заголовок), адрес — никогда.
+
+- Нажмите кнопку **Видео**: диалог перечисляет всех троих («Ссылка с сайтов: YouTube, Vimeo, Our videos.»).
+- Вставьте `/videos/1.mp4`: его узнаёт «Our videos», и в документе хранится `{ "provider": "ours", "id": "1" }`. Адрес плеера `/videos/1.mp4` строит `src()`, то есть ваш код.
+- Вставьте `https://youtu.be/aqz-KE-bpKQ`: его узнаёт YouTube.
+- Вставьте `https://example.com/clip.mp4`: его не узнаёт ни один провайдер, поэтому ссылка отклоняется.
+
+<Demo name="video-providers">
+
+<<< @/snippets/l10n/ru/demo-video-providers.ts
+
+</Demo>
 
 | Поле | Для чего | Примечание |
 | --- | --- | --- |
@@ -164,7 +191,13 @@ UI для видео — отдельный файл kit (с диалогом о
 
 **С JSON** выводите свой компонент. Берите адрес у провайдера и проверяйте id ещё раз, если JSON мог не пройти `validate()`:
 
-<<< @/snippets/l10n/ru/video-react.tsx
+::: code-group
+
+<<< @/snippets/l10n/ru/video-react.tsx [React]
+
+<<< @/snippets/l10n/ru/VideoPlayer.vue [Vue]
+
+:::
 
 ## Content Security Policy
 
@@ -202,5 +235,8 @@ Content-Security-Policy: frame-src https://www.youtube-nocookie.com https://play
 .writeon-video :is(iframe, video) {
   display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0;
 }
-.writeon-video.ProseMirror-selectednode { outline: 2px solid royalblue; outline-offset: 2px; }
+.writeon-video.ProseMirror-selectednode {
+  outline: 2px solid royalblue;
+  outline-offset: 2px;
+}
 ```

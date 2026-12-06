@@ -1,5 +1,5 @@
 ---
-source: 96f6bc55
+source: 3f95906e
 ---
 
 # Kit по умолчанию
@@ -60,9 +60,17 @@ source: 96f6bc55
 
 Чтобы оставить extension'ы, но не показывать меню (например, цвета ставят только ваши кнопки), передайте `formatting: false`:
 
-```tsx
+::: code-group
+
+```tsx [React]
 <Advanced editor={editor} formatting={false} />
 ```
+
+```vue [Vue]
+<Advanced :editor="editor" :formatting="false" />
+```
+
+:::
 
 Меню оформлены как остальные меню kit. Образец — это `.writeon-swatch` с цветом в `--writeon-swatch`, заданным через DOM, а не атрибутом `style`, поэтому работает и под Content Security Policy без `'unsafe-inline'`. Своё меню — в рецепте [Собственный toolbar](../recipes/custom-toolbar#свое-меню-цвета).
 

@@ -1,12 +1,18 @@
 ---
-source: ef5b1a54
+source: 726c2218
 ---
 
 # Собственный toolbar
 
 Kit (готовый набор интерфейса) необязателен. С `@writeon/ui` вы сохраняете поддержку клавиатуры и ARIA, а разметку пишете сами — например, на Tailwind:
 
-<<< @/snippets/l10n/ru/headless-react.tsx
+::: code-group
+
+<<< @/snippets/l10n/ru/headless-react.tsx [React]
+
+<<< @/snippets/l10n/ru/HeadlessToolbar.vue [Vue]
+
+:::
 
 Что даёт `getItemProps()`: `type="button"`, `aria-label`, `aria-pressed` для переключателей, `aria-keyshortcuts`, `disabled`, когда command (команду) здесь выполнить нельзя, перемещаемый (roving) `tabindex` и обработчики, которые сохраняют выделение в редакторе при нажатии кнопки.
 
@@ -18,7 +24,13 @@ Kit (готовый набор интерфейса) необязателен. �
 
 `useMenu()` даёт кнопку меню с той же поддержкой клавиатуры и ARIA, что и в kit. Стройте пункты из `textColors(editor)`, чтобы меню предлагало ровно те цвета, которые принимает редактор:
 
-<<< @/snippets/l10n/ru/color-menu-react.tsx
+::: code-group
+
+<<< @/snippets/l10n/ru/color-menu-react.tsx [React]
+
+<<< @/snippets/l10n/ru/ColorMenu.vue [Vue]
+
+:::
 
 - `isActive` делает каждый пункт выбором (`menuitemradio`), отмечен первый активный.
 - `useEditorState()` перерисовывает кнопку, когда меняется цвет в выделении.

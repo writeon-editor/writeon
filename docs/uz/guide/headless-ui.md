@@ -1,5 +1,5 @@
 ---
-source: f1a28c2b
+source: b241a858
 ---
 
 # Headless UI
@@ -20,7 +20,13 @@ source: f1a28c2b
 
 Adapterlar har bir controller'ni framework props qaytaradigan hook'ga o'raydi (`useToolbar`, `useMenu`, `useLinkPopover`, `useTooltip`, `useImageDialog`, `useVideoDialog`, `useBubbleMenu`, `useSuggestionMenu`). `useVideoDialog()` bilan misol: [Videolar](../recipes/video#a-dialog-in-your-own-design).
 
-<<< @/snippets/l10n/uz/headless-react.tsx
+::: code-group
+
+<<< @/snippets/l10n/uz/headless-react.tsx [React]
+
+<<< @/snippets/l10n/uz/HeadlessToolbar.vue [Vue]
+
+:::
 
 Prop getter natijasiga o'z props'laringizni qo'shish uchun `@writeon/react`'dagi `mergeProps()`'dan yoki Vue'ning o'zidagi `vue`'dan olinadigan `mergeProps()`'dan foydalaning: ikkalasi ham hodisa handler'larini almashtirmay, ketma-ket ulaydi.
 

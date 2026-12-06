@@ -24,7 +24,10 @@ If you do not need lazy loading, pass everything up front:
 ```ts
 import { advanced, advancedSchema } from '@writeon/advanced'
 
-createEditor({ extensions: [...basic(), advancedSchema(), ...advanced()], label: 'Notes' })
+createEditor({
+  extensions: [...basic(), advancedSchema(), ...advanced()],
+  label: 'Notes',
+})
 ```
 
 ## What advanced adds

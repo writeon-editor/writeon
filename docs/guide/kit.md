@@ -60,9 +60,17 @@ What the user gets:
 
 To leave the menus out but keep the extensions (for example, colours only set by your own buttons), pass `formatting: false`:
 
-```tsx
+::: code-group
+
+```tsx [React]
 <Advanced editor={editor} formatting={false} />
 ```
+
+```vue [Vue]
+<Advanced :editor="editor" :formatting="false" />
+```
+
+:::
 
 The menus are styled like the other kit menus. A swatch is a `.writeon-swatch` with its colour in `--writeon-swatch`, set through the DOM, not a `style` attribute, so it works under a Content Security Policy without `'unsafe-inline'`. For a menu of your own, see [Your own toolbar](../recipes/custom-toolbar#a-colour-menu-of-your-own).
 

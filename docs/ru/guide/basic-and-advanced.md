@@ -1,5 +1,5 @@
 ---
-source: 94203eef
+source: b120d394
 ---
 
 # Базовые и расширенные возможности
@@ -24,7 +24,10 @@ Schema (схема документа) доступна всегда, поэто
 ```ts
 import { advanced, advancedSchema } from '@writeon/advanced'
 
-createEditor({ extensions: [...basic(), advancedSchema(), ...advanced()], label: 'Notes' })
+createEditor({
+  extensions: [...basic(), advancedSchema(), ...advanced()],
+  label: 'Notes',
+})
 ```
 
 ## Что добавляет расширенная часть
