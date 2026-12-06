@@ -1,5 +1,5 @@
 ---
-source: 4fe780f1
+source: f1a28c2b
 ---
 
 # Headless UI
@@ -18,7 +18,7 @@ source: 4fe780f1
 
 ## React и Vue
 
-Адаптеры оборачивают каждый контроллер в хук, который возвращает props для фреймворка (`useToolbar`, `useMenu`, `useLinkPopover`, `useTooltip`, `useImageDialog`, `useBubbleMenu`, `useSuggestionMenu`).
+Адаптеры оборачивают каждый контроллер в хук, который возвращает props для фреймворка (`useToolbar`, `useMenu`, `useLinkPopover`, `useTooltip`, `useImageDialog`, `useVideoDialog`, `useBubbleMenu`, `useSuggestionMenu`). Пример с `useVideoDialog()`: [Видео](../recipes/video#a-dialog-in-your-own-design).
 
 <<< @/snippets/l10n/ru/headless-react.tsx
 

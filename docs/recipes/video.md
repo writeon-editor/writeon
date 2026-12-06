@@ -35,13 +35,53 @@ In the editor:
 - **Paste an address alone into an empty paragraph** (`https://youtu.be/dQw4w9WgXcQ`), and it becomes a video. One `Mod-z` turns it back into the address. An address pasted into text stays a link. `video({ paste: false })` turns this off.
 - **Pasted HTML** keeps the players of your providers: Quill's `<iframe class="ql-video">`, an embed copied from YouTube, a `<video>` of a file provider. Any other `<iframe>` is dropped.
 
+## In the default kit
+
+With `video()` in the editor, the kit's `mountAdvanced()` / `<Advanced>` adds everything for videos; there is nothing to turn on. Try it below: press the **Video** button (or type `/video`), paste `https://youtu.be/aqz-KE-bpKQ?t=30` into the link field and press **Insert**. Or paste the same address alone into an empty line. Click the video to select it: a toolbar above it edits or deletes it.
+
+<Demo name="video-kit">
+
+<<< @/snippets/demo-video-kit.ts
+
+</Demo>
+
+- **The Video button** adds a video, or edits the selected one. The dialog asks for the link and a title, and lists the sites a link can be from ("A link from YouTube, Vimeo."). A link that no provider recognises is refused with that list; nothing is inserted.
+- **`/video`** opens the same dialog from the keyboard.
+- **The toolbar above a selected video** has **Edit video…** and **Delete video**. `Alt-F10` moves to it from the editor, `Escape` comes back.
+- **Editing** shows the video's address (its page, from the provider's `watch()`) and its title. Change only the title, and the provider, id and start stay as they are, even for a provider that is `insertable: false`; paste another link to change the video.
+- `video: false` leaves all of it out (`mountAdvanced(root, editor, { video: false })`, `<Advanced video={false} />`); you can still paste addresses and use the commands below.
+- **Texts** come from `messages` (`video`, `videoEdit`, `videoUrl`, `videoUrlHint`, `videoTitle`, `videoTitleHint`, `videoInvalid`, `videoInsert`, `videoSave`, `videoOptions`, `videoDelete`), in English, Uzbek and Russian.
+
+The video UI is a separate file of the kit (about 2.5 KB with its dialog), loaded only when the editor has `video()`. The `<writeon-editor>` element has no videos and does not include it.
+
 ## Adding videos from your UI
+
+**A button of your own** needs one command: `insertVideoFromUrl()` inserts the video at the link, or returns `false` when none of your providers recognises it. Try a link that is not a video, too:
+
+<Demo name="video-button">
+
+<<< @/snippets/demo-video-button.ts
+
+</Demo>
+
+The other commands:
 
 <<< @/snippets/video-commands.ts
 
-`insertVideo()` puts the video in place of an empty paragraph, or after the paragraph holding the cursor (it never splits text), and leaves the cursor in a paragraph below. It returns `false` for a provider that is not configured, an id that does not fit, a `start` that is not a whole number of seconds, or a title over 500 characters. The title is trimmed; an empty one is stored as `null`.
+`insertVideo()` puts the video in place of an empty paragraph (after it in a list item's first line, which must stay a paragraph), or after the paragraph holding the cursor (it never splits text), and leaves the cursor in a paragraph below. It returns `false` for a provider that is not configured, an id that does not fit, a `start` that is not a whole number of seconds, or a title over 500 characters. The title is trimmed; an empty one is stored as `null`.
 
 `videoProviders(editor)` lists the configured providers (`label` is for your menus), and `selectedVideo(editor)` returns the selected video's attributes and position, or `null`.
+
+### A dialog in your own design
+
+`createVideoDialog()` from `@writeon/ui` (`useVideoDialog()` in `@writeon/react` and `@writeon/vue`) is the kit's dialog without its look: the state, the checks and the accessibility (focus kept inside, `Escape`, the error announced, the hints read with the fields). You draw the markup and spread the prop getters on it:
+
+<<< @/snippets/video-dialog-react.tsx
+
+- `providers` in the state lists the labels of the insertable providers, for the hint.
+- `apply()` (the form's submit) checks the link with your providers and inserts or updates the video; on a link it does not recognise, it sets `error` and keeps the dialog open.
+- `getTitleProps()` is the dialog's heading; the video title's input is `getTitleInputProps()`.
+- It needs `video()` in the editor; without it, `available` is `false` and the trigger is disabled.
 
 ## YouTube and Vimeo
 

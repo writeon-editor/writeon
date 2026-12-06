@@ -1,5 +1,5 @@
 ---
-source: 77c69b48
+source: 96f6bc55
 ---
 
 # Standart kit
@@ -69,6 +69,10 @@ Menyular kit'ning boshqa menyulari kabi bezalgan. Namuna — `.writeon-swatch`, 
 ## Rasm o'lchami
 
 Rasm tanlanganda toolbar'dagi Rasm tugmasi menyu ochadi: **Rasmni tahrirlash…**, rasm asl o'lchamining **Asl o'lcham**, **75%**, **50%** va **25%**'i, joriy o'lcham belgilangan holda. Burchak va yonlardagi tutqichlar tortib o'lchamni o'zgartiradi: nisbat saqlanadi, o'lcham ko'rinib turadi va shu o'lchamlarga yopishadi; bitta undo qadami qaytaradi. Tanlangan rasm tepasidagi toolbar ham shularni (va rasmni o'chirishni) taklif qiladi; klaviaturadan unga `Alt-F10` bilan o'tiladi. Tutqichlarni olib tashlash uchun `imageResize: false`, o'sha toolbar'ni olib tashlash uchun `imageToolbar: false` bering. Batafsil: [Rasm o'lchami](../recipes/image-size).
+
+## Videolar {#videos}
+
+Editorda `@writeon/advanced/video`'dan `video()` bo'lsa, toolbar'ga **Video** tugmasi, `/` menyusiga **Video** buyrug'i qo'shiladi. Ikkalasi ham YouTube yoki Vimeo havolasidan (yoki [o'zingizning provayderlaringizdan](../recipes/video#your-own-providers)) video qo'shadigan oynani ochadi, screen reader uchun sarlavha bilan. Tanlangan video tepasidagi toolbar uni tahrirlaydi yoki o'chiradi (klaviaturadan `Alt-F10`). Video UI faqat `video()` bor editorlar uchun yuklanadi; `video: false` uni olib tashlaydi. Batafsil, jonli misol bilan: [Videolar](../recipes/video#in-the-default-kit).
 
 ## Tema {#theme}
 

@@ -80,6 +80,17 @@ const uz: Messages = {
   alignRight: 'O‘ngga tekislash',
   alignJustify: 'Ikki tomonga tekislash',
   textAlign: 'Tekislash',
+  video: 'Video',
+  videoEdit: 'Videoni tahrirlash',
+  videoUrl: 'Video havolasi',
+  videoUrlHint: 'Manbalar: {providers}.',
+  videoTitle: 'Sarlavha',
+  videoTitleHint: 'Video nima haqida: screen reader ishlatadiganlar uchun.',
+  videoInvalid: 'Bu havola qo‘llab-quvvatlanmaydi. Manbalar: {providers}.',
+  videoInsert: 'Qo‘shish',
+  videoSave: 'Saqlash',
+  videoOptions: 'Video sozlamalari',
+  videoDelete: 'Videoni o‘chirish',
 }
 
 export default uz

@@ -105,3 +105,21 @@ interface UseTooltipResult {
     getTriggerProps(id: string, options?: TooltipTriggerOptions): ReactProps;
     getTooltipProps(id: string): ReactProps;
 }
+
+function useVideoDialog(editor: Editor, options?: VideoDialogOptions): UseVideoDialogResult;
+
+interface UseVideoDialogResult extends VideoDialogState {
+    openDialog(): void;
+    close(): void;
+    getTriggerProps(): ReactProps;
+    getDialogProps(): ReactProps;
+    getBackdropProps(): ReactProps;
+    getTitleProps(): ReactProps;
+    getFormProps(): ReactProps;
+    getUrlInputProps(): ReactProps;
+    getUrlHintProps(): ReactProps;
+    getTitleInputProps(): ReactProps;
+    getTitleHintProps(): ReactProps;
+    getErrorProps(): ReactProps;
+    getCancelProps(): ReactProps;
+}

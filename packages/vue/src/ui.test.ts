@@ -1,6 +1,8 @@
 // @vitest-environment jsdom
 
 import { mount } from '@vue/test-utils'
+import { video } from '@writeon/advanced/video'
+import type { Editor } from '@writeon/core'
 import { basic } from '@writeon/core/presets'
 import { basicBlockTypeItems, basicToolbarItems } from '@writeon/ui'
 import { describe, expect, it } from 'vitest'
@@ -13,6 +15,7 @@ import {
   useLinkPopover,
   useMenu,
   useToolbar,
+  useVideoDialog,
 } from './index'
 
 const extensions = basic()
@@ -128,6 +131,52 @@ describe('useMenu', () => {
     menu?.close()
     await new Promise((resolve) => setTimeout(resolve, 50))
     expect(document.activeElement).toBe(trigger)
+    wrapper.unmount()
+  })
+})
+
+describe('useVideoDialog', () => {
+  it('adds a video from a link through the dialog', async () => {
+    let seenEditor: Editor | undefined
+    const Videos = defineComponent(() => {
+      const editor = useEditor({ extensions: [...basic(), video()], label: 'Text' })
+      seenEditor = editor
+      const dialog = useVideoDialog(editor, { idPrefix: 'v' })
+      return () =>
+        h('div', [
+          h('button', { ...dialog.getTriggerProps(), 'data-testid': 'trigger' }),
+          dialog.state.value.open
+            ? h('div', dialog.getDialogProps(), [
+                h('h2', dialog.getTitleProps(), 'Video'),
+                h('form', dialog.getFormProps(), [
+                  h('input', { ...dialog.getUrlInputProps(), 'data-testid': 'url' }),
+                  h('p', dialog.getUrlHintProps(), dialog.state.value.providers.join(', ')),
+                  h('input', { ...dialog.getTitleInputProps(), 'data-testid': 'title' }),
+                  h('p', dialog.getErrorProps(), dialog.state.value.error ?? ''),
+                  h('button', { type: 'submit', 'data-testid': 'submit' }, 'Insert'),
+                ]),
+              ])
+            : null,
+          h(EditorContent, { editor }),
+        ])
+    })
+    const wrapper = mount(Videos, { attachTo: document.body })
+    const trigger = wrapper.get('[data-testid="trigger"]')
+    expect(trigger.attributes('aria-label')).toBe('Video')
+    await trigger.trigger('click')
+    const url = wrapper.get('[data-testid="url"]')
+    expect(url.attributes('aria-describedby')).toBe('v-url-hint')
+    await url.setValue('https://example.com')
+    await wrapper.get('form').trigger('submit')
+    expect(url.attributes('aria-invalid')).toBe('true')
+    await url.setValue('https://vimeo.com/76979871#t=10s')
+    await wrapper.get('[data-testid="title"]').setValue('Our story')
+    await wrapper.get('form').trigger('submit')
+    expect(wrapper.find('[data-testid="url"]').exists()).toBe(false)
+    expect(seenEditor?.getJSON().content?.[0]).toEqual({
+      type: 'video',
+      attrs: { provider: 'vimeo', id: '76979871', title: 'Our story', start: 10 },
+    })
     wrapper.unmount()
   })
 })

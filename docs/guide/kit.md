@@ -70,6 +70,10 @@ The menus are styled like the other kit menus. A swatch is a `.writeon-swatch` w
 
 While an image is selected, the toolbar's Image button opens a menu: **Edit image…**, **Original size**, **75%**, **50%** and **25%** of the image's natural size, with the current size checked. Handles at the corners and sides resize it by dragging, keeping its proportions, with the size shown and snapping to those sizes; one undo step reverts it. A toolbar above the selected image offers the same (and Delete image); `Alt-F10` reaches it from the keyboard. Pass `imageResize: false` to leave the handles out, `imageToolbar: false` to leave that toolbar out. See [Image sizes](../recipes/image-size).
 
+## Videos
+
+With `video()` from `@writeon/advanced/video` in the editor, the toolbar gets a **Video** button and the `/` menu a **Video** command. Both open a dialog that adds a video from a YouTube or Vimeo link (or one of [your own providers](../recipes/video#your-own-providers)), with a title for screen readers. A toolbar above the selected video edits or deletes it (`Alt-F10` from the keyboard). The video UI loads only for editors with `video()`; `video: false` leaves it out. See [Videos](../recipes/video#in-the-default-kit), with a live example.
+
 ## Theme
 
 Every colour, radius and font is a CSS variable on `.writeon-root`:

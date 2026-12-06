@@ -316,6 +316,21 @@ describe('commands', () => {
     expect(editor.pm.state.selection).toBeInstanceOf(TextSelection)
   })
 
+  it('insertVideo() goes after an empty list item line, which must stay a paragraph', () => {
+    const editor = editorWith({
+      type: 'bulletList',
+      content: [{ type: 'listItem', content: [paragraph()] }],
+    })
+    editor.run((state, dispatch) => {
+      dispatch?.(state.tr.setSelection(TextSelection.create(state.doc, 3)))
+      return true
+    })
+    expect(editor.run(insertVideo({ provider: 'youtube', id: ID }))).toBe(true)
+    const item = editor.getJSON().content?.[0]?.content?.[0]
+    expect(item?.content?.map((child) => child.type)).toEqual(['paragraph', 'video', 'paragraph'])
+    expect(editor.pm.state.selection.$from.parent.type.name).toBe('paragraph')
+  })
+
   it('insertVideo() refuses unknown providers, bad ids and bad starts', () => {
     const editor = editorWith(paragraph())
     expect(editor.can(insertVideo({ provider: 'nope', id: '1' }))).toBe(false)

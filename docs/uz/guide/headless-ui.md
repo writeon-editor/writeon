@@ -1,5 +1,5 @@
 ---
-source: 4fe780f1
+source: f1a28c2b
 ---
 
 # Headless UI
@@ -18,7 +18,7 @@ source: 4fe780f1
 
 ## React va Vue
 
-Adapterlar har bir controller'ni framework props qaytaradigan hook'ga o'raydi (`useToolbar`, `useMenu`, `useLinkPopover`, `useTooltip`, `useImageDialog`, `useBubbleMenu`, `useSuggestionMenu`).
+Adapterlar har bir controller'ni framework props qaytaradigan hook'ga o'raydi (`useToolbar`, `useMenu`, `useLinkPopover`, `useTooltip`, `useImageDialog`, `useVideoDialog`, `useBubbleMenu`, `useSuggestionMenu`). `useVideoDialog()` bilan misol: [Videolar](../recipes/video#a-dialog-in-your-own-design).
 
 <<< @/snippets/l10n/uz/headless-react.tsx
 

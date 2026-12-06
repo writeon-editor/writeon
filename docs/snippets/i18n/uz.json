@@ -93,5 +93,11 @@
   "Check the id again: this JSON may not have been through validate().": "Id'ni yana tekshiring: bu JSON validate()'dan o'tmagan bo'lishi mumkin.",
   "The same providers as the editor: a video of any other provider, or an id that does not fit its provider, is removed.": "Muharrirdagi provayderlarning o'zi: boshqa provayder videosi yoki provayderiga mos kelmaydigan id olib tashlanadi.",
   "Each removed video is in result.removed, e.g. { code: 'invalid-attr', message: 'Video: \"x/../y\" is not a YouTube id. …' }": "Har bir olib tashlangan video result.removed'da, masalan { code: 'invalid-attr', message: 'Video: \"x/../y\" is not a YouTube id. …' }",
-  "Stored in documents: never rename it.": "Hujjatlarda saqlanadi: nomini hech qachon o'zgartirmang."
+  "Stored in documents: never rename it.": "Hujjatlarda saqlanadi: nomini hech qachon o'zgartirmang.",
+  "Your own button, without the kit: insertVideoFromUrl() does the work.": "Kit'siz, o'zingizning tugmangiz: ishni insertVideoFromUrl() qiladi.",
+  "false: none of your providers recognises the link.": "false: havolani provayderlaringizdan hech biri tanimadi.",
+  "video() allows YouTube and Vimeo.": "video() YouTube va Vimeo'ga ruxsat beradi.",
+  "Sees video() in the editor and adds the Video button, the / command, the dialog and the toolbar of a selected video.": "Editordagi video()'ni ko'radi va Video tugmasi, / buyrug'i, oyna hamda tanlangan video toolbar'ini qo'shadi.",
+  "\"Video\", or \"Edit video\" while a video is selected": "\"Video\", video tanlanganda esa \"Videoni tahrirlash\"",
+  "`page` holds the markup above; `messages` are the UI texts, such as `uz` from '@writeon/ui/locales/uz'.": "`page` yuqoridagi belgilashni o'z ichiga oladi; `messages` UI matnlari, masalan '@writeon/ui/locales/uz'dan `uz`."
 }

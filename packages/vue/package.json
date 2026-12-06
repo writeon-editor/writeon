@@ -37,6 +37,7 @@
     "typecheck": "tsc -p tsconfig.json"
   },
   "devDependencies": {
+    "@writeon/advanced": "workspace:^",
     "@writeon/core": "workspace:^",
     "@writeon/html": "workspace:^",
     "@vue/test-utils": "2.6.0",

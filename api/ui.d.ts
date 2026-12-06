@@ -56,6 +56,8 @@ function createToolbar(editor: Editor, options: ToolbarOptions): Toolbar;
 
 function createTooltip(options?: TooltipOptions): Tooltip;
 
+function createVideoDialog(editor: Editor, options?: VideoDialogOptions): VideoDialog;
+
 function displayShortcut(shortcut: string, apple?: boolean): string;
 
 interface ElementProps {
@@ -256,6 +258,17 @@ interface Messages {
     alignRight: string;
     alignJustify: string;
     textAlign: string;
+    video: string;
+    videoEdit: string;
+    videoUrl: string;
+    videoUrlHint: string;
+    videoTitle: string;
+    videoTitleHint: string;
+    videoInvalid: string;
+    videoInsert: string;
+    videoSave: string;
+    videoOptions: string;
+    videoDelete: string;
 }
 
 function resolveMessages(messages?: Partial<Messages>): Messages;
@@ -366,6 +379,43 @@ interface UIEvent {
 }
 
 type UIEventName = "click" | "keydown" | "mousedown" | "focus" | "blur" | "focusin" | "focusout" | "submit" | "input" | "change" | "pointerenter" | "pointerleave";
+
+interface VideoDialog {
+    getState(): VideoDialogState;
+    subscribe(listener: () => void): () => void;
+    openDialog(): void;
+    close(): void;
+    setUrl(url: string): void;
+    setTitle(title: string): void;
+    apply(): boolean;
+    getTriggerProps(): ElementProps;
+    getDialogProps(): ElementProps;
+    getBackdropProps(): ElementProps;
+    getTitleProps(): ElementProps;
+    getFormProps(): ElementProps;
+    getUrlInputProps(): ElementProps;
+    getUrlHintProps(): ElementProps;
+    getTitleInputProps(): ElementProps;
+    getTitleHintProps(): ElementProps;
+    getErrorProps(): ElementProps;
+    getCancelProps(): ElementProps;
+}
+
+interface VideoDialogOptions {
+    messages?: Partial<Messages>;
+    idPrefix?: string;
+}
+
+interface VideoDialogState {
+    readonly open: boolean;
+    readonly mode: "insert" | "edit";
+    readonly url: string;
+    readonly title: string;
+    readonly error: string | null;
+    readonly available: boolean;
+    readonly videoSelected: boolean;
+    readonly providers: readonly string[];
+}
 
 interface VirtualReference {
     getBoundingClientRect(): DOMRect;

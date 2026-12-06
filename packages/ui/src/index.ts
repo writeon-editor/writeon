@@ -67,3 +67,9 @@ export {
   type TooltipState,
   type TooltipTriggerOptions,
 } from './tooltip'
+export {
+  createVideoDialog,
+  type VideoDialog,
+  type VideoDialogOptions,
+  type VideoDialogState,
+} from './video-dialog'

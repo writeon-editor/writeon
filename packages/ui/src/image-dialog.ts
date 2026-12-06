@@ -1,6 +1,7 @@
 import type { Editor } from '@writeon/core'
 import type { Node as PMNode } from 'prosemirror-model'
 import { type Messages, resolveMessages } from './messages'
+import { escapeCloses, focusSoon, trapTab } from './modal'
 import type { ElementProps, UIEvent } from './props'
 
 /** Options for `createImageDialog()`. */
@@ -84,9 +85,6 @@ export interface ImageDialog {
 
 let counter = 0
 
-const FOCUSABLE =
-  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
-
 function selectedImage(editor: Editor): { node: PMNode; pos: number } | null {
   // A NodeSelection carries the selected node (checked by shape, so this
   // package does not bundle prosemirror-state).
@@ -141,37 +139,13 @@ export function createImageDialog(editor: Editor, options: ImageDialogOptions = 
     }
   }
 
+  const escape = escapeCloses(() => controller.close())
   function emit(): void {
     const next = snapshot()
     if (same(state, next)) return
     state = next
-    syncEscape()
+    escape.sync(open)
     for (const listener of [...listeners]) listener()
-  }
-
-  // Escape closes the dialog even before focus has moved into it. Capture
-  // phase: while the modal is open, the editor behind it must not act on the key.
-  let escapeAttached = false
-  function onDocumentKeydown(event: KeyboardEvent): void {
-    if (event.key !== 'Escape') return
-    event.preventDefault()
-    event.stopPropagation()
-    controller.close()
-  }
-  function syncEscape(): void {
-    if (typeof document === 'undefined' || escapeAttached === open) return
-    escapeAttached = open
-    if (open) document.addEventListener('keydown', onDocumentKeydown, true)
-    else document.removeEventListener('keydown', onDocumentKeydown, true)
-  }
-
-  function focusSoon(id: string, attempts = 10): void {
-    if (typeof requestAnimationFrame === 'undefined') return
-    requestAnimationFrame(() => {
-      const element = document.getElementById(id)
-      if (element) element.focus()
-      else if (attempts > 1) focusSoon(id, attempts - 1)
-    })
   }
 
   function fail(field: 'src' | 'alt', message: string): false {
@@ -202,10 +176,7 @@ export function createImageDialog(editor: Editor, options: ImageDialogOptions = 
           detach()
           detach = null
           // Nobody renders the dialog any more (unmounted): drop the document listener.
-          if (escapeAttached && typeof document !== 'undefined') {
-            document.removeEventListener('keydown', onDocumentKeydown, true)
-            escapeAttached = false
-          }
+          escape.sync(false)
         }
       }
     },
@@ -316,23 +287,7 @@ export function createImageDialog(editor: Editor, options: ImageDialogOptions = 
             controller.close()
             return
           }
-          if (event.key !== 'Tab') return
-          // Keep focus inside the dialog.
-          const root = event.currentTarget as HTMLElement | null
-          const focusable = Array.from(root?.querySelectorAll<HTMLElement>(FOCUSABLE) ?? []).filter(
-            (element) => !element.hidden && element.getAttribute('aria-hidden') !== 'true',
-          )
-          if (focusable.length === 0) return
-          const first = focusable[0] as HTMLElement
-          const last = focusable[focusable.length - 1] as HTMLElement
-          const active = root?.ownerDocument.activeElement
-          if (event.shiftKey && (active === first || !root?.contains(active ?? null))) {
-            event.preventDefault()
-            last.focus()
-          } else if (!event.shiftKey && active === last) {
-            event.preventDefault()
-            first.focus()
-          }
+          if (event.key === 'Tab') trapTab(event)
         },
       },
     }),

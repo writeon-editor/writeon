@@ -1,6 +1,8 @@
 // @vitest-environment jsdom
 
 import { act, cleanup, fireEvent, render } from '@testing-library/react'
+import { video } from '@writeon/advanced/video'
+import type { Editor } from '@writeon/core'
 import { basic } from '@writeon/core/presets'
 import { basicBlockTypeItems, basicToolbarItems } from '@writeon/ui'
 import { createElement } from 'react'
@@ -14,6 +16,7 @@ import {
   useLinkPopover,
   useMenu,
   useToolbar,
+  useVideoDialog,
 } from './index'
 
 ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
@@ -151,5 +154,59 @@ describe('mergeProps', () => {
     ;(merged.onFocus as () => void)()
     ;(merged.onBlur as () => void)()
     expect(calls).toEqual(['one', 'two', 'blur'])
+  })
+})
+
+describe('useVideoDialog', () => {
+  it('adds a video from a link through the dialog', async () => {
+    let seenEditor: Editor | undefined
+    function Videos() {
+      const editor = useEditor({ extensions: [...basic(), video()], label: 'Text' })
+      seenEditor = editor
+      const dialog = useVideoDialog(editor, { idPrefix: 'v' })
+      return createElement(
+        'div',
+        null,
+        createElement('button', { ...dialog.getTriggerProps(), 'data-testid': 'trigger' }),
+        dialog.open &&
+          createElement(
+            'div',
+            dialog.getDialogProps(),
+            createElement('h2', dialog.getTitleProps(), 'Video'),
+            createElement(
+              'form',
+              dialog.getFormProps(),
+              createElement('input', { ...dialog.getUrlInputProps(), 'data-testid': 'url' }),
+              createElement('p', dialog.getUrlHintProps(), dialog.providers.join(', ')),
+              createElement('input', { ...dialog.getTitleInputProps(), 'data-testid': 'title' }),
+              createElement('p', dialog.getErrorProps(), dialog.error),
+              createElement('button', { type: 'submit', 'data-testid': 'submit' }, 'Insert'),
+            ),
+          ),
+        createElement(EditorContent, { editor }),
+      )
+    }
+    const { getByTestId, queryByTestId } = render(createElement(Videos))
+    const trigger = getByTestId('trigger')
+    expect(trigger.getAttribute('aria-label')).toBe('Video')
+    expect(trigger.getAttribute('aria-haspopup')).toBe('dialog')
+    await act(async () => fireEvent.click(trigger))
+    const url = getByTestId('url') as HTMLInputElement
+    expect(url.getAttribute('aria-describedby')).toBe('v-url-hint')
+    await act(async () => fireEvent.input(url, { target: { value: 'https://example.com' } }))
+    await act(async () => fireEvent.click(getByTestId('submit')))
+    expect(url.getAttribute('aria-invalid')).toBe('true')
+    await act(async () =>
+      fireEvent.input(url, { target: { value: 'https://youtu.be/dQw4w9WgXcQ' } }),
+    )
+    await act(async () =>
+      fireEvent.input(getByTestId('title'), { target: { value: 'Launch day' } }),
+    )
+    await act(async () => fireEvent.click(getByTestId('submit')))
+    expect(queryByTestId('url')).toBeNull()
+    expect(seenEditor?.getJSON().content?.[0]).toEqual({
+      type: 'video',
+      attrs: { provider: 'youtube', id: 'dQw4w9WgXcQ', title: 'Launch day', start: null },
+    })
   })
 })

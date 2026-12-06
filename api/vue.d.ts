@@ -109,4 +109,23 @@ interface UseTooltipResult {
     getTooltipProps(id: string): VueProps;
 }
 
+function useVideoDialog(editor: Editor, options?: VideoDialogOptions): UseVideoDialogResult;
+
+interface UseVideoDialogResult {
+    readonly state: Readonly<ShallowRef<VideoDialogState>>;
+    openDialog(): void;
+    close(): void;
+    getTriggerProps(): VueProps;
+    getDialogProps(): VueProps;
+    getBackdropProps(): VueProps;
+    getTitleProps(): VueProps;
+    getFormProps(): VueProps;
+    getUrlInputProps(): VueProps;
+    getUrlHintProps(): VueProps;
+    getTitleInputProps(): VueProps;
+    getTitleHintProps(): VueProps;
+    getErrorProps(): VueProps;
+    getCancelProps(): VueProps;
+}
+
 type VueProps = Record<string, unknown>;
