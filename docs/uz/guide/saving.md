@@ -1,14 +1,26 @@
 ---
-source: 8f22d8c8
+source: 85715ecc
 ---
 
 # Saqlash va yuklash
+
+Muharrir o'zi hech narsani saqlamaydi. Ilovangiz hujjatni `editor.getJSON()` bilan oladi, serveringizga yuboradi va saqlaydi (masalan, ma'lumotlar bazasidagi JSON yoki text ustunida). Qayta tahrirlash uchun saqlangan JSON'ni `content` qilib berasiz.
+
+Pastdagi muharrirda yozing: har bir tugma bosish o'zgarish, lekin qoralama faqat yozishni yarim soniya to'xtatganingizdan keyin saqlanadi. Shu hujjatni HTML va Markdown ko'rinishida ko'rish uchun chiqishni almashtiring.
+
+<Demo name="saving">
+
+<<< @/snippets/l10n/uz/demo-saving.ts
+
+</Demo>
+
+Hammasi bir joyda:
 
 <<< @/snippets/l10n/uz/saving.ts
 
 ## onChange
 
-`onChange` **har bir** o'zgarishdan keyin ishlaydi. Kichik hujjatlar uchun har bir tugma bosilganda hujjatni serializatsiya qilish arzon, lekin saqlash uchun `@writeon/core`'dagi `debounce()`'dan foydalaning: unda oxirgi kutilayotgan chaqiruv uchun `flush()` (sahifadan chiqib ketishdan oldin) va `cancel()` bor.
+`onChange` **har bir** o'zgarishdan keyin ishlaydi. Kichik hujjatlar uchun har bir tugma bosilganda hujjatni serializatsiya qilish arzon, lekin har safar serverga yuborish arzon emas: `@writeon/core`'dagi `debounce()`'dan foydalaning. U chaqiruvlar berilgan vaqtga to'xtashini kutadi, keyin oxirgi argumentlar bilan bir marta ishlaydi. Kutilayotgan chaqiruvni hozir bajarish uchun `flush()` (sahifadan chiqib ketishdan oldin) va uni bekor qilish uchun `cancel()` bor.
 
 ## HTML
 
