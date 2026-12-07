@@ -1,5 +1,5 @@
 ---
-source: 8bc50bfc
+source: 4bef4e5d
 ---
 
 # Oddiy va kengaytirilgan
@@ -76,6 +76,7 @@ Matnni belgilab shrift, rang yoki fon rangini tanlang; kursorni paragrafga qo'yi
 - **Joylashtirilgan matnda** `font-family` sizning shriftlaringizdan biri bilan boshlansa shrift, rang yoki fon rangi aynan sizniki bo'lsa rang, tekislash esa doim saqlanadi. Oddiy `<mark>` (Tiptap, Google Docs yoki saytdan) birinchi fon rangiga aylanadi.
 - **Kontrast:** rang fonda (`background`, sukut bo'yicha oq) 4.5:1 dan past bo'lsa, `textColor()` ishlab chiqish paytida ogohlantiradi; `highlight()` esa matn (`foreground`, sukut bo'yicha qora) fon rangida 4.5:1 dan past bo'lsa ogohlantiradi.
 - **Fon rangidagi matn qorong'i mavzuda ham o'qiladi:** brauzerlar `<mark>`'ni qora matn bilan chizadi. Saytingiz CSS'i `mark { color: … }` bersa, fon ranglarida u to'q bo'lib qolsin.
+- **Fon rangi boshqa mark'larni o'rab turadi** (`<mark><span style="color: …">…</span></mark>`), `highlight()` extension'lar ro'yxatining qayerida turishidan qat'i nazar, shuning uchun uning ichidagi matn rangi yoki havola o'z rangini saqlaydi.
 - **Markdown**'da shrift, rang va fon rangi yo'q: `toMarkdown()` matnni ularsiz saqlaydi.
 - **Standart kit ular uchun menyularni** toolbar'da ko'rsatadi: [Shrift, rang va tekislash menyulari](./kit#shrift-rang-va-tekislash-menyulari) sahifasiga qarang.
 - O'z menyularingiz uchun: `fontFamilies(editor)`, `textColors(editor)` va `highlightColors(editor)` sozlangan shrift va ranglarni tartib bilan beradi, `activeFontFamily(editor)`, `activeTextColor(editor)` va `activeHighlight(editor)` joriy id'ni, `activeTextAlign(editor)` tekislashni beradi, `canAlignText(editor)` esa `textAlign()` bor-yo'qligini aytadi.

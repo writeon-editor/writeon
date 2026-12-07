@@ -354,9 +354,30 @@ describe('highlight', () => {
     editor.run(setTextColor('brand'))
     editor.run(setHighlight('blue'))
     expect(editor.getJSON().content[0]?.content?.[0]?.marks).toEqual([
-      { type: 'textColor', attrs: { color: 'brand' } },
       marker('blue'),
+      { type: 'textColor', attrs: { color: 'brand' } },
     ])
+  })
+
+  it('wraps a text colour and a link, wherever it is in the extensions', () => {
+    const marks = [
+      { type: 'link', attrs: { href: 'https://example.com' } },
+      { type: 'textColor', attrs: { color: 'brand' } },
+      marker('yellow'),
+    ]
+    const content = doc({ type: 'paragraph', content: [text('Hi', marks)] })
+    const expected =
+      '<p><mark data-highlight="yellow" style="background-color: #FEF08A">' +
+      '<a href="https://example.com" rel="noopener noreferrer nofollow"><span data-color="brand" style="color: #C00414">Hi</span></a></mark></p>'
+    // The inner <mark> would reset the text to the browser's black.
+    for (const order of [withHighlight, [highlight(), ...extensions]]) {
+      expect(toHTML(content, { extensions: order })).toBe(expected)
+      const element = document.createElement('div')
+      const editor = createEditor({ element, extensions: order, label: 'Text', content })
+      expect(element.querySelector('p')?.firstElementChild?.tagName).toBe('MARK')
+      expect(element.querySelector('mark span[data-color]')).not.toBeNull()
+      editor.destroy()
+    }
   })
 
   it('refuses ids that are not configured', () => {

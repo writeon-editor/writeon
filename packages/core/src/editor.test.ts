@@ -123,6 +123,16 @@ describe('extensions', () => {
     expect(() => make({}, [heading(), other()])).toThrow(/Node "heading" is defined by both/)
   })
 
+  it('puts marks marked outermost first, so they wrap the others', () => {
+    const highlight = defineExtension(() => ({
+      name: 'highlight',
+      marks: { highlight: { outermost: true, toDOM: () => ['mark', 0] } },
+    }))
+    const editor = make({}, [bold(), highlight()])
+    expect(Object.keys(editor.pm.state.schema.marks)).toEqual(['highlight', 'bold'])
+    editor.destroy()
+  })
+
   it('passes options to the factory', () => {
     const named = defineExtension((options: { id: string }) => ({ name: options.id }))
     expect(named({ id: 'x' }).name).toBe('x')

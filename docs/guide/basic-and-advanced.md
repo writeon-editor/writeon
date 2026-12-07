@@ -76,6 +76,7 @@ Select text and pick a font, colour or highlight; put the cursor in a paragraph 
 - **Pasted text keeps** a font when its `font-family` starts with one of yours, a colour or a highlight when it is exactly one of yours, and alignment. A plain `<mark>` (from Tiptap, Google Docs or a website) becomes the first highlight colour.
 - **Contrast:** `textColor()` warns while you develop when a colour is under 4.5:1 on the background (`background`, default white), and `highlight()` when the text (`foreground`, default black) is under 4.5:1 on a highlight.
 - **Highlighted text stays readable in a dark theme:** browsers draw `<mark>` with black text. If your site's CSS sets `mark { color: … }`, keep it dark on the highlight colours.
+- **A highlight wraps the other marks** (`<mark><span style="color: …">…</span></mark>`), wherever `highlight()` is in your extensions, so a text colour or a link inside it keeps its colour.
 - **Markdown** has no fonts, colours or highlights: `toMarkdown()` keeps the text without them.
 - **The default kit shows menus for them** in its toolbar: see [Font, colour and alignment menus](./kit#font-colour-and-alignment-menus).
 - For your own menus: `fontFamilies(editor)`, `textColors(editor)` and `highlightColors(editor)` list the configured fonts and colours in order, `activeFontFamily(editor)`, `activeTextColor(editor)` and `activeHighlight(editor)` give the current id, `activeTextAlign(editor)` the alignment, and `canAlignText(editor)` tells whether `textAlign()` is there.
