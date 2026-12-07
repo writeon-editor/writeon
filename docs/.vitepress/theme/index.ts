@@ -1,6 +1,7 @@
 import type { Theme } from 'vitepress'
 import DefaultTheme from 'vitepress/theme'
 import { h } from 'vue'
+import Demo from './Demo.vue'
 import HomeDemo from './HomeDemo.vue'
 import LiveEditor from './LiveEditor.vue'
 import './brand.css'
@@ -11,5 +12,6 @@ export default {
   Layout: () => h(DefaultTheme.Layout, null, { 'home-hero-image': () => h(HomeDemo) }),
   enhanceApp({ app }) {
     app.component('LiveEditor', LiveEditor)
+    app.component('Demo', Demo)
   },
 } satisfies Theme

@@ -59,6 +59,10 @@ pnpm docs:dev
   copy the id from the built page.
 - **New or changed comment in `docs/snippets/*` or a shown example file?** Add its translation to
   `docs/snippets/i18n/{uz,ru}.json` (the docs build fails on a missing one).
+- **A live example on a docs page:** `docs/snippets/demo-<name>.ts` exports `html` (the markup it
+  needs) and a default `demo(page, messages)` that returns a clean-up function; on the page,
+  `<Demo name="<name>">` wraps `<<< @/snippets/demo-<name>.ts` (uz/ru: the `l10n` copy). The same
+  file runs in the Result tab and is shown in the Code tab, and it is type-checked.
 - **New schema node or mark?** Add it to `packages/element/src/everything.fixture.ts` (round-trip
   and PHP sanitizer tests fail otherwise) and to `docs/snippets/sanitizer.php` if it adds tags.
   After it is published, add a document with it to `packages/element/src/stored/`, made with the
@@ -119,10 +123,13 @@ Next, **1.1** (agreed, each additive; design format and security first, then cod
    the display size).
 2. Done: highlight (background colour) mark from a palette (`highlight()`, `<mark data-highlight>`,
    `Mod-Shift-h`, kit menu).
-3. Video node: `@writeon/advanced/video` (`video()`, `defineVideoProvider()`, YouTube/Vimeo built
-   in; stores provider + id, never an address; `validate()`, PHP sanitizer, CSP), not a generic
-   iframe. Then the kit's Video button, dialog, `/` item and video toolbar.
-4. Moving from Quill: an adapter for Quill HTML (lists in `<ol>` with `data-list`,
+3. Done: video node `@writeon/advanced/video` (`video()`, `defineVideoProvider()`, YouTube/Vimeo
+   built in; stores provider + id, never an address; `validate()`, PHP sanitizer, CSP), and the
+   kit's Video button, dialog, `/` item and video toolbar (`createVideoDialog()`; the kit's
+   `video-ui` chunk loads only with `video()`, and the element's CDN build stubs it out).
+4. Docs: live examples (`<Demo name>` runs `docs/snippets/demo-<name>.ts` and shows it in a Code
+   tab) on every page where seeing it helps, and a pass over all pages for beginners.
+5. Moving from Quill: an adapter for Quill HTML (lists in `<ol>` with `data-list`,
    `ql-align-*`, `ql-code-block`, `ql-video`) or a recipe.
 
 Then on demand: reading Tiptap JSON.

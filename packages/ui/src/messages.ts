@@ -142,6 +142,28 @@ export interface Messages {
   alignJustify: string
   /** Name of the text alignment menu. */
   textAlign: string
+  /** Video button, `/` command and dialog title when adding a video. */
+  video: string
+  /** Video button and dialog title while a video is selected. */
+  videoEdit: string
+  /** Label of the video link input. */
+  videoUrl: string
+  /** Hint under the link input. `{providers}` is the list of accepted sites, such as "YouTube, Vimeo". */
+  videoUrlHint: string
+  /** Label of the video title input. */
+  videoTitle: string
+  /** Hint under the title input. */
+  videoTitleHint: string
+  /** Error when no provider recognises the link. `{providers}` as in `videoUrlHint`. */
+  videoInvalid: string
+  /** Submit button when adding a video. */
+  videoInsert: string
+  /** Submit button when editing a video. */
+  videoSave: string
+  /** Name of the toolbar next to the selected video. */
+  videoOptions: string
+  /** Button in the video toolbar that removes the selected video. */
+  videoDelete: string
 }
 
 /** The built-in English messages. */
@@ -217,6 +239,17 @@ export const en: Messages = {
   alignRight: 'Align right',
   alignJustify: 'Justify',
   textAlign: 'Text alignment',
+  video: 'Video',
+  videoEdit: 'Edit video',
+  videoUrl: 'Video link',
+  videoUrlHint: 'A link from {providers}.',
+  videoTitle: 'Title',
+  videoTitleHint: 'What the video is about, for people using screen readers.',
+  videoInvalid: 'This link is not supported. Use a link from {providers}.',
+  videoInsert: 'Insert',
+  videoSave: 'Save',
+  videoOptions: 'Video options',
+  videoDelete: 'Delete video',
 }
 
 /** English with any given overrides. */

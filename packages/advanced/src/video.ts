@@ -327,6 +327,16 @@ export const video: (options?: VideoOptions) => Extension = /* @__PURE__ */ defi
       }
       return problem(attrs) ? false : attrs
     }
+    // The video's page (watch), or its player: for Markdown links and the edit dialog.
+    const address = (attrs: Required<VideoAttrs>): string | null => {
+      const provider = byName.get(attrs.provider)
+      if (!provider || problem(attrs)) return null
+      const time = { start: attrs.start }
+      return (
+        provider.watch?.(attrs.id, time) ??
+        (provider.kind === 'file' ? provider.src(attrs.id) : provider.embed(attrs.id, time))
+      )
+    }
     const fromSrc = (src: string | null, kind: 'iframe' | 'file', player: Element) => {
       const match = src ? matchUrl(providers, src, kind) : null
       return match ? { ...match, title: titleOf(player) } : false
@@ -341,6 +351,13 @@ export const video: (options?: VideoOptions) => Extension = /* @__PURE__ */ defi
           draggable: true,
           // Read by the commands and the UI.
           providers,
+          // Read by createVideoDialog() in @writeon/ui, which does not import this module.
+          videoCommands: {
+            parse: (url: string) => matchUrl(providers, url, null, true),
+            address,
+            insert: (attrs: VideoAttrs) => insertVideo(attrs),
+            update: (attrs: Partial<VideoAttrs>) => updateVideo(attrs),
+          },
           attrs: {
             provider: {
               validate: (value: unknown) => {
@@ -384,14 +401,11 @@ export const video: (options?: VideoOptions) => Extension = /* @__PURE__ */ defi
           },
           // Read by toMarkdown(): a link to the video's page.
           markdownLink: (node: PMNode) => {
-            const provider = byName.get(node.attrs.provider as string)
-            if (!provider || problem(node.attrs)) return null
-            const time = { start: node.attrs.start as number | null }
-            const id = node.attrs.id as string
-            const href =
-              provider.watch?.(id, time) ??
-              (provider.kind === 'file' ? provider.src(id) : provider.embed(id, time))
-            return { text: (node.attrs.title as string | null) || `${provider.label} video`, href }
+            const href = address(node.attrs as Required<VideoAttrs>)
+            const label = byName.get(node.attrs.provider as string)?.label
+            return href
+              ? { text: (node.attrs.title as string | null) || `${label} video`, href }
+              : null
           },
           parseDOM: [
             { tag: 'div[data-video-provider]', getAttrs: read, priority: 60 },
@@ -690,8 +704,9 @@ function checked(state: EditorState, attrs: VideoAttrs): Required<VideoAttrs> | 
 }
 
 /**
- * Insert a video: in place of an empty paragraph, after the paragraph holding
- * the cursor (text is never split) or after a selected node. The cursor ends
+ * Insert a video: in place of an empty paragraph (after it where the schema
+ * needs the paragraph, as in a list item's first line), after the paragraph
+ * holding the cursor (text is never split) or after a selected node. The cursor ends
  * in the paragraph below. Fails (returns false) for an unknown provider or an
  * id that does not fit it.
  *
@@ -714,9 +729,17 @@ export function insertVideo(attrs: VideoAttrs): Command {
     } else {
       const { $from } = selection
       if (!$from.parent.isTextblock || $from.depth < 1) return false
-      const empty = $from.parent.content.size === 0 && selection.empty
-      from = empty ? $from.before() : $from.after()
-      to = empty ? $from.after() : from
+      from = to = $from.after()
+      // In place of an empty paragraph, where the schema allows it (not the first
+      // line of a list item, which must stay a paragraph: there, after it).
+      const index = $from.index(-1)
+      if (
+        $from.parent.content.size === 0 &&
+        selection.empty &&
+        $from.node(-1).canReplaceWith(index, index + 1, type)
+      ) {
+        from = $from.before()
+      }
     }
     const $at = state.doc.resolve(from)
     const index = $at.index()

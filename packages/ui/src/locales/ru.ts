@@ -80,6 +80,17 @@ const ru: Messages = {
   alignRight: 'По правому краю',
   alignJustify: 'По ширине',
   textAlign: 'Выравнивание',
+  video: 'Видео',
+  videoEdit: 'Изменить видео',
+  videoUrl: 'Ссылка на видео',
+  videoUrlHint: 'Ссылка с сайтов: {providers}.',
+  videoTitle: 'Заголовок',
+  videoTitleHint: 'О чём видео: для тех, кто пользуется скринридером.',
+  videoInvalid: 'Эта ссылка не поддерживается. Нужна ссылка с сайтов: {providers}.',
+  videoInsert: 'Вставить',
+  videoSave: 'Сохранить',
+  videoOptions: 'Параметры видео',
+  videoDelete: 'Удалить видео',
 }
 
 export default ru

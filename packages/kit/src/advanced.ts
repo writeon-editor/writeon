@@ -7,7 +7,6 @@
  * @module @writeon/kit/advanced
  */
 
-import { autoUpdate, computePosition, flip, offset, type Placement, shift } from '@floating-ui/dom'
 import {
   activeImageScale,
   addColumnAfter,
@@ -75,11 +74,12 @@ import {
   type SuggestionItem,
   type SuggestionMenu,
   type ToolbarItem,
-  type VirtualReference,
 } from '@writeon/ui'
 import { el, hasIcon, icon, menuList, menuView } from './dom'
+import { follow } from './float'
 import type { IconName } from './icons'
 import { extendToolbars, type ToolbarSlot } from './registry'
+import type { KitVideo } from './video-ui'
 
 /** A person offered in the `@` mention list. */
 export interface KitMention {
@@ -134,6 +134,13 @@ export interface KitAdvancedOptions {
    * text), sizes and delete. Also on touch screens. Default true.
    */
   imageToolbar?: boolean
+  /**
+   * With `video()` from `@writeon/advanced/video` in the editor: a Video
+   * button, a `/` command, a dialog to add or edit a video from a link, and a
+   * toolbar next to the selected video. Loaded only when the editor has
+   * videos. Default true.
+   */
+  video?: boolean
   /** Prefix for element ids, needed when several editors share a page. Default: generated. */
   idPrefix?: string
 }
@@ -171,24 +178,6 @@ const action =
   }
 
 const prevent = (event: { preventDefault(): void }): void => event.preventDefault()
-
-/** Keep `floating` next to `reference` while it is shown. Returns a stop function. */
-function follow(
-  reference: VirtualReference,
-  floating: HTMLElement,
-  placement: Placement,
-): () => void {
-  return autoUpdate(reference, floating, () => {
-    computePosition(reference, floating, {
-      strategy: 'fixed',
-      placement,
-      middleware: [offset(8), flip(), shift({ padding: 8 })],
-    }).then(({ x, y }) => {
-      floating.style.left = `${x}px`
-      floating.style.top = `${y}px`
-    })
-  })
-}
 
 /**
  * Mount the default kit's advanced UI: image dialog and uploads, table
@@ -250,7 +239,25 @@ export function mountAdvanced(
   }
   offs.push(() => clearTimeout(alertTimer))
 
-  const ready = editor
+  // --- video: its dialog and toolbar load on demand, only with video() ---------
+  const hasVideo = options.video !== false && editor.pm.schema.nodes.video !== undefined
+  let video: KitVideo | null = null
+  let destroyed = false
+  const onVideo = new Set<() => void>()
+  const videoLoaded = hasVideo
+    ? import('./video-ui').then(({ mountVideo }) => {
+        if (destroyed) return
+        video = mountVideo(target, editor, { messages: m, prefix })
+        for (const fn of onVideo) fn()
+        onVideo.clear()
+      })
+    : Promise.resolve()
+  const openVideo = (): void => {
+    if (video) video.dialog.openDialog()
+    else onVideo.add(() => video?.dialog.openDialog())
+  }
+
+  const extended = editor
     .extend([
       ...advanced(),
       ...(options.imageResize !== false ? [imageResize()] : []),
@@ -269,6 +276,12 @@ export function mountAdvanced(
     .catch((error: unknown) => {
       console.error(error)
     })
+  const ready = Promise.all([extended, videoLoaded]).then(
+    () => {},
+    (error: unknown) => {
+      console.error(error)
+    },
+  )
 
   const pickFiles = (): void => {
     const input = el(doc, 'input')
@@ -410,6 +423,16 @@ export function mountAdvanced(
       },
       { id: 'table', label: m.insertTable, keywords: ['table'], command: () => insertTable() },
       ...imageItems(),
+      ...(hasVideo
+        ? [
+            {
+              id: 'video',
+              label: m.video,
+              keywords: ['video', 'youtube', 'vimeo', 'embed'],
+              command: () => action(openVideo),
+            },
+          ]
+        : []),
     ]
     const all = typeof options.slash === 'function' ? options.slash(defaults) : defaults
     suggestionList(
@@ -781,6 +804,34 @@ export function mountAdvanced(
           })
         }
 
+        if (hasVideo) {
+          // The dialog is in the video chunk: the button waits for it, then follows its state.
+          const button = el(host.doc, 'button', 'writeon-button', [icon(host.doc, 'video')])
+          item('video', m.video, button)
+          const attach = (): void => {
+            if (!video) return
+            subs.push(video.dialog.subscribe(host.render))
+            host.render()
+          }
+          if (video) attach()
+          else {
+            onVideo.add(attach)
+            // This toolbar may go before the chunk arrives.
+            subs.push(() => onVideo.delete(attach))
+          }
+          renders.push(() =>
+            applyProps(
+              button,
+              withToolbar(
+                'video',
+                video
+                  ? video.dialog.getTriggerProps()
+                  : { attrs: { type: 'button', 'aria-label': m.video, disabled: true }, on: {} },
+              ),
+            ),
+          )
+        }
+
         const tableItems = (Object.keys(TABLE_ACTIONS) as (keyof typeof TABLE_ACTIONS)[]).map(
           (id): MenuItem => ({ id, label: m[id], command: TABLE_ACTIONS[id] }),
         )
@@ -855,6 +906,9 @@ export function mountAdvanced(
   return {
     ready,
     destroy() {
+      destroyed = true
+      onVideo.clear()
+      video?.destroy()
       for (const off of offs) off()
       for (const element of added) element.remove()
     },

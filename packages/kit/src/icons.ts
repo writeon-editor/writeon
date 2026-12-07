@@ -36,6 +36,7 @@ export type IconName =
   | 'fontFamily'
   | 'pencil'
   | 'trash'
+  | 'video'
 
 /** Built-in icons (Lucide): the inner SVG markup of each 24×24 stroke icon, by name. */
 export const icons: Readonly<Record<IconName, string>> = {
@@ -88,4 +89,6 @@ export const icons: Readonly<Record<IconName, string>> = {
     '<path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/>',
   trash:
     '<path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
+  video:
+    '<path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/>',
 }

@@ -18,9 +18,15 @@ description: "Behaviour and accessibility without markup: controllers with state
 
 ## React and Vue
 
-The adapters wrap each controller in a hook that returns framework props (`useToolbar`, `useMenu`, `useLinkPopover`, `useTooltip`, `useImageDialog`, `useBubbleMenu`, `useSuggestionMenu`).
+The adapters wrap each controller in a hook that returns framework props (`useToolbar`, `useMenu`, `useLinkPopover`, `useTooltip`, `useImageDialog`, `useVideoDialog`, `useBubbleMenu`, `useSuggestionMenu`). An example with `useVideoDialog()`: [Videos](../recipes/video#a-dialog-in-your-own-design).
 
-<<< @/snippets/headless-react.tsx
+::: code-group
+
+<<< @/snippets/headless-react.tsx [React]
+
+<<< @/snippets/HeadlessToolbar.vue [Vue]
+
+:::
 
 To add your own props to a prop getter's output, use `mergeProps()` from `@writeon/react`, or Vue's own `mergeProps()` from `vue`: both chain event handlers instead of replacing them.
 

@@ -6,6 +6,9 @@ export default defineConfig({
     advanced: 'src/advanced.ts',
     react: 'src/react.ts',
     vue: 'src/vue.ts',
+    // Not in "exports": loaded by advanced.js when the editor has video(), and
+    // replaced with a stub in the <writeon-editor> CDN build (no videos there).
+    'video-ui': 'src/video-ui.ts',
   },
   format: 'esm',
   platform: 'neutral',

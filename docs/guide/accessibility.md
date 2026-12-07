@@ -22,6 +22,7 @@ Everything in `@writeon/ui`, and the kit built on it, follows the WAI-ARIA Autho
 | `createMenu`           | Menu button                   | Arrow keys, Enter/Space, Escape, type to jump        |
 | `createLinkPopover`    | Dialog-like form              | `Mod-k`, Escape                                      |
 | `createImageDialog`    | Modal dialog                  | Focus moves in and is kept inside, Escape            |
+| `createVideoDialog`    | Modal dialog                  | Focus moves in and is kept inside, Escape            |
 | `createBubbleMenu`     | Toolbar next to the selection | `Alt-F10` to enter, Escape to return                 |
 | `createSuggestionMenu` | Combobox with a listbox       | Focus stays in the editor; arrows, Enter/Tab, Escape |
 | `createTooltip`        | Tooltip (WCAG 1.4.13)         | Shows on focus, Escape dismisses, hoverable          |

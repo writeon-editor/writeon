@@ -30,9 +30,17 @@ The button's accessible name says the current size ("Image options: 50%"). With 
 
 To keep the menu but turn the handles off (for example, sizes chosen only from your presets), pass `imageResize: false`:
 
-```tsx
+::: code-group
+
+```tsx [React]
 <Advanced editor={editor} imageResize={false} />
 ```
+
+```vue [Vue]
+<Advanced :editor="editor" :imageResize="false" />
+```
+
+:::
 
 The texts are in `Messages` (`imageOptions`, `imageOriginalSize`, `imageScale` with `{percent}`, `imageDelete`), translated in `uz` and `ru`.
 

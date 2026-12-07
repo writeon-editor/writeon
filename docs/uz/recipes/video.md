@@ -1,5 +1,5 @@
 ---
-source: deb8fa6a
+source: cbf2aaea
 ---
 
 # Video
@@ -7,7 +7,15 @@ source: deb8fa6a
 `@writeon/advanced/video`'dagi `video()` video bloklarini qo'shadi. Hujjatda pleyer manzili hech qachon saqlanmaydi, faqat qaysi provayder va qaysi video ekani saqlanadi:
 
 ```json
-{ "type": "video", "attrs": { "provider": "youtube", "id": "dQw4w9WgXcQ", "title": "Ochilish kuni", "start": 30 } }
+{
+  "type": "video",
+  "attrs": {
+    "provider": "youtube",
+    "id": "dQw4w9WgXcQ",
+    "title": "Ochilish kuni",
+    "start": 30
+  }
+}
 ```
 
 Pleyer manzilini ilovangizdagi provayder kodi yasaydi. Shuning uchun hujjat, hatto soxtalashtirilib serveringizga yuborilgan bo'lsa ham, sahifangizdagi iframe'ga boshqa saytni qo'ya olmaydi: unda o'zgartiriladigan manzilning o'zi yo'q. `validate()` id'ni provayder pattern'i bilan tekshiradi, muharrir esa pleyerni ko'rsatishdan oldin yana bir bor tekshiradi.
@@ -35,13 +43,59 @@ Muharrirda:
 - **Bo'sh paragrafga yolg'iz manzilni paste qiling** (`https://youtu.be/dQw4w9WgXcQ`), u videoga aylanadi. Bitta `Mod-z` uni yana manzilga qaytaradi. Matn ichiga paste qilingan manzil havola bo'lib qoladi. `video({ paste: false })` buni o'chiradi.
 - **Paste qilingan HTML**'da provayderlaringiz pleyerlari saqlanadi: Quill'ning `<iframe class="ql-video">`'i, YouTube'dan nusxa olingan embed, file provayderining `<video>`'si. Boshqa har qanday `<iframe>` tashlab yuboriladi.
 
+## Tayyor kit'da {#in-the-default-kit}
+
+Editorda `video()` bo'lsa, kit'ning `mountAdvanced()` / `<Advanced>`'i video uchun hamma narsani qo'shadi, hech narsani yoqish shart emas. Pastda sinab ko'ring: **Video** tugmasini bosing (yoki `/video` yozing), havola maydoniga `https://youtu.be/aqz-KE-bpKQ?t=30` ni paste qiling va **Qo'shish**'ni bosing. Yoki shu manzilni bo'sh qatorga yolg'iz paste qiling. Videoni tanlash uchun ustiga bosing: tepasida chiqqan toolbar uni tahrirlaydi yoki o'chiradi.
+
+<Demo name="video-kit">
+
+<<< @/snippets/l10n/uz/demo-video-kit.ts
+
+</Demo>
+
+- **Video tugmasi** video qo'shadi yoki tanlanganini tahrirlaydi. Oyna havola va sarlavhani so'raydi va havola qaysi saytlardan bo'lishi mumkinligini yozadi ("Manbalar: YouTube, Vimeo."). Hech bir provayder tanimagan havola shu ro'yxat bilan rad etiladi, hech narsa qo'shilmaydi.
+- **`/video`** shu oynani klaviaturadan ochadi.
+- **Tanlangan video tepasidagi toolbar**'da **Videoni tahrirlash…** va **Videoni o'chirish** bor. Editordan unga `Alt-F10` bilan o'tiladi, `Escape` qaytaradi.
+- **Tahrirlashda** videoning manzili (provayderning `watch()`'idan olingan sahifasi) va sarlavhasi ko'rinadi. Faqat sarlavhani o'zgartirsangiz, provayder, id va start o'zgarmaydi, hatto `insertable: false` provayder uchun ham; videoni almashtirish uchun boshqa havola paste qiling.
+- `video: false` bularning hammasini olib tashlaydi (`mountAdvanced(root, editor, { video: false })`, `<Advanced video={false} />` React'da, `<Advanced :video="false" />` Vue'da); manzilni paste qilish va pastdagi buyruqlar baribir ishlaydi.
+- **Matnlar** `messages`'dan olinadi (`video`, `videoEdit`, `videoUrl`, `videoUrlHint`, `videoTitle`, `videoTitleHint`, `videoInvalid`, `videoInsert`, `videoSave`, `videoOptions`, `videoDelete`), ingliz, o'zbek va rus tillarida.
+
+Video UI kit'ning alohida fayli (oynasi bilan taxminan 2.5 KB) va faqat editorda `video()` bo'lganda yuklanadi. `<writeon-editor>` elementida video yo'q va bu fayl unga kirmaydi.
+
 ## O'z UI'ingizdan video qo'shish
+
+**O'zingizning tugmangizga** bitta buyruq kifoya: `insertVideoFromUrl()` havoladagi videoni qo'yadi yoki hech bir provayderingiz uni tanimasa `false` qaytaradi. Video bo'lmagan havolani ham sinab ko'ring:
+
+<Demo name="video-button">
+
+<<< @/snippets/l10n/uz/demo-video-button.ts
+
+</Demo>
+
+Boshqa buyruqlar:
 
 <<< @/snippets/l10n/uz/video-commands.ts
 
-`insertVideo()` videoni bo'sh paragraf o'rniga yoki kursor turgan paragrafdan keyin qo'yadi (matnni hech qachon bo'lmaydi) va kursorni pastdagi paragrafda qoldiradi. Sozlanmagan provayder, mos kelmaydigan id, butun soniya bo'lmagan `start` yoki 500 belgidan uzun sarlavha uchun `false` qaytaradi. Sarlavha chetidagi bo'shliqlar olib tashlanadi; bo'sh sarlavha `null` bo'lib saqlanadi.
+`insertVideo()` videoni bo'sh paragraf o'rniga (ro'yxat bandining birinchi qatorida esa undan keyin, chunki u paragraf bo'lib qolishi kerak) yoki kursor turgan paragrafdan keyin qo'yadi (matnni hech qachon bo'lmaydi) va kursorni pastdagi paragrafda qoldiradi. Sozlanmagan provayder, mos kelmaydigan id, butun soniya bo'lmagan `start` yoki 500 belgidan uzun sarlavha uchun `false` qaytaradi. Sarlavha chetidagi bo'shliqlar olib tashlanadi; bo'sh sarlavha `null` bo'lib saqlanadi.
 
 `videoProviders(editor)` sozlangan provayderlarni beradi (`label` menyularingiz uchun), `selectedVideo(editor)` esa tanlangan videoning atributlari va o'rnini yoki `null` qaytaradi.
+
+### O'z dizayningizdagi oyna {#a-dialog-in-your-own-design}
+
+`@writeon/ui`'dagi `createVideoDialog()` (`@writeon/react` va `@writeon/vue`'da `useVideoDialog()`) kit oynasining o'zi, faqat ko'rinishisiz: holat, tekshiruvlar va accessibility (fokus ichida ushlanadi, `Escape`, xato e'lon qilinadi, maslahatlar maydon bilan birga o'qiladi). Belgilashni siz chizasiz va prop getter'larni unga yoyasiz:
+
+::: code-group
+
+<<< @/snippets/l10n/uz/video-dialog-react.tsx [React]
+
+<<< @/snippets/l10n/uz/VideoDialog.vue [Vue]
+
+:::
+
+- Holatdagi `providers` qo'shish mumkin bo'lgan provayderlar nomlarini beradi, maslahat uchun.
+- `apply()` (formaning submit'i) havolani provayderlaringiz bilan tekshiradi va videoni qo'shadi yoki yangilaydi; tanimagan havolada `error`'ni o'rnatadi va oynani ochiq qoldiradi.
+- `getTitleProps()` oynaning sarlavhasi; video sarlavhasining maydoni `getTitleInputProps()`.
+- Editorda `video()` bo'lishi kerak; usiz `available` `false` bo'ladi va tugma o'chiq turadi.
 
 ## YouTube va Vimeo
 
@@ -54,11 +108,24 @@ Muharrirda:
 - `vimeo({ doNotTrack: false })` `dnt=1`'ni qo'shmaydi; `dnt=1` Vimeo'dan tomoshabinni kuzatmaslikni so'raydi.
 - Unlisted Vimeo videoning id'si hash'ini ham saqlaydi: `76979871/abcdef1234`.
 
-## O'z provayderlaringiz
+## O'z provayderlaringiz {#your-own-providers}
 
 `defineVideoProvider()` boshqa saytning pleyerini yoki o'z serveringizdagi video fayllarni qo'shadi:
 
 <<< @/snippets/l10n/uz/video-providers.ts
+
+**Sinab ko'ring.** Bu editorda uchta provayder bor: YouTube, Vimeo va "Our videos", ya'ni shu saytdagi fayllar. Editor tagida hujjat videolar uchun nimani saqlashi ko'rinadi: faqat `provider` va `id` (va sarlavha), manzil hech qachon saqlanmaydi.
+
+- **Video** tugmasini bosing: oyna uchalasini ham sanaydi ("Manbalar: YouTube, Vimeo, Our videos.").
+- `/videos/1.mp4` ni paste qiling: uni "Our videos" taniydi va hujjatda `{ "provider": "ours", "id": "1" }` saqlanadi. Pleyer manzili `/videos/1.mp4`'ni `src()`, ya'ni sizning kodingiz yasaydi.
+- `https://youtu.be/aqz-KE-bpKQ` ni paste qiling: uni YouTube taniydi.
+- `https://example.com/clip.mp4` ni paste qiling: uni hech bir provayder tanimaydi, shuning uchun rad etiladi.
+
+<Demo name="video-providers">
+
+<<< @/snippets/l10n/uz/demo-video-providers.ts
+
+</Demo>
 
 | Maydon | Nima uchun | Izoh |
 | --- | --- | --- |
@@ -124,7 +191,13 @@ Sarlavhasiz video `<div>`'da `data-title-missing="true"` oladi, iframe sarlavhas
 
 **JSON bilan** o'z komponentingizni chizing. Manzilni provayderdan oling, JSON `validate()`'dan o'tmagan bo'lishi mumkin bo'lsa, id'ni yana tekshiring:
 
-<<< @/snippets/l10n/uz/video-react.tsx
+::: code-group
+
+<<< @/snippets/l10n/uz/video-react.tsx [React]
+
+<<< @/snippets/l10n/uz/VideoPlayer.vue [Vue]
+
+:::
 
 ## Content Security Policy
 
@@ -162,5 +235,8 @@ Muharrir xuddi shu `<div class="writeon-video">`'ni ko'rsatadi, tanlangan paytda
 .writeon-video :is(iframe, video) {
   display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0;
 }
-.writeon-video.ProseMirror-selectednode { outline: 2px solid royalblue; outline-offset: 2px; }
+.writeon-video.ProseMirror-selectednode {
+  outline: 2px solid royalblue;
+  outline-offset: 2px;
+}
 ```

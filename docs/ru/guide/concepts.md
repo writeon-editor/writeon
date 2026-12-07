@@ -1,5 +1,5 @@
 ---
-source: b623ff91
+source: 15bb2e5e
 ---
 
 # Основные понятия
@@ -15,7 +15,17 @@ source: b623ff91
   "content": [
     {
       "type": "paragraph",
-      "content": [{ "type": "text", "text": "Hello", "marks": [{ "type": "bold" }] }]
+      "content": [
+        {
+          "type": "text",
+          "text": "Hello",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

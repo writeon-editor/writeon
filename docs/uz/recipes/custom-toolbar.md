@@ -1,12 +1,18 @@
 ---
-source: ef5b1a54
+source: 726c2218
 ---
 
 # O'z toolbar'ingiz
 
 Kit (tayyor to'plam) majburiy emas. `@writeon/ui` bilan klaviatura qo'llab-quvvatlashi va ARIA saqlanib qoladi, markup'ni esa o'zingiz yozasiz, masalan Tailwind bilan:
 
-<<< @/snippets/l10n/uz/headless-react.tsx
+::: code-group
+
+<<< @/snippets/l10n/uz/headless-react.tsx [React]
+
+<<< @/snippets/l10n/uz/HeadlessToolbar.vue [Vue]
+
+:::
 
 `getItemProps()`'dan nimalar olasiz: `type="button"`, `aria-label`, yoqib-o'chiriladigan tugmalar uchun `aria-pressed`, `aria-keyshortcuts`, command bu yerda ishlay olmasa `disabled`, harakatlanuvchi (roving) `tabindex` va tugma bosilganda muharrirdagi belgilangan joyni saqlab qoladigan ishlovchilar.
 
@@ -18,7 +24,13 @@ Oddiy JavaScript uchun [Headless UI](../guide/headless-ui#plain-javascript) sahi
 
 `useMenu()` kit'dagidek klaviatura va ARIA'ga ega menyu tugmasini beradi. Uning tanlovlarini `textColors(editor)`'dan yasang, shunda menyu aynan editor qabul qiladigan ranglarni taklif qiladi:
 
-<<< @/snippets/l10n/uz/color-menu-react.tsx
+::: code-group
+
+<<< @/snippets/l10n/uz/color-menu-react.tsx [React]
+
+<<< @/snippets/l10n/uz/ColorMenu.vue [Vue]
+
+:::
 
 - `isActive` har bir bandni tanlovga (`menuitemradio`) aylantiradi, birinchi faoli belgilanadi.
 - `useEditorState()` belgilangan joydagi rang o'zgarganda tugmani qayta render qiladi.

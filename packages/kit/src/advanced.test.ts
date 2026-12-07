@@ -4,6 +4,7 @@ import { act, render } from '@testing-library/react'
 import { insertImage, type UploadFn } from '@writeon/advanced'
 import { fontFamily, highlight, textAlign, textColor } from '@writeon/advanced/formatting'
 import { advancedSchema } from '@writeon/advanced/schema'
+import { video } from '@writeon/advanced/video'
 import { createEditor, type DocJSON, type Editor } from '@writeon/core'
 import type { Extension } from '@writeon/core/extension'
 import { basic } from '@writeon/core/presets'
@@ -545,6 +546,160 @@ describe('image menu', () => {
     const off = await withImage({ imageResize: false })
     expect(off.editor.pm.view?.dom.querySelector('.writeon-image')).toBeNull()
     expect(off.editor.pm.view?.dom.querySelector('img')).not.toBeNull()
+  })
+})
+
+describe('video', () => {
+  const ID = 'dQw4w9WgXcQ'
+  const videos = (editor: Editor) =>
+    (editor.getJSON().content ?? []).filter((n) => n.type === 'video').map((n) => n.attrs)
+  async function withVideo(options: Parameters<typeof mountAdvanced>[2] = {}) {
+    const { editor, root, host } = setup(true, [video()])
+    mountToolbar(host, editor)
+    await adv(root, editor, options).ready
+    editor.focus()
+    return { editor, root, host }
+  }
+  const dialogOf = (root: HTMLElement) => root.querySelector('.writeon-video-dialog') as HTMLElement
+  const fill = (input: HTMLInputElement | undefined, value: string): void => {
+    if (!input) throw new Error('input')
+    input.value = value
+    input.dispatchEvent(new Event('input'))
+  }
+
+  it('has no video button, / command or dialog without video()', async () => {
+    const { editor, root, host } = setup()
+    mountToolbar(host, editor)
+    await adv(root, editor).ready
+    expect(button(host, 'Video')).toBeNull()
+    expect(dialogOf(root)).toBeNull()
+    editor.focus()
+    await type(editor, ' /vid')
+    expect((root.querySelector('.writeon-suggest') as HTMLElement).hidden).toBe(true)
+  })
+
+  it('adds a video from a link through the toolbar button and dialog', async () => {
+    const { editor, root, host } = await withVideo()
+    const trigger = button(host, 'Video')
+    expect(trigger.disabled).toBe(false)
+    expect(trigger.getAttribute('aria-haspopup')).toBe('dialog')
+    trigger.click()
+    const dialog = dialogOf(root)
+    expect(dialog.hidden).toBe(false)
+    expect(dialog.getAttribute('role')).toBe('dialog')
+    expect(dialog.textContent).toContain('A link from YouTube, Vimeo.')
+    const [url, title] = Array.from(dialog.querySelectorAll<HTMLInputElement>('.writeon-input'))
+    const submit = dialog.querySelector('[type=submit]') as HTMLButtonElement
+    expect(submit.textContent).toBe('Insert')
+    fill(url, 'https://example.com/clip')
+    submit.click()
+    expect(dialog.querySelector('[role=alert]')?.textContent).toBe(
+      'This link is not supported. Use a link from YouTube, Vimeo.',
+    )
+    expect(url?.getAttribute('aria-invalid')).toBe('true')
+    fill(url, `https://youtu.be/${ID}?t=42`)
+    fill(title, 'Launch day')
+    submit.click()
+    expect(dialog.hidden).toBe(true)
+    expect(videos(editor)).toEqual([
+      { provider: 'youtube', id: ID, title: 'Launch day', start: 42 },
+    ])
+  })
+
+  it('offers Video in the / menu', async () => {
+    const { editor, root } = await withVideo({ messages: uz })
+    await type(editor, ' /vid')
+    const list = root.querySelector('.writeon-suggest') as HTMLElement
+    const options = Array.from(list.querySelectorAll('[role=option]'))
+    expect(options.map((o) => o.textContent)).toEqual(['Video'])
+    expect(options[0]?.querySelector('svg')).not.toBeNull()
+    key(editor, 'Enter')
+    await tick()
+    const dialog = dialogOf(root)
+    expect(dialog.hidden).toBe(false)
+    expect(dialog.textContent).toContain('Manbalar: YouTube, Vimeo.')
+    expect(dialog.querySelector('[type=submit]')?.textContent).toBe('Qo‘shish')
+    // The typed "/vid" is gone, so the video replaces the empty paragraph.
+    const [url] = Array.from(dialog.querySelectorAll<HTMLInputElement>('.writeon-input'))
+    fill(url, 'https://vimeo.com/76979871')
+    ;(dialog.querySelector('[type=submit]') as HTMLButtonElement).click()
+    expect(videos(editor)).toEqual([
+      { provider: 'vimeo', id: '76979871', title: null, start: null },
+    ])
+    expect(JSON.stringify(editor.getJSON())).not.toContain('/vid')
+  })
+
+  it('shows a toolbar next to the selected video: edit and delete', async () => {
+    const { editor, root, host } = await withVideo()
+    editor.run(
+      (state, dispatch) => (
+        dispatch?.(state.tr.setSelection(TextSelection.create(state.doc, 6))), true
+      ),
+    )
+    const { insertVideo } = await import('@writeon/advanced/video')
+    editor.run(insertVideo({ provider: 'youtube', id: ID, title: 'Old' }))
+    await tick()
+    const bar = root.querySelector('.writeon-video-bar') as HTMLElement
+    expect(bar.hidden).toBe(true)
+    const at = 7 // after the paragraph "hello"
+    editor.pm.view?.dispatch(
+      editor.pm.state.tr.setSelection(NodeSelection.create(editor.pm.state.doc, at)),
+    )
+    await tick()
+    expect(bar.hidden).toBe(false)
+    expect(bar.querySelector('[role=toolbar]')?.getAttribute('aria-label')).toBe('Video options')
+    const buttons = Array.from(bar.querySelectorAll<HTMLButtonElement>('button'))
+    expect(buttons.map((b) => b.getAttribute('aria-label'))).toEqual([
+      'Edit video…',
+      'Delete video',
+    ])
+    // The toolbar button edits the selected video too.
+    expect(button(host, 'Edit video')).not.toBeNull()
+    buttons[0]?.click()
+    await tick()
+    const dialog = dialogOf(root)
+    expect(dialog.hidden).toBe(false)
+    expect(dialog.querySelector('.writeon-dialog-title')?.textContent).toBe('Edit video')
+    const [url, title] = Array.from(dialog.querySelectorAll<HTMLInputElement>('.writeon-input'))
+    expect(url?.value).toBe(`https://www.youtube.com/watch?v=${ID}`)
+    expect(title?.value).toBe('Old')
+    fill(title, 'New')
+    ;(dialog.querySelector('[type=submit]') as HTMLButtonElement).click()
+    expect(videos(editor)).toEqual([{ provider: 'youtube', id: ID, title: 'New', start: null }])
+    editor.pm.view?.dispatch(
+      editor.pm.state.tr.setSelection(NodeSelection.create(editor.pm.state.doc, at)),
+    )
+    await tick()
+    buttons[1]?.click()
+    await tick()
+    expect(videos(editor)).toEqual([])
+    expect(bar.hidden).toBe(true)
+  })
+
+  it('video: false leaves the video UI out', async () => {
+    const { editor, root, host } = await withVideo({ video: false })
+    expect(button(host, 'Video')).toBeNull()
+    expect(dialogOf(root)).toBeNull()
+    expect(root.querySelector('.writeon-video-bar')).toBeNull()
+    await type(editor, ' /vid')
+    expect((root.querySelector('.writeon-suggest') as HTMLElement).hidden).toBe(true)
+  })
+
+  it('removes the video UI on destroy, also when destroyed before it loaded', async () => {
+    const { editor, root, host } = setup(true, [video()])
+    mountToolbar(host, editor)
+    const early = mountAdvanced(root, editor)
+    early.destroy()
+    await early.ready
+    expect(dialogOf(root)).toBeNull()
+    expect(button(host, 'Video')).toBeNull()
+    const mounted = mountAdvanced(root, editor)
+    await mounted.ready
+    expect(dialogOf(root)).not.toBeNull()
+    mounted.destroy()
+    expect(dialogOf(root)).toBeNull()
+    expect(root.querySelector('.writeon-video-bar')).toBeNull()
+    expect(button(host, 'Video')).toBeNull()
   })
 })
 

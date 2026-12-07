@@ -1,5 +1,5 @@
 ---
-source: 77c69b48
+source: 3f95906e
 ---
 
 # Standart kit
@@ -60,15 +60,27 @@ Foydalanuvchi nima oladi:
 
 Extension'larni qoldirib, menyularni chiqarmaslik uchun (masalan, ranglarni faqat o'z tugmalaringiz qo'yadi) `formatting: false` bering:
 
-```tsx
+::: code-group
+
+```tsx [React]
 <Advanced editor={editor} formatting={false} />
 ```
+
+```vue [Vue]
+<Advanced :editor="editor" :formatting="false" />
+```
+
+:::
 
 Menyular kit'ning boshqa menyulari kabi bezalgan. Namuna — `.writeon-swatch`, rangi `--writeon-swatch`'da, `style` atributi bilan emas, DOM orqali o'rnatiladi, shuning uchun `'unsafe-inline'`'siz Content Security Policy ostida ham ishlaydi. O'z menyuingiz uchun [O'z toolbar'ingiz](../recipes/custom-toolbar#o-z-rang-menyuingiz) sahifasiga qarang.
 
 ## Rasm o'lchami
 
 Rasm tanlanganda toolbar'dagi Rasm tugmasi menyu ochadi: **Rasmni tahrirlash…**, rasm asl o'lchamining **Asl o'lcham**, **75%**, **50%** va **25%**'i, joriy o'lcham belgilangan holda. Burchak va yonlardagi tutqichlar tortib o'lchamni o'zgartiradi: nisbat saqlanadi, o'lcham ko'rinib turadi va shu o'lchamlarga yopishadi; bitta undo qadami qaytaradi. Tanlangan rasm tepasidagi toolbar ham shularni (va rasmni o'chirishni) taklif qiladi; klaviaturadan unga `Alt-F10` bilan o'tiladi. Tutqichlarni olib tashlash uchun `imageResize: false`, o'sha toolbar'ni olib tashlash uchun `imageToolbar: false` bering. Batafsil: [Rasm o'lchami](../recipes/image-size).
+
+## Videolar {#videos}
+
+Editorda `@writeon/advanced/video`'dan `video()` bo'lsa, toolbar'ga **Video** tugmasi, `/` menyusiga **Video** buyrug'i qo'shiladi. Ikkalasi ham YouTube yoki Vimeo havolasidan (yoki [o'zingizning provayderlaringizdan](../recipes/video#your-own-providers)) video qo'shadigan oynani ochadi, screen reader uchun sarlavha bilan. Tanlangan video tepasidagi toolbar uni tahrirlaydi yoki o'chiradi (klaviaturadan `Alt-F10`). Video UI faqat `video()` bor editorlar uchun yuklanadi; `video: false` uni olib tashlaydi. Batafsil, jonli misol bilan: [Videolar](../recipes/video#in-the-default-kit).
 
 ## Tema {#theme}
 

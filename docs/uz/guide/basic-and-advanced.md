@@ -1,5 +1,5 @@
 ---
-source: 94203eef
+source: b120d394
 ---
 
 # Oddiy va kengaytirilgan
@@ -24,7 +24,10 @@ Kechiktirib yuklash (lazy loading) kerak bo'lmasa, hammasini oldindan bering:
 ```ts
 import { advanced, advancedSchema } from '@writeon/advanced'
 
-createEditor({ extensions: [...basic(), advancedSchema(), ...advanced()], label: 'Notes' })
+createEditor({
+  extensions: [...basic(), advancedSchema(), ...advanced()],
+  label: 'Notes',
+})
 ```
 
 ## Kengaytirilgan qism nimalar qo'shadi

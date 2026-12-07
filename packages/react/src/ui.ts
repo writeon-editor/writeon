@@ -8,6 +8,7 @@ import {
   createSuggestionMenu,
   createToolbar,
   createTooltip,
+  createVideoDialog,
   type ElementProps,
   type ImageDialogOptions,
   type ImageDialogState,
@@ -23,6 +24,8 @@ import {
   type ToolbarState,
   type TooltipOptions,
   type TooltipTriggerOptions,
+  type VideoDialogOptions,
+  type VideoDialogState,
   type VirtualReference,
 } from '@writeon/ui'
 import { useState, useSyncExternalStore } from 'react'
@@ -294,6 +297,69 @@ export function useImageDialog(
     getAltInputProps: () => toReactProps(dialog.getAltInputProps()),
     getAltHintProps: () => toReactProps(dialog.getAltHintProps()),
     getDecorativeProps: () => toReactProps(dialog.getDecorativeProps()),
+    getErrorProps: () => toReactProps(dialog.getErrorProps()),
+    getCancelProps: () => toReactProps(dialog.getCancelProps()),
+  }
+}
+
+/** Returned by `useVideoDialog()`: the controller state as fields, plus actions and prop getters. */
+export interface UseVideoDialogResult extends VideoDialogState {
+  /** Open for the selected video (edit) or a new one (insert). */
+  openDialog(): void
+  /** Close without applying and focus the editor. Does nothing while closed. */
+  close(): void
+  /**
+   * Props for the toolbar button: aria-label (add or edit video), aria-haspopup, aria-expanded,
+   * data-state; disabled without `video()`. Click opens the dialog; mousedown is prevented to
+   * keep the selection.
+   */
+  getTriggerProps(): ReactProps
+  /** The modal panel. Traps Tab inside and closes on Escape. */
+  getDialogProps(): ReactProps
+  /** An optional full-screen layer behind the panel; a press on it closes the dialog. */
+  getBackdropProps(): ReactProps
+  /** Props for the dialog's heading (not the video title): the id aria-labelledby points to. */
+  getTitleProps(): ReactProps
+  /** Props for the form: submit validates and applies instead of submitting the page. */
+  getFormProps(): ReactProps
+  /** Props for the link input: id, value, inputmode="url", aria-describedby (hint, and error when invalid). */
+  getUrlInputProps(): ReactProps
+  /** Props for the hint under the link input (the accepted sites). */
+  getUrlHintProps(): ReactProps
+  /** Props for the video title input: id, value, maxlength, aria-describedby (its hint). */
+  getTitleInputProps(): ReactProps
+  /** Props for the hint under the title input. */
+  getTitleHintProps(): ReactProps
+  /** Props for the error message: role="alert", hidden while there is no error. */
+  getErrorProps(): ReactProps
+  /** Props for the Cancel button, which closes the dialog. */
+  getCancelProps(): ReactProps
+}
+
+/**
+ * Add a video from a link (YouTube, Vimeo or your own providers) or edit the
+ * selected video, in an accessible modal dialog (focus trap, Escape). Needs
+ * `video()` from `@writeon/advanced/video` in the editor. Options are read once.
+ */
+export function useVideoDialog(
+  editor: Editor,
+  options: VideoDialogOptions = {},
+): UseVideoDialogResult {
+  const [dialog] = useState(() => createVideoDialog(editor, options))
+  const state = useSyncExternalStore(dialog.subscribe, dialog.getState, dialog.getState)
+  return {
+    ...state,
+    openDialog: dialog.openDialog,
+    close: () => dialog.close(),
+    getTriggerProps: () => toReactProps(dialog.getTriggerProps()),
+    getDialogProps: () => toReactProps(dialog.getDialogProps()),
+    getBackdropProps: () => toReactProps(dialog.getBackdropProps()),
+    getTitleProps: () => toReactProps(dialog.getTitleProps()),
+    getFormProps: () => toReactProps(dialog.getFormProps()),
+    getUrlInputProps: () => toReactProps(dialog.getUrlInputProps()),
+    getUrlHintProps: () => toReactProps(dialog.getUrlHintProps()),
+    getTitleInputProps: () => toReactProps(dialog.getTitleInputProps()),
+    getTitleHintProps: () => toReactProps(dialog.getTitleHintProps()),
     getErrorProps: () => toReactProps(dialog.getErrorProps()),
     getCancelProps: () => toReactProps(dialog.getCancelProps()),
   }

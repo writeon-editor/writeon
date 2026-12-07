@@ -2,7 +2,7 @@
 
 // @writeon/kit
 
-type IconName = "undo" | "redo" | "bold" | "italic" | "underline" | "strike" | "code" | "bulletList" | "orderedList" | "blockquote" | "clearFormatting" | "link" | "unlink" | "chevronDown" | "check" | "image" | "table" | "taskList" | "codeBlock" | "heading1" | "heading2" | "heading3" | "paragraph" | "upload" | "alignLeft" | "alignCenter" | "alignRight" | "alignJustify" | "textColor" | "highlight" | "fontFamily" | "pencil" | "trash";
+type IconName = "undo" | "redo" | "bold" | "italic" | "underline" | "strike" | "code" | "bulletList" | "orderedList" | "blockquote" | "clearFormatting" | "link" | "unlink" | "chevronDown" | "check" | "image" | "table" | "taskList" | "codeBlock" | "heading1" | "heading2" | "heading3" | "paragraph" | "upload" | "alignLeft" | "alignCenter" | "alignRight" | "alignJustify" | "textColor" | "highlight" | "fontFamily" | "pencil" | "trash" | "video";
 
 const icons: Readonly<Record<IconName, string>>
 
@@ -24,6 +24,7 @@ interface KitAdvancedOptions {
     formatting?: boolean;
     imageResize?: boolean;
     imageToolbar?: boolean;
+    video?: boolean;
     idPrefix?: string;
 }
 
@@ -69,6 +70,7 @@ interface KitAdvancedOptions {
     formatting?: boolean;
     imageResize?: boolean;
     imageToolbar?: boolean;
+    video?: boolean;
     idPrefix?: string;
 }
 

@@ -93,5 +93,20 @@
   "Check the id again: this JSON may not have been through validate().": "Проверьте id ещё раз: этот JSON мог не пройти validate().",
   "The same providers as the editor: a video of any other provider, or an id that does not fit its provider, is removed.": "Те же провайдеры, что в редакторе: видео любого другого провайдера или id, не подходящий провайдеру, удаляется.",
   "Each removed video is in result.removed, e.g. { code: 'invalid-attr', message: 'Video: \"x/../y\" is not a YouTube id. …' }": "Каждое удалённое видео есть в result.removed, например { code: 'invalid-attr', message: 'Video: \"x/../y\" is not a YouTube id. …' }",
-  "Stored in documents: never rename it.": "Хранится в документах: никогда не переименовывайте."
+  "Stored in documents: never rename it.": "Хранится в документах: никогда не переименовывайте.",
+  "Your own button, without the kit: insertVideoFromUrl() does the work.": "Своя кнопка, без kit: всю работу делает insertVideoFromUrl().",
+  "false: none of your providers recognises the link.": "false: ни один из ваших провайдеров не узнал ссылку.",
+  "video() allows YouTube and Vimeo.": "video() разрешает YouTube и Vimeo.",
+  "Sees video() in the editor and adds the Video button, the / command, the dialog and the toolbar of a selected video.": "Видит video() в редакторе и добавляет кнопку «Видео», команду /, диалог и панель выбранного видео.",
+  "\"Video\", or \"Edit video\" while a video is selected": "«Видео», а когда видео выбрано — «Изменить видео»",
+  "`page` holds the markup above; `messages` are the UI texts, such as `uz` from '@writeon/ui/locales/uz'.": "`page` содержит разметку выше; `messages` — тексты UI, например `ru` из '@writeon/ui/locales/ru'.",
+  "Video files on this site, played by the browser's <video>.": "Видеофайлы на этом сайте, их воспроизводит <video> браузера.",
+  "Shown in the dialog: \"A link from YouTube, Vimeo, Our videos.\"": "Видно в диалоге: «Ссылка с сайтов: YouTube, Vimeo, Our videos.»",
+  "The only ids accepted: digits.": "Допустимые id: только цифры.",
+  "Recognises /videos/1.mp4, with or without the site's address.": "Узнаёт /videos/1.mp4 — с адресом сайта или без него.",
+  "The file and its poster, made from the id by your code.": "Файл и постер: их строит из id ваш код.",
+  "Shows what the document stores for its videos.": "Показывает, что документ хранит для своих видео.",
+  "The providers of this editor, in the order the dialog lists them.": "Провайдеры этого редактора, в том порядке, в котором их перечисляет диалог.",
+  "Only the provider and the id are stored, never the address.": "Хранятся только провайдер и id, адрес — никогда.",
+  "Updates when the colour at the selection changes.": "Обновляется, когда меняется цвет в выделении."
 }

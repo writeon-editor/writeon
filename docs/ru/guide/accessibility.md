@@ -1,5 +1,5 @@
 ---
-source: 93a74536
+source: 22e3fc77
 ---
 
 # Доступность
@@ -22,6 +22,7 @@ source: 93a74536
 | `createMenu`           | Кнопка меню                     | Стрелки, Enter/Space, Escape, переход по вводу символов      |
 | `createLinkPopover`    | Форма наподобие диалога         | `Mod-k`, Escape                                              |
 | `createImageDialog`    | Модальный диалог                | Фокус переходит внутрь и удерживается там, Escape            |
+| `createVideoDialog`    | Модальный диалог                | Фокус переходит внутрь и удерживается там, Escape            |
 | `createBubbleMenu`     | Toolbar рядом с выделением      | `Alt-F10`, чтобы войти, Escape, чтобы вернуться              |
 | `createSuggestionMenu` | Combobox со списком (listbox)   | Фокус остаётся в редакторе; стрелки, Enter/Tab, Escape       |
 | `createTooltip`        | Всплывающая подсказка (WCAG 1.4.13) | Появляется при фокусе, закрывается по Escape, на неё можно навести курсор |

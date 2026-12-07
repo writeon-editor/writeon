@@ -1,5 +1,5 @@
 ---
-source: 93a74536
+source: 22e3fc77
 ---
 
 # Qulaylik (accessibility)
@@ -22,6 +22,7 @@ WCAG 2.2 AA loyiha maqsadi. Amalda bu quyidagini anglatadi:
 | `createMenu`           | Menyu tugmasi                      | Strelkalar, Enter/Space, Escape, yozib o'tish                  |
 | `createLinkPopover`    | Dialogga o'xshash forma            | `Mod-k`, Escape                                               |
 | `createImageDialog`    | Modal dialog                       | Fokus ichkariga o'tadi va ichida ushlab turiladi, Escape      |
+| `createVideoDialog`    | Modal dialog                       | Fokus ichkariga o'tadi va ichida ushlab turiladi, Escape      |
 | `createBubbleMenu`     | Belgilangan matn yonidagi toolbar  | Kirish uchun `Alt-F10`, qaytish uchun Escape                  |
 | `createSuggestionMenu` | Listbox'li combobox                | Fokus muharrirda qoladi; strelkalar, Enter/Tab, Escape        |
 | `createTooltip`        | Tooltip (WCAG 1.4.13)              | Fokusda chiqadi, Escape yopadi, ustiga sichqoncha olib borsa bo'ladi |

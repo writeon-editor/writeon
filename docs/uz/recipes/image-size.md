@@ -1,5 +1,5 @@
 ---
-source: abd016a4
+source: 4ac94084
 ---
 
 # Rasm o'lchami
@@ -30,9 +30,17 @@ Tugmaning accessible nomi joriy o'lchamni aytadi ("Rasm sozlamalari: 50%"). Rasm
 
 Menyuni qoldirib, tutqichlarni o'chirish uchun (masalan, o'lchamlar faqat tayyor variantlardan tanlansin desangiz) `imageResize: false` bering:
 
-```tsx
+::: code-group
+
+```tsx [React]
 <Advanced editor={editor} imageResize={false} />
 ```
+
+```vue [Vue]
+<Advanced :editor="editor" :imageResize="false" />
+```
+
+:::
 
 Matnlar `Messages`'da (`imageOptions`, `imageOriginalSize`, `{percent}` bilan `imageScale`, `imageDelete`), `uz` va `ru`'ga tarjima qilingan.
 

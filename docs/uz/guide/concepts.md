@@ -1,5 +1,5 @@
 ---
-source: b623ff91
+source: 15bb2e5e
 ---
 
 # Asosiy tushunchalar
@@ -15,7 +15,17 @@ Muharrir kontenti `DocJSON` qiymatidir: node'lar (tugunlar: paragraflar, sarlavh
   "content": [
     {
       "type": "paragraph",
-      "content": [{ "type": "text", "text": "Hello", "marks": [{ "type": "bold" }] }]
+      "content": [
+        {
+          "type": "text",
+          "text": "Hello",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

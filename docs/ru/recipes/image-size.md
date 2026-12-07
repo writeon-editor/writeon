@@ -1,5 +1,5 @@
 ---
-source: abd016a4
+source: 4ac94084
 ---
 
 # Размер изображений
@@ -30,9 +30,17 @@ source: abd016a4
 
 Чтобы оставить меню, но убрать ручки (например, размеры только из готовых вариантов), передайте `imageResize: false`:
 
-```tsx
+::: code-group
+
+```tsx [React]
 <Advanced editor={editor} imageResize={false} />
 ```
+
+```vue [Vue]
+<Advanced :editor="editor" :imageResize="false" />
+```
+
+:::
 
 Тексты лежат в `Messages` (`imageOptions`, `imageOriginalSize`, `imageScale` с `{percent}`, `imageDelete`) и переведены в `uz` и `ru`.
 

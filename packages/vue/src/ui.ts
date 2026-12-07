@@ -9,6 +9,7 @@ import {
   createSuggestionMenu,
   createToolbar,
   createTooltip,
+  createVideoDialog,
   type ElementProps,
   type ImageDialogOptions,
   type ImageDialogState,
@@ -25,6 +26,8 @@ import {
   type TooltipOptions,
   type TooltipState,
   type TooltipTriggerOptions,
+  type VideoDialogOptions,
+  type VideoDialogState,
   type VirtualReference,
 } from '@writeon/ui'
 import { getCurrentScope, onScopeDispose, type ShallowRef, shallowRef } from 'vue'
@@ -262,6 +265,72 @@ export function useImageDialog(
     getAltInputProps: props(dialog.getAltInputProps),
     getAltHintProps: props(dialog.getAltHintProps),
     getDecorativeProps: props(dialog.getDecorativeProps),
+    getErrorProps: props(dialog.getErrorProps),
+    getCancelProps: props(dialog.getCancelProps),
+  }
+}
+
+/** Returned by `useVideoDialog()`. */
+export interface UseVideoDialogResult {
+  /** The controller state as a shallow ref; updated on the client while the scope is alive. */
+  readonly state: Readonly<ShallowRef<VideoDialogState>>
+  /** Open for the selected video (edit) or a new one (insert). */
+  openDialog(): void
+  /** Close without applying and focus the editor. Does nothing while closed. */
+  close(): void
+  /**
+   * Props for the toolbar button: aria-label (add or edit video), aria-haspopup, aria-expanded,
+   * data-state; disabled without `video()`. Click opens the dialog; mousedown is prevented to
+   * keep the selection.
+   */
+  getTriggerProps(): VueProps
+  /** The modal panel. Traps Tab inside and closes on Escape. */
+  getDialogProps(): VueProps
+  /** An optional full-screen layer behind the panel; a press on it closes the dialog. */
+  getBackdropProps(): VueProps
+  /** Props for the dialog's heading (not the video title): the id aria-labelledby points to. */
+  getTitleProps(): VueProps
+  /** Props for the form: submit validates and applies instead of submitting the page. */
+  getFormProps(): VueProps
+  /** Props for the link input: id, value, inputmode="url", aria-describedby (hint, and error when invalid). */
+  getUrlInputProps(): VueProps
+  /** Props for the hint under the link input (the accepted sites). */
+  getUrlHintProps(): VueProps
+  /** Props for the video title input: id, value, maxlength, aria-describedby (its hint). */
+  getTitleInputProps(): VueProps
+  /** Props for the hint under the title input. */
+  getTitleHintProps(): VueProps
+  /** Props for the error message: role="alert", hidden while there is no error. */
+  getErrorProps(): VueProps
+  /** Props for the Cancel button, which closes the dialog. */
+  getCancelProps(): VueProps
+}
+
+/**
+ * Add a video from a link (YouTube, Vimeo or your own providers) or edit the
+ * selected video, in an accessible modal dialog (focus trap, Escape). Needs
+ * `video()` from `@writeon/advanced/video` in the editor. Options are read once.
+ */
+export function useVideoDialog(
+  editor: Editor,
+  options: VideoDialogOptions = {},
+): UseVideoDialogResult {
+  const dialog = createVideoDialog(editor, options)
+  const state = track(dialog)
+  const props = (get: () => ElementProps) => (): VueProps => (void state.value, toVueProps(get()))
+  return {
+    state,
+    openDialog: dialog.openDialog,
+    close: () => dialog.close(),
+    getTriggerProps: props(dialog.getTriggerProps),
+    getDialogProps: props(dialog.getDialogProps),
+    getBackdropProps: props(dialog.getBackdropProps),
+    getTitleProps: props(dialog.getTitleProps),
+    getFormProps: props(dialog.getFormProps),
+    getUrlInputProps: props(dialog.getUrlInputProps),
+    getUrlHintProps: props(dialog.getUrlHintProps),
+    getTitleInputProps: props(dialog.getTitleInputProps),
+    getTitleHintProps: props(dialog.getTitleHintProps),
     getErrorProps: props(dialog.getErrorProps),
     getCancelProps: props(dialog.getCancelProps),
   }

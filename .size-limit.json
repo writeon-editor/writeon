@@ -19,7 +19,7 @@
   {
     "name": "@writeon/react (adapter incl. UI hooks)",
     "path": "packages/react/dist/index.js",
-    "import": "{ useEditor, useEditorState, EditorContent, useToolbar, useLinkPopover, useMenu, useTooltip, useImageDialog, useBubbleMenu, useSuggestionMenu, mergeProps }",
+    "import": "{ useEditor, useEditorState, EditorContent, useToolbar, useLinkPopover, useMenu, useTooltip, useImageDialog, useVideoDialog, useBubbleMenu, useSuggestionMenu, mergeProps }",
     "ignore": ["react", "@writeon/core", "@writeon/ui"],
     "limit": "2 KB",
     "gzip": true
@@ -27,7 +27,7 @@
   {
     "name": "@writeon/vue (adapter incl. UI hooks)",
     "path": "packages/vue/dist/index.js",
-    "import": "{ useEditor, useEditorState, EditorContent, useToolbar, useLinkPopover, useMenu, useTooltip, useImageDialog, useBubbleMenu, useSuggestionMenu }",
+    "import": "{ useEditor, useEditorState, EditorContent, useToolbar, useLinkPopover, useMenu, useTooltip, useImageDialog, useVideoDialog, useBubbleMenu, useSuggestionMenu }",
     "ignore": ["vue", "@writeon/core", "@writeon/ui"],
     "limit": "2 KB",
     "gzip": true
@@ -35,9 +35,9 @@
   {
     "name": "@writeon/ui (all controllers + basic items)",
     "path": "packages/ui/dist/index.js",
-    "import": "{ createToolbar, basicToolbarItems, createLinkPopover, createMenu, basicBlockTypeItems, createTooltip, createImageDialog, createBubbleMenu, createSuggestionMenu, filterSuggestions, mergeElementProps }",
+    "import": "{ createToolbar, basicToolbarItems, createLinkPopover, createMenu, basicBlockTypeItems, createTooltip, createImageDialog, createVideoDialog, createBubbleMenu, createSuggestionMenu, filterSuggestions, mergeElementProps }",
     "ignore": ["@writeon/core"],
-    "limit": "9 KB",
+    "limit": "10 KB",
     "gzip": true
   },
   {
@@ -209,11 +209,11 @@
     "gzip": true
   },
   {
-    "name": "@writeon/kit/advanced (loaded on demand, incl. floating-ui)",
+    "name": "@writeon/kit/advanced (loaded on demand, incl. floating-ui and the video UI it loads for video())",
     "path": "packages/kit/dist/advanced.js",
     "import": "{ mountAdvanced }",
     "ignore": ["@writeon/core", "@writeon/core/commands", "@writeon/ui", "@writeon/advanced"],
-    "limit": "13 KB",
+    "limit": "14.5 KB",
     "gzip": true
   },
   {
@@ -233,7 +233,7 @@
   {
     "name": "@writeon/element CDN file (everything, one request)",
     "path": "packages/element/dist/cdn/writeon-editor.js",
-    "limit": "118 KB",
+    "limit": "119 KB",
     "gzip": true
   }
 ]

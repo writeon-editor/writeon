@@ -168,6 +168,7 @@ export {
   type UseSuggestionMenuResult,
   type UseToolbarResult,
   type UseTooltipResult,
+  type UseVideoDialogResult,
   useBubbleMenu,
   useImageDialog,
   useLinkPopover,
@@ -175,4 +176,5 @@ export {
   useSuggestionMenu,
   useToolbar,
   useTooltip,
+  useVideoDialog,
 } from './ui'

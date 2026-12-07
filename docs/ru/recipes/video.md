@@ -1,5 +1,5 @@
 ---
-source: deb8fa6a
+source: cbf2aaea
 ---
 
 # Видео
@@ -7,7 +7,15 @@ source: deb8fa6a
 `video()` из `@writeon/advanced/video` добавляет блоки видео. Документ никогда не хранит адрес плеера, только провайдера и видео:
 
 ```json
-{ "type": "video", "attrs": { "provider": "youtube", "id": "dQw4w9WgXcQ", "title": "День запуска", "start": 30 } }
+{
+  "type": "video",
+  "attrs": {
+    "provider": "youtube",
+    "id": "dQw4w9WgXcQ",
+    "title": "День запуска",
+    "start": 30
+  }
+}
 ```
 
 Адрес плеера строит код провайдера в вашем приложении. Поэтому документ, даже поддельный и отправленный на ваш сервер, не может вставить в iframe на вашей странице другой сайт: в нём просто нет адреса, который можно подменить. `validate()` проверяет id по шаблону провайдера, а редактор проверяет его ещё раз, прежде чем показать плеер.
@@ -35,13 +43,59 @@ createEditor({ extensions: [...basic(), advancedSchema(), video()], label: 'Post
 - **Вставьте адрес отдельно в пустой абзац** (`https://youtu.be/dQw4w9WgXcQ`), и он станет видео. Один `Mod-z` возвращает адрес. Адрес, вставленный в текст, остаётся ссылкой. `video({ paste: false })` отключает это.
 - **Во вставленном HTML** сохраняются плееры ваших провайдеров: `<iframe class="ql-video">` из Quill, embed, скопированный с YouTube, `<video>` файлового провайдера. Любой другой `<iframe>` отбрасывается.
 
+## В готовом kit {#in-the-default-kit}
+
+Если в редакторе есть `video()`, `mountAdvanced()` / `<Advanced>` из kit добавляет всё для видео, включать ничего не нужно. Попробуйте ниже: нажмите кнопку **Видео** (или наберите `/video`), вставьте в поле ссылки `https://youtu.be/aqz-KE-bpKQ?t=30` и нажмите **Вставить**. Или вставьте этот адрес отдельно в пустую строку. Щёлкните по видео, чтобы выбрать его: панель над ним изменяет или удаляет его.
+
+<Demo name="video-kit">
+
+<<< @/snippets/l10n/ru/demo-video-kit.ts
+
+</Demo>
+
+- **Кнопка «Видео»** добавляет видео или изменяет выбранное. Диалог спрашивает ссылку и заголовок и перечисляет сайты, с которых может быть ссылка («Ссылка с сайтов: YouTube, Vimeo.»). Ссылка, которую не узнал ни один провайдер, отклоняется с этим списком, ничего не вставляется.
+- **`/video`** открывает тот же диалог с клавиатуры.
+- **Панель над выбранным видео**: **Изменить видео…** и **Удалить видео**. Из редактора до неё доходят через `Alt-F10`, `Escape` возвращает обратно.
+- **При изменении** видны адрес видео (его страница из `watch()` провайдера) и заголовок. Если поменять только заголовок, провайдер, id и start остаются прежними, даже у провайдера с `insertable: false`; чтобы заменить видео, вставьте другую ссылку.
+- `video: false` убирает всё это (`mountAdvanced(root, editor, { video: false })`, `<Advanced video={false} />` в React, `<Advanced :video="false" />` в Vue); вставка адресов и команды ниже продолжают работать.
+- **Тексты** берутся из `messages` (`video`, `videoEdit`, `videoUrl`, `videoUrlHint`, `videoTitle`, `videoTitleHint`, `videoInvalid`, `videoInsert`, `videoSave`, `videoOptions`, `videoDelete`), на английском, узбекском и русском.
+
+UI для видео — отдельный файл kit (с диалогом около 2,5 КБ), он загружается, только если в редакторе есть `video()`. В элементе `<writeon-editor>` видео нет, и этот файл в него не входит.
+
 ## Добавление видео из своего UI
+
+**Своей кнопке** хватает одной команды: `insertVideoFromUrl()` вставляет видео по ссылке или возвращает `false`, если её не узнал ни один ваш провайдер. Попробуйте и ссылку, которая не ведёт на видео:
+
+<Demo name="video-button">
+
+<<< @/snippets/l10n/ru/demo-video-button.ts
+
+</Demo>
+
+Остальные команды:
 
 <<< @/snippets/l10n/ru/video-commands.ts
 
-`insertVideo()` ставит видео вместо пустого абзаца или после абзаца с курсором (текст никогда не разрывается) и оставляет курсор в абзаце ниже. Возвращает `false` для ненастроенного провайдера, неподходящего id, `start`, который не является целым числом секунд, или заголовка длиннее 500 символов. Пробелы по краям заголовка убираются; пустой заголовок хранится как `null`.
+`insertVideo()` ставит видео вместо пустого абзаца (в первой строке пункта списка — после него, потому что она должна остаться абзацем) или после абзаца с курсором (текст никогда не разрывается) и оставляет курсор в абзаце ниже. Возвращает `false` для ненастроенного провайдера, неподходящего id, `start`, который не является целым числом секунд, или заголовка длиннее 500 символов. Пробелы по краям заголовка убираются; пустой заголовок хранится как `null`.
 
 `videoProviders(editor)` перечисляет настроенных провайдеров (`label` — для ваших меню), а `selectedVideo(editor)` возвращает атрибуты и позицию выбранного видео или `null`.
+
+### Диалог в своём дизайне {#a-dialog-in-your-own-design}
+
+`createVideoDialog()` из `@writeon/ui` (`useVideoDialog()` в `@writeon/react` и `@writeon/vue`) — это диалог kit без его оформления: состояние, проверки и доступность (фокус удерживается внутри, `Escape`, ошибка объявляется, подсказки читаются вместе с полями). Разметку рисуете вы и разворачиваете на ней prop getters:
+
+::: code-group
+
+<<< @/snippets/l10n/ru/video-dialog-react.tsx [React]
+
+<<< @/snippets/l10n/ru/VideoDialog.vue [Vue]
+
+:::
+
+- `providers` в состоянии — названия провайдеров, которые можно добавлять, для подсказки.
+- `apply()` (submit формы) проверяет ссылку вашими провайдерами и вставляет или обновляет видео; на неузнанной ссылке ставит `error` и оставляет диалог открытым.
+- `getTitleProps()` — заголовок диалога; поле заголовка видео — `getTitleInputProps()`.
+- Нужен `video()` в редакторе; без него `available` равен `false`, а кнопка отключена.
 
 ## YouTube и Vimeo
 
@@ -54,11 +108,24 @@ createEditor({ extensions: [...basic(), advancedSchema(), video()], label: 'Post
 - `vimeo({ doNotTrack: false })` не добавляет `dnt=1`, который просит Vimeo не отслеживать зрителя.
 - У видео Vimeo, доступного по ссылке, id сохраняет хеш: `76979871/abcdef1234`.
 
-## Свои провайдеры
+## Свои провайдеры {#your-own-providers}
 
 `defineVideoProvider()` добавляет плеер другого сайта или видеофайлы на вашем сервере:
 
 <<< @/snippets/l10n/ru/video-providers.ts
+
+**Попробуйте.** В этом редакторе три провайдера: YouTube, Vimeo и «Our videos» — файлы на этом сайте. Под ним видно, что документ хранит для своих видео: только `provider` и `id` (и заголовок), адрес — никогда.
+
+- Нажмите кнопку **Видео**: диалог перечисляет всех троих («Ссылка с сайтов: YouTube, Vimeo, Our videos.»).
+- Вставьте `/videos/1.mp4`: его узнаёт «Our videos», и в документе хранится `{ "provider": "ours", "id": "1" }`. Адрес плеера `/videos/1.mp4` строит `src()`, то есть ваш код.
+- Вставьте `https://youtu.be/aqz-KE-bpKQ`: его узнаёт YouTube.
+- Вставьте `https://example.com/clip.mp4`: его не узнаёт ни один провайдер, поэтому ссылка отклоняется.
+
+<Demo name="video-providers">
+
+<<< @/snippets/l10n/ru/demo-video-providers.ts
+
+</Demo>
 
 | Поле | Для чего | Примечание |
 | --- | --- | --- |
@@ -124,7 +191,13 @@ createEditor({ extensions: [...basic(), advancedSchema(), video()], label: 'Post
 
 **С JSON** выводите свой компонент. Берите адрес у провайдера и проверяйте id ещё раз, если JSON мог не пройти `validate()`:
 
-<<< @/snippets/l10n/ru/video-react.tsx
+::: code-group
+
+<<< @/snippets/l10n/ru/video-react.tsx [React]
+
+<<< @/snippets/l10n/ru/VideoPlayer.vue [Vue]
+
+:::
 
 ## Content Security Policy
 
@@ -162,5 +235,8 @@ Content-Security-Policy: frame-src https://www.youtube-nocookie.com https://play
 .writeon-video :is(iframe, video) {
   display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0;
 }
-.writeon-video.ProseMirror-selectednode { outline: 2px solid royalblue; outline-offset: 2px; }
+.writeon-video.ProseMirror-selectednode {
+  outline: 2px solid royalblue;
+  outline-offset: 2px;
+}
 ```
