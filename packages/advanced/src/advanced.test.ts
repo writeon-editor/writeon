@@ -151,14 +151,18 @@ describe('advancedSchema() alone (basic mode)', () => {
   it('shows task lists with a disabled checkbox and code blocks', () => {
     const editor = setup(
       docOf(
-        { type: 'taskList', content: [task(true, 'done')] },
+        { type: 'taskList', content: [task(true, 'done'), task(false, 'todo')] },
         { type: 'codeBlock', attrs: { language: 'ts' }, content: [t('let a = 1')] },
       ),
     )
     const dom = editor.pm.view?.dom as HTMLElement
-    const checkbox = dom.querySelector('input[type=checkbox]') as HTMLInputElement
-    expect(checkbox.disabled).toBe(true)
-    expect(checkbox.checked).toBe(true)
+    const [done, todo] = dom.querySelectorAll<HTMLInputElement>('input[type=checkbox]')
+    expect(done?.disabled).toBe(true)
+    expect(done?.checked).toBe(true)
+    // An unchecked item has no `checked` attribute (not checked="false").
+    expect(todo?.disabled).toBe(true)
+    expect(todo?.checked).toBe(false)
+    expect(todo?.hasAttribute('checked')).toBe(false)
     expect(dom.querySelector('pre code.language-ts')?.textContent).toBe('let a = 1')
   })
 })

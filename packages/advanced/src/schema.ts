@@ -315,7 +315,8 @@ export const advancedSchema: (options?: AdvancedSchemaOptions) => Extension =
               {
                 type: 'checkbox',
                 disabled: true,
-                checked: node.attrs.checked === true,
+                // null leaves the attribute out: checked="false" would still be checked.
+                checked: node.attrs.checked === true || null,
                 contenteditable: 'false',
               },
             ],
