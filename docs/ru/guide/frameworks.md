@@ -1,5 +1,5 @@
 ---
-source: 30502acb
+source: 82f1ce9c
 ---
 
 # Другие фреймворки
@@ -14,6 +14,19 @@ source: 30502acb
 | Уничтожить | `editor.destroy()` | Когда компонент исчезает. |
 
 `subscribe()` вызывает listener **без значения**, не чаще раза за microtask, сколько бы изменений ни было. Новое состояние читайте через `getSnapshot()`: пока состояние не изменилось, он возвращает тот же объект, поэтому фреймворки могут сравнивать по ссылке.
+
+Через эти шаги в любом фреймворке проходит каждый компонент (его *жизненный цикл*, lifecycle): он создаётся, появляется на странице, обновляется и исчезает. Пример ниже выполняет их вручную на обычном JavaScript, с логом:
+
+- **Mount** показывает редактор. Документ уже был; mount только привязывает его к элементу.
+- **Unmount**, затем снова **Mount**: текст и история `Ctrl+Z` (`⌘Z`) сохраняются.
+- **Bold + italic** выполняет две команды подряд, а listener вызывается один раз.
+- **Destroy** останавливает listener и освобождает редактор; использовать его снова нельзя.
+
+<Demo name="lifecycle">
+
+<<< @/snippets/l10n/ru/demo-lifecycle.ts
+
+</Demo>
 
 Примеры ниже собираются и тестируются в CI ([examples/svelte](https://github.com/writeon-editor/writeon/tree/main/examples/svelte), [examples/angular](https://github.com/writeon-editor/writeon/tree/main/examples/angular)).
 

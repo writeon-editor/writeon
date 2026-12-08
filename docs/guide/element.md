@@ -64,6 +64,21 @@ Put a `<textarea>` inside, with the name and the current value:
 
 Print the value **escaped** (`{{ }}`, not `{!! !!}` or `|raw`). A textarea shows text, never runs it, so stored HTML cannot run while the page loads.
 
+### Try it {#try-it}
+
+Here the form shows what it would send instead of posting it. The stored value has `<b>`, which the editor writes as `<strong>`:
+
+- Press **Save** before you change anything: the form sends the original value as it was, with `<b>`.
+- Type something and press **Save** again: now it sends the editor's HTML, with `<strong>`.
+- Delete all the text and press **Save**: `required` stops the form and says why.
+- **Reset** brings the original value back.
+
+<Demo name="element-form">
+
+<<< @/snippets/demo-element-form.ts
+
+</Demo>
+
 There is no `value` attribute (the element warns in the console if it finds one): the textarea is what keeps the field working before and without JavaScript. From JavaScript, set the `value` property.
 
 What the element does with the textarea:

@@ -135,5 +135,13 @@
   "Each formatting extension here gets its menu in the toolbar.": "Bu yerdagi har bir formatlash extension'i toolbar'da o'z menyusini oladi.",
   "Screen readers read the labels: use words, not hex codes.": "Ekran o'quvchilar yozuvlarni o'qiydi: hex kodlar emas, so'zlar ishlating.",
   "Sees the formatting extensions and adds their menus to the toolbar.": "Formatlash extension'larini ko'radi va ularning menyularini toolbar'ga qo'shadi.",
-  "Leave some out, to keep the example short.": "Misol qisqa bo'lishi uchun ba'zilarini olib tashlaymiz."
+  "Leave some out, to keep the example short.": "Misol qisqa bo'lishi uchun ba'zilarini olib tashlaymiz.",
+  "1. Create: no element is needed yet.": "1. Yaratish: element hali kerak emas.",
+  "2. Mount: when the element exists. Document and undo are kept.": "2. Mount: element paydo bo'lganda. Hujjat va undo saqlanadi.",
+  "3. Read state: the listener gets no value, so read the snapshot. Changes made together cause one call.": "3. Holatni o'qish: listener qiymat olmaydi, shuning uchun snapshot'ni o'qing. Birga qilingan o'zgarishlar bitta chaqiruvga sabab bo'ladi.",
+  "4. Destroy: when the component goes away.": "4. Destroy: komponent yo'qolganda.",
+  "A real form posts to your server; here it shows the field instead.": "Haqiqiy forma serveringizga yuboradi; bu yerda esa maydonni ko'rsatadi.",
+  "Registers <writeon-editor>.": "<writeon-editor>'ni ro'yxatdan o'tkazadi.",
+  "The HTML in the textarea is escaped, as your template prints it.": "Textarea ichidagi HTML escape qilingan, xuddi shabloningiz chiqargandek.",
+  "Two commands, one listener call.": "Ikkita command, bitta listener chaqiruvi."
 }

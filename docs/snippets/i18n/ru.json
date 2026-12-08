@@ -135,5 +135,13 @@
   "Each formatting extension here gets its menu in the toolbar.": "Каждое расширение форматирования здесь получает своё меню на панели.",
   "Screen readers read the labels: use words, not hex codes.": "Скринридеры читают подписи: используйте слова, а не hex-коды.",
   "Sees the formatting extensions and adds their menus to the toolbar.": "Видит расширения форматирования и добавляет их меню на панель.",
-  "Leave some out, to keep the example short.": "Часть убираем, чтобы пример был коротким."
+  "Leave some out, to keep the example short.": "Часть убираем, чтобы пример был коротким.",
+  "1. Create: no element is needed yet.": "1. Создать: элемент пока не нужен.",
+  "2. Mount: when the element exists. Document and undo are kept.": "2. Mount: когда элемент уже есть. Документ и undo сохраняются.",
+  "3. Read state: the listener gets no value, so read the snapshot. Changes made together cause one call.": "3. Читать состояние: listener не получает значения, поэтому читайте snapshot. Изменения, сделанные вместе, дают один вызов.",
+  "4. Destroy: when the component goes away.": "4. Destroy: когда компонент исчезает.",
+  "A real form posts to your server; here it shows the field instead.": "Настоящая форма отправляет данные на ваш сервер; здесь она вместо этого показывает поле.",
+  "Registers <writeon-editor>.": "Регистрирует <writeon-editor>.",
+  "The HTML in the textarea is escaped, as your template prints it.": "HTML в textarea экранирован, как его выводит ваш шаблон.",
+  "Two commands, one listener call.": "Две команды, один вызов listener."
 }

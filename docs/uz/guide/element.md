@@ -1,5 +1,5 @@
 ---
-source: 0a9dd9b8
+source: 1b135f22
 ---
 
 # Web komponent
@@ -63,6 +63,21 @@ Ichiga nomi va joriy qiymati bilan `<textarea>` qo'ying:
 :::
 
 Qiymatni **escape qilib** chiqaring (`{{ }}`, `{!! !!}` yoki `|raw` emas). Textarea matnni ko'rsatadi, hech qachon ishga tushirmaydi, shuning uchun saqlangan HTML sahifa yuklanayotganda ishlab ketolmaydi.
+
+### Sinab ko'ring {#try-it}
+
+Bu yerda forma ma'lumotni yubormaydi, nima yuborishini ko'rsatadi. Saqlangan qiymatda `<b>` bor, muharrir esa uni `<strong>` qilib yozadi:
+
+- Hech narsani o'zgartirmasdan **Save**'ni bosing: forma asl qiymatni o'zgarishsiz, `<b>` bilan yuboradi.
+- Biror narsa yozib, **Save**'ni yana bosing: endi muharrirning HTML'i, `<strong>` bilan yuboriladi.
+- Butun matnni o'chirib, **Save**'ni bosing: `required` formani to'xtatadi va sababini aytadi.
+- **Reset** asl qiymatni qaytaradi.
+
+<Demo name="element-form">
+
+<<< @/snippets/l10n/uz/demo-element-form.ts
+
+</Demo>
 
 `value` atributi yo'q (element uni topsa, konsolda ogohlantiradi): JavaScript ishga tushguncha va umuman ishlamasa ham maydonni textarea ushlab turadi. JavaScript'dan `value` xossasini o'rnating.
 

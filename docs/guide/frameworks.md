@@ -15,6 +15,19 @@ React and Vue have adapters (`@writeon/react`, `@writeon/vue`). Everything else 
 
 `subscribe()` calls the listener **without a value**, at most once per microtask, however many changes happened. Read the new state with `getSnapshot()`: it returns the same object until the state changes, so frameworks can compare by reference.
 
+These are the steps every component goes through in any framework (its *lifecycle*): it is created, appears on the page, updates, and goes away. The example below runs them by hand in plain JavaScript, with a log:
+
+- **Mount** shows the editor. The document was already there; mount only attaches it to the element.
+- **Unmount**, then **Mount** again: the text and `Ctrl+Z` (`⌘Z`) history are kept.
+- **Bold + italic** runs two commands in a row, and the listener is called once.
+- **Destroy** stops the listener and releases the editor; it cannot be used again.
+
+<Demo name="lifecycle">
+
+<<< @/snippets/demo-lifecycle.ts
+
+</Demo>
+
 The examples below are built and tested in CI ([examples/svelte](https://github.com/writeon-editor/writeon/tree/main/examples/svelte), [examples/angular](https://github.com/writeon-editor/writeon/tree/main/examples/angular)).
 
 ## Svelte
