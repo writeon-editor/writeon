@@ -1,5 +1,5 @@
 ---
-source: 60bcb97b
+source: 67fbfdee
 ---
 
 # AI yordamchilari bilan ishlash
@@ -18,6 +18,8 @@ Editor ichida AI yo'q. Bu hujjatlar kod yozadigan AI yordamchilari (Claude Code,
 Ular har build'da (`pnpm docs:build`; `docs:dev`'da emas) shu sayt bilan bir xil manbadan yasaladi, shuning uchun hech qachon eskirmaydi. Faqat ingliz tilida.
 
 `node_modules`'ni o'qiydigan yordamchilar o'rnatilgan nusxani o'zi topadi (har paketning README'si unga ishora qiladi). Aks holda yordamchingizga `llms-full.txt` bering, sahifalarni o'zi ocha oladigan bo'lsa `llms.txt` yetarli.
+
+Masalan, vazifani shunday boshlashingiz mumkin: *"`node_modules/@writeon/core/llms-full.txt`'ni o'qi, keyin post formasiga standart kit bilan Writeon muharririni qo'sh va hujjatni JSON qilib saqla."*
 
 Xato xabarlari ham shu o'quvchilar uchun yozilgan: har biri nimani o'zgartirish kerakligini aytadi, masalan qaysi extension'ni qo'shish yoki command'ni qanday chaqirish kerakligini.
 

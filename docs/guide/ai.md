@@ -19,6 +19,8 @@ They are generated from the same sources as this site on every build (`pnpm docs
 
 Assistants that read `node_modules` find the installed copy on their own (every package's README points to it). Otherwise give your assistant `llms-full.txt`, or `llms.txt` when it can fetch pages itself.
 
+For example, you can start a task like this: *"Read `node_modules/@writeon/core/llms-full.txt`, then add a Writeon editor with the default kit to the post form, and save the document as JSON."*
+
 Error messages are written for the same readers: each one says what to change, e.g. which extension to add or how to call a command.
 
 ## AGENTS.md

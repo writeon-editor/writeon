@@ -6,6 +6,8 @@ description: "Never trust editor output: validate documents on the server and re
 
 **The backend never trusts editor output.** Anything the browser sends can be forged; it may not come from the editor at all. Validate before you store a document, and render stored documents with a function that only emits what the schema allows.
 
+Why: the editor runs in the reader's browser, and they control it. With the browser's developer tools or a tool like `curl`, anyone can send your save endpoint any JSON or HTML. If you store it as it is and show it to other people, a `javascript:` link or a `<script>` in it runs in their browsers. This attack is called cross-site scripting (XSS).
+
 ## validate() and toSafeHTML()
 
 `@writeon/server` has both. Give it the same extensions as the editor:
@@ -21,6 +23,20 @@ description: "Never trust editor output: validate documents on the server and re
 - in `'strip'` mode (default) returns the cleaned document and what was removed; in `'strict'` mode refuses the whole document instead.
 
 `toSafeHTML()` renders only what the schema knows, escapes all text and checks every URL again.
+
+### Try it {#try-it}
+
+The body below was not made by the editor: it has a `javascript:` link, a mark `spy` and a node `script` that the schema does not know.
+
+- In **strip** mode, the result is `ok: true`: `removed` lists each problem, and the document keeps only the text and marks it may have.
+- In **strict** mode, the same body is rejected with the same list in `errors`. Your server answers `422` and stores nothing.
+- Break the JSON (delete a brace) and press **validate()**: a real server answers `400` before it calls `validate()`.
+
+<Demo name="validate">
+
+<<< @/snippets/demo-validate.ts
+
+</Demo>
 
 ## In the browser
 

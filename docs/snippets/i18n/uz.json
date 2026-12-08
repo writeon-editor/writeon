@@ -143,5 +143,10 @@
   "A real form posts to your server; here it shows the field instead.": "Haqiqiy forma serveringizga yuboradi; bu yerda esa maydonni ko'rsatadi.",
   "Registers <writeon-editor>.": "<writeon-editor>'ni ro'yxatdan o'tkazadi.",
   "The HTML in the textarea is escaped, as your template prints it.": "Textarea ichidagi HTML escape qilingan, xuddi shabloningiz chiqargandek.",
-  "Two commands, one listener call.": "Ikkita command, bitta listener chaqiruvi."
+  "Two commands, one listener call.": "Ikkita command, bitta listener chaqiruvi.",
+  "`page` holds the markup above. On your server this runs when a request comes in; here it runs in the page, to show what it does.": "`page` yuqoridagi markup'ni saqlaydi. Serveringizda bu so'rov kelganda ishlaydi; bu yerda esa nima qilishini ko'rsatish uchun sahifada ishlaydi.",
+  "Not made by the editor: a javascript: link, a mark and a node that do not exist.": "Muharrirda yaratilmagan: javascript: havola, mavjud bo'lmagan mark va node.",
+  "Rejected: answer 422 and store nothing.": "Rad etildi: 422 qaytaring va hech narsa saqlamang.",
+  "The same extensions as the editor.": "Muharrirdagi extension'larning o'zi.",
+  "`removed` first, before the long document.": "Avval `removed`, uzun hujjatdan oldin."
 }

@@ -6,6 +6,8 @@ description: "What a Writeon release may change: semver from 1.0, stored documen
 
 From 1.0, Writeon follows [semantic versioning](https://semver.org): a patch fixes, a minor adds, and only a major breaks. This page says what counts as breaking.
 
+A version is `major.minor.patch`. From `1.1.0`, the next release is `1.1.1` if it only fixes, `1.2.0` if it adds something, and `2.0.0` if it breaks something. `npm install @writeon/core` writes `"^1.1.0"` in your `package.json`: updates take every `1.x` release, never `2.0.0`, so an update does not break your code.
+
 ::: warning Before 1.0
 In 0.x a minor release may still break the API; its changelog says how to update. Stored documents are the exception: the promise below already holds since 0.1.0.
 :::
