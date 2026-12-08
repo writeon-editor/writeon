@@ -4,7 +4,9 @@ description: "The ready-made UI: one CSS file, a toolbar and the advanced UI, wi
 
 # Default kit
 
-`@writeon/kit` is a ready-made UI on top of the headless controllers: one CSS file, a toolbar, and the advanced UI.
+`@writeon/kit` is a ready-made UI on top of the [headless controllers](./headless-ui): one CSS file, a toolbar, and the advanced UI.
+
+**Kit or headless?** Take the kit when you want an editor that works and looks finished now; you change its colours, corners and font with CSS variables ([Theme](#theme)). Take [headless UI](./headless-ui) when the buttons and menus must be your own components, from your design system. The kit uses the same controllers, so you can start with it and replace a part later.
 
 <LiveEditor />
 
@@ -48,6 +50,14 @@ Add a formatting extension from [`@writeon/advanced/formatting`](./basic-and-adv
 <<< @/snippets/KitFormatting.vue [Vue]
 
 :::
+
+The same in plain JavaScript, running: select some text and open the menus in the toolbar.
+
+<Demo name="kit-formatting">
+
+<<< @/snippets/demo-kit-formatting.ts
+
+</Demo>
 
 What the user gets:
 
@@ -97,6 +107,27 @@ Every colour, radius and font is a CSS variable on `.writeon-root`:
 ```
 
 Dark mode follows the system. To choose explicitly, set `data-theme="dark"` or `data-theme="light"` on `.writeon-root` or any ancestor.
+
+A rule on `.writeon-root` sets the colour for both themes. If your accent is too dark on a dark background, give the dark theme its own values too:
+
+```css
+.writeon-root[data-theme="dark"],
+[data-theme="dark"] .writeon-root {
+  --writeon-color-accent: #2dd4bf;
+  --writeon-color-accent-soft: rgb(45 212 191 / 0.2);
+  --writeon-color-accent-text: #99f6e4;
+}
+/* When dark mode follows the system (no data-theme anywhere). */
+@media (prefers-color-scheme: dark) {
+  .writeon-root:not([data-theme], [data-theme] *) {
+    --writeon-color-accent: #2dd4bf;
+    --writeon-color-accent-soft: rgb(45 212 191 / 0.2);
+    --writeon-color-accent-text: #99f6e4;
+  }
+}
+```
+
+The other variables (`--writeon-color-bg`, `-fg`, `-border`, `-muted` and more) are listed at the top of `@writeon/kit/style.css`.
 
 Each kit rule has the specificity of one class, so CSS resets such as Tailwind's preflight do not undo it, and any rule of yours with one class overrides it.
 

@@ -1,5 +1,5 @@
 ---
-source: b241a858
+source: 35e9ea25
 ---
 
 # Headless UI
@@ -10,9 +10,27 @@ source: b241a858
 - elementlaringizga qo'yiladigan atributlar va hodisa ishlovchilarini qaytaradigan **prop getter**'larni (`getRootProps()`, `getItemProps(id)`…) beradi;
 - holatni stillash uchun `data-*` atributlari (`data-state="on"`, `data-active`) orqali ko'rsatadi.
 
+Agar [standart kit](./kit)'ning ko'rinishi sizga yetarli bo'lsa, undan foydalaning: u shu controller'lar ustiga markup va CSS qo'shilgan holati. Headless tugmalar o'zingizniki bo'lishi kerak bo'lganda kerak.
+
+## Qanday ishlaydi {#how-it-works}
+
+**Prop getter** bitta elementga nima qo'yilishini qaytaradigan funksiya: `attrs` (ARIA atributlari, `tabindex`, `disabled`, `data-state`) va `on` (hodisa ishlovchilari). Elementlarni siz yaratasiz va bezaysiz; controller ularning atributlarini to'g'ri ushlab turadi.
+
+Pastda sinab ko'ring. Tugmalar oddiy `<button>`'lar, ularda ARIA yoki klaviatura uchun o'z kodi yo'q:
+
+- **Qalin**'ni bosing yoki kursorni qalin matnga qo'ying: `aria-pressed` va `data-state` o'zgaradi.
+- `Tab` bilan toolbar'ga kiring, keyin strelka tugmalarini bosing: faqat bitta tugmada `tabindex="0"` bor, shuning uchun toolbar bitta `Tab` to'xtashi.
+- **Bekor qilish** bekor qiladigan narsa bo'lmaguncha `disabled`.
+
+<Demo name="headless-toolbar">
+
+<<< @/snippets/l10n/uz/demo-headless-toolbar.ts
+
+</Demo>
+
 ## Oddiy JavaScript {#plain-javascript}
 
-`applyProps(element, props)` prop getter natijasini DOM elementiga qo'llaydi; har bir o'zgarishdan keyin uni qayta chaqiring.
+`applyProps(element, props)` prop getter natijasini DOM elementiga qo'llaydi; har bir o'zgarishdan keyin uni qayta chaqiring. Yuqoridagi misol shunday qurilgan:
 
 <<< @/snippets/l10n/uz/headless-vanilla.ts
 

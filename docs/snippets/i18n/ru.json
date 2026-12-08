@@ -128,5 +128,12 @@
   "The same extensions everywhere: editor, toHTML(), toMarkdown(), server.": "Везде одни и те же extension'ы: редактор, toHTML(), toMarkdown(), сервер.",
   "Your app sends the document to your server here, for example fetch('/api/posts/1', { method: 'PUT', body: JSON.stringify(doc) }).": "Здесь ваше приложение отправляет документ на ваш сервер, например fetch('/api/posts/1', { method: 'PUT', body: JSON.stringify(doc) }).",
   "Waits until typing stops for 500 ms, then saves once.": "Ждёт, пока набор остановится на 500 мс, и сохраняет один раз.",
-  "Save once typing stops for 500 ms.": "Сохраняем, когда набор остановится на 500 мс."
+  "Save once typing stops for 500 ms.": "Сохраняем, когда набор остановится на 500 мс.",
+  "Your markup: plain buttons with the item's label.": "Ваша разметка: обычные кнопки с подписью элемента.",
+  "On every change, put the toolbar's attributes and handlers on them.": "При каждом изменении ставьте на них атрибуты и обработчики панели.",
+  "The toolbar follows the editor only while someone listens.": "Панель следит за редактором, только пока её кто-то слушает.",
+  "Each formatting extension here gets its menu in the toolbar.": "Каждое расширение форматирования здесь получает своё меню на панели.",
+  "Screen readers read the labels: use words, not hex codes.": "Скринридеры читают подписи: используйте слова, а не hex-коды.",
+  "Sees the formatting extensions and adds their menus to the toolbar.": "Видит расширения форматирования и добавляет их меню на панель.",
+  "Leave some out, to keep the example short.": "Часть убираем, чтобы пример был коротким."
 }

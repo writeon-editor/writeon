@@ -128,5 +128,12 @@
   "The same extensions everywhere: editor, toHTML(), toMarkdown(), server.": "Hamma joyda bir xil extension'lar: editor, toHTML(), toMarkdown(), server.",
   "Your app sends the document to your server here, for example fetch('/api/posts/1', { method: 'PUT', body: JSON.stringify(doc) }).": "Ilovangiz hujjatni shu yerda serveringizga yuboradi, masalan fetch('/api/posts/1', { method: 'PUT', body: JSON.stringify(doc) }).",
   "Waits until typing stops for 500 ms, then saves once.": "Yozish 500 ms to'xtashini kutadi, keyin bir marta saqlaydi.",
-  "Save once typing stops for 500 ms.": "Yozish 500 ms to'xtaganda saqlash."
+  "Save once typing stops for 500 ms.": "Yozish 500 ms to'xtaganda saqlash.",
+  "Your markup: plain buttons with the item's label.": "Markup sizniki: element yozuvi bilan oddiy tugmalar.",
+  "On every change, put the toolbar's attributes and handlers on them.": "Har bir o'zgarishda toolbar'ning atributlari va hodisa ishlovchilarini ularga qo'ying.",
+  "The toolbar follows the editor only while someone listens.": "Toolbar muharrirni faqat kimdir tinglab turganda kuzatadi.",
+  "Each formatting extension here gets its menu in the toolbar.": "Bu yerdagi har bir formatlash extension'i toolbar'da o'z menyusini oladi.",
+  "Screen readers read the labels: use words, not hex codes.": "Ekran o'quvchilar yozuvlarni o'qiydi: hex kodlar emas, so'zlar ishlating.",
+  "Sees the formatting extensions and adds their menus to the toolbar.": "Formatlash extension'larini ko'radi va ularning menyularini toolbar'ga qo'shadi.",
+  "Leave some out, to keep the example short.": "Misol qisqa bo'lishi uchun ba'zilarini olib tashlaymiz."
 }
