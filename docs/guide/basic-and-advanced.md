@@ -15,9 +15,19 @@ Advanced is split in two so it costs nothing until it is used:
 
 Because the schema is always there, every document opens and displays correctly, even one with tables, before the behaviour is loaded.
 
+"On demand" means the browser downloads that code only when your app asks for it, for example when someone opens the editor's table menu, so pages that only show a short comment box stay small.
+
 <<< @/snippets/advanced.ts
 
 `editor.extend()` adds behaviour to the running editor and keeps the document, undo history and selection. Extensions already added are skipped, so calling it twice is harmless.
+
+Try it: before you press the button, the checkboxes cannot be clicked, `Tab` leaves the table, and `[ ] ` at the start of a line stays text. Type something, press **Turn on advanced**, and then: the checkboxes work, `Tab` moves between cells, `[ ] ` starts a task list, and `Ctrl+Z` (`⌘Z`) still undoes what you typed before.
+
+<Demo name="advanced-later">
+
+<<< @/snippets/demo-advanced-later.ts
+
+</Demo>
 
 If you do not need lazy loading, pass everything up front:
 
@@ -54,10 +64,19 @@ createEditor({
 
 <<< @/snippets/formatting.ts
 
+Select text and pick a font, colour or highlight; put the cursor in a paragraph and pick an alignment. The JSON below shows what is stored: ids such as `"serif"` and `"brand"`, never the CSS.
+
+<Demo name="formatting">
+
+<<< @/snippets/demo-formatting.ts
+
+</Demo>
+
 - **Only ids are stored.** An id that is not configured does not fit the schema, so `validate()` drops it, and `toHTML()` writes nothing but `text-align`, `font-family`, `color` and `background-color` with strict values.
 - **Pasted text keeps** a font when its `font-family` starts with one of yours, a colour or a highlight when it is exactly one of yours, and alignment. A plain `<mark>` (from Tiptap, Google Docs or a website) becomes the first highlight colour.
 - **Contrast:** `textColor()` warns while you develop when a colour is under 4.5:1 on the background (`background`, default white), and `highlight()` when the text (`foreground`, default black) is under 4.5:1 on a highlight.
 - **Highlighted text stays readable in a dark theme:** browsers draw `<mark>` with black text. If your site's CSS sets `mark { color: … }`, keep it dark on the highlight colours.
+- **A highlight wraps the other marks** (`<mark><span style="color: …">…</span></mark>`), wherever `highlight()` is in your extensions, so a text colour or a link inside it keeps its colour.
 - **Markdown** has no fonts, colours or highlights: `toMarkdown()` keeps the text without them.
 - **The default kit shows menus for them** in its toolbar: see [Font, colour and alignment menus](./kit#font-colour-and-alignment-menus).
 - For your own menus: `fontFamilies(editor)`, `textColors(editor)` and `highlightColors(editor)` list the configured fonts and colours in order, `activeFontFamily(editor)`, `activeTextColor(editor)` and `activeHighlight(editor)` give the current id, `activeTextAlign(editor)` the alignment, and `canAlignText(editor)` tells whether `textAlign()` is there.

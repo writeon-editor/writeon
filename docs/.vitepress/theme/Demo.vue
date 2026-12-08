@@ -201,7 +201,8 @@ async function onKeydown(event: KeyboardEvent): Promise<void> {
   padding: 16px;
 }
 /* Plain form controls of an example (the kit's have classes): the docs reset them. */
-.demo-stage :deep(:where(input, button):not([class])) {
+.demo-stage :deep(:where(input, button, select):not([class], .writeon-root *)) {
+  margin: 0 8px 8px 0;
   padding: 6px 10px;
   border: 1px solid var(--vp-c-divider);
   border-radius: 6px;
@@ -209,6 +210,30 @@ async function onKeydown(event: KeyboardEvent): Promise<void> {
   color: var(--vp-c-text-1);
   font: inherit;
   font-size: 14px;
+}
+.demo-stage :deep(select:not([class], .writeon-root *)) {
+  padding-inline-end: 28px;
+  appearance: auto;
+  margin-inline-start: 4px;
+}
+.demo-stage :deep(label:not([class], .writeon-root *)) {
+  display: inline-block;
+  margin: 0 12px 0 0;
+  font-size: 14px;
+}
+.demo-stage :deep(button:not([class], .writeon-root *):hover:not(:disabled)) {
+  border-color: var(--vp-c-brand-1);
+}
+.demo-stage :deep(button:not([class], .writeon-root *):disabled) {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+/* A toggle that is on, and a form's main button. */
+.demo-stage :deep(button:not([class], .writeon-root *):where([aria-pressed='true'], [type='submit'])) {
+  background: var(--vp-c-brand-1);
+  border-color: var(--vp-c-brand-1);
+  color: var(--vp-c-white);
+  font-weight: 500;
 }
 .demo-stage > :deep(p) {
   min-height: 1.5em;
@@ -226,18 +251,14 @@ async function onKeydown(event: KeyboardEvent): Promise<void> {
   font-family: var(--vp-font-family-mono);
   font-size: 13px;
   line-height: 1.5;
+  /* Long outputs (HTML, Markdown) wrap instead of scrolling sideways. */
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
-.demo-stage :deep(input:not([class])) {
+.demo-stage :deep(input:not([class], .writeon-root *)) {
   width: min(22rem, 100%);
 }
-.demo-stage :deep(button:not([class])) {
-  margin-inline-start: 8px;
-  background: var(--vp-c-brand-1);
-  border-color: var(--vp-c-brand-1);
-  color: var(--vp-c-white);
-  font-weight: 500;
-}
-.demo-stage :deep(:where(input, button):not([class]):focus-visible) {
+.demo-stage :deep(:where(input, button, select):not([class], .writeon-root *):focus-visible) {
   outline: 2px solid var(--vp-c-brand-1);
   outline-offset: 2px;
 }

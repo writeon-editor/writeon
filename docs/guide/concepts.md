@@ -6,7 +6,10 @@ description: "The document as JSON, extensions and presets, commands, transactio
 
 ## The document is JSON
 
-The editor's content is a `DocJSON` value: a tree of nodes (paragraphs, headings, list items…) with text and marks (bold, link…).
+The editor's content is a `DocJSON` value: a tree of **nodes** and **marks**.
+
+- A **node** is a piece of the document's structure: the document itself, a paragraph, a heading, a list, a list item, a piece of text. Nodes hold other nodes in `content`.
+- A **mark** is formatting on a piece of text: bold, italic, a link. It is listed in the text's `marks`.
 
 ```json
 {
@@ -31,6 +34,14 @@ The editor's content is a `DocJSON` value: a tree of nodes (paragraphs, headings
 }
 ```
 
+Type in the editor below, make a word bold or start a list, and watch the JSON change:
+
+<Demo name="document-json">
+
+<<< @/snippets/demo-document-json.ts
+
+</Demo>
+
 - **Store this JSON.** It is lossless and does not depend on the browser. HTML and Markdown are derived from it (see [Saving and loading](./saving)).
 - `schemaVersion` is the version of the format itself. When it changes, `migrateDoc()` (run automatically on load) brings old documents up to date.
 
@@ -53,7 +64,7 @@ To write your own, see [Your own extension](../recipes/custom-extension).
 
 ## Commands change the document
 
-Commands are **factories**: `toggleBold()` returns a command, which you pass to `editor.run()`. Commands live in `@writeon/core/commands` and in the packages that add features.
+A command is one action on the document: make the selection bold, turn the paragraph into a heading, undo. Commands are **factories**: `toggleBold()` returns a command, which you pass to `editor.run()`. `editor.run()` returns `false` when the command cannot apply (for example, Undo with nothing to undo). Commands live in `@writeon/core/commands` and in the packages that add features.
 
 <<< @/snippets/commands.ts
 
@@ -71,6 +82,16 @@ const words = useEditorState(
   () => editor.getText().split(/\s+/).filter(Boolean).length,
 )
 ```
+
+Commands and state together make a toolbar. Below, each button runs a command; after every change the buttons read the state again: `aria-pressed` from `isActive()`, `disabled` from `can()`, and the line under the editor from `getSnapshot()` and `getText()`.
+
+<Demo name="commands">
+
+<<< @/snippets/demo-commands.ts
+
+</Demo>
+
+The [headless UI](./headless-ui) does this for you (and keyboard navigation between the buttons), and the [default kit](./kit) adds the markup and styles too.
 
 ## Lifecycle
 

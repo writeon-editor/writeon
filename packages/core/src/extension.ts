@@ -169,7 +169,20 @@ function buildSchema(all: readonly Extension[]): Schema {
       }
     }
   }
-  return new Schema({ nodes, marks })
+  return new Schema({ nodes, marks: outermostFirst(marks) })
+}
+
+/**
+ * Marks whose spec has `outermost: true` (@internal; `highlight()` uses it)
+ * come first in the schema, so they wrap the other marks wherever the
+ * extension is in the list. A highlight must: a `<mark>` inside
+ * `<span style="color">` or `<a>` resets the text to the browser's black.
+ */
+function outermostFirst(marks: Record<string, MarkSpec>): Record<string, MarkSpec> {
+  const entries = Object.entries(marks)
+  const outer = entries.filter(([, spec]) => spec.outermost === true)
+  if (outer.length === 0) return marks
+  return Object.fromEntries([...outer, ...entries.filter(([, spec]) => spec.outermost !== true)])
 }
 
 /** A node spec with one more attribute: stored, parsed from the DOM and rendered. */

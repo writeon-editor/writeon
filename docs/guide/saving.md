@@ -4,11 +4,23 @@ description: "Store the JSON document, save with debounce, and convert to and fr
 
 # Saving and loading
 
+The editor does not save anything by itself. Your app takes the document with `editor.getJSON()`, sends it to your server, and stores it (for example in a JSON or text column of your database). To edit it again, pass the stored JSON as `content`.
+
+Type in the editor below: every keystroke is a change, but the draft is saved only after you stop typing for half a second. Switch the output to see the same document as HTML and Markdown.
+
+<Demo name="saving">
+
+<<< @/snippets/demo-saving.ts
+
+</Demo>
+
+All of it in one place:
+
 <<< @/snippets/saving.ts
 
 ## onChange
 
-`onChange` runs after **every** change. Serializing the document on each keystroke is cheap for small documents, but for saving use `debounce()` from `@writeon/core`: it has `flush()` for the last pending call (before navigating away) and `cancel()`.
+`onChange` runs after **every** change. Serializing the document on each keystroke is cheap for small documents, but sending it to the server each time is not: use `debounce()` from `@writeon/core`. It waits until the calls stop for the given time and then runs once, with the last arguments. It has `flush()` to run the pending call now (before navigating away) and `cancel()` to drop it.
 
 ## HTML
 

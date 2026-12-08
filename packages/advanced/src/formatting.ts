@@ -302,6 +302,9 @@ export const highlight: (options?: HighlightOptions) => Extension = /* @__PURE__
               },
             },
           ],
+          // Wraps the other marks, so a text colour or a link inside keeps its
+          // colour (an inner <mark> gets the browser's black). Read by core.
+          outermost: true,
           toDOM: (mark) => {
             const color = byId.get(mark.attrs.color as string)
             return [

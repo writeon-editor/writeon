@@ -1,12 +1,15 @@
 ---
-source: 15bb2e5e
+source: 95139347
 ---
 
 # Asosiy tushunchalar
 
 ## Hujjat bu JSON
 
-Muharrir kontenti `DocJSON` qiymatidir: node'lar (tugunlar: paragraflar, sarlavhalar, ro'yxat elementlari…) daraxti, ichida matn va mark'lar (belgilar: qalin, havola…).
+Muharrir kontenti `DocJSON` qiymatidir: **node**'lar va **mark**'lar daraxti.
+
+- **Node** (tugun) hujjat tuzilishining bir bo'lagi: hujjatning o'zi, paragraf, sarlavha, ro'yxat, ro'yxat elementi, matn bo'lagi. Node'lar boshqa node'larni `content`'da saqlaydi.
+- **Mark** (belgi) matn bo'lagidagi formatlash: qalin, kursiv, havola. U matnning `marks`'ida yoziladi.
 
 ```json
 {
@@ -31,6 +34,14 @@ Muharrir kontenti `DocJSON` qiymatidir: node'lar (tugunlar: paragraflar, sarlavh
 }
 ```
 
+Pastdagi muharrirda yozing, so'zni qalin qiling yoki ro'yxat boshlang va JSON qanday o'zgarishini kuzating:
+
+<Demo name="document-json">
+
+<<< @/snippets/l10n/uz/demo-document-json.ts
+
+</Demo>
+
 - **Shu JSON'ni saqlang.** U hech narsani yo'qotmaydi va brauzerga bog'liq emas. HTML va Markdown undan hosil qilinadi ([Saqlash va yuklash](./saving) sahifasiga qarang).
 - `schemaVersion` formatning o'z versiyasi. U o'zgarganda `migrateDoc()` (yuklashda avtomatik ishlaydi) eski hujjatlarni yangi holatga keltiradi.
 
@@ -53,7 +64,7 @@ O'zingiznikini yozish uchun [O'z extension'ingiz](../recipes/custom-extension) s
 
 ## Command'lar hujjatni o'zgartiradi
 
-Command'lar (buyruqlar) **fabrika** funksiyalardir: `toggleBold()` command qaytaradi, uni `editor.run()`'ga berasiz. Command'lar `@writeon/core/commands`'da va yangi imkoniyat qo'shadigan paketlarda joylashgan.
+Command (buyruq) hujjatdagi bitta amal: belgilangan matnni qalin qilish, paragrafni sarlavhaga aylantirish, bekor qilish. Command'lar **fabrika** funksiyalardir: `toggleBold()` command qaytaradi, uni `editor.run()`'ga berasiz. Command qo'llanib bo'lmasa (masalan, bekor qiladigan narsa yo'qda Undo), `editor.run()` `false` qaytaradi. Command'lar `@writeon/core/commands`'da va yangi imkoniyat qo'shadigan paketlarda joylashgan.
 
 <<< @/snippets/l10n/uz/commands.ts
 
@@ -71,6 +82,16 @@ const words = useEditorState(
   () => editor.getText().split(/\s+/).filter(Boolean).length,
 )
 ```
+
+Command'lar va holat birga toolbar bo'ladi. Pastda har bir tugma command bajaradi; har o'zgarishdan keyin tugmalar holatni qayta o'qiydi: `aria-pressed` `isActive()`'dan, `disabled` `can()`'dan, muharrir tagidagi qator esa `getSnapshot()` va `getText()`'dan.
+
+<Demo name="commands">
+
+<<< @/snippets/l10n/uz/demo-commands.ts
+
+</Demo>
+
+[Headless UI](./headless-ui) buni siz uchun qiladi (tugmalar orasida klaviatura bilan yurishni ham), [standart kit](./kit) esa markup va stillarni ham qo'shadi.
 
 ## Hayot sikli
 

@@ -14,7 +14,7 @@ const extensions = [...basic(), advancedSchema()]
 declare function saveDraft(doc: DocJSON): Promise<void>
 declare const stored: DocJSON
 
-// Save at most twice a second.
+// Save once typing stops for 500 ms.
 const save = debounce((editor: Editor) => {
   return saveDraft(editor.getJSON())
 }, 500)
