@@ -1,5 +1,13 @@
 # @writeon/server
 
+## 1.1.0
+
+### Patch Changes
+
+- Updated dependencies [415df30]
+  - @writeon/core@1.1.0
+  - @writeon/html@1.1.0
+
 ## 1.0.0
 
 ### Major Changes
