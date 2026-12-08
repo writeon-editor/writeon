@@ -1,5 +1,5 @@
 ---
-source: 30502acb
+source: 82f1ce9c
 ---
 
 # Boshqa framework'lar
@@ -14,6 +14,19 @@ React va Vue uchun adapterlar bor (`@writeon/react`, `@writeon/vue`). Qolgan fra
 | Yo'q qilish | `editor.destroy()` | Komponent yo'qolganda. |
 
 `subscribe()` listener'ni **qiymatsiz** chaqiradi, nechta o'zgarish bo'lmasin, bir microtask'da ko'pi bilan bir marta. Yangi holatni `getSnapshot()` bilan o'qing: holat o'zgarmaguncha u o'sha obyektning o'zini qaytaradi, shuning uchun framework'lar havola (reference) bo'yicha solishtira oladi.
+
+Har qanday framework'da har bir komponent shu qadamlardan o'tadi (uning *hayot sikli*, lifecycle): yaratiladi, sahifada paydo bo'ladi, yangilanadi va yo'qoladi. Pastdagi misol ularni oddiy JavaScript'da qo'lda, log bilan bajaradi:
+
+- **Mount** muharrirni ko'rsatadi. Hujjat oldindan bor edi; mount uni faqat elementga ulaydi.
+- **Unmount**, keyin yana **Mount**: matn va `Ctrl+Z` (`⌘Z`) tarixi saqlanadi.
+- **Bold + italic** ikkita command'ni ketma-ket bajaradi, listener esa bir marta chaqiriladi.
+- **Destroy** listener'ni to'xtatadi va muharrirni bo'shatadi; undan qayta foydalanib bo'lmaydi.
+
+<Demo name="lifecycle">
+
+<<< @/snippets/l10n/uz/demo-lifecycle.ts
+
+</Demo>
 
 Quyidagi misollar CI'da build qilinadi va sinovdan o'tadi ([examples/svelte](https://github.com/writeon-editor/writeon/tree/main/examples/svelte), [examples/angular](https://github.com/writeon-editor/writeon/tree/main/examples/angular)).
 

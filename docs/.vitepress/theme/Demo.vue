@@ -57,9 +57,12 @@ let cleanup: (() => void) | undefined
 let observer: IntersectionObserver | undefined
 let gone = false
 
+// On the stage too, for a .writeon-root made later (<writeon-editor> makes its own).
 const theme = (): void => {
+  const value = isDark.value ? 'dark' : 'light'
+  if (stage.value) stage.value.dataset.theme = value
   for (const root of stage.value?.querySelectorAll<HTMLElement>('.writeon-root') ?? [])
-    root.dataset.theme = isDark.value ? 'dark' : 'light'
+    root.dataset.theme = value
 }
 watch(isDark, theme)
 
@@ -254,6 +257,11 @@ async function onKeydown(event: KeyboardEvent): Promise<void> {
   /* Long outputs (HTML, Markdown) wrap instead of scrolling sideways. */
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+}
+/* <writeon-editor> has no margin of its own: space before what follows it. */
+.demo-stage :deep(writeon-editor) {
+  display: block;
+  margin-bottom: 12px;
 }
 .demo-stage :deep(input:not([class], .writeon-root *)) {
   width: min(22rem, 100%);

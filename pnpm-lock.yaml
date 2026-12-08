@@ -218,6 +218,9 @@ importers:
       '@writeon/core':
         specifier: workspace:*
         version: link:../packages/core
+      '@writeon/element':
+        specifier: workspace:*
+        version: link:../packages/element
       '@writeon/html':
         specifier: workspace:*
         version: link:../packages/html

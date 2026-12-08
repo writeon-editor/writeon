@@ -1,8 +1,10 @@
 ---
-source: 865d1ce8
+source: 0d4a3468
 ---
 
 # Serverda render qilish
+
+Server tomonda render qilishda (SSR) server sahifani tayyor HTML qilib yuboradi, shuning uchun o'quvchi kontentni hech qanday JavaScript ishlamasdan oldin ko'radi. Keyin brauzerda JavaScript yuklanadi va sahifani interaktiv qiladi; bu qadam *hydration* deyiladi.
 
 Yadro va adapterlar serverda DOM'ga tegmasdan ishlaydi. Muharrirning o'zi faqat brauzerda mount bo'la oladi, shuning uchun serverda `<EditorContent>` bo'sh element chiqaradi, agar unga ko'rsatiladigan HTML'ni bermasangiz.
 

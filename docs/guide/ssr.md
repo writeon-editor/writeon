@@ -4,6 +4,8 @@ description: "Server-side rendering with Next.js and Nuxt: what runs on the serv
 
 # Server-side rendering
 
+With server-side rendering (SSR), the server sends the page as finished HTML, so the reader sees the content before any JavaScript runs. Then the JavaScript loads in the browser and makes the page interactive; this step is called *hydration*.
+
 The core and the adapters run on the server without touching the DOM. The editor itself can only mount in the browser, so on the server `<EditorContent>` renders an empty element, unless you give it the HTML to show.
 
 Pass `html` made with `toHTML()` from the same document. The page shows the content immediately, and the editor takes over that element when it mounts. Only the first value is used.
