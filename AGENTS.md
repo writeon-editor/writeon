@@ -127,12 +127,14 @@ Next, **1.1** (agreed, each additive; design format and security first, then cod
    built in; stores provider + id, never an address; `validate()`, PHP sanitizer, CSP), and the
    kit's Video button, dialog, `/` item and video toolbar (`createVideoDialog()`; the kit's
    `video-ui` chunk loads only with `video()`, and the element's CDN build stubs it out).
-4. Docs: live examples (`<Demo name>` runs `docs/snippets/demo-<name>.ts` and shows it in a Code
-   tab) on every page where seeing it helps, and a pass over all pages for beginners.
-5. Moving from Quill: an adapter for Quill HTML (lists in `<ol>` with `data-list`,
-   `ql-align-*`, `ql-code-block`, `ql-video`) or a recipe.
+4. Done for the guide: live examples (`<Demo name>` runs `docs/snippets/demo-<name>.ts` and shows
+   it in a Code tab) and a pass for beginners over every guide page.
 
-Then on demand: reading Tiptap JSON.
+After 1.1 (moved out to release sooner): the same pass over the recipes (the `custom-extension`
+example mark `highlight` must be renamed, it clashes with `highlight()`).
+
+Then on demand: reading Tiptap JSON; moving from Quill (an adapter for Quill HTML: lists in
+`<ol>` with `data-list`, `ql-align-*`, `ql-code-block`, `ql-video`, or a recipe).
 
 Later or on demand: official Svelte/Angular adapters, perf benchmark, AI eval suite, code
 highlighting, testing on real phones.

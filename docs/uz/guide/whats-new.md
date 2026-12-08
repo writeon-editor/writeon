@@ -1,10 +1,51 @@
 ---
-source: d5bbecb8
+source: e69f30a3
 ---
 
 # Nima yangi
 
 Har bir minor va major versiyaning asosiy yangiliklari, eng yangisi birinchi. Har bir o'zgarish, tuzatishlar bilan birga, [Relizlar](../releases) sahifasida.
+
+## 1.1
+
+1.1 dagi hamma narsa qo'shimcha: kodni o'zgartirish shart emas, oldin saqlangan hujjatlar esa avvalgidek ochiladi va ko'rinadi.
+
+### Shrift, rang, fon rangi va tekislash menyulari {#font-colour-highlight-and-alignment-menus}
+
+Formatlash extension'ini qo'shing, standart kit esa uning menyusini dizayningiz ruxsat bergan qiymatlar bilan toolbar'ga qo'yadi. Hujjatlar faqat id'larni (`"brand"`, `"serif"`) saqlaydi, hech qachon CSS emas.
+
+```ts
+import { fontFamily, highlight, textAlign, textColor } from '@writeon/advanced/formatting'
+
+const extensions = [
+  ...basic(),
+  advancedSchema(),
+  fontFamily({ fonts: [{ id: 'serif', label: 'Serif', css: 'Georgia, serif' }] }),
+  textColor({ colors: [{ id: 'brand', label: 'Qizil', value: '#C00414' }] }),
+  highlight(), // sariq, yashil, ko'k va pushti; Mod-Shift-h
+  textAlign(), // Mod-Shift-l/e/r/j
+]
+```
+
+Fon rangi (highlight) yangi: `<mark data-highlight>`, joylashtirilgan oddiy `<mark>` birinchi rangga aylanadi, u boshqa mark'larni o'rab turadi, shuning uchun ichidagi rangli matn o'z rangini saqlaydi. [Standart kit](./kit) va [Oddiy va kengaytirilgan](./basic-and-advanced) sahifalariga qarang, ikkalasida ham jonli misollar bor.
+
+### Rasm o'lchami {#image-sizes}
+
+Tanlangan rasmning burchagi yoki yonidagi tutqichni sudrab, nisbatini saqlagan holda o'lchamini o'zgartiring; u asl o'lchamning 100, 75, 50 va 25% ga yopishadi, bitta undo esa uni qaytaradi. Tanlangan rasm ustidagi toolbar (klaviaturadan `Alt-F10`) va kit'ning Rasm menyusi xuddi shu o'lchamlarni beradi. Koddan: `resizeImage(0.5)`. Faqat `width` va `height` o'zgaradi, shuning uchun HTML natija o'zgarmaydi. [Rasm o'lchami](../recipes/image-size) sahifasiga qarang.
+
+### Videolar {#videos}
+
+Yangi `@writeon/advanced/video`'dagi `video()` YouTube va Vimeo videolarini, `defineVideoProvider()` bilan esa o'z provayderlaringizni qo'shadi. Hujjat pleyer manzilini emas, faqat provayder va id'ni saqlaydi, shuning uchun hujjat boshqa saytni frame ichida ocha olmaydi:
+
+```json
+{ "type": "video", "attrs": { "provider": "youtube", "id": "aqz-KE-bpKQ", "title": "Big Buck Bunny", "start": null } }
+```
+
+Bo'sh qatorga yolg'iz joylashtirilgan havola videoga aylanadi. Kit Video tugmasi, `/video` buyrug'i, dialog va tanlangan video uchun toolbar qo'shadi. [Videolar](../recipes/video) sahifasida jonli misollar, CSP va tekshirilgan PHP sanitizer sozlamasi bor.
+
+### Hujjatlarda jonli misollar {#live-examples-in-the-docs}
+
+Qo'llanmaning ko'p sahifalarida endi sinab ko'rsa bo'ladigan misollar bor, kodi yonidagi tab'da: command'lar, saqlash, kit menyulari, headless toolbar, formadagi `<writeon-editor>`, soxta so'rovdagi `validate()` va boshqalar. Har biri ko'rsatilgan faylning o'zi va tiplari tekshiriladi.
 
 ## 1.0
 
