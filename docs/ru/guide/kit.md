@@ -1,10 +1,12 @@
 ---
-source: 3f95906e
+source: 853a6472
 ---
 
 # Kit по умолчанию
 
-`@writeon/kit` — готовый интерфейс (kit) поверх headless-контроллеров: один CSS-файл, toolbar (панель инструментов) и расширенный интерфейс.
+`@writeon/kit` — готовый интерфейс (kit) поверх [headless-контроллеров](./headless-ui): один CSS-файл, toolbar (панель инструментов) и расширенный интерфейс.
+
+**Kit или headless?** Берите kit, если нужен редактор, который работает и выглядит готовым уже сейчас; цвета, скругления и шрифт меняются CSS-переменными ([Тема](#тема)). Берите [headless UI](./headless-ui), если кнопки и меню должны быть вашими компонентами из вашей дизайн-системы. Kit построен на тех же контроллерах, поэтому можно начать с него и позже заменить часть.
 
 <LiveEditor />
 
@@ -48,6 +50,14 @@ source: 3f95906e
 <<< @/snippets/l10n/ru/KitFormatting.vue [Vue]
 
 :::
+
+То же на обычном JavaScript, в работе: выделите текст и откройте меню на панели инструментов.
+
+<Demo name="kit-formatting">
+
+<<< @/snippets/l10n/ru/demo-kit-formatting.ts
+
+</Demo>
 
 Что получает пользователь:
 
@@ -97,6 +107,27 @@ source: 3f95906e
 ```
 
 Тёмная тема следует системной. Чтобы выбрать тему явно, задайте `data-theme="dark"` или `data-theme="light"` на `.writeon-root` или любом предке.
+
+Правило на `.writeon-root` задаёт цвет для обеих тем. Если ваш акцентный цвет слишком тёмный на тёмном фоне, задайте тёмной теме свои значения:
+
+```css
+.writeon-root[data-theme="dark"],
+[data-theme="dark"] .writeon-root {
+  --writeon-color-accent: #2dd4bf;
+  --writeon-color-accent-soft: rgb(45 212 191 / 0.2);
+  --writeon-color-accent-text: #99f6e4;
+}
+/* Когда тёмная тема следует системной (data-theme нигде нет). */
+@media (prefers-color-scheme: dark) {
+  .writeon-root:not([data-theme], [data-theme] *) {
+    --writeon-color-accent: #2dd4bf;
+    --writeon-color-accent-soft: rgb(45 212 191 / 0.2);
+    --writeon-color-accent-text: #99f6e4;
+  }
+}
+```
+
+Остальные переменные (`--writeon-color-bg`, `-fg`, `-border`, `-muted` и другие) перечислены в начале `@writeon/kit/style.css`.
 
 Каждое правило kit имеет специфичность одного класса, поэтому сбросы CSS вроде preflight из Tailwind его не отменяют, а любое ваше правило с одним классом его переопределяет.
 

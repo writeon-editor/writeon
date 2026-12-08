@@ -10,9 +10,27 @@ description: "Behaviour and accessibility without markup: controllers with state
 - gives **prop getters** (`getRootProps()`, `getItemProps(id)`…) with the attributes and event handlers to put on your elements;
 - exposes state as `data-*` attributes (`data-state="on"`, `data-active`) to style against.
 
+If the look of the [default kit](./kit) is enough for you, use it: it is these controllers with markup and CSS. Headless is for when the buttons must be your own.
+
+## How it works
+
+A **prop getter** is a function that returns what to put on one element: `attrs` (ARIA attributes, `tabindex`, `disabled`, `data-state`) and `on` (event handlers). You create the elements and style them; the controller keeps their attributes right.
+
+Try it below. The buttons are plain `<button>`s with no code of their own for ARIA or the keyboard:
+
+- Press **Bold**, or put the cursor in bold text: `aria-pressed` and `data-state` change.
+- `Tab` into the toolbar, then use the arrow keys: only one button has `tabindex="0"`, so the toolbar is one `Tab` stop.
+- **Undo** is `disabled` until there is something to undo.
+
+<Demo name="headless-toolbar">
+
+<<< @/snippets/demo-headless-toolbar.ts
+
+</Demo>
+
 ## Plain JavaScript
 
-`applyProps(element, props)` applies prop getter output to a DOM element; call it again after each change.
+`applyProps(element, props)` applies prop getter output to a DOM element; call it again after each change. The example above is built like this:
 
 <<< @/snippets/headless-vanilla.ts
 

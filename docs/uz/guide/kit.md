@@ -1,10 +1,12 @@
 ---
-source: 3f95906e
+source: 853a6472
 ---
 
 # Standart kit
 
-`@writeon/kit` headless controller'lar ustiga qurilgan tayyor UI (kit — tayyor to'plam): bitta CSS fayl, toolbar (asboblar paneli) va kengaytirilgan UI.
+`@writeon/kit` [headless controller'lar](./headless-ui) ustiga qurilgan tayyor UI (kit — tayyor to'plam): bitta CSS fayl, toolbar (asboblar paneli) va kengaytirilgan UI.
+
+**Kit yoki headless?** Hozir ishlaydigan va tayyor ko'rinadigan muharrir kerak bo'lsa, kit'ni oling; ranglari, burchaklari va shriftini CSS o'zgaruvchilari bilan o'zgartirasiz ([Tema](#theme)). Tugma va menyular dizayn tizimingizdagi o'z komponentlaringiz bo'lishi kerak bo'lsa, [headless UI](./headless-ui)'ni oling. Kit xuddi shu controller'lardan foydalanadi, shuning uchun undan boshlab, keyin biror qismini almashtirishingiz mumkin.
 
 <LiveEditor />
 
@@ -48,6 +50,14 @@ Muharrirga [`@writeon/advanced/formatting`](./basic-and-advanced#shrift-rang-va-
 <<< @/snippets/l10n/uz/KitFormatting.vue [Vue]
 
 :::
+
+Xuddi shu narsa oddiy JavaScript'da, ishlab turibdi: matnni belgilang va toolbar'dagi menyularni oching.
+
+<Demo name="kit-formatting">
+
+<<< @/snippets/l10n/uz/demo-kit-formatting.ts
+
+</Demo>
 
 Foydalanuvchi nima oladi:
 
@@ -97,6 +107,27 @@ Har bir rang, burchak radiusi va shrift `.writeon-root`'dagi CSS o'zgaruvchisidi
 ```
 
 Tungi rejim tizim sozlamasiga ergashadi. Aniq tanlash uchun `.writeon-root`'ga yoki uning istalgan ota elementiga `data-theme="dark"` yoki `data-theme="light"` qo'ying.
+
+`.writeon-root`'dagi qoida rangni ikkala tema uchun ham belgilaydi. Asosiy rangingiz qorong'i fonda juda to'q bo'lsa, tungi temaga ham o'z qiymatlarini bering:
+
+```css
+.writeon-root[data-theme="dark"],
+[data-theme="dark"] .writeon-root {
+  --writeon-color-accent: #2dd4bf;
+  --writeon-color-accent-soft: rgb(45 212 191 / 0.2);
+  --writeon-color-accent-text: #99f6e4;
+}
+/* Tungi rejim tizimga ergashganda (hech qayerda data-theme yo'q). */
+@media (prefers-color-scheme: dark) {
+  .writeon-root:not([data-theme], [data-theme] *) {
+    --writeon-color-accent: #2dd4bf;
+    --writeon-color-accent-soft: rgb(45 212 191 / 0.2);
+    --writeon-color-accent-text: #99f6e4;
+  }
+}
+```
+
+Qolgan o'zgaruvchilar (`--writeon-color-bg`, `-fg`, `-border`, `-muted` va boshqalar) `@writeon/kit/style.css`'ning boshida ro'yxat qilingan.
 
 Kit'ning har bir qoidasi bitta klass specificity'siga ega. Shuning uchun Tailwind preflight kabi CSS reset'lar uni bekor qilmaydi, sizning bitta klassli istalgan qoidangiz esa uni ustidan yozadi.
 
