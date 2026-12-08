@@ -1,10 +1,16 @@
 ---
-source: 22e3fc77
+source: c68442d8
 ---
 
 # Qulaylik (accessibility)
 
 WCAG 2.2 AA loyiha maqsadi. Amalda bu quyidagini anglatadi:
+
+Bu sahifadagi atamalar:
+
+- **WCAG** (Web Content Accessibility Guidelines) — qulay veb-sahifalar standarti; **AA** — ko'pchilik qonun va shartnomalar talab qiladigan daraja.
+- **ARIA** atributlari (`role`, `aria-label`, `aria-pressed`…) yordamchi texnologiyalarga element nima ekanini va qanday holatda ekanini aytadi.
+- **Ekran o'quvchi** (screen reader) sahifani ko'ra olmaydigan odamlarga ovoz chiqarib o'qib beradi va faqat klaviatura bilan ishlatiladi.
 
 ## Tahrirlanadigan maydon
 
@@ -32,6 +38,14 @@ Yoqib-o'chiriladigan tugmalar `aria-pressed`'dan foydalanadi, tezkor tugmalar `a
 ## Rasmlar
 
 Rasm bezak sifatida belgilanmagan bo'lsa (`alt=""`), alt matn majburiy. Tavsifi yo'q rasmlarda `data-alt-missing` bo'ladi, shunda ularni ko'rsatib qo'yishingiz mumkin.
+
+## O'zingiz tekshiring {#check-it-yourself}
+
+Writeon'ning end-to-end testlari [axe](https://github.com/dequelabs/axe-core)'ni kit'ning muharriri, menyulari va dialoglarida, kunduzgi va tungi temada ishga tushiradi, lekin sahifangiz o'z yozuvlari, ranglari va joylashuvini qo'shadi. Ularni tekshiring:
+
+1. **Faqat klaviatura:** sichqonchani chetga qo'ying. `Tab` bilan toolbar va muharrirga o'ting, matnni formatlang, menyu va dialogni oching, har biridan `Escape` bilan chiqing. Fokus doim ko'rinib turishi kerak.
+2. **Ekran o'quvchi:** macOS va iOS'da VoiceOver (`⌘F5` yoqadi), Windows'da NVDA (bepul), Android'da TalkBack. Har bir tugma nima qilishini, almashtirgich tugma esa yoqilgan-yoqilmaganini aytishi kerak.
+3. **Avtomatik tekshiruv:** axe DevTools brauzer kengaytmasi yoki Chrome dasturchi vositalaridagi Lighthouse. Ular yo'q yozuvlar va past kontrastni topadi, lekin hamma muammoni emas.
 
 ## Tarjimalar
 

@@ -143,5 +143,10 @@
   "A real form posts to your server; here it shows the field instead.": "Настоящая форма отправляет данные на ваш сервер; здесь она вместо этого показывает поле.",
   "Registers <writeon-editor>.": "Регистрирует <writeon-editor>.",
   "The HTML in the textarea is escaped, as your template prints it.": "HTML в textarea экранирован, как его выводит ваш шаблон.",
-  "Two commands, one listener call.": "Две команды, один вызов listener."
+  "Two commands, one listener call.": "Две команды, один вызов listener.",
+  "`page` holds the markup above. On your server this runs when a request comes in; here it runs in the page, to show what it does.": "`page` содержит разметку выше. На вашем сервере это выполняется при поступлении запроса; здесь — на странице, чтобы показать, что происходит.",
+  "Not made by the editor: a javascript: link, a mark and a node that do not exist.": "Создано не редактором: javascript:-ссылка, а также mark и node, которых не существует.",
+  "Rejected: answer 422 and store nothing.": "Отклонено: ответьте 422 и ничего не сохраняйте.",
+  "The same extensions as the editor.": "Те же расширения, что и в редакторе.",
+  "`removed` first, before the long document.": "Сначала `removed`, до длинного документа."
 }

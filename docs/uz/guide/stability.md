@@ -1,10 +1,12 @@
 ---
-source: dd928151
+source: 12fe764c
 ---
 
 # Barqarorlik
 
 1.0'dan boshlab Writeon [semantik versiyalash](https://semver.org)ga amal qiladi: patch tuzatadi, minor qo'shadi, faqat major buzadi. Bu sahifa nima buzuvchi o'zgarish hisoblanishini aytadi.
+
+Versiya `major.minor.patch` ko'rinishida bo'ladi. `1.1.0`'dan keyingi reliz faqat tuzatsa `1.1.1`, biror narsa qo'shsa `1.2.0`, biror narsani buzsa `2.0.0` bo'ladi. `npm install @writeon/core` `package.json`'ga `"^1.1.0"` yozadi: yangilanishlar har bir `1.x` relizini oladi, lekin hech qachon `2.0.0`'ni emas, shuning uchun yangilanish kodingizni buzmaydi.
 
 ::: warning 1.0'gacha
 0.x'da minor reliz hali API'ni buzishi mumkin; uning changelog'i qanday yangilashni aytadi. Saqlangan hujjatlar bundan mustasno: quyidagi va'da 0.1.0'dan beri amal qiladi.

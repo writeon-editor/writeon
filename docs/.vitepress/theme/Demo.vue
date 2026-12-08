@@ -263,6 +263,27 @@ async function onKeydown(event: KeyboardEvent): Promise<void> {
   display: block;
   margin-bottom: 12px;
 }
+/* A text area of an example (e.g. a request body to edit): code-like. Not the
+   one inside <writeon-editor>, which the element hides. */
+.demo-stage :deep(textarea:not(.writeon-root *, writeon-editor *)) {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0 0 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 6px;
+  background: var(--vp-c-bg);
+  color: var(--vp-c-text-1);
+  font-family: var(--vp-font-family-mono);
+  font-size: 13px;
+  line-height: 1.5;
+  resize: vertical;
+}
+.demo-stage :deep(textarea:not(.writeon-root *, writeon-editor *):focus-visible) {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 2px;
+}
 .demo-stage :deep(input:not([class], .writeon-root *)) {
   width: min(22rem, 100%);
 }
